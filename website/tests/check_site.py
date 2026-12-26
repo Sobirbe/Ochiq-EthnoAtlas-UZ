@@ -9,10 +9,11 @@ focusable=false, img alt, table captions, th scope, labelled inputs,
 keyboard-focusable scroll regions, visible-focus/reduced-motion/
 forced-colors CSS, WCAG AA contrast of the declared text colour
 pairs in both schemes, chart bars >=3:1 on the chart panel),
-attribution/licence/source-link labelling on every data view
-(CC BY 4.0 + www.stat.uz for the 2026 census final results;
-CC BY-SA 4.0 + data.egov.uz + share-alike for the 2021 administrative
-estimate), estimate-vs-census labelling, historical national
+short dataset labelling on data views (dataset type, denominator,
+reference date) with full source/licence/attribution references
+collected once in About (#sources), linked from every page footer
+(Sobir instruction 2026-12-26: no repeated citation blocks), and
+no licence paragraphs on data pages, estimate-vs-census labelling, historical national
 (1926-1989) values against the extracted historical data (and the
 local processed dataset when present), Demoscope Weekly attribution
 and honest permission-status wording, absence of held district data
@@ -142,32 +143,36 @@ def main():
         "en": dict(lang='<html lang="en">',
                    indep=("Independent research project",
                           "does not imply institutional endorsement"),
-                   labels=("Source", "Denominator", "Reference date",
-                           "Licence"),
+                   labels=("Denominator", "Reference date"),
+                   footer="Sources & licences — About",
+                   cite="How to cite",
                    census="2026 census", final="final",
                    estimate="2021 administrative estimate",
                    sharealike="share-alike", notcensus="not a census"),
         "uz": dict(lang='<html lang="uz-Latn">',
                    indep=("Mustaqil tadqiqot loyihasi",
                           "institutsional"),
-                   labels=("Manba", "Maxraj", "Hisob sanasi",
-                           "Litsenziya"),
+                   labels=("Maxraj", "Hisob sanasi"),
+                   footer="Manbalar va litsenziyalar — Loyiha haqida",
+                   cite="Qanday iqtibos keltiriş",
                    census="2026", final="yakuniy",
                    estimate="2021", sharealike="CC BY-SA 4.0",
                    notcensus="emas"),
         "ru": dict(lang='<html lang="ru">',
                    indep=("Независимый исследовательский проект",
                           "институциональной поддержки"),
-                   labels=("Источник", "Знаменатель", "Дата учёта",
-                           "Лицензия"),
+                   labels=("Знаменатель", "Дата учёта"),
+                   footer="Источники и лицензии — О проекте",
+                   cite="Как цитировать",
                    census="2026", final="окончательн",
                    estimate="2021", sharealike="CC BY-SA 4.0",
                    notcensus="не перепис"),
         "kaa": dict(lang='<html lang="kaa">',
                     indep=("Ǵárezsiz izertlew joybarı",
                            "institucional"),
-                    labels=("Derek", "Bóliwshi", "Esap sánesi",
-                            "Licenziya"),
+                    labels=("Bóliwshi", "Esap sánesi"),
+                   footer="Derekler hám licenziyalar — Joybar haqqında",
+                   cite="Qalay silteme beriw kerek",
                     census="2026", final="juwmaqlawshı",
                     estimate="2021", sharealike="CC BY-SA 4.0",
                     notcensus="emes"),
@@ -234,26 +239,24 @@ def main():
                   and region.get("role") == "region"
                   and bool(region.get("aria-label", "").strip()),
                   f"{rel}: scroll region not keyboard-focusable/labelled")
-        # attribution + licence + source link on every data view
+        # short dataset labelling in place; full references once
+        # in About (#sources), linked from every page footer.
+        # No repeated citation/licence blocks on data pages.
         if page.svgs or page.tables:
             for needle in N["labels"]:
                 check(needle in text,
                       f"{rel}: data page lacks '{needle}' labelling")
-        if N["census"] in text and "CC BY" in text:
-            check("CC BY 4.0" in text
-                  and "https://www.stat.uz/" in raw
-                  and "www.stat.uz" in text,
-                  f"{rel}: 2026 census view lacks CC BY 4.0 / "
-                  "www.stat.uz attribution")
+        check(N["footer"] in text and "#sources" in raw,
+              f"{rel}: footer Sources & licences link missing")
+        parts = rel.parts[1:] if lang != "en" else rel.parts
+        if parts[0] not in ("about", "research"):
+            check("CC BY" not in text and N["cite"] not in text,
+                  f"{rel}: repeated licence/citation block on "
+                  "data page (references belong in About)")
+        if N["census"] in text:
             check(N["final"] in text.lower(),
                   f"{rel}: 2026 census not labelled final results")
-        if N["estimate"] in text and "CC BY-SA" in text:
-            check("CC BY-SA 4.0" in text
-                  and "https://data.egov.uz/" in raw
-                  and "data.egov.uz" in text
-                  and N["sharealike"].lower() in text.lower(),
-                  f"{rel}: 2021 estimate view lacks CC BY-SA 4.0 / "
-                  "data.egov.uz / share-alike notice")
+        if N["estimate"] in text:
             check(N["notcensus"] in text.lower(),
                   f"{rel}: 2021 estimate not labelled 'not a census'")
     for (lang, title), owners in titles.items():
@@ -316,7 +319,6 @@ def main():
                        "not separately published, never",
                        "candidate research",
                        "not official administrative boundaries",
-                       "OpenStreetMap", "ODbL 1.0", "Natural Earth",
                        "Aral Sea water", "Ranked list"):
             check(needle in raw, f"{rel}: map lacks {needle!r}")
         m = re.search(r'<script type="application/json"[^>]*>(.*?)</script>',
@@ -466,10 +468,7 @@ def main():
     for needle in ("1926", "1939", "1959", "1970", "1979", "1989",
                    "5,272,801", "6,271,269", "8,105,704",
                    "11,959,582", "15,389,307", "19,810,077",
-                   "Казаки", "Demoscope Weekly",
-                   "permission has not been granted or claimed",
-                   "not under", "site-content CC BY 4.0 licence",
-                   "historical_national.csv",
+                   "Казаки", "historical_national.csv",
                    "37-year census gap", "Tajik ASSR"):
         check(needle in trends, f"trends: lacks {needle!r}")
     about = " ".join((ROOT / "about/index.html")
@@ -491,6 +490,18 @@ def main():
                    "published table-only after disclosure review",
                    "subunits held"):
         check(needle in about, f"about: reference lacks {needle!r}")
+    for needle in ('id="sources"', "Sources and licences",
+                   "National Statistics Committee of the Republic "
+                   "of Uzbekistan", "www.stat.uz", "CC BY 4.0",
+                   "39,047,321", "15 January 2026",
+                   "data.egov.uz", "2-001-1779", "CC BY-SA 4.0",
+                   "34,558,891", "Demoscope Weekly",
+                   "OpenStreetMap", "ODbL", "HDX COD-AB",
+                   "Natural Earth", "How to cite",
+                   "Download files carry source, licence and "
+                   "attribution on every row"):
+        check(needle in about,
+              f"about #sources: full reference lacks {needle!r}")
     check("permission is confirmed" not in about.lower()
           and "permission granted" not in about.lower()
           and "with permission from demoscope" not in about.lower(),
@@ -866,7 +877,7 @@ def main():
         raw = (ROOT / f"communities/{gid}/index.html") \
             .read_text(encoding="utf-8")
         check("Historical censuses, 1926–1989 (national)" in raw
-              and label in raw and "Demoscope Weekly" in raw,
+              and label in raw,
               f"community {gid}: historical series missing")
     lyuli = (ROOT / "communities/lyuli/index.html") \
         .read_text(encoding="utf-8")
@@ -982,9 +993,6 @@ def main():
                    "never drawn on modern boundaries",
                    "Other (partial distribution)",
                    "not zero", "flagged †",
-                   "Demoscope Weekly", "ussr_nac_39_ra.xls",
-                   "RGAE", "fond 1562, opis 336",
-                   "permission has not been granted or claimed",
                    "districts_1939.csv", "All oblasts",
                    'data-district-oblast', 'data-district-search',
                    'src="../assets/js/districts.js"'):

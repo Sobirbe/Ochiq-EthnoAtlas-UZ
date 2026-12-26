@@ -400,20 +400,7 @@ Class counts (n) show how many of the 14 units fall in each class.</p>
 <li class="legend-aral"><span class="swatch aral-water-swatch"></span>Aral Sea water</li>
 <li class="legend-aral"><span class="swatch aral-bed-swatch"></span>Exposed Aral bed</li>
 </ul>
-<p class="source"><strong>Boundaries:</strong> candidate research
-boundaries, not official administrative boundaries — district
-polygons © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap
-contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/">ODbL
-1.0</a>) with HDX COD-AB material (OCHA, <a
-href="https://data.humdata.org/">CC BY-IGO</a>) and pdlpad/SOATO
-(CC BY 4.0), aggregated to the 14 territorial units and simplified
-for display (tolerance about 0.015°, roughly 1.7 km; candidate
-geometry, vintage as in the source files). The vendored derivative
-database (region_boundaries.json) is offered under ODbL 1.0.
-Aral Sea outlines from Natural Earth (public domain), shown
-cross-border as basemap context only; the Aral water fill is
-basemap, not a data class. Full provenance in the repository
-(DATA_SOURCES.md).</p>
+<p class="source">Boundaries: candidate research boundaries, not official administrative boundaries.</p>
 <div id="{uid}-source">{source_line("nsc2026")}</div>
 </figure>
 <h3>Ranked list (same figures as the map)</h3>
@@ -594,16 +581,7 @@ each class.</p>
 </ul>
 </div>
 </div>
-<p class="source"><strong>Boundaries:</strong> candidate research
-boundaries, not official administrative boundaries — © <a
-href="https://www.openstreetmap.org/copyright">OpenStreetMap
-contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/">ODbL
-1.0</a>) with HDX COD-AB (OCHA, CC BY-IGO) and pdlpad/SOATO (CC BY
-4.0), aggregated to the 14 territorial units and simplified for
-display (tolerance about 0.015°, roughly 1.7 km). The derivative
-boundary database is offered under ODbL 1.0. Aral Sea outlines
-Natural Earth (public domain), cross-border basemap context only;
-the Aral water fill is not a data class.</p>
+<p class="source">Boundaries: candidate research boundaries, not official administrative boundaries.</p>
 <div id="{uid}-source">{source_line(default_key)}</div>
 </figure>
 <script type="application/json" id="{uid}-data">{json.dumps(data, separators=(",", ":"), ensure_ascii=False)}</script>
@@ -611,44 +589,23 @@ the Aral water fill is not a data class.</p>
 
 # ---------------------------------------------------------- historical ----
 def hist_source_line(census=None, depth=1):
-    """Attribution for every historical view: Demoscope Weekly
-    archive, original source, denominator, reference date, and the
-    honest permission status (request sent 2026-12-26, reply
-    pending, permission not claimed)."""
-    base = ('<p class="source"><strong>Source:</strong> Demoscope '
-            'Weekly historical census archive — <a href="'
-            'https://www.demoscope.ru/weekly/ssp/census_types.php?ct=6">'
-            'demoscope.ru</a>')
+    """Short in-place label only (dataset, denominator, reference
+    date, territory). Full citation, attribution and permission
+    status live once in About (#sources / #demoscope-reference);
+    Sobir instruction 2026-12-26: do not repeat reference blocks
+    under every figure."""
     if census is not None:
-        base += (f', table <a href="{esc(census["table_url"])}">'
-                 f'{esc(census["table"])}</a>. '
-                 f'<strong>Original source:</strong> '
-                 f'{esc(census["original_source"])} '
-                 f'<strong>Dataset type:</strong> census (national '
-                 f'table, derived). <strong>Denominator:</strong> '
-                 f'{fmt(census["denominator"])}. '
-                 f'<strong>Reference date:</strong> '
-                 f'{esc(census["reference_date"])}. '
-                 f'<strong>Territory:</strong> '
-                 f'{esc(census["territory"])}</p>')
-    else:
-        base += ('. <strong>Dataset type:</strong> censuses '
-                 '1926–1989 (national tables, derived); denominators '
-                 'and reference dates per census in the tables '
-                 'below.</p>')
-    return base + (
-        '<p class="source"><strong>Attribution and rights:</strong> '
-        'historical derived tables are published with full '
-        'attribution to Demoscope Weekly and the original census '
-        'materials; they are <strong>not</strong> under this '
-        "site-content CC BY 4.0 licence (see About) and rights remain with the source. "
-        "Publication is on the project owner's decision of "
-        '26 December 2026; a permission request was sent to the '
-        'Demoscope Weekly editors on 26 December 2026 and a reply '
-        'is pending — permission has not been granted or claimed. '
-        'See the full reference in <a href="'
-        + hist_about_href(depth) + '">About</a>.</p>')
-
+        return ('<p class="source"><strong>Dataset type:</strong> '
+                'census (national table, derived). '
+                f'<strong>{LOCALE["denominator"]}:</strong> '
+                f'{fmt(census["denominator"])}. '
+                f'<strong>{LOCALE["reference_date"]}:</strong> '
+                f'{esc(census["reference_date"])}. '
+                f'<strong>Territory:</strong> '
+                f'{esc(census["territory"])}</p>')
+    return ('<p class="source">Censuses 1926–1989 (national tables, '
+            'derived); denominators and reference dates per census '
+            'in the tables below.</p>')
 
 def hist_about_href(depth):
     return "../" * depth + "about/#demoscope-reference"
@@ -781,20 +738,16 @@ def historical_chart():
 
 # ------------------------------------------------------- source lines ----
 def source_line(key, denominator=None):
-    """Attribution + licence + source link + denominator + reference
-    date, repeated under every data view (figure and table)."""
+    """Short in-place label only: dataset type, denominator,
+    reference date. Source, licence and attribution are stated
+    once in About (#sources), linked from every page footer."""
     ds = DS[key]
     denom = denominator if denominator is not None else ds["denominator"]
-    return (f'<p class="source"><strong>{LOCALE["source"]}:</strong> '
-            f'{esc(ds["source"])} — <a href="{esc(ds["source_url"])}">'
-            f'{SOURCE_DOMAIN[key]}</a>. '
-            f'<strong>Licence:</strong> <a href="{esc(ds["licence_url"])}">'
-            f'{esc(ds["licence"])}</a>; {esc(ds["licence_note"])} '
-            f'<strong>Dataset type:</strong> {esc(ds["kind_label"])}. '
+    return (f'<p class="source"><strong>Dataset type:</strong> '
+            f'{esc(ds["kind_label"])}. '
             f'<strong>{LOCALE["denominator"]}:</strong> {fmt(denom)}. '
             f'<strong>{LOCALE["reference_date"]}:</strong> '
             f'{esc(ds["reference_date"])}.</p>')
-
 
 def both_source_lines():
     return source_line("egov2021") + source_line("nsc2026")
@@ -950,19 +903,7 @@ def page(depth, current, title, description, body, extra_js=None):
 <footer class="site"><div class="wrap">
 <p>{esc(LOCALE['independent_notice'])}</p>
 <p>{esc(LOCALE['footer_note'])}</p>
-<p>Site licence: original text and compilations by EthnoAtlas UZ are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (attribute EthnoAtlas UZ / Sobir Shukurov), except the carve-outs below. Data licences: 2026 census final results © National Statistics
-Committee of the Republic of Uzbekistan, <a
-href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
-via <a href="https://www.stat.uz/">www.stat.uz</a>; 2021 administrative
-estimate via <a href="https://data.egov.uz/">data.egov.uz</a>, <a
-href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-(share-alike for egov-derived views and downloads). Historical
-1926–1989 national tables and the 1939 district/city table:
-derived from the Demoscope Weekly
-historical census archive (<a
-href="https://www.demoscope.ru/">demoscope.ru</a>) with attribution;
-not under the site-content CC BY 4.0 licence — rights remain with the source;
-permission request sent 26 December 2026, reply pending.</p>
+<p><a href="{p}about/#sources">Sources &amp; licences — About</a></p>
 </div></footer>
 <script src="{p}assets/js/site.js" defer></script>{f'<script src="{p}assets/js/{extra_js}" defer></script>' if extra_js else ""}
 </body>
@@ -984,24 +925,9 @@ def write(rel, content):
 
 
 def cite_block(title):
-    return (f'<h2>{esc(LOCALE["how_to_cite"])}</h2><p>Shukurov, Sobir '
-            f'(2026). EthnoAtlas UZ (independent research project), '
-            f'“{esc(title)}”, version 0.6.0, '
-            f'<a href="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/">sobirbe.github.io/Ochiq-EthnoAtlas-UZ</a>, '
-            f'accessed on the date you viewed it. Figures must '
-            f'also be cited to their original source under its licence: '
-            f'2026 census final results to the National Statistics '
-            f'Committee of the Republic of Uzbekistan (CC BY 4.0, '
-            f'<a href="https://www.stat.uz/">www.stat.uz</a>); the 2021 '
-            f'administrative estimate to '
-            f'<a href="https://data.egov.uz/">data.egov.uz</a> '
-            f'(CC BY-SA 4.0, share-alike for adaptations); '
-            f'historical 1926–1989 figures (including the 1939 district/city '
-            'table) to the Demoscope Weekly '
-            f'historical census archive (demoscope.ru) and the '
-            f'original census materials cited per census — '
-            f'attribution required, not CC BY.</p>')
-
+    """Per-page citation blocks removed (Sobir, 2026-12-26):
+    citation guidance lives once in About (#sources)."""
+    return ""
 
 # --------------------------------------------------------------- pages ----
 def composition_2026():
@@ -1042,8 +968,8 @@ def home():
 <h1>Ethnic composition of Uzbekistan</h1>
 <p class="lede">An independent historical atlas of who lives in
 Uzbekistan, built only from published aggregates — with the dataset
-type, territory, classification, licence and gaps stated with
-each dataset and data view.</p>
+type, territory, classification and gaps stated with each
+dataset; full references are collected in About.</p>
 {territorial_map("home-map", 0)}
 <div class="headline">
   <div class="stat"><span class="value">{fmt(NSC['denominator'])}</span>
@@ -1060,15 +986,13 @@ each dataset and data view.</p>
 <h2>Ethnic composition, 2026 census (final results)</h2>
 {composition_2026()}
 <h2>What is — and is not — on this site</h2>
-<p>This site publishes four dataset families, each labelled with its type
-and licence: the 2026 census final ethnic tables (seven named
-groups + other, national and regional, CC BY 4.0), the 2021
-administrative estimate from data.egov.uz (21 named groups + other,
-national and regional, CC BY-SA 4.0), and derived national tables
-for the historical censuses of 1926, 1939, 1959, 1970, 1979 and
-1989 and the 1939 district/city table from the Demoscope Weekly
-historical census archive (full attribution; not under the CC BY
-licence — see <a href="about/#demoscope-reference">About</a>).
+<p>This site publishes four dataset families: the 2026 census final
+ethnic tables (seven named groups + other, national and regional),
+the 2021 administrative estimate (21 named groups + other, national
+and regional), and derived national tables for the historical
+censuses of 1926, 1939, 1959, 1970, 1979 and 1989 and the 1939
+district/city table. Sources and licences: see
+<a href="about/#sources">About</a>.
 Sections without publishable data are not filled with placeholders:
 regional historical tables are held and modern district data wait
 for release; the <a href="atlas/">atlas map</a> shows the
@@ -1076,8 +1000,6 @@ two published regional datasets on candidate research boundaries.
 Each such section states its coverage instead of showing an empty
 dashboard.</p>
 {coverage_table()}
-<p class="source"><strong>Coverage statement:</strong> project status
-as documented in PROJECT_PROGRESS.md (26 December 2026).</p>
 {historical_notice(0)}
 {district_notice(0)}
 <div class="warning"><strong>An estimate is not a census.</strong>
@@ -1132,8 +1054,6 @@ estimate is not a census; switching between the two datasets on the
 map is not a measured change over time.</p>
 <h2>Data coverage</h2>
 {coverage_table()}
-<p class="source"><strong>Coverage statement:</strong> project status
-as documented in PROJECT_PROGRESS.md (26 December 2026).</p>
 {historical_notice()}
 {district_notice()}
 {cite_block('Atlas — territorial map')}"""
@@ -1640,17 +1560,7 @@ altered. District and city names are the original Russian labels;
 1939 districts do not correspond to modern districts.</div>
 <h2>1939 oblasts</h2>
 {summary}
-<p class="source"><strong>Source:</strong> Demoscope Weekly
-historical census archive — table
-<a href="{esc(DIST['source_url'])}">ussr_nac_39_ra.xls</a>.
-<strong>Original source:</strong> {esc(DIST['original_source'])}
-<strong>Dataset type:</strong> census (district/city table,
-derived). <strong>Denominator:</strong>
-{fmt(DIST['denominator'])}. <strong>Reference date:</strong>
-{esc(DIST['reference_date'])}. <strong>Territory:</strong>
-{esc(DIST['territory'])} <strong>Licence:</strong> not CC BY —
-attribution required, rights remain with the source (see
-below).</p>
+<p class="source"><strong>Dataset type:</strong> census (district/city table, derived). <strong>Denominator:</strong> {fmt(DIST['denominator'])}. <strong>Reference date:</strong> {esc(DIST['reference_date'])}. <strong>Territory:</strong> {esc(DIST['territory'])}</p>
 <h2>District and city tables</h2>
 <noscript><style>.filter{{display:none}}</style><p class="map-note">Filtering and search need JavaScript; all district tables are shown below.</p></noscript>
 <div class="filter">
@@ -1710,16 +1620,6 @@ district/city, group, count, share, denominator, small-count flag,
 source, attribution and licence status;
 <a href="../data/districts_1939.json">districts_1939.json</a> —
 the same aggregates as consumed by the site build.</p>
-<p class="source"><strong>Attribution and rights:</strong>
-historical derived tables are published with full attribution to
-Demoscope Weekly and the original census materials; they are
-<strong>not</strong> under the site-content CC BY 4.0 licence and rights
-remain with the source. Publication is on the project owner's
-decision of 26 December 2026; a permission request was sent to the
-Demoscope Weekly editors on 26 December 2026 and a reply is
-pending — permission has not been granted or claimed. See the
-full reference in <a href="../about/#demoscope-reference">About</a>.
-</p>
 {district_notice()}
 {cite_block('Districts and cities, 1939 census')}"""
     return write("districts-1939/index.html",
@@ -2257,8 +2157,6 @@ original labels exactly; labels that are not the same category
 </ul>
 <h2>Data coverage</h2>
 {coverage_table()}
-<p class="source"><strong>Coverage statement:</strong> project status
-as documented in PROJECT_PROGRESS.md (26 December 2026).</p>
 {historical_notice()}
 {district_notice()}
 <h2>Reproducibility</h2>
@@ -2330,6 +2228,70 @@ yet deployed as a public release.</li>
                       "aggregates.", body))
 
 
+
+def sources_section():
+    """The one authoritative references section (About #sources):
+    every dataset + geometry, licence, denominator, reference
+    date, territory, permission status, and how to cite. Data
+    pages carry only short dataset labels and link here from the
+    footer (Sobir instruction 2026-12-26)."""
+    items = []
+    for key in ("nsc2026", "egov2021"):
+        ds = DS[key]
+        items.append(
+            f'<li><strong>{esc(ds["kind_label"])}</strong> — '
+            f'{esc(ds["source"])} — <a href="{esc(ds["source_url"])}">'
+            f'{SOURCE_DOMAIN[key]}</a>. <strong>Licence:</strong> '
+            f'<a href="{esc(ds["licence_url"])}">{esc(ds["licence"])}</a>; '
+            f'{esc(ds["licence_note"])} '
+            f'<strong>{LOCALE["denominator"]}:</strong> '
+            f'{fmt(ds["denominator"])}. '
+            f'<strong>{LOCALE["reference_date"]}:</strong> '
+            f'{esc(ds["reference_date"])}. '
+            f'<strong>Territory:</strong> {esc(ds["territory"])}</li>')
+    items.append(
+        '<li><strong>Historical censuses 1926–1989 and the 1939 '
+        'district/city table</strong> — Demoscope Weekly historical '
+        'census archive (<a href="https://www.demoscope.ru/">'
+        'demoscope.ru</a>), derived national and district/city '
+        'tables; denominators, reference dates, territories, '
+        'original sources (incl. RGAE fond 1562, opis 336), '
+        'attribution wording and permission status (request sent '
+        '26 December 2026, reply pending, permission not granted '
+        'or claimed; not CC BY, rights remain with the source) '
+        'are given in full in the next section.</li>')
+    items.append(
+        '<li><strong>Geometry</strong> — candidate region '
+        'boundaries are a derivative database of © OpenStreetMap '
+        'contributors data, offered under '
+        '<a href="https://opendatacommons.org/licenses/odbl/">ODbL '
+        '1.0</a>, with HDX COD-AB material (OCHA, CC BY-IGO), '
+        'pdlpad/SOATO (CC BY 4.0) and Natural Earth Aral outlines '
+        '(public domain); aggregated to the 14 territorial units '
+        'and simplified to about 0.015° (roughly 1.7 km). '
+        'Candidate research boundaries, not official '
+        'administrative boundaries.</li>')
+    return ('<h2 id="sources">Sources and licences</h2>'
+            '<p>Full references for every dataset and geometry used '
+            'on this site are collected here, once. Data pages '
+            'show only the dataset label, denominator and '
+            'reference date needed to read each figure.</p>'
+            '<ul class="tight">' + "".join(items) + '</ul>'
+            '<p>Original site text and compilations are CC BY 4.0 '
+            '(attribute EthnoAtlas UZ / Sobir Shukurov); code is '
+            'MIT. The carve-outs above keep their own terms. '
+            'Download files carry source, licence and attribution '
+            'on every row.</p>'
+            f'<h3>{esc(LOCALE["how_to_cite"])}</h3>'
+            '<p>Shukurov, Sobir (2026). EthnoAtlas UZ (independent '
+            'research project), version 0.6.0, '
+            '<a href="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/">'
+            'sobirbe.github.io/Ochiq-EthnoAtlas-UZ</a>, accessed on '
+            'the date you viewed it. Figures must also be cited to '
+            'their original source under its licence, as listed '
+            'above.</p>')
+
+
 def about():
     body = f"""
 <h1>About EthnoAtlas UZ</h1>
@@ -2371,11 +2333,10 @@ economically predisposed.</li>
 District-level publication requires separate disclosure and
 data-quality review (completed for the 1939 district/city table
 on 26 December 2026).</li>
-<li>Publish with attribution and source links on every data view,
-and state the licence position honestly per dataset — including
-where, as for the historical census archive, terms are undocumented
-and publication rests on the project owner's decision with a
-permission request pending (see the reference below).</li>
+<li>State the licence position honestly per dataset in the
+references below — including where, as for the historical census
+archive, terms are undocumented and publication rests on the
+project owner's decision with a permission request pending.</li>
 </ul>
 <h2>Current limitations</h2>
 <ul class="tight">
@@ -2404,6 +2365,7 @@ review; region and group names follow the forms used on the
 project owner's other sites where attested. Uzbek (Cyrillic) is
 deferred until a reviewed transliteration can be checked.</li>
 </ul>
+{sources_section()}
 <h2 id="demoscope-reference">Historical census tables: source
 reference and permission status</h2>
 <p>The historical national ethnic-composition tables for 1926, 1939,
