@@ -6,3 +6,6 @@ sources/*.pdf
 data/metadata/codebook.xlsx
 __pycache__/
 *.pyc
+
+# Derived observations held local until redistribution terms verified.
+data/interim/*.csv
