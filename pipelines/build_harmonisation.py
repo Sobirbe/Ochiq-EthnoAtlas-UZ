@@ -104,6 +104,17 @@ SRC = {1926: SRC26, 1939: SRC39,
        1979: "Demoscope sng_nac_79 reg=4 table labels (retrieved 2026-12-26)",
        1989: "Demoscope sng_nac_89 reg=4 full category list (retrieved 2026-12-26)"}
 SRC2026 = "NSC 2026 preliminary p.62 published-7 table"
+SRCEGOV = "data.egov.uz dataset 2-001-1779 labels (retrieved 2026-12-26)"
+SRC2026F = "NSC 2026 final tables 2.1/2.3/2.4/2.10 published-7 labels"
+# 1989 Russian label -> egov 2021 group_id: ethnonym translation only,
+# category contents/coding in the administrative estimate undocumented.
+TRANSLATIONS_89_EGOV = {
+    "белорусы": "eth_belarusian", "грузины": "eth_georgian",
+    "азербайджанцы": "eth_azerbaijani", "литовцы": "eth_lithuanian",
+    "молдаване": "eth_moldovan", "латыши": "eth_latvian",
+    "армяне": "eth_armenian", "эстонцы": "eth_estonian",
+    "евреи": "eth_jewish", "немцы": "eth_german",
+}
 
 
 def rows(path):
@@ -138,7 +149,9 @@ def build_crosswalk():
         if (r["group_id"], r["from_classification"], r["to_classification"]) in superseded:
             continue
         if r["from_classification"] in ("census1926", "census1939", "census1959",
-                                        "census1970", "census1979", "census1989"):
+                                        "census1970", "census1979", "census1989",
+                                        "estimate2021_egov",
+                                        "census2026_published7"):
             continue  # regenerated below (idempotent reruns)
         target = r.get("target_group_id") or (
             "eth_other" if "residual" in r["relation"] or "Other" in r["relation"]
@@ -261,6 +274,99 @@ def build_crosswalk():
                 "target_group_id": target, "mapping_status": status,
                 "evidence_level": "label_continuity" if status.startswith("resolved")
                                   else ("candidate" if target else "unresolved")})
+
+    # Tranche 10: 1989 -> egov 2021 estimate, egov -> 2026 final,
+    # 2026 preliminary -> final supersession. Same label across an
+    # administrative estimate and a census is NOT the same measurement.
+    egov_cats = {r["group_id"]: r for r in reg
+                 if r["classification_version"] == "estimate2021_egov"}
+    for gid, r in sorted(cats[1989].items()):
+        label = norm(r["original_label"])
+        if label in RESIDUAL_LABELS:
+            target, status, relation = "", "unresolved_residual", "residual category"
+            note = "Residual contents differ between lists; not comparable."
+            evidence = "unresolved"
+        elif gid in egov_cats:
+            target, status = gid, "resolved_label_continuity_provisional"
+            relation = "same group_id in both classifications"
+            note = ("Label continuity only: 1989 census self-identification "
+                    "vs 2021 administrative estimate (methodology "
+                    "undocumented) are different measurements.")
+            evidence = "label_continuity"
+        elif label in TRANSLATIONS_89_EGOV:
+            target = TRANSLATIONS_89_EGOV[label]
+            status = "resolved_label_translation_provisional"
+            relation = "Russian census label -> Uzbek estimate label"
+            note = ("Ethnonym translation (e.g. белорусы = belorus); "
+                    "category contents in the 2021 estimate undocumented.")
+            evidence = "label_translation"
+        elif label == "цыгане":
+            target, status = "eth_lyuli", "candidate_unverified"
+            relation = "candidate: цыгане -> lo'li"
+            note = ("Relation between the Soviet census category and the "
+                    "egov lo'li category is not documented in acquired "
+                    "sources; do not splice without verification.")
+            evidence = "candidate"
+        else:
+            target, status = "eth_other", "resolved_to_published_residual_only"
+            relation = "not named in egov 2021 estimate"
+            note = ("Would fall inside boshqa millatlar (other "
+                    "nationalities) in the published 2021 estimate if "
+                    "coded. Publication truncation, not disappearance.")
+            evidence = "published_table_structure"
+        out.append({
+            "group_id": gid, "from_classification": "census1989",
+            "to_classification": "estimate2021_egov", "relation": relation,
+            "notes": note, "source_reference": f"{SRC[1989]}; {SRCEGOV}",
+            "target_group_id": target, "mapping_status": status,
+            "evidence_level": evidence})
+    for gid, r in sorted(egov_cats.items()):
+        if gid == "eth_other":
+            target, status = "", "unresolved_residual"
+            relation = "residual category"
+            note = ("2021 residual excludes the 21 named groups; 2026 "
+                    "residual includes 14 of them. Contents differ; never "
+                    "compare as a group.")
+            evidence = "unresolved"
+        elif gid in NAMED2026:
+            target, status = gid, "resolved_label_continuity_provisional"
+            relation = "same published group, estimate -> census"
+            note = ("Same label, different measurement: 2021 "
+                    "administrative estimate (1 Jan 2021 inferred) vs "
+                    "2026 census self-identification (15 Jan 2026). "
+                    "Differences mix measurement and demographic change.")
+            evidence = "label_continuity"
+        else:
+            target, status = "eth_other", "resolved_to_published_residual_only"
+            relation = "named in 2021 estimate, inside 2026 residual (other)"
+            note = ("Named in the 2021 estimate but not in the published "
+                    "2026 final 7+other tables; would fall inside other "
+                    "if coded. Publication truncation, not disappearance "
+                    "or zero.")
+            evidence = "published_table_structure"
+        out.append({
+            "group_id": gid, "from_classification": "estimate2021_egov",
+            "to_classification": "census2026_final_published7",
+            "relation": relation, "notes": note,
+            "source_reference": f"{SRCEGOV}; {SRC2026F}",
+            "target_group_id": target, "mapping_status": status,
+            "evidence_level": evidence})
+    prelim_cats = {r["group_id"]: r for r in reg
+                   if r["classification_version"] == "census2026_published7"}
+    for gid in sorted(prelim_cats):
+        out.append({
+            "group_id": gid, "from_classification": "census2026_published7",
+            "to_classification": "census2026_final_published7",
+            "relation": "final results supersede preliminary",
+            "notes": ("Same published 7 named groups + other structure; "
+                      "processed dataset carries final only (preliminary "
+                      "retained locally, reconciled in "
+                      "reports/tranche10_ingestion.md)."
+                      + (" Residual contents defined by the same named "
+                         "list." if gid == "eth_other" else "")),
+            "source_reference": f"{SRC2026}; {SRC2026F}",
+            "target_group_id": gid, "mapping_status": "resolved_supersession",
+            "evidence_level": "published_table_structure"})
     fields = ["group_id", "from_classification", "to_classification", "relation",
               "notes", "source_reference", "target_group_id", "mapping_status",
               "evidence_level"]

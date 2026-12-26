@@ -30,6 +30,7 @@ These four are never conflated, in data, charts or maps (missing ≠ zero).
 | classification_version | e.g. `census2026_published7`; group must be documented under it in `ethnicity_registry.csv` |
 | group_id / original_group_label | Stable ID + label exactly as published |
 | sex / age_group / urban_rural | `total` unless the published table breaks down further |
+| mother_tongue_label | Published mother-tongue column label for ethnicity × mother-tongue cross-tabs (NSC 2026 final table 2.10); `group_id` stays the ethnic group, denominator is the ethnic-group total. Empty otherwise |
 | population_count | Empty unless `reported`; negative invalid |
 | denominator | Explicit base for any share; count may not exceed it |
 | population_share | Percent 0–100; checked against count/denominator within 0.15 pp (published rounding) |

@@ -83,3 +83,32 @@ ul.tight li{margin:.25rem 0}
   nav.main ul{gap:.15rem .8rem;font-size:.95rem}
   figure.chart{padding:.6rem}
 }
+
+/* Accessibility audit pass (tranche B):
+   - charts render on a fixed light panel in both colour schemes so
+     bar/text contrast is identical and verifiable (dark-blue bars on
+     the dark surface would fall below 3:1);
+   - chart/table scroll regions are keyboard-focusable (tabindex=0 in
+     markup) with a visible focus outline, and charts keep a minimum
+     width so SVG labels stay legible on narrow screens;
+   - nav links get a >=44px-ish target height; the language line no
+     longer dims unavailable languages with opacity (contrast);
+   - form control border uses the muted text colour (>=3:1). */
+figure.chart{background:#ffffff;color:#1a2027}
+figure.chart .source{color:#46536a}
+figure.chart a{color:#08306b}
+figure.chart a:hover{color:#2171b5}
+.chart-scroll{overflow-x:auto}
+.chart-scroll svg{min-width:38rem}
+.chart-scroll:focus-visible,.table-scroll:focus-visible{
+  outline:3px solid var(--focus);outline-offset:2px}
+nav.main a{display:inline-block;padding:.55rem .35rem;min-height:2.75rem}
+nav.main a[aria-current="page"]{text-decoration:underline;
+  text-underline-offset:.3rem}
+.lang [aria-disabled="true"]{opacity:1}
+.filter input{border:2px solid var(--muted)}
+main:focus{outline:none}
+@media (forced-colors:active){
+  figure.chart,table,.card,.stat{border:1px solid CanvasText}
+  .skip{border:2px solid Highlight}
+}

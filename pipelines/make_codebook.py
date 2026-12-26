@@ -19,6 +19,7 @@ DEFS = {
  "original_group_label":"Label exactly as published, preserved verbatim.",
  "sex":"total/male/female.","age_group":"total or published age band, verbatim.",
  "urban_rural":"total/urban/rural.",
+ "mother_tongue_label":"Published mother-tongue column for ethnicity x mother-tongue cross-tabs (NSC 2026 final 2.10); group_id stays the ethnic group.",
  "population_count":"Count; empty unless value_status=reported. 0 is a genuine zero.",
  "denominator":"Base for share, stated explicitly; empty if not published/defined.",
  "population_share":"Percent 0-100 as published, or computed only where denominator defined.",

@@ -35,6 +35,10 @@ class Observation:
     sex: str = "total"
     age_group: str = "total"
     urban_rural: str = "total"
+    # Cross-tabulated mother tongue within an ethnic group (NSC 2026 final
+    # table 2.10): group_id stays the ethnic group, this preserves the
+    # published mother-tongue column label. Empty otherwise.
+    mother_tongue_label: str = ""
     population_count: int | None = None
     denominator: int | None = None
     population_share: float | None = None   # percent 0-100, as published or computed
@@ -51,6 +55,6 @@ class Observation:
         return (self.source_id, self.table_id, self.reference_date, self.geographic_id,
                 self.boundary_version, self.demographic_dimension,
                 self.classification_version, self.group_id, self.sex,
-                self.age_group, self.urban_rural)
+                self.age_group, self.urban_rural, self.mother_tongue_label)
 
 FIELD_NAMES = [f.name for f in fields(Observation)]

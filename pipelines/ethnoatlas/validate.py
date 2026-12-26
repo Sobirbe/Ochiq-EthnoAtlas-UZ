@@ -118,8 +118,9 @@ def totals_check(obs, group_total_id="eth_total"):
     for o in obs:
         if o.value_status != ValueStatus.REPORTED.value or o.population_count is None:
             continue
-        key = (o.source_id, o.reference_date, o.geographic_id, o.demographic_dimension,
-               o.classification_version, o.sex, o.age_group, o.urban_rural)
+        key = (o.source_id, o.table_id, o.reference_date, o.geographic_id,
+               o.demographic_dimension, o.classification_version, o.sex,
+               o.age_group, o.urban_rural, o.mother_tongue_label)
         cells.setdefault(key, []).append(o)
     for key, rows in cells.items():
         totals = [r for r in rows if r.group_id == group_total_id]
