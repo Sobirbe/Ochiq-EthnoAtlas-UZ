@@ -76,10 +76,10 @@ deposit invented.
   (APA/BibTeX/RIS, per-dataset, access date, copy/download,
   client-side; no DOI emitted), publications/literature summary
   (35 records, verification status), limitations and licences
-  linked to About. Exports: CSV + JSON (canonical), XLSX twins of
-  all three datasets via openpyxl where available (42/83/149 KB,
-  README sheet with attribution; build skips cleanly without
-  openpyxl), GeoJSON boundaries (85 KB, 14 MultiPolygon features,
+  linked to About. Exports: CSV + JSON (canonical; CSV opens
+  directly in spreadsheet software — XLSX twins were removed in
+  the 2026-12-26 deploy fix, binary files cannot be pushed via
+  the UTF-8-only route), GeoJSON boundaries (85 KB, 14 MultiPolygon features,
   ODbL attribution + undissolved-rings note in every feature),
   SVG/PNG from map options, PDF via print stylesheet (controls
   hidden, external URLs expanded). **Parquet not offered**:
@@ -128,14 +128,14 @@ deposit invented.
 | Metric | Pre-Phase-2 (baseline) | After M4 (local) |
 |---|---|---|
 | Pages | 184 (46 routes × 4) | 192 (48 × 4) |
-| Dictionary strings/language | 2,065 | 2,631 |
+| Dictionary strings/language | 2,065 | 2,630 (after XLSX deploy fix) |
 | check_site | 38,112 checks | 46,725 checks, 0 failures |
 | JS smoke | 288 executions | 908 executions, 0 failures |
 | Search entries/types | 197 / 5 types | 243 / 7 types |
 | Horizontal overflow 320px | RU home +41px (baseline) | 0 at 320–1920, 7 pages |
 | HTML total | — | 13,468,263 B (192 pages) |
 | Research page | 14,222 B | 23,347 B (catalogue/registers/generator) |
-| Exports | CSV/JSON + chart CSVs | + XLSX ×3, GeoJSON, dictionary, correspondence |
+| Exports | CSV/JSON + chart CSVs | + GeoJSON, dictionary, correspondence (XLSX removed, deploy fix) |
 
 ## Multilingual status
 
@@ -166,7 +166,7 @@ language in M4 (2,526 → 2,631).
 3. After push: confirm GitHub Pages deploy run succeeds; open the
    live site in EN/UZ/RU/KAA, desktop + mobile; verify map,
    compare, analysis, explorer, search, research downloads
-   (XLSX/GeoJSON), language switch with URL state.
+   (CSV/JSON/GeoJSON), language switch with URL state.
 4. Only then report live; update PROJECT_PROGRESS with commit SHA
    and deploy verification. Consider a version bump + GitHub
    release at that point (owner decision).
@@ -176,7 +176,7 @@ language in M4 (2,526 → 2,631).
 ## Changed-files inventory (local sizes, for batching)
 
 Website total 20,740,893 B. Largest parts: downloads 3,236,170
-(62 files, incl. new XLSX 274,167 + GeoJSON 85,207 + dictionary/
+(59 files after the XLSX deploy fix, incl. GeoJSON 85,207 + dictionary/
 correspondence CSVs), ru/ 3,735,492, kaa/ 3,317,819, uz/ 3,253,213,
 locales 2,245,277, communities 1,857,218, scripts 683,257,
 data 588,469, regions 336,536, tests 245,317, assets 239,226
@@ -199,7 +199,7 @@ reviewability — Pages serves the final tree):
 4. RU mirror (same split as UZ).
 5. KAA mirror (same split).
 6. Downloads + data: website/downloads, website/data (~3.8 MB
-   local; split chart CSVs from the three main datasets + XLSX/
+   local; split chart CSVs from the three main datasets +
    GeoJSON).
 
 ## Next milestones

@@ -1817,18 +1817,36 @@ def main():
         .read_text(encoding="utf-8")
     check("unresolved" in corr and "mapping_status" in corr,
           "correspondence CSV: unresolved must stay explicit")
-    try:
-        import openpyxl as _oxl
-        for name in ("published_aggregates", "historical_national",
-                     "districts_1939"):
-            wb = _oxl.load_workbook(
-                ROOT / f"downloads/{name}.xlsx", read_only=True)
-            check("README" in wb.sheetnames,
-                  f"{name}.xlsx: README sheet missing")
-            ws = wb[wb.sheetnames[0]]
-            check(ws.max_row > 50, f"{name}.xlsx: too few rows")
-    except ImportError:
-        pass  # XLSX is generated only where openpyxl is available
+    # No binary download links: XLSX (and any non-text target)
+    # cannot be pushed through the UTF-8-only push route, so a
+    # linked binary passes locally and breaks CI. Guard the class,
+    # not just the instance: every internal href target must be a
+    # UTF-8-decodable text file, and no .xlsx may be linked or
+    # present under downloads/.
+    check(not list((ROOT / "downloads").glob("*.xlsx")),
+          "downloads/: .xlsx present — binary downloads are not "
+          "pushable; CSV opens in spreadsheet software")
+    for path in pages:
+        rel = path.relative_to(ROOT)
+        for href in parsed_pages[path.resolve()].links:
+            target, _frag = resolve(path, href)
+            if target is None or not target.exists() \
+                    or target.is_dir():
+                continue
+            check(target.suffix.lower() != ".xlsx",
+                  f"{rel}: XLSX download link {href!r}")
+            try:
+                target.read_text(encoding="utf-8")
+                decodable = True
+            except (UnicodeDecodeError, ValueError):
+                decodable = False
+            check(decodable,
+                  f"{rel}: link target not UTF-8 text {href!r}")
+    for prefix in ("", "uz/", "ru/", "kaa/"):
+        res = (ROOT / (prefix + "research/index.html")).read_text(
+            encoding="utf-8")
+        check(".xlsx" not in res.lower(),
+              f"{prefix}research: XLSX promised/linked")
     cff = ROOT.parent / "CITATION.cff"
     zen = ROOT.parent / ".zenodo.json"
     check(cff.exists() and "doi:" not in cff.read_text(encoding="utf-8"),

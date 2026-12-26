@@ -4060,20 +4060,17 @@ def dataset_catalogue():
     rows = [
         ["Published aggregates: 2026 census + 2021 estimate",
          links(("CSV", "downloads/published_aggregates.csv"),
-               ("JSON", "data/published_aggregates.json"),
-               ("XLSX", "downloads/published_aggregates.xlsx")),
+               ("JSON", "data/published_aggregates.json")),
          "2026 rows CC BY 4.0 (NSC); 2021 rows CC BY-SA 4.0 "
          "(data.egov.uz). Licence on every row."],
         ["Historical national tables 1926–1989 (derived)",
          links(("CSV", "downloads/historical_national.csv"),
-               ("JSON", "data/historical_national.json"),
-               ("XLSX", "downloads/historical_national.xlsx")),
+               ("JSON", "data/historical_national.json")),
          "Not CC BY. Demoscope Weekly attribution; permission "
          "requested 26 December 2026, reply pending."],
         ["1939 districts and cities (derived, disclosure-reviewed)",
          links(("CSV", "downloads/districts_1939.csv"),
-               ("JSON", "data/districts_1939.json"),
-               ("XLSX", "downloads/districts_1939.xlsx")),
+               ("JSON", "data/districts_1939.json")),
          "Not CC BY. Demoscope Weekly attribution; permission "
          "requested 26 December 2026, reply pending."],
         ["Candidate region boundaries (14 territorial units)",
@@ -4259,12 +4256,16 @@ in the project repository.</p>"""
 
 
 def research_exports():
-    """Phase 2.12 exports beyond CSV/JSON: XLSX (openpyxl when
-    available), GeoJSON boundaries with ODbL attribution, data
-    dictionary and correspondence summary CSVs. Parquet needs
-    pyarrow, which is not installed in the build environment, so
-    no Parquet file is produced or claimed (documented on the
-    Research page)."""
+    """Phase 2.12 exports beyond the canonical CSV/JSON: GeoJSON
+    boundaries with ODbL attribution, data dictionary and
+    correspondence summary CSVs. No XLSX: binary files cannot be
+    pushed through the repository's UTF-8-only push route, so the
+    site must never link one (the CSVs open directly in spreadsheet
+    software); stale .xlsx files are removed so local state cannot
+    mask a broken link that CI would catch. Parquet needs pyarrow,
+    which is not installed in the build environment, so no Parquet
+    file is produced or claimed (documented on the Research
+    page)."""
     written = []
     dl = ROOT / "downloads"
     dl.mkdir(parents=True, exist_ok=True)
@@ -4362,38 +4363,8 @@ def research_exports():
                        separators=(",", ":")) + "\n",
             encoding="utf-8")
         written.append("downloads/region_boundaries.geojson")
-    try:
-        import openpyxl
-    except ImportError:
-        return written
-    for name in ("published_aggregates", "historical_national",
-                 "districts_1939"):
-        src = dl / f"{name}.csv"
-        if not src.exists():
-            continue
-        notes, data_rows = [], []
-        with src.open(encoding="utf-8") as fh:
-            for line in fh:
-                if line.startswith("#"):
-                    notes.append(line.lstrip("# ").rstrip())
-                else:
-                    data_rows.append(line)
-        wb = openpyxl.Workbook()
-        ws = wb.active
-        ws.title = name[:31]
-        for row in csv.reader(data_rows):
-            ws.append([int(v) if v.lstrip("-").isdigit()
-                       else v for v in row])
-        ws.freeze_panes = "A2"
-        readme = wb.create_sheet("README")
-        readme.append(["EthnoAtlas UZ — " + name])
-        for note in notes:
-            readme.append([note])
-        readme.append(["Licence and attribution travel with every "
-                       "row of the data sheet; see README.txt in "
-                       "the download bundle."])
-        wb.save(dl / f"{name}.xlsx")
-        written.append(f"downloads/{name}.xlsx")
+    for stale in dl.glob("*.xlsx"):
+        stale.unlink()
     return written
 
 
@@ -4405,9 +4376,10 @@ def research():
 {dataset_metadata()}
 <h2 id="downloads">Dataset catalogue and downloads</h2>
 {dataset_catalogue()}
-<p>CSV and JSON are the canonical exports. XLSX files are
-generated twins of the CSV datasets with the same rows, licence
-columns and attribution notes. Map figures download as SVG or PNG
+<p>CSV and JSON are the canonical exports; the CSV files open
+directly in spreadsheet software (Excel, LibreOffice Calc, Google
+Sheets) with the same rows, licence columns and attribution notes.
+Map figures download as SVG or PNG
 from the map options on the home page; any page prints to PDF
 through the print stylesheet (navigation and controls are hidden,
 tables and charts are not clipped). Parquet is not offered: the
@@ -4932,6 +4904,10 @@ districts_1939.csv : derived 1939 census district/city table
     source/attribution/licence-status columns on every row).
 ../data/districts_1939.json : the same 1939 district aggregates
     with provenance, as consumed by the site build.
+The CSV files open directly in spreadsheet software (Excel,
+LibreOffice Calc, Google Sheets); no separate spreadsheet-format
+copies are published, so the CSV rows, licence columns and
+attribution notes are the single canonical version.
 
 Datasets and licences (attribution required — do not strip)
 -----------------------------------------------------------

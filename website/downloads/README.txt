@@ -23,6 +23,10 @@ districts_1939.csv : derived 1939 census district/city table
     source/attribution/licence-status columns on every row).
 ../data/districts_1939.json : the same 1939 district aggregates
     with provenance, as consumed by the site build.
+The CSV files open directly in spreadsheet software (Excel,
+LibreOffice Calc, Google Sheets); no separate spreadsheet-format
+copies are published, so the CSV rows, licence columns and
+attribution notes are the single canonical version.
 
 Datasets and licences (attribution required — do not strip)
 -----------------------------------------------------------
