@@ -132,7 +132,7 @@ def main():
     check(data.get("schema_version") == 2, "data schema_version != 2")
     check(len(data["groups"]) == 22, "expected 22 published groups")
     check(len(data["regions"]) == 14, "expected 14 regions")
-    expected_pages = 176  # 44 EN pages x 4 languages (EN root +
+    expected_pages = 180  # 45 EN pages x 4 languages (EN root +
     # uz/ + ru/ + kaa/ mirrors, Phase 10)
     check(len(pages) == expected_pages,
           f"expected {expected_pages} pages, found {len(pages)}")
@@ -282,7 +282,8 @@ def main():
     # required routes + coverage notices
     for route in ("index.html", "atlas/index.html",
                   "communities/index.html", "regions/index.html",
-                  "trends/index.html", "languages/index.html",
+                  "trends/index.html", "districts-1939/index.html",
+                  "languages/index.html",
                   "research/index.html", "about/index.html"):
         check((ROOT / route).exists(), f"missing route {route}")
     for g in data["groups"]:
@@ -455,12 +456,12 @@ def main():
         check(needle in trends_js, f"trends.js lacks {needle!r}")
     check("requestAnimationFrame" not in trends_js,
           "trends.js must step discretely, not animate between years")
-    check("District data pending release and review" in atlas,
-          "atlas: district coverage notice missing")
+    check("District data: 1939 published as a table" in atlas,
+          "atlas: district coverage notice missing/stale")
     trends = " ".join((ROOT / "trends/index.html")
                       .read_text(encoding="utf-8").split())
-    check("Historical national tables published; regional and "
-          "district historical tables held" in trends,
+    check("Historical national tables and the 1939 district/city "
+          "table published; regional historical tables held" in trends,
           "trends: historical coverage notice missing/stale")
     for needle in ("1926", "1939", "1959", "1970", "1979", "1989",
                    "5,272,801", "6,271,269", "8,105,704",
@@ -486,7 +487,9 @@ def main():
                    "rights remain with the source",
                    "demoscope@demoscope.ru", "sobirbek@gmail.com",
                    "1939 district/city table",
-                   "published here; it is held pending"):
+                   "ussr_nac_39_ra.xls",
+                   "published table-only after disclosure review",
+                   "subunits held"):
         check(needle in about, f"about: reference lacks {needle!r}")
     check("permission is confirmed" not in about.lower()
           and "permission granted" not in about.lower()
@@ -500,18 +503,22 @@ def main():
     check("39,047,321" in home and "final results" in home,
           "home: 2026 census final headline missing")
 
-    # superseded wording + held district data absent from every
+    # superseded wording + held subunit data absent from every
     # public file (pages, data, downloads). Historical national
-    # figures are published; the 1939 district/city table is held,
-    # so district-level historical rows/labels are the sentinels.
+    # figures and the 1939 district/city leaf table are published
+    # (disclosure review 2026-12-26); subunit labels are the
+    # sentinels checked in the district section below.
     public_files = (pages
                     + [ROOT / "data" / "published_aggregates.json",
                        ROOT / "data" / "historical_national.json",
                        ROOT / "downloads" / "published_aggregates.csv",
                        ROOT / "downloads" / "historical_national.csv",
+                       ROOT / "data" / "districts_1939.json",
+                       ROOT / "downloads" / "districts_1939.csv",
                        ROOT / "downloads" / "README.txt"])
-    forbidden = ["preliminary", "ussr_nac_39_ra",
-                 "district/city table is published",
+    forbidden = ["preliminary",
+                 "district/city table is held",
+                 "held pending disclosure",
                  "permission is confirmed",
                  "with permission from Demoscope"]
     for path in public_files:
@@ -560,7 +567,7 @@ def main():
     en_rels = [p.relative_to(ROOT).as_posix() for p in pages
                if p.relative_to(ROOT).parts[0]
                not in ("uz", "ru", "kaa")]
-    check(len(en_rels) == 44, f"expected 44 EN pages, {len(en_rels)}")
+    check(len(en_rels) == 45, f"expected 45 EN pages, {len(en_rels)}")
     SENTINELS = ["Choose a dataset and an ethnic group",
                  "not separately published",
                  "Independent research project",
@@ -570,7 +577,10 @@ def main():
                  "not yet available", "translation unreviewed",
                  "Where Russians live", "Ranked list",
                  "permission has not been granted or claimed",
-                 "Aral Sea water", "Highest shares"]
+                 "Aral Sea water", "Highest shares",
+                 "Districts and cities, 1939 census",
+                 "Other (partial distribution)",
+                 "Search districts and cities"]
     def json_numbers(raw):
         nums = []
         for block in re.findall(
@@ -617,8 +627,8 @@ def main():
                 check(sentinel not in raw,
                       f"{mrel}: untranslated EN sentinel "
                       f"{sentinel!r}")
-            check("ussr_nac_39_ra" not in raw
-                  and "permission is confirmed" not in raw.lower(),
+            check("permission is confirmed" not in raw.lower()
+                  and "held pending disclosure" not in raw.lower(),
                   f"{mrel}: held/overclaimed content present")
             if lang == "kaa":
                 check("mashina járdeminde awdarılǵan" in raw
@@ -753,10 +763,12 @@ def main():
     readme = (ROOT / "downloads" / "README.txt").read_text(encoding="utf-8")
     for needle in ("CC BY 4.0", "www.stat.uz", "CC BY-SA 4.0",
                    "data.egov.uz", "SHARE-ALIKE", "not a census",
-                   "historical_national", "Demoscope Weekly",
+                   "historical_national", "districts_1939",
+                   "Demoscope Weekly",
                    "NOT CC BY", "reply is",
                    "permission has not been granted or claimed",
-                   "1939 district/city table is held"):
+                   "1939 district/city table is published table-only",
+                   "subunits held"):
         check(needle in readme, f"downloads README lacks {needle!r}")
 
     # historical national data integrity: JSON vs CSV vs pages, and
@@ -876,6 +888,131 @@ def main():
                       == r["count"],
                       f"processed mismatch {census['year']} "
                       f"{r['group_id']}")
+
+
+    # 1939 district/city data integrity: JSON sums, CSV match,
+    # small-count flags, no subunits, page structure, coverage
+    dist = json.loads((ROOT / "data" / "districts_1939.json")
+                      .read_text(encoding="utf-8"))
+    check(dist["dataset"] == "districts_1939"
+          and dist["denominator"] == 6271269
+          and dist["units_total"] == 141
+          and dist["districts"] == 116 and dist["cities"] == 25,
+          "districts_1939 metadata wrong")
+    check("permission has not been" in dist["licence_status"]
+          and "Not under the site's CC BY" in dist["licence_status"]
+          and "fond 1562, opis 336" in dist["original_source"],
+          "districts_1939 licence/attribution status wrong")
+    check(len(dist["oblasts"]) == 6, "districts_1939 oblast count")
+    check(sum(o["total"] for o in dist["oblasts"]) == 6271269,
+          "districts_1939 oblast totals != republic total")
+    dist_cells = dist_small = dist_zero = 0
+    unit_names = set()
+    for o in dist["oblasts"]:
+        check(sum(u["total"] for u in o["units"]) == o["total"],
+              f"districts_1939 {o['label_en']}: units != oblast")
+        check(sum(g["count"] for g in o["groups"]) == o["total"],
+              f"districts_1939 {o['label_en']}: groups != oblast")
+        for u in o["units"]:
+            check(u["level"] in ("district", "city"),
+                  f"districts_1939 subunit leaked: {u}")
+            check((o["label_ru"], u["name_ru"]) not in unit_names,
+                  f"districts_1939 duplicate unit {u['name_ru']}")
+            unit_names.add((o["label_ru"], u["name_ru"]))
+            check(len(u["cells"]) == len(o["groups"]),
+                  f"districts_1939 {u['name_ru']}: cell count")
+            check(sum(c["count"] for c in u["cells"]) == u["total"],
+                  f"districts_1939 {u['name_ru']}: cells != total")
+            for c in u["cells"]:
+                dist_cells += 1
+                dist_small += c["flag_small_count"]
+                dist_zero += c["count"] == 0
+                check(c["flag_small_count"] == (1 <= c["count"] <= 4),
+                      f"districts_1939 flag wrong {u['name_ru']} "
+                      f"{c['label_en']} {c['count']}")
+                check(abs(c["share_pct"]
+                          - 100 * c["count"] / u["total"]) < 1e-9,
+                      f"districts_1939 share wrong {u['name_ru']}")
+    check(dist_cells == 1385 and dist_small == 64
+          and dist_zero == 22,
+          f"districts_1939 cells {dist_cells} small {dist_small} "
+          f"zero {dist_zero}, expected 1385/64/22")
+    check(len(unit_names) == 141, "districts_1939 unit count")
+    dlines = [ln for ln in (ROOT / "downloads"
+                            / "districts_1939.csv")
+              .read_text(encoding="utf-8").splitlines()
+              if not ln.startswith("#")]
+    drows = list(csv.DictReader(dlines))
+    check(len(drows) == dist_cells,
+          f"districts_1939 CSV rows {len(drows)} != {dist_cells}")
+    json_cells = {(o["label_en"], u["name_ru"], c["label_en"],
+                   c["count"]) for o in dist["oblasts"]
+                  for u in o["units"] for c in u["cells"]}
+    for row in drows:
+        check((row["oblast_1939"], row["district_or_city"],
+               row["group_label_en"], int(row["count"]))
+              in json_cells,
+              f"districts_1939 CSV row not in JSON: {row}")
+        check("Demoscope Weekly" in row["source"]
+              and "ussr_nac_39_ra.xls" in row["source_table"]
+              and "fond 1562, opis 336"
+              in row["original_source"]
+              and "Not under the site's CC BY"
+              in row["licence_status"]
+              and "permission has not been"
+              in row["licence_status"]
+              and row["flag_small_count"]
+              == str(1 <= int(row["count"]) <= 4).lower(),
+              f"districts_1939 CSV attribution/flag wrong: {row}")
+    dheader = (ROOT / "downloads" / "districts_1939.csv") \
+        .read_text(encoding="utf-8").splitlines()[:5]
+    check(all(ln.startswith("#") for ln in dheader)
+          and any("NOT under CC BY" in ln for ln in dheader)
+          and any("reply pending" in ln for ln in dheader),
+          "districts_1939 CSV attribution header missing")
+    draw = (ROOT / "districts-1939/index.html").read_text(
+        encoding="utf-8")
+    dtext = " ".join(draw.split())
+    for needle in ("Districts and cities, 1939 census",
+                   "141 whole districts and cities",
+                   "116 districts and 25 cities",
+                   "6,271,269", "table only",
+                   "1939 boundary geometry is not yet verified",
+                   "never drawn on modern boundaries",
+                   "Other (partial distribution)",
+                   "not zero", "flagged †",
+                   "Demoscope Weekly", "ussr_nac_39_ra.xls",
+                   "RGAE", "fond 1562, opis 336",
+                   "permission has not been granted or claimed",
+                   "districts_1939.csv", "All oblasts",
+                   'data-district-oblast', 'data-district-search',
+                   'src="../assets/js/districts.js"'):
+        check(needle in dtext or needle in draw,
+              f"districts-1939 page lacks {needle!r}")
+    check(draw.count('data-oblast-section=') == 6,
+          "districts-1939: expected 6 oblast sections")
+    check(draw.count('data-search=') == 141,
+          "districts-1939: expected 141 searchable rows")
+    check(draw.count("†") >= 64,
+          "districts-1939: small-count daggers missing")
+    # held subunit labels must not appear on the page or in data
+    for sentinel in ("прочие села", "весь район", "весь город",
+                     "(рц)"):
+        check(sentinel not in draw
+              and sentinel not in json.dumps(dist,
+                                             ensure_ascii=False),
+              f"districts-1939: subunit sentinel {sentinel!r} "
+              "published")
+    home_raw = (ROOT / "index.html").read_text(encoding="utf-8")
+    check('href="districts-1939/"' in home_raw
+          and "1939 district/city table published here, table only"
+          in " ".join(home_raw.split()),
+          "home: districts link/coverage wording missing")
+    research_raw = (ROOT / "research/index.html").read_text(
+        encoding="utf-8")
+    check("districts_1939.csv" in research_raw
+          and "0.5.0" in research_raw,
+          "research: districts download/changelog missing")
 
     print(f"{CHECKS} checks, {len(pages)} pages, "
           f"{len(FAILURES)} failures")

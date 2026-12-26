@@ -18,8 +18,12 @@ Weekly historical census archive, on the project owner's explicit
 decision of 26 December 2026. A permission request was sent to the
 editors that day; a reply is pending and permission is NOT claimed.
 Historical derived tables are not under the site's CC BY claim.
-1939 district/city and all regional historical tables remain held
-(disclosure review / not acquired).
+The 1939 district/city table (141 leaf units, oblast-selected
+nationalities + residual) is published table-only after the
+disclosure review of 26 December 2026
+(reports/district_1939_disclosure_review.md); subunits, extra named
+cells overlapping the residual, and regional historical tables
+remain held. No 1939 map: no verified historical boundary geometry.
 Missing means "not separately published" and is never rendered as
 zero; a reported 0 in a source cell is shown as 0.
 Interactive territorial map of the 14 units (candidate research
@@ -45,6 +49,8 @@ DATA = json.loads(DATA_JSON.read_text(encoding="utf-8"))
 HIST = json.loads((ROOT / "data" / "historical_national.json")
                   .read_text(encoding="utf-8"))
 HIST_CENSUSES = HIST["censuses"]
+DIST = json.loads((ROOT / "data" / "districts_1939.json")
+                  .read_text(encoding="utf-8"))
 DS = DATA["datasets"]
 EGOV, NSC = DS["egov2021"], DS["nsc2026"]
 GROUPS = DATA["groups"]                       # 21 named + other, 2021 order
@@ -788,37 +794,46 @@ def table(caption, headers, rows, numeric_cols=(), row_attrs=None):
 
 
 def historical_notice(depth=1):
-    """What remains held: regional/district historical tables.
-    National historical tables are published (Trends page)."""
+    """What remains held: regional historical tables. National
+    historical tables and the 1939 district/city table (table
+    only) are published."""
     return """<div class="notice" id="historical-coverage">
-<strong>Historical national tables published; regional and district
-historical tables held.</strong> National ethnic-composition tables
-for the 1926, 1939, 1959, 1970, 1979 and 1989 censuses are published
-on the <a href="{trends}">Trends</a> page and in the community
-profiles, derived from the Demoscope Weekly historical census
-archive with full attribution (see
-<a href="{about}">About</a> for the reference and permission
-status). Regional (oblast) historical tables were not openly
-available in that archive for 1959–1989 and are not published here.
-The 1939 district/city table is held pending separate disclosure
-and data-quality review. Historical counts are never drawn on
-modern boundaries and district counts are never inferred from
-regional or national shares.
+<strong>Historical national tables and the 1939 district/city
+table published; regional historical tables held.</strong> National
+ethnic-composition tables for the 1926, 1939, 1959, 1970, 1979 and
+1989 censuses are published on the <a href="{trends}">Trends</a>
+page and in the community profiles, and the 1939 district/city
+table (141 districts and cities) is published table-only on the
+<a href="{districts}">1939 districts</a> page, both derived from
+the Demoscope Weekly historical census archive with full
+attribution (see <a href="{about}">About</a> for the reference and
+permission status). Regional (oblast) historical tables were not
+openly available in that archive for 1959–1989 and are not
+published here. Historical counts are never drawn on modern
+boundaries and district counts are never inferred from regional or
+national shares.
 </div>""".replace("{trends}", "../" * depth + "trends/").replace(
+        "{districts}", "../" * depth + "districts-1939/").replace(
         "{about}", "../" * depth + "about/#demoscope-reference")
 
 
-def district_notice():
+def district_notice(depth=1):
     return """<div class="notice" id="district-coverage">
-<strong>District data pending release and review.</strong>
-No district-level ethnic table is published here. The 2021 estimate
-and the 2026 census final tables used on this site stop at the 14
-territorial units; district-level 2026 results have not been released
-in the sources used, and the 1939 historical district table is held pending
-separate disclosure and data-quality review.
-District counts are never inferred from regional shares, and there
-are no mahalla-level ethnicity maps.
-</div>"""
+<strong>District data: 1939 published as a table; modern district
+data pending release.</strong>
+The 1939 census district/city table (141 whole districts and
+cities in the six 1939 oblasts) is published on the
+<a href="{districts}">1939 districts</a> page after disclosure and
+data-quality review — table only, because 1939 boundary geometry
+is not yet verified and historical counts are never drawn on
+modern boundaries. The 2021 estimate and the 2026 census final
+tables used on this site stop at the 14 territorial units;
+district-level 2026 results have not been released in the sources
+used (<strong>2021 administrative estimate (not a census)</strong>).
+District counts are never inferred from regional shares, and
+there are no mahalla-level ethnicity maps.
+</div>""".replace("{districts}",
+                   "../" * depth + "districts-1939/")
 
 
 def coverage_table():
@@ -828,8 +843,8 @@ def coverage_table():
          "with Demoscope Weekly attribution)",
          "Not published here — no open regional historical table "
          "acquired for 1959–1989",
-         "Held pending disclosure and data-quality review "
-         "(1939 district/city table)",
+         "1939 district/city table published here, table only "
+         "(141 districts and cities; other years not acquired)",
          "Not mapped: no verified historical boundary geometry; "
          "historical counts are not drawn on modern boundaries"],
         ["2021 administrative estimate (data.egov.uz 2-001-1779)",
@@ -857,7 +872,9 @@ def coverage_table():
 # ------------------------------------------------------------ template ----
 NAV = [("nav_home", ""), ("nav_atlas", "atlas/"),
        ("nav_communities", "communities/"), ("nav_regions", "regions/"),
-       ("nav_trends", "trends/"), ("nav_languages", "languages/"),
+       ("nav_trends", "trends/"),
+       ("nav_districts1939", "districts-1939/"),
+       ("nav_languages", "languages/"),
        ("nav_research", "research/"), ("nav_about", "about/")]
 
 
@@ -905,7 +922,8 @@ via <a href="https://www.stat.uz/">www.stat.uz</a>; 2021 administrative
 estimate via <a href="https://data.egov.uz/">data.egov.uz</a>, <a
 href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
 (share-alike for egov-derived views and downloads). Historical
-1926–1989 national tables: derived from the Demoscope Weekly
+1926–1989 national tables and the 1939 district/city table:
+derived from the Demoscope Weekly
 historical census archive (<a
 href="https://www.demoscope.ru/">demoscope.ru</a>) with attribution;
 not under the CC BY claim above — rights remain with the source;
@@ -935,7 +953,8 @@ def cite_block(title):
             f'administrative estimate to '
             f'<a href="https://data.egov.uz/">data.egov.uz</a> '
             f'(CC BY-SA 4.0, share-alike for adaptations); '
-            f'historical 1926–1989 figures to the Demoscope Weekly '
+            f'historical 1926–1989 figures (including the 1939 district/city '
+            'table) to the Demoscope Weekly '
             f'historical census archive (demoscope.ru) and the '
             f'original census materials cited per census — '
             f'attribution required, not CC BY.</p>')
@@ -1004,12 +1023,12 @@ groups + other, national and regional, CC BY 4.0), the 2021
 administrative estimate from data.egov.uz (21 named groups + other,
 national and regional, CC BY-SA 4.0), and derived national tables
 for the historical censuses of 1926, 1939, 1959, 1970, 1979 and
-1989 from the Demoscope Weekly historical census archive (full
-attribution; not under the CC BY claim — see
-<a href="about/#demoscope-reference">About</a>). Sections without
-publishable data are not filled with placeholders: regional and
-district historical tables are held and district data wait for
-release and review; the <a href="atlas/">atlas map</a> shows the
+1989 and the 1939 district/city table from the Demoscope Weekly
+historical census archive (full attribution; not under the CC BY
+claim — see <a href="about/#demoscope-reference">About</a>).
+Sections without publishable data are not filled with placeholders:
+regional historical tables are held and modern district data wait
+for release; the <a href="atlas/">atlas map</a> shows the
 two published regional datasets on candidate research boundaries.
 Each such section states its coverage instead of showing an empty
 dashboard.</p>
@@ -1017,7 +1036,7 @@ dashboard.</p>
 <p class="source"><strong>Coverage statement:</strong> project status
 as documented in PROJECT_PROGRESS.md (26 December 2026).</p>
 {historical_notice(0)}
-{district_notice()}
+{district_notice(0)}
 <div class="warning"><strong>An estimate is not a census.</strong>
 Differences between the 2021 administrative estimate and the 2026
 census mix any real change with differences in method, coverage,
@@ -1037,6 +1056,9 @@ does not present the difference as a measured rate of change.
   <p>Historical censuses 1926–1989, the 2021 administrative
   estimate and the 2026 census, group by group — with territory,
   classification and truncation breaks stated.</p></div>
+  <div class="card"><h3><a href="districts-1939/">1939 districts</a></h3>
+  <p>Ethnic composition of 141 districts and cities in the 1939
+  census, by 1939 oblast — table only, no modern-boundary map.</p></div>
   <div class="card"><h3><a href="research/">Research and data</a></h3>
   <p>Sources, licences, methodology, coverage, downloads of the
   published aggregates shown here, and how to cite them.</p></div>
@@ -1055,9 +1077,11 @@ def atlas():
 <h1>Atlas</h1>
 <p class="lede">The territorial map of the two published regional
 datasets. Historical national tables are published on the
-<a href="../trends/">Trends</a> page but are not mapped — historical
-counts are never drawn on modern boundaries — and district data are
-not mapped: see the coverage statement below.</p>
+<a href="../trends/">Trends</a> page and the 1939 district/city
+table on the <a href="../districts-1939/">1939 districts</a> page,
+but neither is mapped — 1939 boundary geometry is not yet verified
+and historical counts are never drawn on modern boundaries: see
+the coverage statement below.</p>
 {territorial_map("atlas-map", 1)}
 <p>Full composition of each unit in both datasets is on its
 <a href="../regions/">regional profile</a>. The 2021 administrative
@@ -1382,9 +1406,10 @@ columns mix any real change with method, coverage and classification
 differences and are not a measured rate of change. Historical
 composition of this unit is not published here (no open regional
 historical table acquired; national historical tables are on the
-<a href="../../trends/">Trends</a> page); district data are
-<a href="../../atlas/#district-coverage">pending release and
-review</a>.</div>
+<a href="../../trends/">Trends</a> page and the 1939 district/city
+table, on 1939 boundaries that do not correspond to this unit, is
+on the <a href="../../districts-1939/">1939 districts</a>
+page).</div>
 <div class="headline">
   <div class="stat"><span class="value">{fmt(nv['denominator'])}</span>
   <span class="label">residents counted, 2026 census (final),
@@ -1481,6 +1506,167 @@ conflict or integration.</p>
                       "Regional profiles: 2021 administrative estimate "
                       "and 2026 census final ethnic composition of 14 "
                       "territorial units.", body))
+
+
+
+def districts_1939():
+    """1939 district/city table (141 leaf units), published after
+    the disclosure review of 26 December 2026. Table only: no
+    verified 1939 boundary geometry, never drawn on modern
+    boundaries. Oblast-selected nationalities + residual; a group
+    not distributed in an oblast is inside its residual, never
+    zero; counts of 1-4 flagged with a dagger, never altered."""
+    summary_rows = []
+    for o in DIST["oblasts"]:
+        summary_rows.append([
+            f"{esc(o['label_en'])} ({esc(o['label_ru'])})",
+            str(len(o["units"])), fmt(o["total"]),
+            esc(", ".join(g["label_en"] for g in o["groups"]))])
+    summary = table(
+        "1939 oblasts: leaf units, totals and distributed "
+        "nationalities",
+        ["Oblast (1939)", "Districts and cities", "Total",
+         "Distributed nationalities"],
+        summary_rows, numeric_cols=(1, 2))
+    options = ['<option value="">All oblasts</option>'] + [
+        f'<option value="{esc(o["slug"])}">'
+        f'{esc(o["label_en"])}</option>' for o in DIST["oblasts"]]
+    sections = []
+    for o in DIST["oblasts"]:
+        headers = ["District or city (original label)", "Type",
+                   "Total"] + [g["label_en"] for g in o["groups"]]
+        rows, attrs = [], []
+        for u in o["units"]:
+            cells = [esc(u["name_ru"]),
+                     "City" if u["level"] == "city" else "District",
+                     fmt(u["total"])]
+            for c in u["cells"]:
+                flag = "†" if c["flag_small_count"] else ""
+                cells.append(f"{fmt(c['count'])}{flag} "
+                             f"({share(c['share_pct'])}%)")
+            rows.append(cells)
+            attrs.append(
+                f'data-search="{esc(u["name_ru"])} '
+                f'{esc(u["name_translit"])} '
+                f'{esc(o["label_ru"])} {esc(o["label_en"])}"')
+        subtotal = [f"<strong>{esc(o['label_en'])} total</strong>",
+                    "", f"<strong>{fmt(o['total'])}</strong>"] + [
+            f"<strong>{fmt(g['count'])} "
+            f"({share(g['share_pct'])}%)</strong>"
+            for g in o["groups"]]
+        rows.append(subtotal)
+        attrs.append('class="subtotal"')
+        tbl = table(
+            f"Ethnic composition of districts and cities, "
+            f"{o['label_en']} ({o['label_ru']}), 1939 census: "
+            f"count (share of the district or city total, %)",
+            headers, rows,
+            numeric_cols=tuple(range(2, len(headers))),
+            row_attrs=attrs)
+        sections.append(
+            f'<section data-oblast-section="{esc(o["slug"])}">'
+            f"<h2>{esc(o['label_en'])} ({esc(o['label_ru'])})</h2>"
+            f"{tbl}</section>")
+    body = f"""
+<h1>Districts and cities, 1939 census</h1>
+<p class="lede">Ethnic composition of the 141 whole districts and
+cities of the Uzbek SSR in the 1939 census — 116 districts and 25
+cities in the six 1939 oblasts, republic total
+{fmt(DIST['denominator'])}. This is a historical section: the
+table is on 1939 territories and is not comparable
+district-by-district with modern districts. Table only: 1939
+boundary geometry is not yet verified, so nothing here is drawn
+on modern boundaries.</p>
+<div class="notice"><strong>Read the labels first.</strong> Each
+oblast distributed only a few nationalities (see the summary
+table); everyone else is in that oblast's residual, “Other (partial
+distribution)”, whose composition therefore differs between
+oblasts. A group not distributed in an oblast is inside its
+residual — not zero, and never shown as 0. A reported 0 is shown as
+0. Counts of 1–4 are flagged †: tiny figures from an 87-year-old
+census, published as printed after disclosure review, never
+altered. District and city names are the original Russian labels;
+1939 districts do not correspond to modern districts.</div>
+<h2>1939 oblasts</h2>
+{summary}
+<p class="source"><strong>Source:</strong> Demoscope Weekly
+historical census archive — table
+<a href="{esc(DIST['source_url'])}">ussr_nac_39_ra.xls</a>.
+<strong>Original source:</strong> {esc(DIST['original_source'])}
+<strong>Dataset type:</strong> census (district/city table,
+derived). <strong>Denominator:</strong>
+{fmt(DIST['denominator'])}. <strong>Reference date:</strong>
+{esc(DIST['reference_date'])}. <strong>Territory:</strong>
+{esc(DIST['territory'])} <strong>Licence:</strong> not CC BY —
+attribution required, rights remain with the source (see
+below).</p>
+<h2>District and city tables</h2>
+<div class="filter">
+<label for="district-oblast">Oblast (1939)</label>
+<select id="district-oblast" data-district-oblast>
+{''.join(options)}
+</select>
+<label for="district-search">Search districts and cities</label>
+<input id="district-search" type="search" data-district-search
+ aria-describedby="district-status"
+ placeholder="District or city name" autocomplete="off">
+<p id="district-status" data-district-status aria-live="polite"></p>
+</div>
+{''.join(sections)}
+<p>Republic total (six oblasts): <strong>{fmt(DIST['denominator'])}
+</strong>, matching the published 1939 national table. District
+and city rows sum exactly to each oblast subtotal, and the oblast
+subtotals sum exactly to the republic total.</p>
+<h2>Methodology and disclosure note</h2>
+<ul class="tight">
+<li>Leaf units only: whole districts and whole cities. The 210
+subunits in the source workbook (district centres, other villages,
+intra-city districts) are not published.</li>
+<li>Only the nationalities distributed for each oblast, plus the
+residual, are shown. Extra named cells in the workbook that
+overlap the residual are not published, because adding them would
+double count.</li>
+<li>Shares are recomputed on each district, city or oblast total.
+Counts are reproduced as published; original Russian labels are
+preserved.</li>
+<li>Disclosure review (26 December 2026): district aggregates
+from a census taken 87 years ago, smallest unit 8,470 people,
+ethnicity the only attribute — no individual or household can be
+identified. Counts of 1–4 (64 cells) are flagged †, not
+suppressed: suppression would be exactly derivable from the
+totals and residual, and the source table is already public.
+Reported zeros: 22 cells, shown as 0.</li>
+<li>No map: 1939 boundary geometry is not yet verified in this
+project, and historical counts are never drawn on modern
+boundaries. No district-to-modern-district equivalence is
+asserted.</li>
+</ul>
+<p>Downloads: <a href="../downloads/districts_1939.csv">
+districts_1939.csv</a> — every published cell with oblast,
+district/city, group, count, share, denominator, small-count flag,
+source, attribution and licence status;
+<a href="../data/districts_1939.json">districts_1939.json</a> —
+the same aggregates as consumed by the site build.</p>
+<p class="source"><strong>Attribution and rights:</strong>
+historical derived tables are published with full attribution to
+Demoscope Weekly and the original census materials; they are
+<strong>not</strong> under this site's CC BY claim and rights
+remain with the source. Publication is on the project owner's
+decision of 26 December 2026; a permission request was sent to the
+Demoscope Weekly editors on 26 December 2026 and a reply is
+pending — permission has not been granted or claimed. See the
+full reference in <a href="../about/#demoscope-reference">About</a>.
+</p>
+{district_notice()}
+{cite_block('Districts and cities, 1939 census')}"""
+    return write("districts-1939/index.html",
+                 page(1, "districts-1939/",
+                      "Districts and cities, 1939 census",
+                      "Ethnic composition of 141 districts and "
+                      "cities of the Uzbek SSR in the 1939 census, "
+                      "by 1939 oblast, table only with Demoscope "
+                      "Weekly attribution.",
+                      body, extra_js="districts.js"))
 
 
 
@@ -1875,6 +2061,19 @@ def research():
             esc(census["reference_date"]),
             esc(census["territory"]),
         ])
+    src_rows.append([
+        "1939 census (district/city table, derived)",
+        'Demoscope Weekly historical census archive, table '
+        f'<a href="{esc(DIST["source_url"])}">ussr_nac_39_ra.xls</a>'
+        ' — <a href="https://www.demoscope.ru/">demoscope.ru</a>; '
+        f'original: {esc(DIST["original_source"])}',
+        "Not CC BY — attribution required, rights remain with "
+        "the source; permission request sent 26 December 2026, "
+        "reply pending (see About)",
+        fmt(DIST["denominator"]),
+        esc(DIST["reference_date"]),
+        esc(DIST["territory"]),
+    ])
     src_tbl = table("Sources and licences of every figure published "
                     "on this site",
                     ["Dataset", LOCALE["source"], "Licence",
@@ -1903,6 +2102,14 @@ and classification notes, source and attribution on every row).
 <li><a href="../data/historical_national.json">historical_national.json</a>
 — the same historical aggregates with per-census provenance, as
 consumed by the site build.</li>
+<li><a href="../downloads/districts_1939.csv">districts_1939.csv</a>
+— derived 1939 district/city table (141 whole districts and
+cities, oblast-selected nationalities plus residual, counts,
+recomputed shares, small-count flags, source and attribution on
+every row). <strong>Not CC BY</strong> — see below.</li>
+<li><a href="../data/districts_1939.json">districts_1939.json</a>
+— the same 1939 district aggregates with provenance, as consumed
+by the site build.</li>
 <li><a href="../downloads/README.txt">README.txt</a> — contents,
 licences, caveats and citation for the download bundle. Read it
 before reusing the data.</li>
@@ -1940,8 +2147,10 @@ are different categories and are never compared as if they were one.</li>
 <li>No interpolation of missing ethnicity data, no inferred district
 counts, no synthetic ethnic maps, no identification of individuals
 or households. District-level publication requires separate
-disclosure and quality review; there are no mahalla-level ethnicity
-maps.</li>
+disclosure and quality review — completed for the 1939
+district/city table on 26 December 2026 (leaf units only, small
+counts flagged, subunits held, table only); there are no
+mahalla-level ethnicity maps.</li>
 <li>{esc(LOCALE['missing_not_zero'])} A group inside a residual
 “other” category is a publication truncation, not a disappearance.
 A reported 0 in a source cell is shown as 0.</li>
@@ -1981,12 +2190,14 @@ script. Raw third-party downloads are parsed only inside a sandbox by
 renders the site from that JSON, and
 <code>website/data/historical_national.json</code> is produced by
 <code>website/scripts/extract_historical.py</code> from the
-validated processed dataset (national rows only; the 1939 district
-table is held for disclosure review), and
+validated processed dataset (national rows only);
+<code>website/data/districts_1939.json</code> is produced by
+<code>website/scripts/extract_districts1939.py</code> from the
+1939 district workbook after disclosure review, and
 <code>website/tests/check_site.py</code> checks links, accessibility
-basics, attribution/licence labelling, historical values against
-the extracted data, absence of held district data, and data
-integrity. Interface strings live in
+basics, attribution/licence labelling, historical and 1939
+district values against the extracted data, absence of held
+subunit data, and data integrity. Interface strings live in
 <code>website/locales/</code>: the site is published in English,
 Uzbek (Latin, latest orthography Ö Ğ Ş Ç), Russian and Karakalpak.
 The Karakalpak version is a machine-assisted translation pending
@@ -1994,6 +2205,11 @@ native-speaker review and is labelled as such; Uzbek (Cyrillic) is
 deferred until a reviewed transliteration can be checked.</p>
 <h2>Changelog</h2>
 <ul class="tight">
+<li>0.5.0 (26 December 2026) — 1939 district/city table published
+table-only after disclosure review (141 districts and cities,
+oblast-selected nationalities plus residual, small counts flagged,
+subunits held, no modern-boundary map), in all four languages,
+with downloadable derived CSV.</li>
 <li>0.4.0 (26 December 2026) — full Uzbek (Latin, latest
 orthography Ö Ğ Ş Ç), Russian and Karakalpak versions of all 44
 pages with a language switcher; the Karakalpak version is
@@ -2005,8 +2221,8 @@ candidate research boundaries with attribution); historical national
 tables 1926–1989 published on Trends and in community profiles with
 full Demoscope Weekly attribution on the project owner's decision
 (permission request sent 26 December 2026, reply pending; not CC
-BY), downloadable derived CSV; regional/district historical tables
-still held.</li>
+BY), downloadable derived CSV; regional historical tables and the
+1939 district table still held at that version.</li>
 <li>0.2.0 (26 December 2026) — 2026 census final results replace the
 earlier table; 2021 administrative estimate (data.egov.uz,
 CC BY-SA 4.0) added with 21 named groups; community profiles for all
@@ -2053,7 +2269,8 @@ characterised as inherently superior, inferior, threatening or
 economically predisposed.</li>
 <li>Human approval precedes any final academic publication.
 District-level publication requires separate disclosure and
-data-quality review.</li>
+data-quality review (completed for the 1939 district/city table
+on 26 December 2026).</li>
 <li>Publish with attribution and source links on every data view,
 and state the licence position honestly per dataset — including
 where, as for the historical census archive, terms are undocumented
@@ -2062,12 +2279,12 @@ permission request pending (see the reference below).</li>
 </ul>
 <h2>Current limitations</h2>
 <ul class="tight">
-<li>Historical national tables (1926–1989) are published with
-attribution on the project owner's decision; Demoscope Weekly
-permission was requested on 26 December 2026 and a reply is pending
-— see the reference below. Regional historical tables are not
-published (none openly acquired for 1959–1989) and the 1939
-district/city table is held pending disclosure review; see the
+<li>Historical national tables (1926–1989) and the 1939
+district/city table are published with attribution on the project
+owner's decision; Demoscope Weekly permission was requested on
+26 December 2026 and a reply is pending — see the reference
+below. Regional historical tables are not published (none openly
+acquired for 1959–1989); see the
 <a href="../trends/#historical-coverage">coverage notice</a>.</li>
 <li>The 2026 census final ethnic tables name seven groups + other;
 no fuller group list has been located in the final release, so
@@ -2076,8 +2293,9 @@ inside the 2026 residual.</li>
 <li>The 2021 figures are an administrative estimate, not a census,
 with an inferred reference date; they are not directly comparable
 with the 2026 census as change over time.</li>
-<li>No verified historical boundary geometry and no district-level table yet —
-the corresponding sections state their coverage instead of showing
+<li>No verified historical boundary geometry yet — the 1939
+district/city table is therefore published table-only, and the
+corresponding sections state their coverage instead of showing
 placeholders or synthetic maps.</li>
 <li>The site is published in English, Uzbek (Latin, latest
 orthography Ö Ğ Ş Ç), Russian and Karakalpak. The Karakalpak
@@ -2092,7 +2310,10 @@ reference and permission status</h2>
 1959, 1970, 1979 and 1989 published on this site (Trends page,
 community profiles and the
 <a href="../downloads/historical_national.csv">historical_national.csv</a>
-download) are derived from the <strong>Demoscope Weekly historical
+download), and the 1939 district/city table (1939 districts page
+and the
+<a href="../downloads/districts_1939.csv">districts_1939.csv</a>
+download), are derived from the <strong>Demoscope Weekly historical
 census archive</strong> (<a href="https://www.demoscope.ru/">demoscope.ru</a>,
 appendix tables at demoscope.ru/weekly/ssp/), which transcribes the
 original Soviet census materials. Tables used, per census:</p>
@@ -2101,9 +2322,14 @@ original Soviet census materials. Tables used, per census:</p>
 (Uzbek SSR incl. Tajik ASSR, excl. Karakalpakstan; denominator
 5,272,801). Original: 1926 All-Union census published tables.</li>
 <li>1939 — <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_39.php?reg=8">sng_nac_39.php?reg=8</a>
-(denominator 6,271,269). Original: 1939 census materials, Russian
-State Archive of the Economy (RGAE), fond 1562, opis 336, as cited
-by Demoscope Weekly.</li>
+(denominator 6,271,269) and Excel workbook
+<a href="https://www.demoscope.ru/weekly/ssp/ussr_nac_39_ra.xls">ussr_nac_39_ra.xls</a>
+(districts, cities and large villages; Uzbek SSR leaf units —
+116 whole districts and 25 whole cities — published table-only
+after disclosure review on 26 December 2026; subunits held).
+Original: 1939 census materials, Russian State Archive of the
+Economy (RGAE), fond 1562, opis 336, as cited by Demoscope
+Weekly.</li>
 <li>1959 — <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_59.php?reg=13">sng_nac_59.php?reg=13</a>
 and Excel file sng_nac_59.xls (denominator 8,105,704). Original:
 RGAE fond 1562, opis 336, ed. 1566a–1566d, Tables 3–4.</li>
@@ -2126,16 +2352,19 @@ category count stated; community-profile series match original
 labels exactly (aggregates such as 1959 «татары и татары крымские»
 are shown as published and never split; the 1926 category «Казаки»,
 the period label for Kazakhs in that table, is preserved and not
-merged with any other category). No interpolation, no district
-inference, no mapping of historical counts onto modern boundaries.
-The 1939 district/city table from the same archive is
-<strong>not</strong> published here; it is held pending separate
-disclosure and data-quality review.</p>
+merged with any other category). For the 1939 district/city
+table, only leaf units (whole districts and cities) and the
+oblast-selected nationalities plus the partial-distribution
+residual are published; subunits and extra named cells overlapping
+the residual are held, counts of 1–4 are flagged † and never
+altered, and no map is drawn because 1939 boundary geometry is
+not yet verified. No interpolation, no district inference, no
+mapping of historical counts onto modern boundaries.</p>
 <p><strong>Attribution wording:</strong> “Source: Demoscope Weekly
 historical census archive (demoscope.ru), Uzbek SSR national
-ethnic-composition tables 1926–1989; original census materials as
-cited per census (incl. RGAE fond 1562, opis 336). Derived tables by
-EthnoAtlas UZ.”</p>
+ethnic-composition tables 1926–1989 and 1939 district/city table;
+original census materials as cited per census (incl. RGAE fond
+1562, opis 336). Derived tables by EthnoAtlas UZ.”</p>
 <p><strong>Permission status, stated plainly:</strong> no reuse
 terms for the Demoscope Weekly archive were found documented. A
 written permission request was sent to the Demoscope Weekly editors
@@ -2227,8 +2456,8 @@ def downloads():
                  "denominator. 1926 territory incl. Tajik ASSR, "
                  "excl. Karakalpakstan. Missing category = not "
                  "separately published, never zero; reported 0 "
-                 "shown as 0. 1939 district/city table held "
-                 "pending disclosure review - not in this file.\n")
+                 "shown as 0. The 1939 district/city table is "
+                 "in districts_1939.csv.\n")
         fh.write("# Cite: EthnoAtlas UZ (independent research "
                  "project; principal researcher Sobir Shukurov), "
                  "historical national tables 1926-1989, accessed "
@@ -2257,6 +2486,67 @@ def downloads():
                     census["table"], census["table_url"],
                     census["original_source"],
                     HIST["attribution"], HIST["licence_status"]])
+    # 1939 district/city derived CSV (leaf units only, after
+    # disclosure review 2026-12-26; subunits held)
+    dpath = ROOT / "downloads" / "districts_1939.csv"
+    with dpath.open("w", newline="", encoding="utf-8") as fh:
+        fh.write("# EthnoAtlas UZ - 1939 census district/city "
+                 "ethnic-composition table, Uzbek SSR (derived)\n")
+        fh.write("# Source: Demoscope Weekly historical census "
+                 "archive (demoscope.ru), workbook "
+                 "ussr_nac_39_ra.xls; original census materials "
+                 "RGAE fond 1562, opis 336.\n")
+        fh.write("# Attribution required; NOT under CC BY - rights "
+                 "remain with the source. Published on the project "
+                 "owner's decision of 26 December 2026 after "
+                 "disclosure review; permission request sent to "
+                 "the Demoscope Weekly editors on 26 December "
+                 "2026, reply pending - permission has not been "
+                 "granted or claimed.\n")
+        fh.write("# Leaf units only: 116 whole districts + 25 whole "
+                 "cities in the six 1939 oblasts. Each oblast "
+                 "distributed only a few nationalities; everyone "
+                 "else is in that oblast's residual 'Other "
+                 "(partial distribution)', whose composition "
+                 "differs between oblasts. A group with no row "
+                 "for an oblast was not distributed there (inside "
+                 "the residual), never zero. Reported 0 shown as "
+                 "0. Counts of 1-4 flagged in flag_small_count, "
+                 "never altered. Subunits (district centres, "
+                 "villages, intra-city districts) are not in this "
+                 "file. 1939 districts do not correspond to "
+                 "modern districts; no map is published because "
+                 "1939 boundary geometry is not yet verified.\n")
+        fh.write("# Cite: EthnoAtlas UZ (independent research "
+                 "project; principal researcher Sobir Shukurov), "
+                 "1939 district/city table, accessed [date]; "
+                 "figures also to Demoscope Weekly "
+                 "(demoscope.ru) and RGAE fond 1562, opis 336.\n")
+        w = csv.writer(fh)
+        w.writerow(["dataset", "dataset_kind", "census_year",
+                    "reference_date", "oblast_1939", "oblast_label_ru",
+                    "district_or_city", "district_or_city_translit",
+                    "unit_type", "group_label_en", "original_label",
+                    "count", "share_pct", "denominator",
+                    "flag_small_count", "value_status", "source",
+                    "source_table", "source_url", "original_source",
+                    "attribution", "licence_status"])
+        for o in DIST["oblasts"]:
+            for u in o["units"]:
+                for c in u["cells"]:
+                    w.writerow([
+                        "districts_1939", "census", 1939,
+                        DIST["reference_date"], o["label_en"],
+                        o["label_ru"], u["name_ru"],
+                        u["name_translit"], u["level"],
+                        c["label_en"], c["label_ru"], c["count"],
+                        c["share_pct"], u["total"],
+                        str(c["flag_small_count"]).lower(),
+                        "reported", DIST["source"],
+                        DIST["source_table"], DIST["source_url"],
+                        DIST["original_source"],
+                        DIST["attribution"],
+                        DIST["licence_status"]])
     readme = """EthnoAtlas UZ — published aggregates download bundle
 ====================================================
 
@@ -2276,6 +2566,12 @@ historical_national.csv : derived national ethnic-composition
     every row).
 ../data/historical_national.json : the same historical aggregates
     with per-census provenance, as consumed by the site build.
+districts_1939.csv : derived 1939 census district/city table
+    (141 whole districts and cities, oblast-selected nationalities
+    plus residual; attribution header at the top of the file;
+    source/attribution/licence-status columns on every row).
+../data/districts_1939.json : the same 1939 district aggregates
+    with provenance, as consumed by the site build.
 
 Datasets and licences (attribution required — do not strip)
 -----------------------------------------------------------
@@ -2297,9 +2593,11 @@ Datasets and licences (attribution required — do not strip)
    attribution and a link to data.egov.uz (https://data.egov.uz/).
    SHARE-ALIKE: adaptations of egov-derived views or downloads must
    be shared under CC BY-SA 4.0.
-3. historical_national — Demoscope Weekly historical census archive
-   (demoscope.ru), Uzbek SSR national ethnic-composition tables
-   1926, 1939, 1959, 1970, 1979, 1989; original census materials as
+3. historical_national and districts_1939 — Demoscope Weekly
+   historical census archive (demoscope.ru), Uzbek SSR national
+   ethnic-composition tables 1926, 1939, 1959, 1970, 1979, 1989
+   and the 1939 district/city workbook ussr_nac_39_ra.xls;
+   original census materials as
    cited per census (incl. Russian State Archive of the Economy,
    RGAE fond 1562, opis 336; 1989 Goskomstat working archive,
    Table 9s). NOT CC BY: attribution to Demoscope Weekly and the
@@ -2332,10 +2630,14 @@ Caveats (do not strip these when reusing)
   of 4,565,432 excl. Tajik ASSR appears in 1939 comparisons);
   denominators are ethnic-table totals (1970/1989 differ from
   present-population totals - do not splice). Regional historical
-  tables are absent (none openly acquired for 1959-1989) and the
-  1939 district/city table is held pending disclosure review.
-  District-level data are otherwise absent, pending release and
-  review.
+  tables are absent (none openly acquired for 1959-1989). The
+  1939 district/city table is published table-only after
+  disclosure review (leaf units only; subunits held; each oblast
+  distributed only a few nationalities, the rest is in its
+  residual; counts of 1-4 flagged, never altered; 1939 districts
+  do not correspond to modern districts and no map is published).
+  Modern district-level data are otherwise absent, pending
+  release.
 * Fractionalization values in the JSON are computed on as-published
   categories (173 in 1926 down to 8 in 2026) and are not
   comparable across datasets; the 2026 value is a truncation
@@ -2355,6 +2657,7 @@ This project does not imply institutional endorsement.
                                                    encoding="utf-8")
     return ["downloads/published_aggregates.csv",
             "downloads/historical_national.csv",
+            "downloads/districts_1939.csv",
             "downloads/README.txt"]
 
 
@@ -2385,7 +2688,8 @@ def main():
     written += [community_page(g) for g in GROUPS]
     written.append(regions_index())
     written += [region_page(r) for r in REGIONS]
-    written += [trends(), languages(), research(), about()]
+    written += [trends(), districts_1939(), languages(),
+                research(), about()]
     written += downloads()
     pages = [w for w in written if w.endswith(".html")]
     # Phase 10: Uzbek (Latin) / Russian / Karakalpak mirrors +
