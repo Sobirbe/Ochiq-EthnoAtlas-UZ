@@ -52,10 +52,13 @@
     var tableBox = document.getElementById(uid + "-table");
     var sourceBox = document.getElementById(uid + "-source");
     var tooltip = document.getElementById(uid + "-tooltip");
-    var prefix = location.pathname.indexOf("/atlas/") !== -1 ? "../" : "";
+    var prefix = block.getAttribute("data-prefix") ||
+      (location.pathname.indexOf("/atlas/") !== -1 ? "../" : "");
+    var isMini = block.classList.contains("mini-map");
     var current = {}; // region -> tooltip text
 
     function syncGroupOptions() {
+      if (!grpSel) return;
       var available = data.datasets[dsSel.value].groups;
       var firstAvailable = null;
       Array.prototype.forEach.call(grpSel.options, function (opt) {
@@ -69,7 +72,9 @@
     }
 
     function render() {
-      var dsKey = dsSel.value, gid = grpSel.value, measure = measSel.value;
+      var dsKey = dsSel ? dsSel.value : data.default_dataset;
+      var gid = grpSel ? grpSel.value : data.fixed_group;
+      var measure = measSel.value;
       var ds = data.datasets[dsKey];
       var cells = ds.groups[gid];
       var values = data.regions.map(function (r) {
@@ -103,10 +108,15 @@
           if (shape) { shape.setAttribute("fill", PALETTE[cls(value)]); shape.setAttribute("stroke", STROKE[cls(value)]); }
         });
       });
-      caption.textContent = label + ", " + (measure === "share"
-        ? "share of each territorial unit's population (%)"
-        : "count of persons in each territorial unit") + ", " +
-        ds.kind_label;
+      caption.textContent = isMini
+        ? "Where " + label + " live — " + (measure === "share"
+          ? "share of each territorial unit's population (%)"
+          : "count of persons in each territorial unit") + ", " +
+          ds.kind_label
+        : label + ", " + (measure === "share"
+          ? "share of each territorial unit's population (%)"
+          : "count of persons in each territorial unit") + ", " +
+          ds.kind_label;
       var edges = [sorted[0]].concat(breaks, [sorted[sorted.length - 1]]);
       var items = "";
       for (var i = 0; i < edges.length - 1; i++) {
@@ -125,6 +135,20 @@
         var vb = measure === "share" ? cells[b][1] : cells[b][0];
         return vb - va;
       });
+      if (isMini) {
+        tableBox.innerHTML = "<ol class=\"top-list\">" +
+          ranked.slice(0, 5).map(function (region) {
+            var cell = cells[region];
+            return "<li><a href=\"" + prefix + "regions/" +
+              slug(region) + "/\">" + region + "</a> — " +
+              (measure === "share"
+                ? share(cell[1]) + "% (" + fmt(cell[0]) + ")"
+                : fmt(cell[0]) + " (" + share(cell[1]) + "%)") +
+              "</li>";
+          }).join("") + "</ol>";
+        sourceBox.innerHTML = SOURCES[dsKey];
+        return;
+      }
       var rows = ranked.map(function (region) {
         var cell = cells[region];
         return "<tr><th scope=\"row\"><a href=\"" + prefix + "regions/" +
@@ -173,7 +197,7 @@
       link.addEventListener("blur", function () { tooltip.hidden = true; });
     });
 
-    [dsSel, grpSel, measSel].forEach(function (sel) {
+    [dsSel, grpSel, measSel].filter(Boolean).forEach(function (sel) {
       sel.addEventListener("change", function () {
         syncGroupOptions();
         render();

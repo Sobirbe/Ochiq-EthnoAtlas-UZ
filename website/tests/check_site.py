@@ -302,6 +302,123 @@ def main():
                               f"{rel}: map value mismatch {key} {gid} {region}")
             check("eth_tatar" not in embedded["datasets"]["nsc2026"]["groups"],
                   f"{rel}: truncated group present in 2026 map data")
+    # community mini-maps: present on all 22 profiles, 14 linked
+    # regions + marker, embedded values match published aggregates,
+    # truncated groups have NO 2026 dataset/shading in the mini-map
+    for g in data["groups"]:
+        gid = g["id"]
+        rel = f"communities/{gid.replace('eth_', '')}/index.html"
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        check('class="map-block mini-map"' in raw
+              and f"Where {g['label']} live" in raw,
+              f"{rel}: mini-map missing")
+        check(raw.count('class="map-region') == 15,
+              f"{rel}: mini-map expected 14 regions + marker")
+        for region in data["regions"]:
+            slug = re.sub(r"[^a-z0-9]+", "-", region.lower()).strip("-")
+            check(f'data-region="{region}"' in raw
+                  and f'href="../../regions/{slug}/"' in raw,
+                  f"{rel}: mini-map region link missing {region}")
+        for needle in ("Highest shares", "Aral Sea water",
+                       "candidate research",
+                       "not official administrative boundaries",
+                       "quantile", 'src="../../assets/js/map.js"'):
+            check(needle in raw, f"{rel}: mini-map lacks {needle!r}")
+        m = re.search(r'id="mini-map-data">(.*?)</script>', raw, re.S)
+        check(m is not None, f"{rel}: mini-map data missing")
+        if m:
+            embedded = json.loads(m.group(1))
+            check(embedded["fixed_group"] == gid
+                  and embedded["regions"] == data["regions"],
+                  f"{rel}: mini-map fixed group/regions mismatch")
+            if gid in data["datasets"]["nsc2026"]["national"]:
+                check(set(embedded["datasets"])
+                      == {"nsc2026", "egov2021"}
+                      and embedded["default_dataset"] == "nsc2026"
+                      and 'id="mini-map-dataset"' in raw,
+                      f"{rel}: mini-map dataset toggle wrong")
+            else:
+                check(set(embedded["datasets"]) == {"egov2021"}
+                      and embedded["default_dataset"] == "egov2021"
+                      and 'id="mini-map-dataset"' not in raw
+                      and "not separately published in the 2026" in raw
+                      and "never zero" in raw
+                      and "no 2026 shading" in raw,
+                      f"{rel}: truncated group must show 2021 only, "
+                      "no 2026 mini-map view")
+            for key, eds in embedded["datasets"].items():
+                ds = data["datasets"][key]
+                check(set(eds["groups"]) == {gid},
+                      f"{rel}: mini-map {key} must carry one group")
+                for region, (count, share_pct, denom) in \
+                        eds["groups"][gid].items():
+                    src = ds["regional"][region]["groups"][gid]
+                    check(count == src["count"]
+                          and denom == ds["regional"][region]["denominator"]
+                          and abs(share_pct - src["share_pct"]) < 1e-3,
+                          f"{rel}: mini-map value mismatch "
+                          f"{key} {region}")
+    # census stepper on Trends: exact discrete stops, no
+    # interpolation wording, estimate distinct, warnings travel
+    trends_raw = (ROOT / "trends/index.html").read_text(encoding="utf-8")
+    for needle in ('id="census-stepper"', 'id="stepper-range"',
+                   'id="stepper-prev"', 'id="stepper-next"',
+                   'id="stepper-play"', 'id="stepper-readout"',
+                   "Step through the censuses",
+                   "no values exist between censuses",
+                   "nothing is interpolated",
+                   "□ 2021", "not a census",
+                   'src="../assets/js/trends.js"'):
+        check(needle in trends_raw, f"trends stepper lacks {needle!r}")
+    m = re.search(r'id="stepper-data">(.*?)</script>', trends_raw, re.S)
+    check(m is not None, "trends: stepper data missing")
+    if m:
+        stepper = json.loads(m.group(1))
+        check([st["year"] for st in stepper["stops"]]
+              == [1926, 1939, 1959, 1970, 1979, 1989, 2021, 2026],
+              "trends: stepper stops are not the exact published "
+              "datasets")
+        check([st["kind"] for st in stepper["stops"]]
+              == ["census"] * 6 + ["estimate", "census"],
+              "trends: 2021 stop must be the distinct estimate")
+        check(stepper["order"] == [g["id"] for g in data["groups"]
+                                   if g["in_nsc2026"]
+                                   and g["id"] != "eth_other"],
+              "trends: stepper group order mismatch")
+        for st in stepper["stops"]:
+            check(bool(st["territory"]) and bool(st["warning"])
+                  and st["denominator"] > 0,
+                  f"trends: stepper stop {st['year']} lacks "
+                  "territory/warning/denominator")
+            for gid, cell in st["groups"].items():
+                if cell is not None:
+                    check(abs(cell[1] - 100 * cell[0]
+                              / st["denominator"]) < 1e-3,
+                          f"trends: stepper share mismatch "
+                          f"{st['year']} {gid}")
+        stop1926 = stepper["stops"][0]
+        check("Tajik ASSR" in stop1926["warning"]
+              and "Казаки" in stop1926["warning"]
+              and stop1926["denominator"] == 5272801,
+              "trends: 1926 stepper warning/denominator wrong")
+        stop2026 = stepper["stops"][-1]
+        check("truncation" in stop2026["warning"]
+              and "never a" in stop2026["warning"]
+              and stop2026["denominator"] == 39047321,
+              "trends: 2026 stepper warning/denominator wrong")
+        stop2021 = stepper["stops"][6]
+        check("not a census" in stop2021["label"]
+              and stop2021["denominator"] == 34558891,
+              "trends: 2021 stepper stop wrong")
+    for year in (1926, 1939, 1959, 1970, 1979, 1989, 2021, 2026):
+        check(f'data-year="{year}"' in trends_raw,
+              f"trends: no chart/table marker for {year}")
+    trends_js = (ROOT / "assets/js/trends.js").read_text(encoding="utf-8")
+    for needle in ("prefers-reduced-motion", "aria-valuetext",
+                   "is-selected", "hist-guide"):
+        check(needle in trends_js, f"trends.js lacks {needle!r}")
+    check("requestAnimationFrame" not in trends_js,
+          "trends.js must step discretely, not animate between years")
     check("District data pending release and review" in atlas,
           "atlas: district coverage notice missing")
     trends = " ".join((ROOT / "trends/index.html")

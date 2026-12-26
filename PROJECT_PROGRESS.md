@@ -147,3 +147,17 @@ Not started / In progress / Completed and verified / Completed with limitations 
   regressed; check_site extended (historical vs JSON/CSV/processed,
   About reference, district absence) — 9,302 checks 0 failures;
   repo tests 32/32.
+
+- 2026-12-26: Community mini-maps + Trends census stepper built
+  locally (not pushed; parent batches push with Sobir present).
+  Mini-map on all 22 profiles (replaces regional bar chart):
+  simplified paths from vendored geometry, shared map.js, top-5
+  list, truncated groups 2021-only/no 2026 shading, no-JS default;
+  profile page ~23.5 KB -> ~51.7 KB raw (~15.8 KB gzip). Stepper:
+  eight discrete published stops only, no interpolation, readout
+  warnings travel (1926 Tajik ASSR/«Казаки», 2026 truncation),
+  marker/guide/row highlight, play discrete + reduced-motion safe.
+  check_site 10,886 checks 0 failures; repo tests 32/32; headless
+  Chrome interaction verified (Russians dataset/measure switch,
+  Tatars no 2026 view, stepper 1926/2021/2026); screenshots in
+  ~/workspace/your_files/ethnoatlas-minimap/.

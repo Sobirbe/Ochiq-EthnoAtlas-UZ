@@ -400,6 +400,187 @@ repository (DATA_SOURCES.md).</p>
 <script type="application/json" id="{uid}-data">{map_data_json()}</script>
 </section>"""
 
+
+def _simplify_ring(pts, tol=2.4):
+    """Douglas-Peucker on projected points (mini-map geometry only;
+    the full map keeps the vendored precision)."""
+    if len(pts) <= 4:
+        return pts
+    def dist(pt, a, b):
+        (x, y), (x1, y1), (x2, y2) = pt, a, b
+        dx, dy = x2 - x1, y2 - y1
+        if dx == dy == 0:
+            return _math.hypot(x - x1, y - y1)
+        t = max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy)
+                         / (dx * dx + dy * dy)))
+        return _math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))
+    def dp(seq):
+        if len(seq) <= 2:
+            return seq
+        d, i = max((dist(pt, seq[0], seq[-1]), i)
+                   for i, pt in enumerate(seq[1:-1], 1))
+        if d <= tol:
+            return [seq[0], seq[-1]]
+        return dp(seq[:i + 1])[:-1] + dp(seq[i:])
+    return dp(pts)
+
+
+def _path_mini(rings):
+    out = []
+    for ring in rings:
+        pts = _simplify_ring([_xy(x, y) for x, y in ring])
+        if len(pts) < 3:
+            continue
+        out.append("M" + "L".join(f"{x:.0f},{y:.0f}" for x, y in pts)
+                   + "Z")
+    return "".join(out)
+
+
+def mini_map(group):
+    """Per-community mini-map: this group's regional pattern only.
+    Reuses the vendored geometry (simplified paths, integer coords,
+    so each profile stays light) and assets/js/map.js. Groups
+    truncated in 2026 get the 2021 estimate view only — no 2026
+    shading is ever drawn for them. Default view server-rendered."""
+    gid, label = group["id"], group["label"]
+    uid = "mini-map"
+    in_2026 = gid in NSC["national"]
+    default_key = "nsc2026" if in_2026 else "egov2021"
+    ds = DS[default_key]
+    values = {r: ds["regional"][r]["groups"][gid]["share_pct"]
+              for r in REGIONS}
+    breaks = _bins(list(values.values()))
+    aral_bed = f'<path class="aral-bed" d="{_path_mini(BOUND["aral"]["dry"])}"/>'
+    aral_water = (f'<path class="aral-water" '
+                  f'd="{_path_mini(BOUND["aral"]["water"])}"/>')
+    shapes, labels = [], []
+    for region in REGIONS:
+        rings = BOUND["regions"][REGION_CODE[region]]["rings"]
+        cls = _class(values[region], breaks)
+        cell = ds["regional"][region]["groups"][gid]
+        title = (f'{region}: {label} {share(cell["share_pct"])}% '
+                 f'({fmt(cell["count"])} of '
+                 f'{fmt(ds["regional"][region]["denominator"])}) — '
+                 f'{ds["kind_label"]}. Open region profile.')
+        shapes.append(
+            f'<a class="map-region" href="../../regions/{slug(region)}/" '
+            f'data-region="{esc(region)}" aria-label="{esc(title)}">'
+            f'<title>{esc(title)}</title>'
+            f'<path d="{_path_mini(rings)}" fill="{MAP_PALETTE[cls]}" '
+            f'stroke="{MAP_STROKE[cls]}"/></a>')
+        cx, cy = _xy(*LABEL_POS[region])
+        labels.append(f'<text class="map-label" x="{cx:.0f}" y="{cy:.0f}" '
+                      f'text-anchor="middle">{esc(SHORT[region])}</text>')
+    tc = BOUND["regions"][REGION_CODE["Tashkent city"]]["rings"]
+    cx, cy = _centroid(tc)
+    cell = ds["regional"]["Tashkent city"]["groups"][gid]
+    title = (f'Tashkent city: {label} {share(cell["share_pct"])}% '
+             f'({fmt(cell["count"])} of '
+             f'{fmt(ds["regional"]["Tashkent city"]["denominator"])}) — '
+             f'{ds["kind_label"]}. Open region profile.')
+    marker = (f'<a class="map-region map-marker" '
+              f'href="../../regions/tashkent-city/" '
+              f'data-region="Tashkent city" aria-label="{esc(title)}">'
+              f'<title>{esc(title)}</title>'
+              f'<circle class="hit" cx="{cx:.0f}" cy="{cy:.0f}" r="16"/>'
+              f'<circle class="dot" cx="{cx:.0f}" cy="{cy:.0f}" r="6" '
+              f'fill="{MAP_PALETTE[_class(values["Tashkent city"], breaks)]}"/>'
+              f'</a>')
+    legend_items = []
+    edges = [min(values.values())] + breaks + [max(values.values())]
+    for i in range(len(edges) - 1):
+        legend_items.append(
+            f'<li><span class="swatch" style="background:'
+            f'{MAP_PALETTE[i]}"></span>{share(edges[i])}–'
+            f'{share(edges[i + 1])}%</li>')
+    ranked = sorted(REGIONS, key=lambda r: -values[r])
+    top5 = "".join(
+        f'<li><a href="../../regions/{slug(r)}/">{esc(r)}</a> — '
+        f'{share(values[r])}% ({fmt(ds["regional"][r]["groups"][gid]["count"])})</li>'
+        for r in ranked[:5])
+    if in_2026:
+        controls_ds = f"""<div><label for="{uid}-dataset">Dataset</label>
+  <select id="{uid}-dataset">
+    <option value="nsc2026" selected>2026 census (final results)</option>
+    <option value="egov2021">2021 administrative estimate (not a census)</option>
+  </select></div>"""
+        note = ("Switching dataset is not a trend: the 2021 "
+                "administrative estimate and the 2026 census are "
+                "different measurements.")
+    else:
+        controls_ds = ""
+        note = (f"{label} are not separately published in the 2026 "
+                "census final ethnic tables (seven named groups + "
+                "other); they are inside “Other ethnic groups” in "
+                "2026 — a publication truncation, never zero — so "
+                "this map shows the 2021 administrative estimate "
+                "only and no 2026 shading.")
+    data = {"regions": REGIONS, "labels": {gid: label},
+            "fixed_group": gid, "default_dataset": default_key,
+            "datasets": {}}
+    for key in (["nsc2026", "egov2021"] if in_2026 else ["egov2021"]):
+        d = DS[key]
+        data["datasets"][key] = {
+            "kind_label": d["kind_label"],
+            "reference_date": d["reference_date"],
+            "groups": {gid: {r: [d["regional"][r]["groups"][gid]["count"],
+                                 round(d["regional"][r]["groups"][gid]
+                                       ["share_pct"], 4),
+                                 d["regional"][r]["denominator"]]
+                             for r in REGIONS}}}
+    return f"""
+<section class="map-block mini-map" id="{uid}-block"
+ data-prefix="../../" aria-labelledby="{uid}-h">
+<h3 id="{uid}-h">Where {esc(label)} live</h3>
+<p class="lede">Tap a region to open its profile. Darker shading
+means a higher value; shading encodes the value only, never the
+group.</p>
+<div class="map-controls">
+  {controls_ds}
+  <div><label for="{uid}-measure">Show</label>
+  <select id="{uid}-measure">
+    <option value="share" selected>Share of region (%)</option>
+    <option value="count">Count (persons)</option>
+  </select></div>
+</div>
+<p class="map-note">{esc(note)}</p>
+<figure class="chart map-figure">
+<figcaption id="{uid}-caption">Where {esc(label)} live — share of
+each territorial unit's population (%), {esc(ds["kind_label"])}</figcaption>
+<div class="mini-map-layout">
+<div class="map-wrap">
+<svg class="territorial-map" viewBox="0 0 960 {MAP_H}" role="group"
+ aria-label="Map of the 14 territorial units of Uzbekistan showing
+ where {esc(label)} live. Each region is a link to its profile;
+ exact values are in the ranked table below the map.">
+{aral_bed}{''.join(shapes)}{aral_water}{marker}{''.join(labels)}
+</svg>
+<div class="map-tooltip" id="{uid}-tooltip" hidden></div>
+</div>
+<div class="mini-top">
+<h4>Highest shares</h4>
+<div id="{uid}-table"><ol class="top-list">{top5}</ol></div>
+<p class="map-legend-note">Five equal-count (quantile) classes,
+recalculated for each dataset and measure.</p>
+<ul class="map-legend" id="{uid}-legend" aria-label="Map legend, value classes">
+{''.join(legend_items)}
+<li class="legend-aral"><span class="swatch aral-water-swatch"></span>Aral Sea water</li>
+<li class="legend-aral"><span class="swatch aral-bed-swatch"></span>Exposed Aral bed</li>
+</ul>
+</div>
+</div>
+<p class="source"><strong>Boundaries:</strong> candidate research
+boundaries, not official administrative boundaries — OpenStreetMap
+contributors (<a href="https://opendatacommons.org/licenses/odbl/">ODbL
+1.0</a>) with HDX COD-AB (OCHA, CC BY-IGO) and pdlpad/SOATO (CC BY
+4.0), aggregated to the 14 territorial units and simplified for
+display; Aral Sea outlines Natural Earth (public domain),
+cross-border basemap context only.</p>
+<div id="{uid}-source">{source_line(default_key)}</div>
+</figure>
+<script type="application/json" id="{uid}-data">{json.dumps(data, separators=(",", ":"), ensure_ascii=False)}</script>
+</section>"""
+
 # ---------------------------------------------------------- historical ----
 def hist_source_line(census=None, depth=1):
     """Attribution for every historical view: Demoscope Weekly
@@ -490,7 +671,11 @@ def historical_chart():
             x = pad_l + (pw - pad_l - 12) * (year - 1926) / (2026 - 1926)
             y = pad_t + (ph - pad_t - pad_b) * (1 - val / ymax)
             return x, y
-        el = [f'<text x="{pad_l}" y="16" font-size="14" '
+        el = [f'<line class="hist-guide" x1="{xy(2026, 0)[0]:.1f}" '
+              f'y1="{pad_t - 6}" x2="{xy(2026, 0)[0]:.1f}" '
+              f'y2="{ph - pad_b}" stroke="#b45309" stroke-width="1.6" '
+              f'stroke-dasharray="3 3"></line>',
+              f'<text x="{pad_l}" y="16" font-size="14" '
               f'font-weight="bold" fill="currentColor">'
               f'{esc(LABEL[gid])}</text>',
               f'<text x="{pw - 12}" y="16" text-anchor="end" '
@@ -517,16 +702,18 @@ def historical_chart():
                       f'</line>')
         for year, val in pts:
             x, y = xy(year, val)
-            el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" '
-                      f'fill="#08306b"></circle>')
+            el.append(f'<circle class="hist-point" data-year="{year}" '
+                      f'data-cx="{x:.1f}" cx="{x:.1f}" cy="{y:.1f}" '
+                      f'r="3.6" fill="#08306b"></circle>')
             anchor = "end" if year == 2026 else "middle"
             el.append(f'<text x="{x:.1f}" y="{y - 7:.1f}" '
                       f'text-anchor="{anchor}" font-size="10.5" '
                       f'fill="currentColor">{share(val)}</text>')
         x, y = xy(2021, est)
-        el.append(f'<rect x="{x - 4:.1f}" y="{y - 4:.1f}" width="8" '
-                  f'height="8" fill="#ffffff" stroke="#08306b" '
-                  f'stroke-width="1.8"></rect>')
+        el.append(f'<rect class="hist-point hist-point-est" '
+                  f'data-year="2021" data-cx="{x:.1f}" x="{x - 4:.1f}" '
+                  f'y="{y - 4:.1f}" width="8" height="8" fill="#ffffff" '
+                  f'stroke="#08306b" stroke-width="1.8"></rect>')
         el.append(f'<text x="{x - 6:.1f}" y="{y + 4:.1f}" '
                   f'text-anchor="end" font-size="10.5" '
                   f'font-style="italic" fill="currentColor">'
@@ -575,12 +762,12 @@ def both_source_lines():
     return source_line("egov2021") + source_line("nsc2026")
 
 
-def table(caption, headers, rows, numeric_cols=()):
+def table(caption, headers, rows, numeric_cols=(), row_attrs=None):
     th = "".join(
         f'<th scope="col"{" class=num" if i in numeric_cols else ""}>'
         f'{esc(h)}</th>' for i, h in enumerate(headers))
     body = []
-    for row in rows:
+    for ri, row in enumerate(rows):
         cells = []
         for i, cell in enumerate(row):
             cls = ' class="num"' if i in numeric_cols else ""
@@ -588,7 +775,8 @@ def table(caption, headers, rows, numeric_cols=()):
                 cells.append(f'<th scope="row">{cell}</th>')
             else:
                 cells.append(f'<td{cls}>{cell}</td>')
-        body.append("<tr>" + "".join(cells) + "</tr>")
+        attr = f" {row_attrs[ri]}" if row_attrs else ""
+        body.append(f"<tr{attr}>" + "".join(cells) + "</tr>")
     return (f'<div class="table-scroll" tabindex="0" role="region" '
             f'aria-label="Scrollable table: {esc(caption)}">'
             f'<table><caption>{esc(caption)}</caption><thead><tr>{th}'
@@ -1038,17 +1226,6 @@ def community_page(group):
                  [LOCALE["geography"], "2021 estimate count",
                   "2021 estimate (%)", "2026 census count",
                   "2026 census (%)"], rrows, numeric_cols=(1, 2, 3, 4))
-    chart_ds = NSC if n else EGOV
-    chart_key = "nsc2026" if n else "egov2021"
-    chart_kind = ("2026 census (final results)" if n
-                  else "2021 administrative estimate")
-    ritems = [(r, chart_ds["regional"][r]["groups"][gid]["share_pct"],
-               f"{share(chart_ds['regional'][r]['groups'][gid]['share_pct'])}%")
-              for r in ranked]
-    rchart = bar_chart(ritems, f"Ranked bar chart of the {label} share "
-                       f"of population by territorial unit, {chart_kind}. "
-                       "Exact values are in the data table below.",
-                       sequential=True)
     extra = ""
     if n:
         sex = NSC["sex_national"][gid]
@@ -1108,9 +1285,7 @@ results)</figcaption>{chart}{both_source_lines()}</figure>
 <h3>{esc(LOCALE['data_table_for_chart'])}</h3>{tbl}{both_source_lines()}
 {historical_profile_section(gid, label)}
 <h2>Regional distribution</h2>
-<figure class="chart"><figcaption>{esc(label)} share by territorial
-unit, {chart_kind} — darker shading means a higher share</figcaption>
-{rchart}{source_line(chart_key)}</figure>
+{mini_map(group)}
 <h3>{esc(LOCALE['data_table_for_chart'])}</h3>{rtbl}{both_source_lines()}
 {extra}
 <p><a href="../">All ethnic communities</a></p>
@@ -1119,7 +1294,8 @@ unit, {chart_kind} — darker shading means a higher share</figcaption>
                  page(2, "communities/", label,
                       f"{label} in Uzbekistan: 2021 administrative "
                       "estimate and 2026 census final counts, shares "
-                      "and regional distribution.", body))
+                      "and regional distribution.", body,
+                      extra_js="map.js"))
 
 
 def communities_index():
@@ -1304,6 +1480,111 @@ conflict or integration.</p>
                       "territorial units.", body))
 
 
+
+def census_stepper():
+    """Discrete census-year stepper for Trends. Stops are ONLY the
+    published datasets (censuses 1926-1989, the 2021 administrative
+    estimate as a distinct square stop, 2026 census final). It snaps
+    between stops; nothing is interpolated and no values exist
+    between censuses. Server-rendered default stop: 2026 census.
+    assets/js/trends.js moves the highlight/readout/table row."""
+    stops = []
+    for census in HIST_CENSUSES:
+        warn = census["caveat"]
+        if census["year"] == 1926:
+            warn = ("Territory includes the Tajik ASSR and excludes "
+                    "Karakalpakstan — not modern Uzbekistan; the "
+                    "Kazakh figure is the category published as "
+                    "«Казаки» (original label preserved). " + warn)
+        stops.append({
+            "year": census["year"], "kind": "census",
+            "label": f"{census['year']} census",
+            "reference_date": census["reference_date"],
+            "territory": census["territory"],
+            "denominator": census["denominator"],
+            "warning": warn,
+            "groups": {gid: [hist_series_value(gid, census["year"])["count"],
+                             round(hist_series_value(gid, census["year"])
+                                   ["share_pct"], 4)]
+                       if hist_series_value(gid, census["year"]) else None
+                       for gid in NAMED_2026}})
+    stops.append({
+        "year": 2021, "kind": "estimate",
+        "label": "2021 administrative estimate — not a census",
+        "reference_date": EGOV["reference_date"],
+        "territory": "Republic of Uzbekistan (14 territorial units)",
+        "denominator": EGOV["denominator"],
+        "warning": ("Administrative estimate, not a census (21 named "
+                    "groups + other). Shown as a separate square "
+                    "stop; it is not part of the census series and "
+                    "the difference from any census is not a "
+                    "measured rate of change."),
+        "groups": {gid: [EGOV["national"][gid]["count"],
+                         round(EGOV["national"][gid]["share_pct"], 4)]
+                   for gid in NAMED_2026}})
+    stops.append({
+        "year": 2026, "kind": "census",
+        "label": "2026 census (final results)",
+        "reference_date": NSC["reference_date"],
+        "territory": "Republic of Uzbekistan (14 territorial units)",
+        "denominator": NSC["denominator"],
+        "warning": ("Seven named groups + other only: Tatars, "
+                    "Koreans, Ukrainians and every other group are "
+                    "inside “Other ethnic groups” — a publication "
+                    "truncation, not a disappearance, and never a "
+                    "zero."),
+        "groups": {gid: [NSC["national"][gid]["count"],
+                         round(NSC["national"][gid]["share_pct"], 4)]
+                   for gid in NAMED_2026}})
+    data = {"labels": {gid: LABEL[gid] for gid in NAMED_2026},
+            "order": NAMED_2026, "stops": stops}
+    last = stops[-1]
+    ticks = "".join(
+        f'<li class="{"is-estimate" if st["kind"] == "estimate" else ""}">'
+        f'{"□ " if st["kind"] == "estimate" else "● "}{st["year"]}</li>'
+        for st in stops)
+    readout_rows = "".join(
+        f'<tr><th scope="row">{esc(LABEL[gid])}</th>'
+        f'<td class="num">{share(last["groups"][gid][1])}%</td>'
+        f'<td class="num">{fmt(last["groups"][gid][0])}</td></tr>'
+        for gid in NAMED_2026)
+    return f"""
+<div class="stepper" id="census-stepper">
+<p class="stepper-intro"><strong>Step through the censuses.</strong>
+The slider stops only at published datasets — ● census, □ 2021
+administrative estimate (not a census). It snaps from stop to stop:
+no values exist between censuses and nothing is interpolated.</p>
+<div class="stepper-controls">
+<button type="button" id="stepper-prev">← Previous</button>
+<div class="stepper-slider">
+<label for="stepper-range">Census year</label>
+<input type="range" id="stepper-range" min="0" max="{len(stops) - 1}"
+ step="1" value="{len(stops) - 1}"
+ aria-valuetext="{esc(last['label'])}">
+<ol class="stepper-ticks" aria-hidden="true">{ticks}</ol>
+</div>
+<button type="button" id="stepper-next" disabled>Next →</button>
+<button type="button" id="stepper-play"
+ aria-pressed="false">▶ Play</button>
+</div>
+<div class="stepper-readout" id="stepper-readout" aria-live="polite">
+<h3>{esc(last['label'])}</h3>
+<p>Reference date: {esc(last['reference_date'])}. Territory:
+{esc(last['territory'])}. Denominator: {fmt(last['denominator'])}
+persons.</p>
+<p class="stepper-warning">{esc(last['warning'])}</p>
+<div class="table-scroll" tabindex="0" role="region"
+ aria-label="Scrollable table: seven groups, {esc(last['label'])}">
+<table><caption>Seven groups named in the 2026 census,
+{esc(last['label'])}</caption>
+<thead><tr><th scope="col">Ethnic group</th>
+<th scope="col" class="num">Share (%)</th>
+<th scope="col" class="num">Count (persons)</th></tr></thead>
+<tbody>{readout_rows}</tbody></table></div>
+</div>
+<script type="application/json" id="stepper-data">{json.dumps(data, separators=(",", ":"), ensure_ascii=False)}</script>
+</div>"""
+
 def trends():
     # seven-group long table: historical censuses + 2021 estimate
     # (marked) + 2026 census
@@ -1338,7 +1619,9 @@ def trends():
         "1926 includes the Tajik ASSR and excludes Karakalpakstan, "
         "and its Kazakh figure is the category published as "
         "«Казаки»",
-        head, rows, numeric_cols=tuple(range(1, 8)))
+        head, rows, numeric_cols=tuple(range(1, 8)),
+        row_attrs=[f'data-year="{y}"' for y in
+                   [c["year"] for c in HIST_CENSUSES] + [2021, 2026]])
     # 2021 vs 2026 comparison table (existing)
     rows2 = []
     for g in GROUPS:
@@ -1438,6 +1721,7 @@ change on this page. {esc(LOCALE['missing_not_zero'])}</div>
 seven groups named in the 2026 census: census points 1926–1989 and
 2026 (●), 2021 administrative estimate as a separate unconnected
 marker (□). Each panel has its own scale.</figcaption>
+{census_stepper()}
 {historical_chart()}{hist_source_line()}{source_line("nsc2026")}
 {source_line("egov2021")}</figure>
 <h3>{esc(LOCALE['data_table_for_chart'])}</h3>{long_tbl}
@@ -1486,7 +1770,8 @@ this site, and no series is interpolated across missing years.</p>
                       "2021 administrative estimate marked "
                       "separately, full published category tables "
                       "with Demoscope Weekly attribution and "
-                      "comparability caveats.", body))
+                      "comparability caveats.", body,
+                      extra_js="trends.js"))
 
 
 def languages():
