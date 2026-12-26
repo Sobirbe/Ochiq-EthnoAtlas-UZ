@@ -274,3 +274,5 @@ Not started / In progress / Completed and verified / Completed with limitations 
 - 2026-12-26: Homepage dataset-warning paragraph (seven named groups + other / switching dataset is not a trend) moved to Research "Dataset note" (Sobir); removed from home map all 4 languages, dataset labels kept, overlapping Research Methodology bullets trimmed, About Notes on use unchanged. check_site 36,676/0, JS smoke 240/0. Not pushed.
 
 - 2026-12-26: Dataset-warning paragraph restored on homepage below map graph in small type (Sobir revised instruction, superseding Research move); Research Dataset note removed, About Notes on use unchanged, all 4 languages. check_site 36,677/0, JS smoke 240/0. Not pushed.
+
+- 2026-12-26: External-review do-now implemented locally (not pushed): metadata table, denominator caption, adaptive (Jenks, default) + fixed classification, Analysis page (diversity/LQ/sex/urban), status chips, corrections register, citation formats, ORCID 0000-0002-2561-3589 published (Sobir confirmed). 184 pages, check_site 38,112/0, JS smoke 288/0, tests 32/32. Screenshots ~/workspace/your_files/ethnoatlas-reviewfix/.

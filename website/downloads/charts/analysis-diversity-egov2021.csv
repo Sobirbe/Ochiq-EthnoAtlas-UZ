@@ -1,0 +1,19 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+# F=1-sum(s_i^2); H=-sum(s_i ln s_i); effective=exp(H); k=published categories. 2026 k=8 is a truncation lower bound; never compare across k.
+dataset,geography,categories_k,fractionalization_F,shannon_H,effective_number_groups,reference_date
+egov2021,Republic of Uzbekistan,22,0.282334,0.754972,2.127552,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,22,0.67312,1.284202,3.611784,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,22,0.130349,0.352089,1.422036,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,22,0.142284,0.404943,1.499217,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,22,0.195618,0.530996,1.700625,1 January 2021 (inferred; see notes)
+egov2021,Kashkadarya Region,22,0.13507,0.362636,1.437112,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,22,0.215635,0.580905,1.787655,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,22,0.1991,0.433375,1.542455,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,22,0.211096,0.511467,1.667736,1 January 2021 (inferred; see notes)
+egov2021,Surkhandarya Region,22,0.270397,0.562452,1.75497,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,22,0.361893,0.87611,2.401539,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,22,0.484207,1.133718,3.107186,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,22,0.191014,0.469671,1.599468,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,22,0.042404,0.147214,1.158602,1 January 2021 (inferred; see notes)
+egov2021,Tashkent city,22,0.421747,1.020745,2.775263,1 January 2021 (inferred; see notes)

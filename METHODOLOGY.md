@@ -76,6 +76,20 @@ component: `LICENSE`.
   measurement and coverage differences and is never presented as a
   rate of change.
 
+## Analysis page indices
+
+- Regional diversity (Analysis page): F as above, Shannon
+  H = −Σ sᵢ ln sᵢ, and effective number of groups exp(H), computed
+  per region on as-published categories, each dataset separately
+  (2026 k = 8 truncation lower bound; 2021 k = 22); never compared
+  across datasets.
+- Location quotient LQ = regional share / national share for the
+  same group and dataset (2026 published; full group × region
+  table as CSV). LQ > 1 means over-representation relative to the
+  national share; it is not a measure of segregation by itself.
+- Sex ratio (women per 100 men) and urban share by group come
+  directly from NSC 2026 tables 2.3/2.4 national cuts as ingested.
+
 ## Maps and choropleth classes
 
 - The territorial map and community mini-maps use candidate research
@@ -87,15 +101,21 @@ component: `LICENSE`.
   single-hue sequential scale encodes value only, and the 2021
   estimate is additionally hatched so dataset identity never depends
   on colour alone.
-- Classes use **fixed, round thresholds shared by every selection**,
-  not per-selection quantiles, so the same shade means the same
-  range for every group, dataset and language, and shades are
-  comparable between selections: share classes break at
-  **0.5% / 2% / 10% / 50%** and count classes at
-  **1,000 / 10,000 / 100,000 / 1,000,000**. Legend intervals are
-  non-overlapping and state the class membership rule; because the
-  thresholds are fixed, a selection may leave some classes empty —
-  that is information, not a defect.
+- Two classification modes (external review, 2026-12-26).
+  **Adaptive** (default, for exploring one group): Fisher–Jenks
+  optimal 5-class breaks for that selection (log scale for
+  counts); the map states that colours are
+  not comparable across groups or datasets in this mode.
+  **Fixed** (for comparison): round thresholds shared by every
+  selection — share classes break at **0.5% / 2% / 10% / 50%** and
+  count classes at **1,000 / 10,000 / 100,000 / 1,000,000** — so
+  the same shade means the same range for every group and dataset.
+  Neither mode uses per-selection quantiles. Legend intervals are
+  non-overlapping with class counts; a selection may leave some
+  fixed classes empty — that is information, not a defect.
+- Regional shares use each region's own population as denominator;
+  map captions state this and give the national total as context,
+  never as the denominator.
 - Community mini-maps are titled by what they show: the group's
   **share of each region's population** (within-region share), not
   where the group's members live (the distribution of the group

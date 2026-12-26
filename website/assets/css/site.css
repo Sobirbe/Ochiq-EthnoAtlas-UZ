@@ -33,7 +33,7 @@ header.site{border-bottom:2px solid var(--accent);background:var(--surface)}
 .masthead .subtitle{color:var(--muted);margin:.15rem 0 0;font-size:.98rem}
 .independent{text-align:center;color:var(--muted);font-size:.86rem;
   max-width:46rem;margin:.5rem auto 0;padding:0 1rem}
-nav.main ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.1rem;
+nav.main ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .75rem;font-size:.94rem;
   list-style:none;margin:0;padding:.7rem 1rem 1rem}
 nav.main a{text-decoration:none;font-weight:600;padding:.25rem .1rem}
 nav.main a[aria-current="page"]{border-bottom:3px solid var(--accent2)}
@@ -277,3 +277,9 @@ h1{margin:.1rem 0 .45rem}
   .lang{padding-bottom:.45rem}
   h1{font-size:1.35rem}
 }
+
+/* Dataset status chips + analysis */
+.status-chips{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;list-style:none;margin:.8rem 0;padding:0}
+.status-chips .chip{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:.28rem .75rem;background:var(--notice-bg);color:var(--text);text-decoration:none;font-size:.88rem;font-weight:600}
+.status-chips .chip:hover{border-color:var(--accent2)}
+pre.citation{white-space:pre-wrap;background:var(--notice-bg);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem;font-size:.86rem;overflow-x:auto}
