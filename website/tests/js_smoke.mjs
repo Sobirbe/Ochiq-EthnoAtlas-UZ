@@ -314,7 +314,6 @@ function testMapUrlState(rel, lang) {
 for (const [prefix, lang] of [["", "en"], ["uz/", "uz-Latn"],
                               ["ru/", "ru"], ["kaa/", "kaa"]]) {
   testMapPage(prefix + "index.html", lang);
-  testMapPage(prefix + "atlas/index.html", lang);
   testMapPage(prefix + "communities/russian/index.html", lang);
   testMapPage(prefix + "communities/tatar/index.html", lang);
   testTrends(prefix + "trends/index.html", lang);

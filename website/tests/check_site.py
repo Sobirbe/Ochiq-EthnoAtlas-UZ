@@ -49,6 +49,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.tags, self.links, self.h1 = [], [], 0
         self.headings, self.ids = [], []
+        self.heading_texts, self._heading = [], None
         self.title, self._in_title = "", False
         self.svgs, self.imgs, self.tables = [], [], 0
         self.captions, self.th_without_scope = 0, 0
@@ -66,6 +67,7 @@ class Page(HTMLParser):
             self._in_title = True
         if re.fullmatch(r"h[1-6]", tag):
             self.headings.append(int(tag[1]))
+            self._heading = []
             if tag == "h1":
                 self.h1 += 1
         if tag in ("a", "link") and a.get("href"):
@@ -95,9 +97,15 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
+        if re.fullmatch(r"h[1-6]", tag) and self._heading is not None:
+            self.heading_texts.append(
+                " ".join(" ".join(self._heading).split()))
+            self._heading = None
 
     def handle_data(self, data):
         self.text.append(data)
+        if self._heading is not None:
+            self._heading.append(data)
         if self._in_title:
             self.title += data
 
@@ -155,8 +163,8 @@ def main():
                    labels=("Maxraj", "Manba:"),
                    footer="Manbalar va litsenziyalar — Loyiha haqida",
                    cite="Qanday iqtibos keltiriş",
-                   census="2026", final="yakuniy",
-                   estimate="2021", sharealike="CC BY-SA 4.0",
+                   census="2026-yilgi aholi röyxati", final="yakuniy",
+                   estimate="maʼmuriy baho", sharealike="CC BY-SA 4.0",
                    notcensus="emas"),
         "ru": dict(lang='<html lang="ru">',
                    indep=("Независимый исследовательский проект",
@@ -164,8 +172,8 @@ def main():
                    labels=("Знаменатель", "Источник:"),
                    footer="Источники и лицензии — О проекте",
                    cite="Как цитировать",
-                   census="2026", final="окончательн",
-                   estimate="2021", sharealike="CC BY-SA 4.0",
+                   census="переписи 2026", final="окончательн",
+                   estimate="административная оценка", sharealike="CC BY-SA 4.0",
                    notcensus="не перепис"),
         "kaa": dict(lang='<html lang="kaa">',
                     indep=("Ǵárezsiz izertlew joybarı",
@@ -173,8 +181,8 @@ def main():
                     labels=("Bóliwshi", "Derek:"),
                    footer="Derekler hám licenziyalar — Joybar haqqında",
                    cite="Qalay silteme beriw kerek",
-                    census="2026", final="juwmaqlawshı",
-                    estimate="2021", sharealike="CC BY-SA 4.0",
+                    census="2026-jılǵı xalıq sanaw", final="juwmaqlawshı",
+                    estimate="administrativ bahalaw", sharealike="CC BY-SA 4.0",
                     notcensus="emes"),
     }
     for path in pages:
@@ -211,6 +219,24 @@ def main():
         check(N["indep"][0] in text and "Sobir Shukurov" in text
               and N["indep"][1] in text,
               f"{rel}: independence notice missing/incomplete")
+        # declutter guards (Sobir, 2026-12-26): no duplicated
+        # headings, independence notice once (footer), no
+        # obvious-filler headings/instructions
+        check(len(page.heading_texts)
+              == len(set(page.heading_texts)),
+              f"{rel}: duplicated heading text "
+              f"{page.heading_texts}")
+        check(text.count(N["indep"][0]) == 1,
+              f"{rel}: independence notice repeated "
+              f"({text.count(N['indep'][0])}x)")
+        for filler in ("Data table for the chart above",
+                       "Ranked list (same figures as the map)",
+                       "Start exploring", "All community profiles",
+                       "All regional profiles",
+                       "Choose a dataset and an ethnic group",
+                       "Tap a region to open its profile"):
+            check(filler not in text,
+                  f"{rel}: decluttered filler back: {filler!r}")
         check(not re.search(r"lorem ipsum|\bTODO\b|\bFIXME\b", raw),
               f"{rel}: placeholder text present")
         for svg in page.svgs:
@@ -244,7 +270,7 @@ def main():
         # No repeated citation/licence blocks on data pages.
         _parts = rel.parts[1:] if lang != "en" else rel.parts
         if (page.svgs or page.tables) and _parts[0] not in (
-                "about", "research"):
+                "about", "research", "atlas"):
             for needle in N["labels"]:
                 check(needle in text,
                       f"{rel}: data page lacks '{needle}' labelling")
@@ -305,7 +331,7 @@ def main():
     # territorial map on home + atlas: 14 linked regions (+ Tashkent
     # city marker), controls, legend, boundary attribution, embedded
     # data matching the published aggregates, no historical figures
-    for rel, prefix in (("index.html", ""), ("atlas/index.html", "../")):
+    for rel, prefix in (("index.html", ""),):
         raw = (ROOT / rel).read_text(encoding="utf-8")
         check('class="territorial-map"' in raw,
               f"{rel}: territorial map missing")
@@ -316,12 +342,11 @@ def main():
                   f"{rel}: map region link missing for {region}")
         check(raw.count('class="map-region') == 15,
               f"{rel}: expected 14 regions + Tashkent city marker")
-        for needle in ("Choose a dataset and an ethnic group",
-                       "2021 administrative estimate (not a census)",
+        for needle in ("2021 administrative estimate (not a census)",
                        "not separately published, never",
                        "candidate research",
                        "not official administrative boundaries",
-                       "Aral Sea water", "Ranked list"):
+                       "Aral Sea water"):
             check(needle in raw, f"{rel}: map lacks {needle!r}")
         m = re.search(r'<script type="application/json"[^>]*>(.*?)</script>',
                       raw, re.S)
@@ -363,7 +388,7 @@ def main():
         for needle in ("Highest shares", "Aral Sea water",
                        "candidate research",
                        "not official administrative boundaries",
-                       "Fixed colour thresholds", 'src="../../assets/js/map.js"'):
+                       'src="../../assets/js/map.js"'):
             check(needle in raw, f"{rel}: mini-map lacks {needle!r}")
         m = re.search(r'id="mini-map-data">(.*?)</script>', raw, re.S)
         check(m is not None, f"{rel}: mini-map data missing")
@@ -465,8 +490,10 @@ def main():
     trends = " ".join((ROOT / "trends/index.html")
                       .read_text(encoding="utf-8").split())
     check("Historical national tables and the 1939 district/city "
-          "table published; regional historical tables held" in trends,
-          "trends: historical coverage notice missing/stale")
+          "table published; regional historical tables held" in atlas,
+          "atlas: historical coverage notice missing/stale")
+    check('id="atlas-map-block"' not in atlas,
+          "atlas: duplicated home map back (declutter)")
     for needle in ("1926", "1939", "1959", "1970", "1979", "1989",
                    "5,272,801", "6,271,269", "8,105,704",
                    "11,959,582", "15,389,307", "19,810,077",
@@ -581,14 +608,13 @@ def main():
                if p.relative_to(ROOT).parts[0]
                not in ("uz", "ru", "kaa")]
     check(len(en_rels) == 45, f"expected 45 EN pages, {len(en_rels)}")
-    SENTINELS = ["Choose a dataset and an ethnic group",
-                 "not separately published",
+    SENTINELS = [                 "not separately published",
                  "Independent research project",
                  "Historical Ethnodemographic Atlas of Uzbekistan",
                  "Ethnic communities", "Trends and comparison",
                  "Research and data", "Skip to main content",
                  "not yet available", "translation unreviewed",
-                 "Russians as a share of each region", "Ranked list",
+                 "Russians as a share of each region",
                  "permission has not been granted or claimed",
                  "Aral Sea water", "Highest shares",
                  "Districts and cities, 1939 census",
@@ -1015,15 +1041,20 @@ def main():
               f"districts-1939: subunit sentinel {sentinel!r} "
               "published")
     home_raw = (ROOT / "index.html").read_text(encoding="utf-8")
-    check('href="districts-1939/"' in home_raw
-          and "1939 district/city table published here, table only"
-          in " ".join(home_raw.split()),
-          "home: districts link/coverage wording missing")
+    check('href="districts-1939/"' in home_raw,
+          "home: districts nav link missing")
+    check("What is — and is not — on this site" not in home_raw
+          and 'class="headline"' not in home_raw,
+          "home: decluttered coverage/stats sections back")
     research_raw = (ROOT / "research/index.html").read_text(
         encoding="utf-8")
-    check("districts_1939.csv" in research_raw
-          and "0.5.0" in research_raw,
-          "research: districts download/changelog missing")
+    check("districts_1939.csv" in research_raw,
+          "research: districts download missing")
+    check("<h2>Changelog</h2>" not in research_raw
+          and "<h2>Data coverage</h2>" not in research_raw
+          and "<h2>Sources and licences</h2>" not in research_raw,
+          "research: decluttered duplicate sections back "
+          "(coverage=Atlas, sources=About, changelog=repo)")
 
     # --- critical-review 2026-12-26 regression guards ---
     import shutil, subprocess
@@ -1116,14 +1147,14 @@ def main():
           "search index too large for lazy load")
     home_raw = (ROOT / "index.html").read_text(encoding="utf-8")
     check(home_raw.index('id="home-map-block"')
-          < home_raw.index('class="headline"'),
-          "home: map must precede headline stats (map-first)")
+          < home_raw.index("Ethnic composition, 2026 census"),
+          "home: map must precede composition chart (map-first)")
     check("Who lives where, 1926" in home_raw,
           "home: one-line lede missing")
     atlas_raw = (ROOT / "atlas/index.html").read_text(encoding="utf-8")
-    check(atlas_raw.index("Data coverage")
-          < atlas_raw.index('id="atlas-map-block"'),
-          "atlas: coverage/method must precede map (differentiated)")
+    check("Data coverage" in atlas_raw
+          and 'id="atlas-map-block"' not in atlas_raw,
+          "atlas: coverage/method only, no duplicated home map")
     for prefix in ("", "uz/", "ru/", "kaa/"):
         raw = (ROOT / (prefix + "index.html")).read_text(encoding="utf-8")
         check('class="source"' in raw and "#sources" in raw,
