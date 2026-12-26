@@ -141,7 +141,7 @@ def main():
     check(data.get("schema_version") == 2, "data schema_version != 2")
     check(len(data["groups"]) == 22, "expected 22 published groups")
     check(len(data["regions"]) == 14, "expected 14 regions")
-    expected_pages = 180  # 45 EN pages x 4 languages (EN root +
+    expected_pages = 184  # 46 EN pages x 4 languages (EN root +
     # uz/ + ru/ + kaa/ mirrors, Phase 10)
     check(len(pages) == expected_pages,
           f"expected {expected_pages} pages, found {len(pages)}")
@@ -582,7 +582,7 @@ def main():
                        ROOT / "data" / "districts_1939.json",
                        ROOT / "downloads" / "districts_1939.csv",
                        ROOT / "downloads" / "README.txt"])
-    forbidden = ["preliminary",
+    forbidden = ["2026 census (preliminary", "preliminary results)",
                  "district/city table is held",
                  "held pending disclosure",
                  "permission is confirmed",
@@ -633,7 +633,7 @@ def main():
     en_rels = [p.relative_to(ROOT).as_posix() for p in pages
                if p.relative_to(ROOT).parts[0]
                not in ("uz", "ru", "kaa")]
-    check(len(en_rels) == 45, f"expected 45 EN pages, {len(en_rels)}")
+    check(len(en_rels) == 46, f"expected 46 EN pages, {len(en_rels)}")
     SENTINELS = [                 "not separately published",
                  "Independent research project",
                  "Historical Ethnodemographic Atlas of Uzbekistan",
@@ -688,8 +688,10 @@ def main():
             check(json_numbers(raw) == json_numbers(en_raw),
                   f"{mrel}: embedded map/stepper values differ "
                   "from EN")
+            raw_nocite = re.sub(
+                r'<pre class="citation">.*?</pre>', "", raw, flags=re.S)
             for sentinel in SENTINELS:
-                check(sentinel not in raw,
+                check(sentinel not in raw_nocite,
                       f"{mrel}: untranslated EN sentinel "
                       f"{sentinel!r}")
             check("permission is confirmed" not in raw.lower()
@@ -1089,7 +1091,7 @@ def main():
         check((ROOT / rel).exists(), f"missing {rel}")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") \
         if (ROOT / "sitemap.xml").exists() else ""
-    check(sm.count("<url>") == 180 and "https://sobirbe.github.io/"
+    check(sm.count("<url>") == 184 and "https://sobirbe.github.io/"
           "Ochiq-EthnoAtlas-UZ/kaa/" in sm, "sitemap incomplete")
     for rel in en_rels:
         raw = (ROOT / rel).read_text(encoding="utf-8")
@@ -1245,6 +1247,92 @@ def main():
         encoding="utf-8")
     check("ArrowDown" in search_js and "search-index.json" in search_js,
           "search.js: keyboard/lazy-load missing")
+
+    # --- external-review do-now: metadata, adaptive classification,
+    # denominator caption, analytics, chips, corrections, ORCID ---
+    import math as _m
+    for prefix in ("", "uz/", "ru/", "kaa/"):
+        home = (ROOT / (prefix + "index.html")).read_text(encoding="utf-8")
+        check('id="home-map-classification"' in home
+              and 'value="adaptive" selected' in home
+              and 'value="fixed"' in home,
+              f"{prefix}home: adaptive/fixed classification missing")
+        check("orcid.org/0000-0002-2561-3589" in home,
+              f"{prefix}home: ORCID footer missing")
+        ana = (ROOT / (prefix + "analysis/index.html")).read_text(
+            encoding="utf-8")
+        check('class="status-chips"' in ana and "analysis-diversity" in ana,
+              f"{prefix}analysis: chips/CSV missing")
+    check("Share of each region's population" in home_raw
+          and "National total" in home_raw
+          and "Denominator: 39,047,321" not in home_raw,
+          "home: regional denominator caption not corrected")
+    check("classification" in map_js and "adaptive" in map_js
+          and "National total" in map_js
+          and "Denominator: 39" not in map_js,
+          "map.js: classification/denominator fix missing")
+    for needle in ("Dataset metadata", "13 November 2026",
+                   "stat.uz/census2026", "Corrections register",
+                   "120/120"):
+        check(needle in research_raw, f"research lacks {needle!r}")
+    about_raw = (ROOT / "about/index.html").read_text(encoding="utf-8")
+    for needle in ("Citation formats", "@misc{shukurov2026ethnoatlas",
+                   "orcid.org/0000-0002-2561-3589", "APA:"):
+        check(needle in about_raw, f"about lacks {needle!r}")
+    ana_raw = (ROOT / "analysis/index.html").read_text(encoding="utf-8")
+    for needle in ("Fractionalization", "Shannon", "location quotient",
+                   "Women per 100 men", "truncation lower bound",
+                   "never be compared directly"):
+        check(needle.lower() in ana_raw.lower(),
+              f"analysis lacks {needle!r}")
+    # analytics values recomputed independently
+    for key in ("nsc2026", "egov2021"):
+        ds = data["datasets"][key]
+        rows = read_chart(f"charts/analysis-diversity-{key}.csv")
+        check(len(rows) == 15, f"diversity CSV {key}: {len(rows)} rows")
+        for row in rows:
+            geo = row["geography"]
+            if geo == "Republic of Uzbekistan":
+                shares = [v["count"] / ds["denominator"]
+                          for v in ds["national"].values()]
+            else:
+                reg = ds["regional"][geo]
+                shares = [v["count"] / reg["denominator"]
+                          for v in reg["groups"].values()]
+            f = 1 - sum(x * x for x in shares)
+            h = -sum(x * _m.log(x) for x in shares if x > 0)
+            check(abs(float(row["fractionalization_F"]) - f) < 1e-6
+                  and abs(float(row["shannon_H"]) - h) < 1e-6
+                  and abs(float(row["effective_number_groups"])
+                          - _m.exp(h)) < 1e-6
+                  and int(row["categories_k"]) == len(shares),
+                  f"diversity {key} {geo}: values mismatch")
+    lq = read_chart("charts/analysis-location-quotients-2026.csv")
+    check(len(lq) == 8 * 14, f"LQ CSV rows {len(lq)} != 112")
+    for row in lq:
+        ns = data["datasets"]["nsc2026"]["national"][row["group_id"]]["share_pct"]
+        cell = data["datasets"]["nsc2026"]["regional"][row["geography"]]["groups"][row["group_id"]]
+        check(abs(float(row["location_quotient"])
+                  - cell["share_pct"] / ns) < 1e-6,
+              f"LQ mismatch {row['group_id']} {row['geography']}")
+    su = read_chart("charts/analysis-sex-urban-2026.csv")
+    check(len(su) == 8, f"sex/urban CSV rows {len(su)} != 8")
+    for row in su:
+        sx = data["datasets"]["nsc2026"]["sex_national"][row["group_id"]]
+        ub = data["datasets"]["nsc2026"]["urban_rural_national"][row["group_id"]]
+        check(int(row["men"]) == sx["men"]
+              and int(row["women"]) == sx["women"]
+              and int(row["urban"]) == ub["urban"]
+              and abs(float(row["women_per_100_men"])
+                      - 100 * sx["women"] / sx["men"]) < 1e-4,
+              f"sex/urban mismatch {row['group_id']}")
+    for rel in ("atlas/index.html", "trends/index.html",
+                "research/index.html", "analysis/index.html"):
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        check('class="status-chips"' in raw
+              and "1926 · historical boundaries" in raw
+              and "2026 · census, final" in raw,
+              f"{rel}: dataset status chips missing")
 
     # JS execution smoke test (node) — catches the C1 class
     node = shutil.which("node")

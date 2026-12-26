@@ -94,13 +94,13 @@ function testMapPage(rel, lang) {
     const dataEl = makeEl("script", {id: uid + "-data"});
     dataEl.textContent = jsonM[1]; byId[uid + "-data"] = dataEl;
     for (const suffix of ["caption", "legend", "table", "source",
-                          "tooltip", "status"]) {
+                          "tooltip", "status", "class-note"]) {
       const e = makeEl("div", {id: `${uid}-${suffix}`});
       byId[e.id] = e; block.children.push(e);
     }
     const wrap = makeEl("div", {}, ["map-wrap"]); block.children.push(wrap);
     const sels = {};
-    for (const suffix of ["dataset", "group", "measure"]) {
+    for (const suffix of ["dataset", "group", "measure", "classification"]) {
       if (!html.includes(`id="${uid}-${suffix}"`)) continue;
       const sel = makeEl("select", {id: `${uid}-${suffix}`});
       const seg = html.split(`id="${uid}-${suffix}"`)[1].split("</select>")[0];
@@ -128,6 +128,22 @@ function testMapPage(rel, lang) {
         }
       const legend = byId[uid + "-legend"].innerHTML;
       if (!legend.includes("n=")) fail(`${rel} ${uid}: legend lacks class counts`);
+      if (!sels.classification) fail(`${rel} ${uid}: no classification toggle`);
+      else {
+        // fixed mode legend must show fixed thresholds; adaptive must not
+        sels.classification.value = "fixed";
+        sels.classification.dispatch("change"); runs++;
+        const fixedLegend = byId[uid + "-legend"].innerHTML;
+        if (!/(50%|1,000,000|1 000 000)/.test(fixedLegend))
+          fail(`${rel} ${uid}: fixed legend thresholds missing`);
+        sels.classification.value = "adaptive";
+        sels.classification.dispatch("change"); runs++;
+        if (!byId[uid + "-class-note"].textContent)
+          fail(`${rel} ${uid}: adaptive class note empty`);
+        const src = byId[uid + "-source"].innerHTML;
+        if (/Denominator: 39|Maxraj: 39|Знаменатель: 39|Bóliwshi: 39/.test(src))
+          fail(`${rel} ${uid}: misleading national denominator caption`);
+      }
       if (/quantile/i.test(legend)) fail(`${rel} ${uid}: quantile legend`);
     } catch (e) { fail(`${rel} ${uid}: map.js threw: ${e.message}`); }
   }
@@ -277,7 +293,7 @@ function testMapUrlState(rel, lang) {
   }
   block.children.push(makeEl("div", {}, ["map-wrap"]));
   const sels = {};
-  for (const suffix of ["dataset", "group", "measure"]) {
+  for (const suffix of ["dataset", "group", "measure", "classification"]) {
     const sel = makeEl("select", {id: `${uid}-${suffix}`});
     const seg = html.split(`id="${uid}-${suffix}"`)[1]
       .split("</select>")[0];
