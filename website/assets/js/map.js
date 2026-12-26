@@ -64,40 +64,29 @@
       of: function (a, b) { return b + " den " + a; }}
   };
   var T = STR[LANG] || STR.en;
+  // Short in-place label only (dataset, denominator, reference
+  // date); full source/licence/attribution in About (#sources),
+  // linked from every page footer.
   var SOURCES = {
-    nsc2026: "<p class=\"source\"><strong>Source:</strong> National " +
-      "Statistics Committee of the Republic of Uzbekistan, Population " +
-      "Census 2026 final results, tables 2.1, 2.3, 2.4 and 2.10 — " +
-      "<a href=\"https://www.stat.uz/\">www.stat.uz</a>. " +
-      "<strong>Licence:</strong> <a href=\"https://creativecommons.org/" +
-      "licenses/by/4.0/\">CC BY 4.0</a>; reuse with attribution to the " +
-      "National Statistics Committee of the Republic of Uzbekistan and " +
-      "a link to www.stat.uz. <strong>Dataset type:</strong> 2026 " +
-      "census (final results). <strong>Denominator:</strong> " +
+    nsc2026: "<p class=\"source\"><strong>Dataset type:</strong> " +
+      "2026 census (final results). <strong>Denominator:</strong> " +
       "39,047,321. <strong>Reference date:</strong> 15 January 2026.</p>",
-    egov2021: "<p class=\"source\"><strong>Source:</strong> " +
-      "data.egov.uz open data portal, dataset 2-001-1779 (permanent " +
-      "population by ethnic composition) — <a href=\"https://data." +
-      "egov.uz/\">data.egov.uz</a>. <strong>Licence:</strong> " +
-      "<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">" +
-      "CC BY-SA 4.0</a>; reuse with attribution and a link to " +
-      "data.egov.uz, share-alike for adaptations. <strong>Dataset " +
-      "type:</strong> 2021 administrative estimate (not a census). " +
-      "<strong>Denominator:</strong> 34,558,891. <strong>Reference " +
-      "date:</strong> 1 January 2021 (inferred; see notes).</p>"
+    egov2021: "<p class=\"source\"><strong>Dataset type:</strong> " +
+      "2021 administrative estimate (not a census). " +
+      "<strong>Denominator:</strong> 34,558,891. " +
+      "<strong>Reference date:</strong> 1 January 2021 " +
+      "(inferred; see notes).</p>"
   };
-
-
   var SOURCES_I18N = {
     uz: {
-      nsc2026: "<p class=\"source\"><strong>Manba:</strong> Özbekiston Respublikasi Milliy statistika qömitasi, 2026-yilgi aholi röyxati yakuniy natijalari, 2.1, 2.3, 2.4 va 2.10-jadvallar — <a href=\"https://www.stat.uz/\">www.stat.uz</a>. <strong>Litsenziya:</strong> <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; Özbekiston Respublikasi Milliy statistika qömitasiga havola va www.stat.uz ga işora bilan qayta foydalaniş. <strong>Maʼlumotlar turi:</strong> 2026-yilgi aholi röyxati (yakuniy natijalar). <strong>Maxraj:</strong> 39 047 321. <strong>Hisob sanasi:</strong> 2026-yil 15-yanvar.</p>",
-      egov2021: "<p class=\"source\"><strong>Manba:</strong> data.egov.uz oçiq maʼlumotlar portali, 2-001-1779-maʼlumotlar töplami (etnik tarkib böyiça doimiy aholi) — <a href=\"https://data.egov.uz/\">data.egov.uz</a>. <strong>Litsenziya:</strong> <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; havola va data.egov.uz ga işora bilan qayta foydalaniş, hosila işlar uçun xuddi şu şartlarda tarqatiş. <strong>Maʼlumotlar turi:</strong> 2021-yilgi maʼmuriy baho (aholi röyxati emas). <strong>Maxraj:</strong> 34 558 891. <strong>Hisob sanasi:</strong> 2021-yil 1-yanvar (taxminiy; izohlarga qarang).</p>"},
+      nsc2026: "<p class=\"source\"><strong>Maʼlumotlar töplami turi:</strong> 2026-yilgi aholi röyxati (yakuniy natijalar). <strong>Maxraj:</strong> 39 047 321. <strong>Hisob sanasi:</strong> 2026-yil 15-yanvar.</p>",
+      egov2021: "<p class=\"source\"><strong>Maʼlumotlar töplami turi:</strong> 2021-yilgi maʼmuriy baho (aholi röyxati emas). <strong>Maxraj:</strong> 34 558 891. <strong>Hisob sanasi:</strong> 2021-yil 1-yanvar (taxmin qilingan; izohlarni qarang).</p>"},
     ru: {
-      nsc2026: "<p class=\"source\"><strong>Источник:</strong> Национальный комитет по статистике Республики Узбекистан, окончательные результаты переписи населения 2026 года, таблицы 2.1, 2.3, 2.4 и 2.10 — <a href=\"https://www.stat.uz/\">www.stat.uz</a>. <strong>Лицензия:</strong> <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; повторное использование с указанием Национального комитета по статистике Республики Узбекистан и ссылкой на www.stat.uz. <strong>Тип данных:</strong> перепись 2026 года (окончательные результаты). <strong>Знаменатель:</strong> 39 047 321. <strong>Дата учёта:</strong> 15 января 2026 года.</p>",
-      egov2021: "<p class=\"source\"><strong>Источник:</strong> портал открытых данных data.egov.uz, набор данных 2-001-1779 (постоянное население по этническому составу) — <a href=\"https://data.egov.uz/\">data.egov.uz</a>. <strong>Лицензия:</strong> <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; повторное использование с указанием источника и ссылкой на data.egov.uz, распространение производных работ на тех же условиях. <strong>Тип данных:</strong> административная оценка 2021 года (не перепись). <strong>Знаменатель:</strong> 34 558 891. <strong>Дата учёта:</strong> 1 января 2021 года (предположительно; см. примечания).</p>"},
+      nsc2026: "<p class=\"source\"><strong>Тип набора данных:</strong> Перепись населения 2026 года (окончательные итоги). <strong>Знаменатель:</strong> 39 047 321. <strong>Дата учёта:</strong> 15 января 2026 года.</p>",
+      egov2021: "<p class=\"source\"><strong>Тип набора данных:</strong> Административная оценка 2021 года (не перепись). <strong>Знаменатель:</strong> 34 558 891. <strong>Дата учёта:</strong> 1 января 2021 года (выведено; см. примечания).</p>"},
     kaa: {
-      nsc2026: "<p class=\"source\"><strong>Derek:</strong> Ózbekstan Respublikası Milliy statistika komiteti, 2026-jılǵı xalıq sanawınıń juwmaqlawshı nátiyjeleri, 2.1, 2.3, 2.4 hám 2.10-kesteler — <a href=\"https://www.stat.uz/\">www.stat.uz</a>. <strong>Licenziya:</strong> <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; Ózbekstan Respublikası Milliy statistika komitetine silteme hám www.stat.uz ǵa kórsetiw menen qayta paydalanıw. <strong>Maǵlıwmatlar túri:</strong> 2026-jılǵı xalıq sanawı (juwmaqlawshı nátiyjeler). <strong>Bóliwshi:</strong> 39 047 321. <strong>Esap sánesi:</strong> 2026-jıl 15-yanvar.</p>",
-      egov2021: "<p class=\"source\"><strong>Derek:</strong> data.egov.uz ashıq maǵlıwmatlar portalı, 2-001-1779-maǵlıwmatlar toplamı (etnikalıq quram boyınsha turaqlı xalıq) — <a href=\"https://data.egov.uz/\">data.egov.uz</a>. <strong>Licenziya:</strong> <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; silteme hám data.egov.uz ǵa kórsetiw menen qayta paydalanıw, tuwındı jumıslar ushın sol shártlerde tarqatıw. <strong>Maǵlıwmatlar túri:</strong> 2021-jılǵı administrativ bahalaw (xalıq sanawı emes). <strong>Bóliwshi:</strong> 34 558 891. <strong>Esap sánesi:</strong> 2021-jıl 1-yanvar (shamalaw; eskertpelerge qarań).</p>"}
+      nsc2026: "<p class=\"source\"><strong>Maǵlıwmatlar toplamınıń túri:</strong> 2026-jılǵı xalıq sanawı (juwmaqlawshı nátiyjeler). <strong>Bóliwshi:</strong> 39 047 321. <strong>Esap sánesi:</strong> 2026-jıl 15-yanvar.</p>",
+      egov2021: "<p class=\"source\"><strong>Maǵlıwmatlar toplamınıń túri:</strong> 2021-jılǵı administrativ bahalaw (xalıq sanawı emes). <strong>Bóliwshi:</strong> 34 558 891. <strong>Esap sánesi:</strong> 2021-jıl 1-yanvar (boljanǵan; eskertpelerdi qarań).</p>"}
   };
   function fmt(n) { return LANG === "en" ? n.toLocaleString("en-US") : n.toLocaleString("ru-RU"); }
   function share(v) { var t = v >= 0.1 ? v.toFixed(2) : v.toFixed(3); return LANG === "en" ? t : t.replace(".", ","); }

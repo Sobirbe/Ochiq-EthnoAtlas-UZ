@@ -20,7 +20,7 @@ Not started / In progress / Completed and verified / Completed with limitations 
 | 6 Geographical harmonization | In progress | Modern 14 units + 1939 registry (357 rows, no modern mapping asserted); candidate research boundaries vendored (ODbL derivative, see DATA_SOURCES.md); Karakalpak names pending native review |
 | 8 Analysis | In progress | Historical demographic report (1926–2026, 2021 estimate marked); site publishes shares/F with k and non-comparability caveats (F = 1 − Σ sᵢ², METHODOLOGY.md); derived CSV/figures held local |
 | 7 Database | In progress | Processed CSV 2,638 obs local (egov 2021 + NSC 2026 final, prelim superseded); published aggregates extracted to website/data/*.json with exact-sum aborts; CSV interchange |
-| 9 Website | In progress | Live on GitHub Pages, 180 pages (45 routes × EN/UZ/RU/KAA): interactive map + mini-maps (fixed thresholds 0.5/2/10/50% and 1k/10k/100k/1M; mini-map titled share of each region's population), historical national + 1939 district tables published on owner's decision (Demoscope permission reply pending, not CC BY), checker incl. headless-JS smoke test per language; critical-review fixes done locally 2026-12-26, not yet pushed |
+| 9 Website | In progress | Live on GitHub Pages, 180 pages (45 routes × EN/UZ/RU/KAA): interactive map + mini-maps (fixed thresholds 0.5/2/10/50% and 1k/10k/100k/1M; mini-map titled share of each region's population), historical national + 1939 district tables published on owner's decision (Demoscope permission reply pending, not CC BY), checker incl. headless-JS smoke test per language; critical-review fixes + repeated-citation-block removal done locally 2026-12-26, not yet pushed |
 | 10 Multilingual | Completed with limitations | EN/UZ-Latn (Ö Ğ Ş Ç)/RU/KAA mirrors of all 45 routes (180 total), switcher+hreflang, localised JS, identical values checked; KAA machine-assisted pending native review (labelled); UZ-Cyrl deferred |
 | 11–12 | Not started | Manuscript outline prep done tranche 4 (Phase 11) |
 
@@ -239,3 +239,5 @@ Not started / In progress / Completed and verified / Completed with limitations 
   C5/M3–M6, i18n, checker JS smoke test) handled in parallel;
   this section records docs/licence only. Nothing in this slice
   was pushed or deployed by its author.
+
+- 2026-12-26 repeated citation blocks removed on Sobir's instruction (references belong in About, not repeated per page/section): short dataset labels only on data pages (type/denominator/reference date/territory + interpretation warnings), footer "Sources & licences — About" link on all 180 pages, one authoritative About #sources section (all datasets + geometry, licences, denominators, dates, permission status, how-to-cite), Research source table + download attribution unchanged. check_site 32,587/0 (JS smoke 296/0), repo tests 32/32, HTML -11.6% by bytes. Built locally, not yet pushed — parent batches with Sobir present.

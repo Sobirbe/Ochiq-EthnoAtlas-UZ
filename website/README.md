@@ -25,17 +25,21 @@ Nothing here implies institutional endorsement.
 | `/trends/` | Historical censuses 1926–1989 + 2026 (small-multiple share chart, seven groups, 2021 estimate as unconnected marker; discrete census-year stepper snapping between the eight published stops only, no interpolation; full per-census category tables; fractionalization with k), 2021-vs-2026 comparison, held regional historical notice |
 | `/districts-1939/` | **Historical districts 1939** (separate nav tab): 141 whole districts/cities, oblast-selected nationalities + residual, oblast filter + district search, small counts flagged †, table only — no verified 1939 geometry, never on modern boundaries |
 | `/languages/` | 2026 census table 2.10 cut: share of each named group naming its own group's language as mother tongue; ethnicity ≠ mother tongue |
-| `/research/` | Downloads, sources/licences, methodology, coverage, reproducibility, changelog, how-to-cite |
-| `/about/` | Independence, scope/ethics, licences, limitations, full Demoscope Weekly historical-source reference + permission status (#demoscope-reference), repository link |
+| `/research/` | Downloads, sources/licences table, methodology, coverage, reproducibility, changelog |
+| `/about/` | Independence, scope/ethics, limitations, the one authoritative references section — every dataset + geometry, licence, denominator, reference date, how-to-cite (#sources) — plus full Demoscope Weekly historical-source reference + permission status (#demoscope-reference), repository link |
 
 ## Data policy and licences
 
 Four published data components (plus boundary geometry), each with
 its own licence — see `../LICENSE` for the per-component text.
-Attribution, licence and source link are carried on data views
-(figures and tables), in the footer, and on download rows; headline
-statistics and cards rely on the page-level source/licence block and
-footer rather than a licence line beside every individual figure:
+Full references are collected once in About (#sources), linked
+from every page footer ("Sources & licences — About"); the Research
+page keeps its sources/licences table and download files carry
+source/licence/attribution on every row. Data pages show only the
+short label needed to read each figure — dataset type, denominator,
+reference date, plus interpretation warnings (truncation,
+missing-never-zero, territory breaks) — with no repeated
+citation/licence blocks (Sobir instruction 2026-12-26):
 
 - **2026 census final results** (NSC tables 2.1/2.3/2.4/2.10; seven
   named groups + other; national + 14 territorial units; total
@@ -64,8 +68,8 @@ Demoscope Weekly historical census archive, on the project owner's
 explicit decision of 26 December 2026. The archive's redistribution
 terms are undocumented; a permission request was sent to the editors
 on 26 December 2026 and **a reply is pending — permission has not
-been granted or claimed** (stated on every historical view, in
-About, and in the CSV header/README). Historical derived tables are
+been granted or claimed** (stated in About #sources/#demoscope-reference and in the
+CSV header/README). Historical derived tables are
 **not under the CC BY claim**; attribution required, rights remain
 with the source. Regional historical tables are not published (none
 openly acquired for 1959–1989). The **1939 district/city table is
@@ -156,8 +160,9 @@ focusable `main`); accessibility basics (SVG `role="img"` +
 labelled inputs, keyboard-focusable labelled scroll regions,
 focus/reduced-motion/forced-colors CSS, WCAG AA contrast of the
 declared text palette in both colour schemes, chart bars ≥3:1);
-attribution/licence/source-link labelling on data views and
-download rows; a headless-JavaScript smoke test that executes the
+short dataset labelling on data views, footer link to About
+#sources, no licence paragraphs on data pages, full references in
+About, and licence/attribution on download rows; a headless-JavaScript smoke test that executes the
 map/mini-map controls in each of the four languages (added after
 critical review C1, where localised region keys broke the
 UZ/RU/KAA maps without any checker failure); estimate-vs-census labelling; historical values
