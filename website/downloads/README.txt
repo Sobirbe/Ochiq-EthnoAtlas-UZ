@@ -17,6 +17,12 @@ historical_national.csv : derived national ethnic-composition
     every row).
 ../data/historical_national.json : the same historical aggregates
     with per-census provenance, as consumed by the site build.
+districts_1939.csv : derived 1939 census district/city table
+    (141 whole districts and cities, oblast-selected nationalities
+    plus residual; attribution header at the top of the file;
+    source/attribution/licence-status columns on every row).
+../data/districts_1939.json : the same 1939 district aggregates
+    with provenance, as consumed by the site build.
 
 Datasets and licences (attribution required — do not strip)
 -----------------------------------------------------------
@@ -38,9 +44,11 @@ Datasets and licences (attribution required — do not strip)
    attribution and a link to data.egov.uz (https://data.egov.uz/).
    SHARE-ALIKE: adaptations of egov-derived views or downloads must
    be shared under CC BY-SA 4.0.
-3. historical_national — Demoscope Weekly historical census archive
-   (demoscope.ru), Uzbek SSR national ethnic-composition tables
-   1926, 1939, 1959, 1970, 1979, 1989; original census materials as
+3. historical_national and districts_1939 — Demoscope Weekly
+   historical census archive (demoscope.ru), Uzbek SSR national
+   ethnic-composition tables 1926, 1939, 1959, 1970, 1979, 1989
+   and the 1939 district/city workbook ussr_nac_39_ra.xls;
+   original census materials as
    cited per census (incl. Russian State Archive of the Economy,
    RGAE fond 1562, opis 336; 1989 Goskomstat working archive,
    Table 9s). NOT CC BY: attribution to Demoscope Weekly and the
@@ -73,10 +81,14 @@ Caveats (do not strip these when reusing)
   of 4,565,432 excl. Tajik ASSR appears in 1939 comparisons);
   denominators are ethnic-table totals (1970/1989 differ from
   present-population totals - do not splice). Regional historical
-  tables are absent (none openly acquired for 1959-1989) and the
-  1939 district/city table is held pending disclosure review.
-  District-level data are otherwise absent, pending release and
-  review.
+  tables are absent (none openly acquired for 1959-1989). The
+  1939 district/city table is published table-only after
+  disclosure review (leaf units only; subunits held; each oblast
+  distributed only a few nationalities, the rest is in its
+  residual; counts of 1-4 flagged, never altered; 1939 districts
+  do not correspond to modern districts and no map is published).
+  Modern district-level data are otherwise absent, pending
+  release.
 * Fractionalization values in the JSON are computed on as-published
   categories (173 in 1926 down to 8 in 2026) and are not
   comparable across datasets; the 2026 value is a truncation

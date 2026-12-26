@@ -216,10 +216,42 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
 - **Licence carve-out:** historical derived tables are NOT under
   the site's CC BY claim; attribution required, rights remain with
   the source. If rights holders ask for changes/removal, comply.
-- Held: 1939 district/city table (disclosure review pending) and
-  all regional historical tables (none openly acquired 1959–1989).
-  Raw downloads and the full processed dataset stay local
-  (gitignored); published derived aggregates live in
+- Held: all regional historical tables (none openly acquired
+  1959–1989). Raw downloads and the full processed dataset stay
+  local (gitignored); published derived aggregates live in
   `website/data/historical_national.json` +
   `website/downloads/historical_national.csv`, produced by
   `website/scripts/extract_historical.py` with exact-sum aborts.
+
+## 1939 district/city table published (2026-12-26, disclosure review)
+
+- **Decision record:** Sobir approved the disclosure review and
+  publication if it passes (2026-12-26), with the data on a
+  separate "Historical districts 1939" navigation tab as a
+  historical section. Review: `reports/district_1939_disclosure_review.md`.
+  Outcome: **publish with scope limits** — 141 leaf units (116 whole
+  districts + 25 whole cities) in the six 1939 oblasts,
+  oblast-selected nationalities (6–10 per oblast, 16 in union) plus
+  the partial-distribution residual, exactly as published; counts
+  of 1–4 flagged († / `flag_small_count`), never suppressed or
+  altered (suppression would be exactly derivable from totals +
+  residual and the source workbook is already public; smallest unit
+  8,470 people, census 87 years ago, ethnicity the only attribute).
+- Held: 210 subunits (district centres, other villages, intra-city
+  districts) and 52 extra named cells overlapping the residual.
+  No map: no verified 1939 boundary geometry in the project;
+  historical counts never drawn on modern boundaries, no
+  district-to-modern-district equivalence asserted.
+- Audit: leaf units sum exactly to each oblast total (Bukhara
+  1,240,485; Samarkand 1,021,656; Tashkent 1,241,975; Fergana
+  1,953,023; Khorezm 344,428; Karakalpak ASSR 469,702), oblasts to
+  republic 6,271,269; selected + residual exact on every leaf row;
+  1,385 cells (22 reported zeros, 64 of size 1–4, 37 of 5–9);
+  all 357 rows match the historical geography registry.
+- Source: Demoscope Weekly workbook `ussr_nac_39_ra.xls`, original
+  RGAE fond 1562, opis 336. Same rights position as the historical
+  national series: attribution required, not CC BY, permission
+  requested 2026-12-26, reply pending, not claimed. Published
+  derived aggregates: `website/data/districts_1939.json` +
+  `website/downloads/districts_1939.csv`, produced by
+  `website/scripts/extract_districts1939.py` with exact-sum aborts.

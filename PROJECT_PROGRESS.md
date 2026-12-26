@@ -180,3 +180,24 @@ Not started / In progress / Completed and verified / Completed with limitations 
   yet reliably checkable). check_site 26,445 checks 0 failures;
   repo tests 32/32; screenshots ~/workspace/your_files/
   ethnoatlas-i18n/ (UZ home, RU trends, KAA home, desktop+mobile).
+
+- 2026-12-26: 1939 district disclosure review completed and table
+  published locally (not pushed; parent batches push with Sobir
+  present, split ~2.5 MB batches). Sobir approved review + separate
+  "Historical districts 1939" nav tab (historical section, distinct
+  from Atlas/Regions/Trends; landing states 1939 territories, not
+  comparable district-by-district with modern districts; nav
+  single-row desktop in EN/UZ/RU/KAA at 1280px after tightening,
+  clean mobile wrap). Review reports/district_1939_disclosure_review.md:
+  publish leaf units only (141 = 116 districts + 25 cities),
+  oblast-selected nationalities + residual, exact sums
+  district->oblast->republic 6,271,269, 1,385 cells (22 zeros,
+  64 counts 1-4 flagged never suppressed/altered, 37 of 5-9),
+  smallest unit 8,470, 210 subunits + 52 residual-overlapping extra
+  cells held, table only (no verified 1939 geometry). Page
+  /districts-1939/ + UZ/RU/KAA mirrors (180 pages total), oblast
+  filter + search, districts_1939.csv/json downloads, About/
+  Research/Home/Atlas coverage updated. Demoscope attribution,
+  not CC BY, permission reply pending. check_site 33,566 checks
+  0 failures; repo tests 32/32; screenshots
+  ~/workspace/your_files/ethnoatlas-districts1939/.

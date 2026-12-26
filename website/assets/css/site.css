@@ -192,3 +192,14 @@ tr.is-selected th,tr.is-selected td{background:#fdf3e3}
   .stepper{border:1px solid CanvasText}
   tr.is-selected th,tr.is-selected td{outline:2px solid Highlight}
 }
+
+/* 1939 districts page */
+.filter select{font:inherit;padding:.45rem .6rem;min-height:2.75rem;
+  border:2px solid var(--muted);border-radius:6px;
+  background:var(--surface);color:var(--text);max-width:100%;
+  margin-right:1rem}
+tr.subtotal th,tr.subtotal td{border-top:2px solid var(--muted)}
+@media (min-width:64rem){
+  nav.main ul{gap:.2rem .55rem;font-size:.88rem;flex-wrap:nowrap}
+  nav.main li{white-space:nowrap}
+}
