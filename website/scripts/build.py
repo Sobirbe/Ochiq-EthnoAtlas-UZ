@@ -1010,7 +1010,7 @@ def home():
 <p class="lede">Who lives where, 1926–2026 — explore the map, or
 search above for a region, group, district or census year.</p>
 <h2>One homeland, many peoples</h2>
-<p class="lede">Some countries are built by one people. Uzbekistan was built by many — more than 130 nationalities (official figure) sharing one homeland at the heart of the Silk Road. This atlas invites you to meet them, through a century of censuses from 1926 to 2026.</p>
+<p class="lede">Some countries are built by one people. Uzbekistan was built by many — more than 130 nationalities sharing one homeland at the heart of the Silk Road. This atlas invites you to meet them, through a century of censuses from 1926 to 2026.</p>
 <p class="lede"><a href="about/#introduction">Read the introduction</a></p>
 {territorial_map("home-map", 0)}
 <div class="headline">
@@ -2443,7 +2443,7 @@ principally 1926–2026.</p>
 <h2 id="introduction">One homeland, many peoples</h2>
 <p>Some countries are built by one people. Uzbekistan was built by many — and that is its strength.</p>
 <p>Stand in a Tashkent mahalla, a Samarkand bazaar, a Nukus street, and you hear it at once: Uzbek and Russian, Tajik and Karakalpak, Kazakh, Tatar, Korean — languages that have shared these streets, courtyards and tables for centuries. At the heart of the Silk Road, caravans brought not only silk and spices, but people; and the people stayed, married, worked, celebrated and grieved together, until difference became not a problem to solve but the very fabric of home.</p>
-<p>Today, by official figures, representatives of more than 130 nationalities and ethnic groups call Uzbekistan their homeland. Its Constitution promises respect for every language, custom and tradition; children learn in seven languages; some 140 national cultural centres keep songs, crafts and memories alive. As President Mirziyoyev put it, “our main wealth is our great multinational people, who consider Uzbekistan their only Homeland.”</p>
+<p>Today, representatives of more than 130 nationalities and ethnic groups call Uzbekistan their homeland. Its Constitution promises respect for every language, custom and tradition; children learn in seven languages; some 140 national cultural centres keep songs, crafts and memories alive. As President Mirziyoyev put it, “our main wealth is our great multinational people, who consider Uzbekistan their only Homeland.”</p>
 <p>This atlas is an invitation to meet them. Through a century of censuses, from 1926 to 2026, it follows Uzbeks, Karakalpaks, Tajiks, Kazakhs, Russians, Tatars, Koreans and many others — where they live, how their communities grew and moved, and how together they became one people of 39 million.</p>
 <p>Explore the maps. Meet the communities. Discover an open country where many peoples share one home — and one future.</p>
 <div class="notice"><strong>Independence.</strong>
