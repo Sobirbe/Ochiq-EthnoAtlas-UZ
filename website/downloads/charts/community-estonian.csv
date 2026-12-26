@@ -1,34 +1,42 @@
 # EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
 # Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
 # Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
-dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
-nsc2026,Republic of Uzbekistan,eth_estonian,Estonians,,,39047321,15 January 2026
-nsc2026,Republic of Karakalpakstan,eth_estonian,Estonians,,,2149932,15 January 2026
-nsc2026,Andijan Region,eth_estonian,Estonians,,,3531777,15 January 2026
-nsc2026,Bukhara Region,eth_estonian,Estonians,,,2104874,15 January 2026
-nsc2026,Jizzakh Region,eth_estonian,Estonians,,,1524055,15 January 2026
-nsc2026,Kashkadarya Region,eth_estonian,Estonians,,,3692323,15 January 2026
-nsc2026,Navoi Region,eth_estonian,Estonians,,,1184591,15 January 2026
-nsc2026,Namangan Region,eth_estonian,Estonians,,,3149161,15 January 2026
-nsc2026,Samarkand Region,eth_estonian,Estonians,,,4404575,15 January 2026
-nsc2026,Surkhandarya Region,eth_estonian,Estonians,,,2984084,15 January 2026
-nsc2026,Syrdarya Region,eth_estonian,Estonians,,,954361,15 January 2026
-nsc2026,Tashkent Region,eth_estonian,Estonians,,,3763093,15 January 2026
-nsc2026,Fergana Region,eth_estonian,Estonians,,,4238911,15 January 2026
-nsc2026,Khorezm Region,eth_estonian,Estonians,,,2140746,15 January 2026
-nsc2026,Tashkent city,eth_estonian,Estonians,,,3224838,15 January 2026
-egov2021,Republic of Uzbekistan,eth_estonian,Estonians,532,0.001539,34558891,1 January 2021 (inferred; see notes)
-egov2021,Republic of Karakalpakstan,eth_estonian,Estonians,58,0.003015,1923734,1 January 2021 (inferred; see notes)
-egov2021,Andijan Region,eth_estonian,Estonians,2,6.3e-05,3188104,1 January 2021 (inferred; see notes)
-egov2021,Bukhara Region,eth_estonian,Estonians,2,0.000103,1947098,1 January 2021 (inferred; see notes)
-egov2021,Jizzakh Region,eth_estonian,Estonians,4,0.000284,1410516,1 January 2021 (inferred; see notes)
-egov2021,Kashkadarya Region,eth_estonian,Estonians,14,0.00042,3335393,1 January 2021 (inferred; see notes)
-egov2021,Navoi Region,eth_estonian,Estonians,25,0.002466,1013631,1 January 2021 (inferred; see notes)
-egov2021,Namangan Region,eth_estonian,Estonians,6,0.000209,2867441,1 January 2021 (inferred; see notes)
-egov2021,Samarkand Region,eth_estonian,Estonians,130,0.003293,3947722,1 January 2021 (inferred; see notes)
-egov2021,Surkhandarya Region,eth_estonian,Estonians,43,0.001604,2680800,1 January 2021 (inferred; see notes)
-egov2021,Syrdarya Region,eth_estonian,Estonians,8,0.000929,860923,1 January 2021 (inferred; see notes)
-egov2021,Tashkent Region,eth_estonian,Estonians,59,0.001983,2975868,1 January 2021 (inferred; see notes)
-egov2021,Fergana Region,eth_estonian,Estonians,32,0.000838,3819963,1 January 2021 (inferred; see notes)
-egov2021,Khorezm Region,eth_estonian,Estonians,15,0.000792,1893320,1 January 2021 (inferred; see notes)
-egov2021,Tashkent city,eth_estonian,Estonians,134,0.004973,2694378,1 January 2021 (inferred; see notes)
+# Source: Demoscope Weekly historical census archive (demoscope.ru); original materials incl. RGAE fond 1562, opis 336. Attribution required; NOT CC BY, rights remain with the source; permission request sent 26 December 2026, reply pending.
+# Empty count = not separately published, never zero. Historical rows carry the comparability status in share_of_group_or_status.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date,location_quotient,share_of_group_or_status
+nsc2026,Republic of Uzbekistan,eth_estonian,Estonians,,,39047321,15 January 2026,,
+nsc2026,Republic of Karakalpakstan,eth_estonian,Estonians,,,2149932,15 January 2026,,
+nsc2026,Andijan Region,eth_estonian,Estonians,,,3531777,15 January 2026,,
+nsc2026,Bukhara Region,eth_estonian,Estonians,,,2104874,15 January 2026,,
+nsc2026,Jizzakh Region,eth_estonian,Estonians,,,1524055,15 January 2026,,
+nsc2026,Kashkadarya Region,eth_estonian,Estonians,,,3692323,15 January 2026,,
+nsc2026,Navoi Region,eth_estonian,Estonians,,,1184591,15 January 2026,,
+nsc2026,Namangan Region,eth_estonian,Estonians,,,3149161,15 January 2026,,
+nsc2026,Samarkand Region,eth_estonian,Estonians,,,4404575,15 January 2026,,
+nsc2026,Surkhandarya Region,eth_estonian,Estonians,,,2984084,15 January 2026,,
+nsc2026,Syrdarya Region,eth_estonian,Estonians,,,954361,15 January 2026,,
+nsc2026,Tashkent Region,eth_estonian,Estonians,,,3763093,15 January 2026,,
+nsc2026,Fergana Region,eth_estonian,Estonians,,,4238911,15 January 2026,,
+nsc2026,Khorezm Region,eth_estonian,Estonians,,,2140746,15 January 2026,,
+nsc2026,Tashkent city,eth_estonian,Estonians,,,3224838,15 January 2026,,
+egov2021,Republic of Uzbekistan,eth_estonian,Estonians,532,0.001539,34558891,1 January 2021 (inferred; see notes),,1.0
+egov2021,Republic of Karakalpakstan,eth_estonian,Estonians,58,0.003015,1923734,1 January 2021 (inferred; see notes),1.958534,0.109023
+egov2021,Andijan Region,eth_estonian,Estonians,2,6.3e-05,3188104,1 January 2021 (inferred; see notes),0.040752,0.003759
+egov2021,Bukhara Region,eth_estonian,Estonians,2,0.000103,1947098,1 January 2021 (inferred; see notes),0.066725,0.003759
+egov2021,Jizzakh Region,eth_estonian,Estonians,4,0.000284,1410516,1 January 2021 (inferred; see notes),0.184217,0.007519
+egov2021,Kashkadarya Region,eth_estonian,Estonians,14,0.00042,3335393,1 January 2021 (inferred; see notes),0.272665,0.026316
+egov2021,Navoi Region,eth_estonian,Estonians,25,0.002466,1013631,1 January 2021 (inferred; see notes),1.602169,0.046992
+egov2021,Namangan Region,eth_estonian,Estonians,6,0.000209,2867441,1 January 2021 (inferred; see notes),0.135927,0.011278
+egov2021,Samarkand Region,eth_estonian,Estonians,130,0.003293,3947722,1 January 2021 (inferred; see notes),2.139168,0.244361
+egov2021,Surkhandarya Region,eth_estonian,Estonians,43,0.001604,2680800,1 January 2021 (inferred; see notes),1.041963,0.080827
+egov2021,Syrdarya Region,eth_estonian,Estonians,8,0.000929,860923,1 January 2021 (inferred; see notes),0.603634,0.015038
+egov2021,Tashkent Region,eth_estonian,Estonians,59,0.001983,2975868,1 January 2021 (inferred; see notes),1.287913,0.110902
+egov2021,Fergana Region,eth_estonian,Estonians,32,0.000838,3819963,1 January 2021 (inferred; see notes),0.544176,0.06015
+egov2021,Khorezm Region,eth_estonian,Estonians,15,0.000792,1893320,1 January 2021 (inferred; see notes),0.514654,0.028195
+egov2021,Tashkent city,eth_estonian,Estonians,134,0.004973,2694378,1 January 2021 (inferred; see notes),3.230684,0.25188
+census1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR).",eth_estonian,Estonians,216,0.004096,5272801,17 December 1926,,partial
+census1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan.",eth_estonian,Estonians,499,0.007957,6271269,17 January 1939,,direct
+census1959,Uzbek SSR within its 1959 boundaries.,eth_estonian,Estonians,658,0.008118,8105704,15 January 1959,,direct
+census1970,Uzbek SSR within its 1970 boundaries.,eth_estonian,Estonians,827,0.006915,11959582,15 January 1970,,direct
+census1979,Uzbek SSR within its 1979 boundaries.,eth_estonian,Estonians,1064,0.006914,15389307,17 January 1979,,direct
+census1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).,eth_estonian,Estonians,854,0.004311,19810077,12 January 1989,,direct

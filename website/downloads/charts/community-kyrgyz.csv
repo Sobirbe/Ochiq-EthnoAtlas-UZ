@@ -1,34 +1,42 @@
 # EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
 # Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
 # Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
-dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
-nsc2026,Republic of Uzbekistan,eth_kyrgyz,Kyrgyz,219091,0.561091,39047321,15 January 2026
-nsc2026,Republic of Karakalpakstan,eth_kyrgyz,Kyrgyz,1071,0.049816,2149932,15 January 2026
-nsc2026,Andijan Region,eth_kyrgyz,Kyrgyz,76409,2.163472,3531777,15 January 2026
-nsc2026,Bukhara Region,eth_kyrgyz,Kyrgyz,246,0.011687,2104874,15 January 2026
-nsc2026,Jizzakh Region,eth_kyrgyz,Kyrgyz,40720,2.67182,1524055,15 January 2026
-nsc2026,Kashkadarya Region,eth_kyrgyz,Kyrgyz,444,0.012025,3692323,15 January 2026
-nsc2026,Navoi Region,eth_kyrgyz,Kyrgyz,343,0.028955,1184591,15 January 2026
-nsc2026,Namangan Region,eth_kyrgyz,Kyrgyz,9476,0.300906,3149161,15 January 2026
-nsc2026,Samarkand Region,eth_kyrgyz,Kyrgyz,489,0.011102,4404575,15 January 2026
-nsc2026,Surkhandarya Region,eth_kyrgyz,Kyrgyz,393,0.01317,2984084,15 January 2026
-nsc2026,Syrdarya Region,eth_kyrgyz,Kyrgyz,13838,1.449975,954361,15 January 2026
-nsc2026,Tashkent Region,eth_kyrgyz,Kyrgyz,14714,0.391008,3763093,15 January 2026
-nsc2026,Fergana Region,eth_kyrgyz,Kyrgyz,57729,1.361883,4238911,15 January 2026
-nsc2026,Khorezm Region,eth_kyrgyz,Kyrgyz,196,0.009156,2140746,15 January 2026
-nsc2026,Tashkent city,eth_kyrgyz,Kyrgyz,3023,0.093741,3224838,15 January 2026
-egov2021,Republic of Uzbekistan,eth_kyrgyz,Kyrgyz,291628,0.843858,34558891,1 January 2021 (inferred; see notes)
-egov2021,Republic of Karakalpakstan,eth_kyrgyz,Kyrgyz,1461,0.075946,1923734,1 January 2021 (inferred; see notes)
-egov2021,Andijan Region,eth_kyrgyz,Kyrgyz,107650,3.376615,3188104,1 January 2021 (inferred; see notes)
-egov2021,Bukhara Region,eth_kyrgyz,Kyrgyz,98,0.005033,1947098,1 January 2021 (inferred; see notes)
-egov2021,Jizzakh Region,eth_kyrgyz,Kyrgyz,43720,3.099575,1410516,1 January 2021 (inferred; see notes)
-egov2021,Kashkadarya Region,eth_kyrgyz,Kyrgyz,214,0.006416,3335393,1 January 2021 (inferred; see notes)
-egov2021,Navoi Region,eth_kyrgyz,Kyrgyz,628,0.061955,1013631,1 January 2021 (inferred; see notes)
-egov2021,Namangan Region,eth_kyrgyz,Kyrgyz,22932,0.799737,2867441,1 January 2021 (inferred; see notes)
-egov2021,Samarkand Region,eth_kyrgyz,Kyrgyz,358,0.009069,3947722,1 January 2021 (inferred; see notes)
-egov2021,Surkhandarya Region,eth_kyrgyz,Kyrgyz,159,0.005931,2680800,1 January 2021 (inferred; see notes)
-egov2021,Syrdarya Region,eth_kyrgyz,Kyrgyz,18169,2.110409,860923,1 January 2021 (inferred; see notes)
-egov2021,Tashkent Region,eth_kyrgyz,Kyrgyz,17438,0.58598,2975868,1 January 2021 (inferred; see notes)
-egov2021,Fergana Region,eth_kyrgyz,Kyrgyz,75485,1.976066,3819963,1 January 2021 (inferred; see notes)
-egov2021,Khorezm Region,eth_kyrgyz,Kyrgyz,80,0.004225,1893320,1 January 2021 (inferred; see notes)
-egov2021,Tashkent city,eth_kyrgyz,Kyrgyz,3236,0.120102,2694378,1 January 2021 (inferred; see notes)
+# Source: Demoscope Weekly historical census archive (demoscope.ru); original materials incl. RGAE fond 1562, opis 336. Attribution required; NOT CC BY, rights remain with the source; permission request sent 26 December 2026, reply pending.
+# Empty count = not separately published, never zero. Historical rows carry the comparability status in share_of_group_or_status.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date,location_quotient,share_of_group_or_status
+nsc2026,Republic of Uzbekistan,eth_kyrgyz,Kyrgyz,219091,0.561091,39047321,15 January 2026,,1.0
+nsc2026,Republic of Karakalpakstan,eth_kyrgyz,Kyrgyz,1071,0.049816,2149932,15 January 2026,0.088783,0.004888
+nsc2026,Andijan Region,eth_kyrgyz,Kyrgyz,76409,2.163472,3531777,15 January 2026,3.855831,0.348755
+nsc2026,Bukhara Region,eth_kyrgyz,Kyrgyz,246,0.011687,2104874,15 January 2026,0.020829,0.001123
+nsc2026,Jizzakh Region,eth_kyrgyz,Kyrgyz,40720,2.67182,1524055,15 January 2026,4.761829,0.185859
+nsc2026,Kashkadarya Region,eth_kyrgyz,Kyrgyz,444,0.012025,3692323,15 January 2026,0.021431,0.002027
+nsc2026,Navoi Region,eth_kyrgyz,Kyrgyz,343,0.028955,1184591,15 January 2026,0.051605,0.001566
+nsc2026,Namangan Region,eth_kyrgyz,Kyrgyz,9476,0.300906,3149161,15 January 2026,0.536287,0.043251
+nsc2026,Samarkand Region,eth_kyrgyz,Kyrgyz,489,0.011102,4404575,15 January 2026,0.019787,0.002232
+nsc2026,Surkhandarya Region,eth_kyrgyz,Kyrgyz,393,0.01317,2984084,15 January 2026,0.023472,0.001794
+nsc2026,Syrdarya Region,eth_kyrgyz,Kyrgyz,13838,1.449975,954361,15 January 2026,2.584207,0.063161
+nsc2026,Tashkent Region,eth_kyrgyz,Kyrgyz,14714,0.391008,3763093,15 January 2026,0.696871,0.067159
+nsc2026,Fergana Region,eth_kyrgyz,Kyrgyz,57729,1.361883,4238911,15 January 2026,2.427205,0.263493
+nsc2026,Khorezm Region,eth_kyrgyz,Kyrgyz,196,0.009156,2140746,15 January 2026,0.016318,0.000895
+nsc2026,Tashkent city,eth_kyrgyz,Kyrgyz,3023,0.093741,3224838,15 January 2026,0.167069,0.013798
+egov2021,Republic of Uzbekistan,eth_kyrgyz,Kyrgyz,291628,0.843858,34558891,1 January 2021 (inferred; see notes),,1.0
+egov2021,Republic of Karakalpakstan,eth_kyrgyz,Kyrgyz,1461,0.075946,1923734,1 January 2021 (inferred; see notes),0.089999,0.00501
+egov2021,Andijan Region,eth_kyrgyz,Kyrgyz,107650,3.376615,3188104,1 January 2021 (inferred; see notes),4.001402,0.369135
+egov2021,Bukhara Region,eth_kyrgyz,Kyrgyz,98,0.005033,1947098,1 January 2021 (inferred; see notes),0.005964,0.000336
+egov2021,Jizzakh Region,eth_kyrgyz,Kyrgyz,43720,3.099575,1410516,1 January 2021 (inferred; see notes),3.6731,0.149917
+egov2021,Kashkadarya Region,eth_kyrgyz,Kyrgyz,214,0.006416,3335393,1 January 2021 (inferred; see notes),0.007603,0.000734
+egov2021,Navoi Region,eth_kyrgyz,Kyrgyz,628,0.061955,1013631,1 January 2021 (inferred; see notes),0.073419,0.002153
+egov2021,Namangan Region,eth_kyrgyz,Kyrgyz,22932,0.799737,2867441,1 January 2021 (inferred; see notes),0.947716,0.078634
+egov2021,Samarkand Region,eth_kyrgyz,Kyrgyz,358,0.009069,3947722,1 January 2021 (inferred; see notes),0.010746,0.001228
+egov2021,Surkhandarya Region,eth_kyrgyz,Kyrgyz,159,0.005931,2680800,1 January 2021 (inferred; see notes),0.007029,0.000545
+egov2021,Syrdarya Region,eth_kyrgyz,Kyrgyz,18169,2.110409,860923,1 January 2021 (inferred; see notes),2.500906,0.062302
+egov2021,Tashkent Region,eth_kyrgyz,Kyrgyz,17438,0.58598,2975868,1 January 2021 (inferred; see notes),0.694406,0.059795
+egov2021,Fergana Region,eth_kyrgyz,Kyrgyz,75485,1.976066,3819963,1 January 2021 (inferred; see notes),2.341704,0.25884
+egov2021,Khorezm Region,eth_kyrgyz,Kyrgyz,80,0.004225,1893320,1 January 2021 (inferred; see notes),0.005007,0.000274
+egov2021,Tashkent city,eth_kyrgyz,Kyrgyz,3236,0.120102,2694378,1 January 2021 (inferred; see notes),0.142325,0.011096
+census1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR).",eth_kyrgyz,Kyrgyz,90743,1.720964,5272801,17 December 1926,,partial
+census1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan.",eth_kyrgyz,Kyrgyz,89044,1.419872,6271269,17 January 1939,,direct
+census1959,Uzbek SSR within its 1959 boundaries.,eth_kyrgyz,Kyrgyz,92725,1.143948,8105704,15 January 1959,,direct
+census1970,Uzbek SSR within its 1970 boundaries.,eth_kyrgyz,Kyrgyz,110864,0.926989,11959582,15 January 1970,,direct
+census1979,Uzbek SSR within its 1979 boundaries.,eth_kyrgyz,Kyrgyz,142182,0.923901,15389307,17 January 1979,,direct
+census1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).,eth_kyrgyz,Kyrgyz,174907,0.882919,19810077,12 January 1989,,direct

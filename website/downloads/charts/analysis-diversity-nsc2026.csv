@@ -1,19 +1,19 @@
 # EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
 # Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
-# F=1-sum(s_i^2); H=-sum(s_i ln s_i); effective=exp(H); k=published categories. 2026 k=8 is a truncation lower bound; never compare across k.
-dataset,geography,categories_k,fractionalization_F,shannon_H,effective_number_groups,reference_date
-nsc2026,Republic of Uzbekistan,8,0.198868,0.525154,1.690719,15 January 2026
-nsc2026,Republic of Karakalpakstan,8,0.629571,1.14851,3.153491,15 January 2026
-nsc2026,Andijan Region,8,0.075893,0.212273,1.236486,15 January 2026
-nsc2026,Bukhara Region,8,0.050005,0.161737,1.175551,15 January 2026
-nsc2026,Jizzakh Region,8,0.10943,0.293883,1.341628,15 January 2026
-nsc2026,Kashkadarya Region,8,0.093354,0.242989,1.275054,15 January 2026
-nsc2026,Navoi Region,8,0.184863,0.453555,1.573897,15 January 2026
-nsc2026,Namangan Region,8,0.164286,0.341676,1.407304,15 January 2026
-nsc2026,Samarkand Region,8,0.077699,0.210763,1.23462,15 January 2026
-nsc2026,Surkhandarya Region,8,0.192609,0.398969,1.490287,15 January 2026
-nsc2026,Syrdarya Region,8,0.21045,0.505555,1.657905,15 January 2026
-nsc2026,Tashkent Region,8,0.335551,0.753801,2.125062,15 January 2026
-nsc2026,Fergana Region,8,0.138257,0.333945,1.396467,15 January 2026
-nsc2026,Khorezm Region,8,0.025911,0.090682,1.094921,15 January 2026
-nsc2026,Tashkent city,8,0.277468,0.617278,1.853875,15 January 2026
+# F=1-sum(s_i^2); H=-sum(s_i ln s_i); effective=exp(H); HHI=sum(s_i^2)=1-F; CRn=sum of n largest shares; k=published categories. 2026 k=8 is a truncation lower bound; never compare across k.
+dataset,geography,categories_k,fractionalization_F,shannon_H,effective_number_groups,hhi,cr1,cr3,cr5,reference_date
+nsc2026,Republic of Uzbekistan,8,0.198868,0.525154,1.690719,0.801132,0.89382,0.94807,0.981718,15 January 2026
+nsc2026,Republic of Karakalpakstan,8,0.629571,1.14851,3.153491,0.370429,0.476404,0.945676,0.997035,15 January 2026
+nsc2026,Andijan Region,8,0.075893,0.212273,1.236486,0.924107,0.961002,0.992193,0.998606,15 January 2026
+nsc2026,Bukhara Region,8,0.050005,0.161737,1.175551,0.949995,0.974612,0.987149,0.995285,15 January 2026
+nsc2026,Jizzakh Region,8,0.10943,0.293883,1.341628,0.89057,0.943124,0.988084,0.995779,15 January 2026
+nsc2026,Kashkadarya Region,8,0.093354,0.242989,1.275054,0.906646,0.951568,0.994212,0.998093,15 January 2026
+nsc2026,Navoi Region,8,0.184863,0.453555,1.573897,0.815137,0.901026,0.973755,0.99449,15 January 2026
+nsc2026,Namangan Region,8,0.164286,0.341676,1.407304,0.835714,0.910578,0.994473,0.998786,15 January 2026
+nsc2026,Samarkand Region,8,0.077699,0.210763,1.23462,0.922301,0.959982,0.992036,0.999046,15 January 2026
+nsc2026,Surkhandarya Region,8,0.192609,0.398969,1.490287,0.807391,0.893812,0.993761,0.998185,15 January 2026
+nsc2026,Syrdarya Region,8,0.21045,0.505555,1.657905,0.78955,0.885915,0.965372,0.994313,15 January 2026
+nsc2026,Tashkent Region,8,0.335551,0.753801,2.125062,0.664449,0.808184,0.936902,0.99325,15 January 2026
+nsc2026,Fergana Region,8,0.138257,0.333945,1.396467,0.861743,0.926852,0.99006,0.998707,15 January 2026
+nsc2026,Khorezm Region,8,0.025911,0.090682,1.094921,0.974089,0.986941,0.994046,0.998352,15 January 2026
+nsc2026,Tashkent city,8,0.277468,0.617278,1.853875,0.722532,0.844031,0.972424,0.992608,15 January 2026

@@ -1,0 +1,115 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
+nsc2026,Republic of Karakalpakstan,eth_uzbek,Uzbeks,1024236,47.64039,2149932,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_karakalpak,Karakalpaks,772340,35.923927,2149932,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_kazakh,Kazakhs,236563,11.003278,2149932,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_tajik,Tajiks,533,0.024791,2149932,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_kyrgyz,Kyrgyz,1071,0.049816,2149932,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_russian,Russians,7507,0.349174,2149932,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_turkmen,Turkmens,102911,4.78671,2149932,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_other,Other ethnic groups,4771,0.221914,2149932,15 January 2026
+nsc2026,Andijan Region,eth_uzbek,Uzbeks,3394043,96.10015,3531777,15 January 2026
+nsc2026,Andijan Region,eth_karakalpak,Karakalpaks,3694,0.104593,3531777,15 January 2026
+nsc2026,Andijan Region,eth_kazakh,Kazakhs,797,0.022567,3531777,15 January 2026
+nsc2026,Andijan Region,eth_tajik,Tajiks,33753,0.955695,3531777,15 January 2026
+nsc2026,Andijan Region,eth_kyrgyz,Kyrgyz,76409,2.163472,3531777,15 January 2026
+nsc2026,Andijan Region,eth_russian,Russians,7695,0.217879,3531777,15 January 2026
+nsc2026,Andijan Region,eth_turkmen,Turkmens,431,0.012203,3531777,15 January 2026
+nsc2026,Andijan Region,eth_other,Other ethnic groups,14955,0.423441,3531777,15 January 2026
+nsc2026,Bukhara Region,eth_uzbek,Uzbeks,2051436,97.461226,2104874,15 January 2026
+nsc2026,Bukhara Region,eth_karakalpak,Karakalpaks,2511,0.119295,2104874,15 January 2026
+nsc2026,Bukhara Region,eth_kazakh,Kazakhs,7356,0.349475,2104874,15 January 2026
+nsc2026,Bukhara Region,eth_tajik,Tajiks,14461,0.687024,2104874,15 January 2026
+nsc2026,Bukhara Region,eth_kyrgyz,Kyrgyz,246,0.011687,2104874,15 January 2026
+nsc2026,Bukhara Region,eth_russian,Russians,11928,0.566685,2104874,15 January 2026
+nsc2026,Bukhara Region,eth_turkmen,Turkmens,7167,0.340495,2104874,15 January 2026
+nsc2026,Bukhara Region,eth_other,Other ethnic groups,9769,0.464113,2104874,15 January 2026
+nsc2026,Jizzakh Region,eth_uzbek,Uzbeks,1437373,94.31241,1524055,15 January 2026
+nsc2026,Jizzakh Region,eth_karakalpak,Karakalpaks,1710,0.112201,1524055,15 January 2026
+nsc2026,Jizzakh Region,eth_kazakh,Kazakhs,4509,0.295855,1524055,15 January 2026
+nsc2026,Jizzakh Region,eth_tajik,Tajiks,27801,1.824147,1524055,15 January 2026
+nsc2026,Jizzakh Region,eth_kyrgyz,Kyrgyz,40720,2.67182,1524055,15 January 2026
+nsc2026,Jizzakh Region,eth_russian,Russians,6534,0.428725,1524055,15 January 2026
+nsc2026,Jizzakh Region,eth_turkmen,Turkmens,214,0.014041,1524055,15 January 2026
+nsc2026,Jizzakh Region,eth_other,Other ethnic groups,5194,0.340801,1524055,15 January 2026
+nsc2026,Kashkadarya Region,eth_uzbek,Uzbeks,3513498,95.156843,3692323,15 January 2026
+nsc2026,Kashkadarya Region,eth_karakalpak,Karakalpaks,4700,0.127291,3692323,15 January 2026
+nsc2026,Kashkadarya Region,eth_kazakh,Kazakhs,1896,0.05135,3692323,15 January 2026
+nsc2026,Kashkadarya Region,eth_tajik,Tajiks,119545,3.237664,3692323,15 January 2026
+nsc2026,Kashkadarya Region,eth_kyrgyz,Kyrgyz,444,0.012025,3692323,15 January 2026
+nsc2026,Kashkadarya Region,eth_russian,Russians,7917,0.214418,3692323,15 January 2026
+nsc2026,Kashkadarya Region,eth_turkmen,Turkmens,37910,1.026725,3692323,15 January 2026
+nsc2026,Kashkadarya Region,eth_other,Other ethnic groups,6413,0.173685,3692323,15 January 2026
+nsc2026,Navoi Region,eth_uzbek,Uzbeks,1067347,90.102575,1184591,15 January 2026
+nsc2026,Navoi Region,eth_karakalpak,Karakalpaks,17776,1.500602,1184591,15 January 2026
+nsc2026,Navoi Region,eth_kazakh,Kazakhs,59027,4.982901,1184591,15 January 2026
+nsc2026,Navoi Region,eth_tajik,Tajiks,6787,0.57294,1184591,15 January 2026
+nsc2026,Navoi Region,eth_kyrgyz,Kyrgyz,343,0.028955,1184591,15 January 2026
+nsc2026,Navoi Region,eth_russian,Russians,27127,2.289989,1184591,15 January 2026
+nsc2026,Navoi Region,eth_turkmen,Turkmens,438,0.036975,1184591,15 January 2026
+nsc2026,Navoi Region,eth_other,Other ethnic groups,5746,0.485062,1184591,15 January 2026
+nsc2026,Namangan Region,eth_uzbek,Uzbeks,2867556,91.057777,3149161,15 January 2026
+nsc2026,Namangan Region,eth_karakalpak,Karakalpaks,2807,0.089135,3149161,15 January 2026
+nsc2026,Namangan Region,eth_kazakh,Kazakhs,786,0.024959,3149161,15 January 2026
+nsc2026,Namangan Region,eth_tajik,Tajiks,254723,8.088599,3149161,15 January 2026
+nsc2026,Namangan Region,eth_kyrgyz,Kyrgyz,9476,0.300906,3149161,15 January 2026
+nsc2026,Namangan Region,eth_russian,Russians,7159,0.22733,3149161,15 January 2026
+nsc2026,Namangan Region,eth_turkmen,Turkmens,231,0.007335,3149161,15 January 2026
+nsc2026,Namangan Region,eth_other,Other ethnic groups,6423,0.203959,3149161,15 January 2026
+nsc2026,Samarkand Region,eth_uzbek,Uzbeks,4228314,95.998229,4404575,15 January 2026
+nsc2026,Samarkand Region,eth_karakalpak,Karakalpaks,4862,0.110385,4404575,15 January 2026
+nsc2026,Samarkand Region,eth_kazakh,Kazakhs,2945,0.066862,4404575,15 January 2026
+nsc2026,Samarkand Region,eth_tajik,Tajiks,112916,2.563607,4404575,15 January 2026
+nsc2026,Samarkand Region,eth_kyrgyz,Kyrgyz,489,0.011102,4404575,15 January 2026
+nsc2026,Samarkand Region,eth_russian,Russians,28266,0.641742,4404575,15 January 2026
+nsc2026,Samarkand Region,eth_turkmen,Turkmens,767,0.017414,4404575,15 January 2026
+nsc2026,Samarkand Region,eth_other,Other ethnic groups,26016,0.590659,4404575,15 January 2026
+nsc2026,Surkhandarya Region,eth_uzbek,Uzbeks,2667209,89.381164,2984084,15 January 2026
+nsc2026,Surkhandarya Region,eth_karakalpak,Karakalpaks,2771,0.092859,2984084,15 January 2026
+nsc2026,Surkhandarya Region,eth_kazakh,Kazakhs,2253,0.075501,2984084,15 January 2026
+nsc2026,Surkhandarya Region,eth_tajik,Tajiks,273695,9.171826,2984084,15 January 2026
+nsc2026,Surkhandarya Region,eth_kyrgyz,Kyrgyz,393,0.01317,2984084,15 January 2026
+nsc2026,Surkhandarya Region,eth_russian,Russians,8196,0.274657,2984084,15 January 2026
+nsc2026,Surkhandarya Region,eth_turkmen,Turkmens,24562,0.8231,2984084,15 January 2026
+nsc2026,Surkhandarya Region,eth_other,Other ethnic groups,5005,0.167723,2984084,15 January 2026
+nsc2026,Syrdarya Region,eth_uzbek,Uzbeks,845483,88.591529,954361,15 January 2026
+nsc2026,Syrdarya Region,eth_karakalpak,Karakalpaks,1134,0.118823,954361,15 January 2026
+nsc2026,Syrdarya Region,eth_kazakh,Kazakhs,3584,0.375539,954361,15 January 2026
+nsc2026,Syrdarya Region,eth_tajik,Tajiks,60429,6.331881,954361,15 January 2026
+nsc2026,Syrdarya Region,eth_kyrgyz,Kyrgyz,13838,1.449975,954361,15 January 2026
+nsc2026,Syrdarya Region,eth_russian,Russians,15401,1.61375,954361,15 January 2026
+nsc2026,Syrdarya Region,eth_turkmen,Turkmens,709,0.074291,954361,15 January 2026
+nsc2026,Syrdarya Region,eth_other,Other ethnic groups,13783,1.444212,954361,15 January 2026
+nsc2026,Tashkent Region,eth_uzbek,Uzbeks,3041270,80.818359,3763093,15 January 2026
+nsc2026,Tashkent Region,eth_karakalpak,Karakalpaks,6555,0.174192,3763093,15 January 2026
+nsc2026,Tashkent Region,eth_kazakh,Kazakhs,335706,8.921013,3763093,15 January 2026
+nsc2026,Tashkent Region,eth_tajik,Tajiks,139898,3.717633,3763093,15 January 2026
+nsc2026,Tashkent Region,eth_kyrgyz,Kyrgyz,14714,0.391008,3763093,15 January 2026
+nsc2026,Tashkent Region,eth_russian,Russians,148673,3.950819,3763093,15 January 2026
+nsc2026,Tashkent Region,eth_turkmen,Turkmens,4132,0.109803,3763093,15 January 2026
+nsc2026,Tashkent Region,eth_other,Other ethnic groups,72145,1.917173,3763093,15 January 2026
+nsc2026,Fergana Region,eth_uzbek,Uzbeks,3928844,92.68522,4238911,15 January 2026
+nsc2026,Fergana Region,eth_karakalpak,Karakalpaks,3908,0.092193,4238911,15 January 2026
+nsc2026,Fergana Region,eth_kazakh,Kazakhs,1242,0.0293,4238911,15 January 2026
+nsc2026,Fergana Region,eth_tajik,Tajiks,210203,4.958892,4238911,15 January 2026
+nsc2026,Fergana Region,eth_kyrgyz,Kyrgyz,57729,1.361883,4238911,15 January 2026
+nsc2026,Fergana Region,eth_russian,Russians,24913,0.587722,4238911,15 January 2026
+nsc2026,Fergana Region,eth_turkmen,Turkmens,330,0.007785,4238911,15 January 2026
+nsc2026,Fergana Region,eth_other,Other ethnic groups,11742,0.277005,4238911,15 January 2026
+nsc2026,Khorezm Region,eth_uzbek,Uzbeks,2112789,98.694053,2140746,15 January 2026
+nsc2026,Khorezm Region,eth_karakalpak,Karakalpaks,3130,0.146211,2140746,15 January 2026
+nsc2026,Khorezm Region,eth_kazakh,Kazakhs,7573,0.353755,2140746,15 January 2026
+nsc2026,Khorezm Region,eth_tajik,Tajiks,201,0.009389,2140746,15 January 2026
+nsc2026,Khorezm Region,eth_kyrgyz,Kyrgyz,196,0.009156,2140746,15 January 2026
+nsc2026,Khorezm Region,eth_russian,Russians,5485,0.256219,2140746,15 January 2026
+nsc2026,Khorezm Region,eth_turkmen,Turkmens,7638,0.356792,2140746,15 January 2026
+nsc2026,Khorezm Region,eth_other,Other ethnic groups,3734,0.174425,2140746,15 January 2026
+nsc2026,Tashkent city,eth_uzbek,Uzbeks,2721863,84.403092,3224838,15 January 2026
+nsc2026,Tashkent city,eth_karakalpak,Karakalpaks,13499,0.418595,3224838,15 January 2026
+nsc2026,Tashkent city,eth_kazakh,Kazakhs,43092,1.336253,3224838,15 January 2026
+nsc2026,Tashkent city,eth_tajik,Tajiks,21996,0.682081,3224838,15 January 2026
+nsc2026,Tashkent city,eth_kyrgyz,Kyrgyz,3023,0.093741,3224838,15 January 2026
+nsc2026,Tashkent city,eth_russian,Russians,299725,9.294265,3224838,15 January 2026
+nsc2026,Tashkent city,eth_turkmen,Turkmens,7317,0.226895,3224838,15 January 2026
+nsc2026,Tashkent city,eth_other,Other ethnic groups,114323,3.545077,3224838,15 January 2026

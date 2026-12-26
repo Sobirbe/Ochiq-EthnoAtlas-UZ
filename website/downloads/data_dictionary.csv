@@ -1,0 +1,16 @@
+# EthnoAtlas UZ data dictionary (CC BY 4.0, project documentation). Full schema: docs/data_dictionary.md in the repository.
+field,meaning
+dataset,"Stable dataset id (nsc2026, egov2021, historical_national, districts_1939)"
+dataset_kind,census / administrative_estimate / historical census table — never mixed
+geography,Territorial unit or district/city as published
+group_id,"Stable group id (eth_*); identical in every language, never a translated label"
+group_label / original_label,Display label / label exactly as published in the source
+measure,"population, men, women, urban, rural or mother_tongue_own_language"
+count,"Published count; empty means not separately published, never zero; a reported 0 stays 0"
+share_pct,"Percent of the stated denominator, recomputed on the published total"
+denominator,Explicit base of every share
+reference_date,"Date the count refers to, as published"
+source / source_url,Original publisher and direct link
+licence / licence_url / licence_note,Terms that travel with the row; Demoscope-derived rows are not CC BY
+value_status,reported (including genuine zero) / missing / suppressed / not_applicable — never conflated
+comparability_status,"direct / partial / incompatible / insufficient, with the reason on the Historical explorer"

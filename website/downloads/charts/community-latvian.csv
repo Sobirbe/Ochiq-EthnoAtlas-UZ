@@ -1,34 +1,42 @@
 # EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
 # Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
 # Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
-dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
-nsc2026,Republic of Uzbekistan,eth_latvian,Latvians,,,39047321,15 January 2026
-nsc2026,Republic of Karakalpakstan,eth_latvian,Latvians,,,2149932,15 January 2026
-nsc2026,Andijan Region,eth_latvian,Latvians,,,3531777,15 January 2026
-nsc2026,Bukhara Region,eth_latvian,Latvians,,,2104874,15 January 2026
-nsc2026,Jizzakh Region,eth_latvian,Latvians,,,1524055,15 January 2026
-nsc2026,Kashkadarya Region,eth_latvian,Latvians,,,3692323,15 January 2026
-nsc2026,Navoi Region,eth_latvian,Latvians,,,1184591,15 January 2026
-nsc2026,Namangan Region,eth_latvian,Latvians,,,3149161,15 January 2026
-nsc2026,Samarkand Region,eth_latvian,Latvians,,,4404575,15 January 2026
-nsc2026,Surkhandarya Region,eth_latvian,Latvians,,,2984084,15 January 2026
-nsc2026,Syrdarya Region,eth_latvian,Latvians,,,954361,15 January 2026
-nsc2026,Tashkent Region,eth_latvian,Latvians,,,3763093,15 January 2026
-nsc2026,Fergana Region,eth_latvian,Latvians,,,4238911,15 January 2026
-nsc2026,Khorezm Region,eth_latvian,Latvians,,,2140746,15 January 2026
-nsc2026,Tashkent city,eth_latvian,Latvians,,,3224838,15 January 2026
-egov2021,Republic of Uzbekistan,eth_latvian,Latvians,208,0.000602,34558891,1 January 2021 (inferred; see notes)
-egov2021,Republic of Karakalpakstan,eth_latvian,Latvians,12,0.000624,1923734,1 January 2021 (inferred; see notes)
-egov2021,Andijan Region,eth_latvian,Latvians,2,6.3e-05,3188104,1 January 2021 (inferred; see notes)
-egov2021,Bukhara Region,eth_latvian,Latvians,11,0.000565,1947098,1 January 2021 (inferred; see notes)
-egov2021,Jizzakh Region,eth_latvian,Latvians,7,0.000496,1410516,1 January 2021 (inferred; see notes)
-egov2021,Kashkadarya Region,eth_latvian,Latvians,5,0.00015,3335393,1 January 2021 (inferred; see notes)
-egov2021,Navoi Region,eth_latvian,Latvians,9,0.000888,1013631,1 January 2021 (inferred; see notes)
-egov2021,Namangan Region,eth_latvian,Latvians,2,7e-05,2867441,1 January 2021 (inferred; see notes)
-egov2021,Samarkand Region,eth_latvian,Latvians,32,0.000811,3947722,1 January 2021 (inferred; see notes)
-egov2021,Surkhandarya Region,eth_latvian,Latvians,15,0.00056,2680800,1 January 2021 (inferred; see notes)
-egov2021,Syrdarya Region,eth_latvian,Latvians,13,0.00151,860923,1 January 2021 (inferred; see notes)
-egov2021,Tashkent Region,eth_latvian,Latvians,34,0.001143,2975868,1 January 2021 (inferred; see notes)
-egov2021,Fergana Region,eth_latvian,Latvians,59,0.001545,3819963,1 January 2021 (inferred; see notes)
-egov2021,Khorezm Region,eth_latvian,Latvians,7,0.00037,1893320,1 January 2021 (inferred; see notes)
-egov2021,Tashkent city,eth_latvian,Latvians,0,0.0,2694378,1 January 2021 (inferred; see notes)
+# Source: Demoscope Weekly historical census archive (demoscope.ru); original materials incl. RGAE fond 1562, opis 336. Attribution required; NOT CC BY, rights remain with the source; permission request sent 26 December 2026, reply pending.
+# Empty count = not separately published, never zero. Historical rows carry the comparability status in share_of_group_or_status.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date,location_quotient,share_of_group_or_status
+nsc2026,Republic of Uzbekistan,eth_latvian,Latvians,,,39047321,15 January 2026,,
+nsc2026,Republic of Karakalpakstan,eth_latvian,Latvians,,,2149932,15 January 2026,,
+nsc2026,Andijan Region,eth_latvian,Latvians,,,3531777,15 January 2026,,
+nsc2026,Bukhara Region,eth_latvian,Latvians,,,2104874,15 January 2026,,
+nsc2026,Jizzakh Region,eth_latvian,Latvians,,,1524055,15 January 2026,,
+nsc2026,Kashkadarya Region,eth_latvian,Latvians,,,3692323,15 January 2026,,
+nsc2026,Navoi Region,eth_latvian,Latvians,,,1184591,15 January 2026,,
+nsc2026,Namangan Region,eth_latvian,Latvians,,,3149161,15 January 2026,,
+nsc2026,Samarkand Region,eth_latvian,Latvians,,,4404575,15 January 2026,,
+nsc2026,Surkhandarya Region,eth_latvian,Latvians,,,2984084,15 January 2026,,
+nsc2026,Syrdarya Region,eth_latvian,Latvians,,,954361,15 January 2026,,
+nsc2026,Tashkent Region,eth_latvian,Latvians,,,3763093,15 January 2026,,
+nsc2026,Fergana Region,eth_latvian,Latvians,,,4238911,15 January 2026,,
+nsc2026,Khorezm Region,eth_latvian,Latvians,,,2140746,15 January 2026,,
+nsc2026,Tashkent city,eth_latvian,Latvians,,,3224838,15 January 2026,,
+egov2021,Republic of Uzbekistan,eth_latvian,Latvians,208,0.000602,34558891,1 January 2021 (inferred; see notes),,1.0
+egov2021,Republic of Karakalpakstan,eth_latvian,Latvians,12,0.000624,1923734,1 January 2021 (inferred; see notes),1.036413,0.057692
+egov2021,Andijan Region,eth_latvian,Latvians,2,6.3e-05,3188104,1 January 2021 (inferred; see notes),0.10423,0.009615
+egov2021,Bukhara Region,eth_latvian,Latvians,11,0.000565,1947098,1 January 2021 (inferred; see notes),0.938645,0.052885
+egov2021,Jizzakh Region,eth_latvian,Latvians,7,0.000496,1410516,1 January 2021 (inferred; see notes),0.824549,0.033654
+egov2021,Kashkadarya Region,eth_latvian,Latvians,5,0.00015,3335393,1 January 2021 (inferred; see notes),0.249069,0.024038
+egov2021,Navoi Region,eth_latvian,Latvians,9,0.000888,1013631,1 January 2021 (inferred; see notes),1.475228,0.043269
+egov2021,Namangan Region,eth_latvian,Latvians,2,7e-05,2867441,1 January 2021 (inferred; see notes),0.115886,0.009615
+egov2021,Samarkand Region,eth_latvian,Latvians,32,0.000811,3947722,1 January 2021 (inferred; see notes),1.34679,0.153846
+egov2021,Surkhandarya Region,eth_latvian,Latvians,15,0.00056,2680800,1 January 2021 (inferred; see notes),0.929658,0.072115
+egov2021,Syrdarya Region,eth_latvian,Latvians,13,0.00151,860923,1 January 2021 (inferred; see notes),2.508855,0.0625
+egov2021,Tashkent Region,eth_latvian,Latvians,34,0.001143,2975868,1 January 2021 (inferred; see notes),1.898286,0.163462
+egov2021,Fergana Region,eth_latvian,Latvians,59,0.001545,3819963,1 January 2021 (inferred; see notes),2.566193,0.283654
+egov2021,Khorezm Region,eth_latvian,Latvians,7,0.00037,1893320,1 January 2021 (inferred; see notes),0.614286,0.033654
+egov2021,Tashkent city,eth_latvian,Latvians,0,0.0,2694378,1 January 2021 (inferred; see notes),0.0,0.0
+census1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR).",eth_latvian,Latvians,736,0.013958,5272801,17 December 1926,,partial
+census1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan.",eth_latvian,Latvians,937,0.014941,6271269,17 January 1939,,direct
+census1959,Uzbek SSR within its 1959 boundaries.,eth_latvian,Latvians,950,0.01172,8105704,15 January 1959,,direct
+census1970,Uzbek SSR within its 1970 boundaries.,eth_latvian,Latvians,1199,0.010025,11959582,15 January 1970,,direct
+census1979,Uzbek SSR within its 1979 boundaries.,eth_latvian,Latvians,1464,0.009513,15389307,17 January 1979,,direct
+census1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).,eth_latvian,Latvians,1131,0.005709,19810077,12 January 1989,,direct

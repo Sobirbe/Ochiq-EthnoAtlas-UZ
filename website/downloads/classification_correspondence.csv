@@ -1,0 +1,61 @@
+# EthnoAtlas UZ classification correspondence summary (CC BY 4.0 project compilation). Counts of crosswalk rows by relation and mapping status; unresolved stays explicit, aggregates are never split.
+dimension,value,rows
+relation,Russian census label -> Uzbek estimate label,10
+relation,absent from 1939 list,96
+relation,absent from 1959 list,7
+relation,absent from 1970 list,4
+relation,absent from 1989 list,6
+relation,aggregate split into named categories,4
+relation,candidate renamed category,14
+relation,candidate: цыгане -> lo'li,1
+relation,final results supersede preliminary,8
+relation,"historical label / consolidation, see notes",12
+relation,"named 2019, inside residual Other in published 2026 table",3
+relation,"named in 2021 estimate, inside 2026 residual (other)",14
+relation,not named in 2026 published-7 table,705
+relation,not named in egov 2021 estimate,107
+relation,renamed category,12
+relation,residual category,18
+relation,"residual-to-residual, contents differ",1
+relation,residual/unknown category,13
+relation,same group_id in both classifications,10
+relation,"same label, different measurement",14
+relation,"same published group, estimate -> census",7
+relation,same published label,612
+relation,subcategory -> aggregate candidate,6
+mapping_status,candidate_aggregate_unverified,6
+mapping_status,candidate_name_variant_unverified,14
+mapping_status,candidate_unverified,1
+mapping_status,provisional,18
+mapping_status,resolved_historical_label,1
+mapping_status,resolved_label_continuity_provisional,629
+mapping_status,resolved_label_translation_provisional,10
+mapping_status,resolved_name_variant,12
+mapping_status,resolved_supersession,8
+mapping_status,resolved_to_published_residual_only,826
+mapping_status,unresolved,6
+mapping_status,unresolved_absent_1939,94
+mapping_status,unresolved_absent_1959,7
+mapping_status,unresolved_absent_1970,4
+mapping_status,unresolved_absent_1989,6
+mapping_status,unresolved_aggregate_split,4
+mapping_status,unresolved_consolidation,7
+mapping_status,unresolved_residual,31
+from_classification,census1926,346
+from_classification,census1939,282
+from_classification,census1959,252
+from_classification,census1970,246
+from_classification,census1979,250
+from_classification,census1989,260
+from_classification,census2026_published7,8
+from_classification,estimate2017_goskomstat,8
+from_classification,estimate2019_goskomstat,10
+from_classification,estimate2021_egov,22
+to_classification,census1939,173
+to_classification,census1959,94
+to_classification,census1970,126
+to_classification,census1979,123
+to_classification,census1989,219
+to_classification,census2026_final_published7,30
+to_classification,census2026_published7,789
+to_classification,estimate2021_egov,130

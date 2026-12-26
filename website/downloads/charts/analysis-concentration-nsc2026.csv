@@ -1,0 +1,12 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# CRn = share of the group's national count in its n largest territorial units. D = dissimilarity index across the 14 territorial units (distributional, not neighbourhood segregation). Other ethnic groups is an aggregated residual, not a community.
+dataset,group_id,group_label,cr1,cr3,cr5,dissimilarity_D,peak_lq_region,peak_lq,reference_date
+nsc2026,eth_uzbek,Uzbeks,0.121151,0.334391,0.518777,0.374491,Khorezm Region,1.104183,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,0.917926,0.955096,0.968665,0.881869,Republic of Karakalpakstan,16.671477,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,0.474611,0.892507,0.964136,0.72385,Republic of Karakalpakstan,6.074239,15 January 2026
+nsc2026,eth_tajik,Tajiks,0.214336,0.57843,0.781605,0.360661,Surkhandarya Region,2.804634,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,0.348755,0.798107,0.928427,0.602167,Jizzakh Region,4.761829,15 January 2026
+nsc2026,eth_russian,Russians,0.494167,0.785892,0.871692,0.58475,Tashkent city,5.983522,15 January 2026
+nsc2026,eth_turkmen,Turkmens,0.528407,0.849176,0.925964,0.626258,Republic of Karakalpakstan,9.596994,15 January 2026
+nsc2026,eth_other,Other ethnic groups,0.381053,0.708235,0.804022,0.467653,Tashkent city,4.6139,15 January 2026

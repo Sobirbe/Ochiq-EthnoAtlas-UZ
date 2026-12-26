@@ -1,34 +1,42 @@
 # EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
 # Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
 # Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
-dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
-nsc2026,Republic of Uzbekistan,eth_kazakh,Kazakhs,707329,1.811466,39047321,15 January 2026
-nsc2026,Republic of Karakalpakstan,eth_kazakh,Kazakhs,236563,11.003278,2149932,15 January 2026
-nsc2026,Andijan Region,eth_kazakh,Kazakhs,797,0.022567,3531777,15 January 2026
-nsc2026,Bukhara Region,eth_kazakh,Kazakhs,7356,0.349475,2104874,15 January 2026
-nsc2026,Jizzakh Region,eth_kazakh,Kazakhs,4509,0.295855,1524055,15 January 2026
-nsc2026,Kashkadarya Region,eth_kazakh,Kazakhs,1896,0.05135,3692323,15 January 2026
-nsc2026,Navoi Region,eth_kazakh,Kazakhs,59027,4.982901,1184591,15 January 2026
-nsc2026,Namangan Region,eth_kazakh,Kazakhs,786,0.024959,3149161,15 January 2026
-nsc2026,Samarkand Region,eth_kazakh,Kazakhs,2945,0.066862,4404575,15 January 2026
-nsc2026,Surkhandarya Region,eth_kazakh,Kazakhs,2253,0.075501,2984084,15 January 2026
-nsc2026,Syrdarya Region,eth_kazakh,Kazakhs,3584,0.375539,954361,15 January 2026
-nsc2026,Tashkent Region,eth_kazakh,Kazakhs,335706,8.921013,3763093,15 January 2026
-nsc2026,Fergana Region,eth_kazakh,Kazakhs,1242,0.0293,4238911,15 January 2026
-nsc2026,Khorezm Region,eth_kazakh,Kazakhs,7573,0.353755,2140746,15 January 2026
-nsc2026,Tashkent city,eth_kazakh,Kazakhs,43092,1.336253,3224838,15 January 2026
-egov2021,Republic of Uzbekistan,eth_kazakh,Kazakhs,821172,2.376153,34558891,1 January 2021 (inferred; see notes)
-egov2021,Republic of Karakalpakstan,eth_kazakh,Kazakhs,297083,15.443039,1923734,1 January 2021 (inferred; see notes)
-egov2021,Andijan Region,eth_kazakh,Kazakhs,925,0.029014,3188104,1 January 2021 (inferred; see notes)
-egov2021,Bukhara Region,eth_kazakh,Kazakhs,16510,0.847929,1947098,1 January 2021 (inferred; see notes)
-egov2021,Jizzakh Region,eth_kazakh,Kazakhs,28309,2.006996,1410516,1 January 2021 (inferred; see notes)
-egov2021,Kashkadarya Region,eth_kazakh,Kazakhs,1955,0.058614,3335393,1 January 2021 (inferred; see notes)
-egov2021,Navoi Region,eth_kazakh,Kazakhs,37303,3.680136,1013631,1 January 2021 (inferred; see notes)
-egov2021,Namangan Region,eth_kazakh,Kazakhs,915,0.03191,2867441,1 January 2021 (inferred; see notes)
-egov2021,Samarkand Region,eth_kazakh,Kazakhs,5021,0.127187,3947722,1 January 2021 (inferred; see notes)
-egov2021,Surkhandarya Region,eth_kazakh,Kazakhs,2719,0.101425,2680800,1 January 2021 (inferred; see notes)
-egov2021,Syrdarya Region,eth_kazakh,Kazakhs,12915,1.500134,860923,1 January 2021 (inferred; see notes)
-egov2021,Tashkent Region,eth_kazakh,Kazakhs,355051,11.931006,2975868,1 January 2021 (inferred; see notes)
-egov2021,Fergana Region,eth_kazakh,Kazakhs,972,0.025445,3819963,1 January 2021 (inferred; see notes)
-egov2021,Khorezm Region,eth_kazakh,Kazakhs,10680,0.564088,1893320,1 January 2021 (inferred; see notes)
-egov2021,Tashkent city,eth_kazakh,Kazakhs,50814,1.885927,2694378,1 January 2021 (inferred; see notes)
+# Source: Demoscope Weekly historical census archive (demoscope.ru); original materials incl. RGAE fond 1562, opis 336. Attribution required; NOT CC BY, rights remain with the source; permission request sent 26 December 2026, reply pending.
+# Empty count = not separately published, never zero. Historical rows carry the comparability status in share_of_group_or_status.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date,location_quotient,share_of_group_or_status
+nsc2026,Republic of Uzbekistan,eth_kazakh,Kazakhs,707329,1.811466,39047321,15 January 2026,,1.0
+nsc2026,Republic of Karakalpakstan,eth_kazakh,Kazakhs,236563,11.003278,2149932,15 January 2026,6.074239,0.334445
+nsc2026,Andijan Region,eth_kazakh,Kazakhs,797,0.022567,3531777,15 January 2026,0.012458,0.001127
+nsc2026,Bukhara Region,eth_kazakh,Kazakhs,7356,0.349475,2104874,15 January 2026,0.192924,0.0104
+nsc2026,Jizzakh Region,eth_kazakh,Kazakhs,4509,0.295855,1524055,15 January 2026,0.163324,0.006375
+nsc2026,Kashkadarya Region,eth_kazakh,Kazakhs,1896,0.05135,3692323,15 January 2026,0.028347,0.002681
+nsc2026,Navoi Region,eth_kazakh,Kazakhs,59027,4.982901,1184591,15 January 2026,2.750756,0.083451
+nsc2026,Namangan Region,eth_kazakh,Kazakhs,786,0.024959,3149161,15 January 2026,0.013778,0.001111
+nsc2026,Samarkand Region,eth_kazakh,Kazakhs,2945,0.066862,4404575,15 January 2026,0.036911,0.004164
+nsc2026,Surkhandarya Region,eth_kazakh,Kazakhs,2253,0.075501,2984084,15 January 2026,0.041679,0.003185
+nsc2026,Syrdarya Region,eth_kazakh,Kazakhs,3584,0.375539,954361,15 January 2026,0.207312,0.005067
+nsc2026,Tashkent Region,eth_kazakh,Kazakhs,335706,8.921013,3763093,15 January 2026,4.924747,0.474611
+nsc2026,Fergana Region,eth_kazakh,Kazakhs,1242,0.0293,4238911,15 January 2026,0.016175,0.001756
+nsc2026,Khorezm Region,eth_kazakh,Kazakhs,7573,0.353755,2140746,15 January 2026,0.195287,0.010706
+nsc2026,Tashkent city,eth_kazakh,Kazakhs,43092,1.336253,3224838,15 January 2026,0.737664,0.060922
+egov2021,Republic of Uzbekistan,eth_kazakh,Kazakhs,821172,2.376153,34558891,1 January 2021 (inferred; see notes),,1.0
+egov2021,Republic of Karakalpakstan,eth_kazakh,Kazakhs,297083,15.443039,1923734,1 January 2021 (inferred; see notes),6.499178,0.361779
+egov2021,Andijan Region,eth_kazakh,Kazakhs,925,0.029014,3188104,1 January 2021 (inferred; see notes),0.012211,0.001126
+egov2021,Bukhara Region,eth_kazakh,Kazakhs,16510,0.847929,1947098,1 January 2021 (inferred; see notes),0.356849,0.020105
+egov2021,Jizzakh Region,eth_kazakh,Kazakhs,28309,2.006996,1410516,1 January 2021 (inferred; see notes),0.844641,0.034474
+egov2021,Kashkadarya Region,eth_kazakh,Kazakhs,1955,0.058614,3335393,1 January 2021 (inferred; see notes),0.024668,0.002381
+egov2021,Navoi Region,eth_kazakh,Kazakhs,37303,3.680136,1013631,1 January 2021 (inferred; see notes),1.548779,0.045427
+egov2021,Namangan Region,eth_kazakh,Kazakhs,915,0.03191,2867441,1 January 2021 (inferred; see notes),0.013429,0.001114
+egov2021,Samarkand Region,eth_kazakh,Kazakhs,5021,0.127187,3947722,1 January 2021 (inferred; see notes),0.053527,0.006114
+egov2021,Surkhandarya Region,eth_kazakh,Kazakhs,2719,0.101425,2680800,1 January 2021 (inferred; see notes),0.042685,0.003311
+egov2021,Syrdarya Region,eth_kazakh,Kazakhs,12915,1.500134,860923,1 January 2021 (inferred; see notes),0.631329,0.015728
+egov2021,Tashkent Region,eth_kazakh,Kazakhs,355051,11.931006,2975868,1 January 2021 (inferred; see notes),5.021145,0.432371
+egov2021,Fergana Region,eth_kazakh,Kazakhs,972,0.025445,3819963,1 January 2021 (inferred; see notes),0.010709,0.001184
+egov2021,Khorezm Region,eth_kazakh,Kazakhs,10680,0.564088,1893320,1 January 2021 (inferred; see notes),0.237396,0.013006
+egov2021,Tashkent city,eth_kazakh,Kazakhs,50814,1.885927,2694378,1 January 2021 (inferred; see notes),0.793689,0.06188
+census1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR).",eth_kazakh,Kazakhs,106980,2.028903,5272801,17 December 1926,,partial
+census1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan.",eth_kazakh,Kazakhs,305416,4.870083,6271269,17 January 1939,,direct
+census1959,Uzbek SSR within its 1959 boundaries.,eth_kazakh,Kazakhs,335267,4.136186,8105704,15 January 1959,,direct
+census1970,Uzbek SSR within its 1970 boundaries.,eth_kazakh,Kazakhs,549312,4.59307,11959582,15 January 1970,,direct
+census1979,Uzbek SSR within its 1979 boundaries.,eth_kazakh,Kazakhs,620136,4.029655,15389307,17 January 1979,,direct
+census1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).,eth_kazakh,Kazakhs,808227,4.079878,19810077,12 January 1989,,direct

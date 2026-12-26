@@ -1,34 +1,42 @@
 # EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
 # Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
 # Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
-dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
-nsc2026,Republic of Uzbekistan,eth_korean,Koreans,,,39047321,15 January 2026
-nsc2026,Republic of Karakalpakstan,eth_korean,Koreans,,,2149932,15 January 2026
-nsc2026,Andijan Region,eth_korean,Koreans,,,3531777,15 January 2026
-nsc2026,Bukhara Region,eth_korean,Koreans,,,2104874,15 January 2026
-nsc2026,Jizzakh Region,eth_korean,Koreans,,,1524055,15 January 2026
-nsc2026,Kashkadarya Region,eth_korean,Koreans,,,3692323,15 January 2026
-nsc2026,Navoi Region,eth_korean,Koreans,,,1184591,15 January 2026
-nsc2026,Namangan Region,eth_korean,Koreans,,,3149161,15 January 2026
-nsc2026,Samarkand Region,eth_korean,Koreans,,,4404575,15 January 2026
-nsc2026,Surkhandarya Region,eth_korean,Koreans,,,2984084,15 January 2026
-nsc2026,Syrdarya Region,eth_korean,Koreans,,,954361,15 January 2026
-nsc2026,Tashkent Region,eth_korean,Koreans,,,3763093,15 January 2026
-nsc2026,Fergana Region,eth_korean,Koreans,,,4238911,15 January 2026
-nsc2026,Khorezm Region,eth_korean,Koreans,,,2140746,15 January 2026
-nsc2026,Tashkent city,eth_korean,Koreans,,,3224838,15 January 2026
-egov2021,Republic of Uzbekistan,eth_korean,Koreans,174210,0.504096,34558891,1 January 2021 (inferred; see notes)
-egov2021,Republic of Karakalpakstan,eth_korean,Koreans,6241,0.324421,1923734,1 January 2021 (inferred; see notes)
-egov2021,Andijan Region,eth_korean,Koreans,2909,0.091245,3188104,1 January 2021 (inferred; see notes)
-egov2021,Bukhara Region,eth_korean,Koreans,1778,0.091315,1947098,1 January 2021 (inferred; see notes)
-egov2021,Jizzakh Region,eth_korean,Koreans,2671,0.189363,1410516,1 January 2021 (inferred; see notes)
-egov2021,Kashkadarya Region,eth_korean,Koreans,1414,0.042394,3335393,1 January 2021 (inferred; see notes)
-egov2021,Navoi Region,eth_korean,Koreans,982,0.096879,1013631,1 January 2021 (inferred; see notes)
-egov2021,Namangan Region,eth_korean,Koreans,2931,0.102217,2867441,1 January 2021 (inferred; see notes)
-egov2021,Samarkand Region,eth_korean,Koreans,5884,0.149048,3947722,1 January 2021 (inferred; see notes)
-egov2021,Surkhandarya Region,eth_korean,Koreans,734,0.02738,2680800,1 January 2021 (inferred; see notes)
-egov2021,Syrdarya Region,eth_korean,Koreans,7813,0.907514,860923,1 January 2021 (inferred; see notes)
-egov2021,Tashkent Region,eth_korean,Koreans,68540,2.303194,2975868,1 January 2021 (inferred; see notes)
-egov2021,Fergana Region,eth_korean,Koreans,5661,0.148195,3819963,1 January 2021 (inferred; see notes)
-egov2021,Khorezm Region,eth_korean,Koreans,4201,0.221885,1893320,1 January 2021 (inferred; see notes)
-egov2021,Tashkent city,eth_korean,Koreans,62451,2.317826,2694378,1 January 2021 (inferred; see notes)
+# Source: Demoscope Weekly historical census archive (demoscope.ru); original materials incl. RGAE fond 1562, opis 336. Attribution required; NOT CC BY, rights remain with the source; permission request sent 26 December 2026, reply pending.
+# Empty count = not separately published, never zero. Historical rows carry the comparability status in share_of_group_or_status.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date,location_quotient,share_of_group_or_status
+nsc2026,Republic of Uzbekistan,eth_korean,Koreans,,,39047321,15 January 2026,,
+nsc2026,Republic of Karakalpakstan,eth_korean,Koreans,,,2149932,15 January 2026,,
+nsc2026,Andijan Region,eth_korean,Koreans,,,3531777,15 January 2026,,
+nsc2026,Bukhara Region,eth_korean,Koreans,,,2104874,15 January 2026,,
+nsc2026,Jizzakh Region,eth_korean,Koreans,,,1524055,15 January 2026,,
+nsc2026,Kashkadarya Region,eth_korean,Koreans,,,3692323,15 January 2026,,
+nsc2026,Navoi Region,eth_korean,Koreans,,,1184591,15 January 2026,,
+nsc2026,Namangan Region,eth_korean,Koreans,,,3149161,15 January 2026,,
+nsc2026,Samarkand Region,eth_korean,Koreans,,,4404575,15 January 2026,,
+nsc2026,Surkhandarya Region,eth_korean,Koreans,,,2984084,15 January 2026,,
+nsc2026,Syrdarya Region,eth_korean,Koreans,,,954361,15 January 2026,,
+nsc2026,Tashkent Region,eth_korean,Koreans,,,3763093,15 January 2026,,
+nsc2026,Fergana Region,eth_korean,Koreans,,,4238911,15 January 2026,,
+nsc2026,Khorezm Region,eth_korean,Koreans,,,2140746,15 January 2026,,
+nsc2026,Tashkent city,eth_korean,Koreans,,,3224838,15 January 2026,,
+egov2021,Republic of Uzbekistan,eth_korean,Koreans,174210,0.504096,34558891,1 January 2021 (inferred; see notes),,1.0
+egov2021,Republic of Karakalpakstan,eth_korean,Koreans,6241,0.324421,1923734,1 January 2021 (inferred; see notes),0.64357,0.035825
+egov2021,Andijan Region,eth_korean,Koreans,2909,0.091245,3188104,1 January 2021 (inferred; see notes),0.181008,0.016698
+egov2021,Bukhara Region,eth_korean,Koreans,1778,0.091315,1947098,1 January 2021 (inferred; see notes),0.181147,0.010206
+egov2021,Jizzakh Region,eth_korean,Koreans,2671,0.189363,1410516,1 January 2021 (inferred; see notes),0.375649,0.015332
+egov2021,Kashkadarya Region,eth_korean,Koreans,1414,0.042394,3335393,1 January 2021 (inferred; see notes),0.084099,0.008117
+egov2021,Navoi Region,eth_korean,Koreans,982,0.096879,1013631,1 January 2021 (inferred; see notes),0.192184,0.005637
+egov2021,Namangan Region,eth_korean,Koreans,2931,0.102217,2867441,1 January 2021 (inferred; see notes),0.202772,0.016825
+egov2021,Samarkand Region,eth_korean,Koreans,5884,0.149048,3947722,1 January 2021 (inferred; see notes),0.295674,0.033775
+egov2021,Surkhandarya Region,eth_korean,Koreans,734,0.02738,2680800,1 January 2021 (inferred; see notes),0.054315,0.004213
+egov2021,Syrdarya Region,eth_korean,Koreans,7813,0.907514,860923,1 January 2021 (inferred; see notes),1.800281,0.044848
+egov2021,Tashkent Region,eth_korean,Koreans,68540,2.303194,2975868,1 January 2021 (inferred; see notes),4.568958,0.393433
+egov2021,Fergana Region,eth_korean,Koreans,5661,0.148195,3819963,1 January 2021 (inferred; see notes),0.293982,0.032495
+egov2021,Khorezm Region,eth_korean,Koreans,4201,0.221885,1893320,1 January 2021 (inferred; see notes),0.440165,0.024115
+egov2021,Tashkent city,eth_korean,Koreans,62451,2.317826,2694378,1 January 2021 (inferred; see notes),4.597985,0.358481
+census1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR).",eth_korean,Koreans,30,0.000569,5272801,17 December 1926,,partial
+census1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan.",eth_korean,Koreans,72944,1.163146,6271269,17 January 1939,,direct
+census1959,Uzbek SSR within its 1959 boundaries.,eth_korean,Koreans,138453,1.708093,8105704,15 January 1959,,direct
+census1970,Uzbek SSR within its 1970 boundaries.,eth_korean,Koreans,151058,1.263071,11959582,15 January 1970,,direct
+census1979,Uzbek SSR within its 1979 boundaries.,eth_korean,Koreans,163062,1.05958,15389307,17 January 1979,,direct
+census1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).,eth_korean,Koreans,183140,0.924479,19810077,12 January 1989,,direct

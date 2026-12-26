@@ -1,0 +1,109 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Regions ranked by location quotient descending; x = cumulative share of national population, y = cumulative share of the group. Residual excluded (aggregate, not a community).
+dataset,group_id,group_label,rank,territorial_unit,cumulative_population_share,cumulative_group_share,reference_date
+nsc2026,eth_uzbek,Uzbeks,0,,0.0,0.0,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,1,Khorezm Region,0.054824,0.060536,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,2,Bukhara Region,0.10873,0.119314,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,3,Andijan Region,0.199179,0.216561,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,4,Samarkand Region,0.31198,0.337712,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,5,Kashkadarya Region,0.40654,0.438382,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,6,Jizzakh Region,0.445571,0.479566,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,7,Fergana Region,0.554129,0.592136,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,8,Namangan Region,0.634779,0.674298,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,9,Navoi Region,0.665116,0.70488,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,10,Surkhandarya Region,0.741539,0.781302,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,11,Syrdarya Region,0.76598,0.805527,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,12,Tashkent city,0.848568,0.883514,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,13,Tashkent Region,0.94494,0.970653,15 January 2026
+nsc2026,eth_uzbek,Uzbeks,14,Republic of Karakalpakstan,1.0,1.0,15 January 2026
+nsc2026,eth_tajik,Tajiks,0,,0.0,0.0,15 January 2026
+nsc2026,eth_tajik,Tajiks,1,Surkhandarya Region,0.076422,0.214336,15 January 2026
+nsc2026,eth_tajik,Tajiks,2,Namangan Region,0.157072,0.413816,15 January 2026
+nsc2026,eth_tajik,Tajiks,3,Syrdarya Region,0.181513,0.461139,15 January 2026
+nsc2026,eth_tajik,Tajiks,4,Fergana Region,0.290072,0.625753,15 January 2026
+nsc2026,eth_tajik,Tajiks,5,Tashkent Region,0.386444,0.73531,15 January 2026
+nsc2026,eth_tajik,Tajiks,6,Kashkadarya Region,0.481004,0.828929,15 January 2026
+nsc2026,eth_tajik,Tajiks,7,Samarkand Region,0.593805,0.917356,15 January 2026
+nsc2026,eth_tajik,Tajiks,8,Jizzakh Region,0.632836,0.939127,15 January 2026
+nsc2026,eth_tajik,Tajiks,9,Andijan Region,0.723285,0.96556,15 January 2026
+nsc2026,eth_tajik,Tajiks,10,Bukhara Region,0.777191,0.976885,15 January 2026
+nsc2026,eth_tajik,Tajiks,11,Tashkent city,0.859779,0.99411,15 January 2026
+nsc2026,eth_tajik,Tajiks,12,Navoi Region,0.890116,0.999425,15 January 2026
+nsc2026,eth_tajik,Tajiks,13,Republic of Karakalpakstan,0.945176,0.999843,15 January 2026
+nsc2026,eth_tajik,Tajiks,14,Khorezm Region,1.0,1.0,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,0,,0.0,0.0,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,1,Republic of Karakalpakstan,0.05506,0.334445,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,2,Tashkent Region,0.151432,0.809056,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,3,Navoi Region,0.18177,0.892507,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,4,Tashkent city,0.264358,0.953429,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,5,Syrdarya Region,0.288799,0.958496,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,6,Khorezm Region,0.343623,0.969202,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,7,Bukhara Region,0.397529,0.979602,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,8,Jizzakh Region,0.43656,0.985977,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,9,Surkhandarya Region,0.512982,0.989162,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,10,Samarkand Region,0.625783,0.993326,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,11,Kashkadarya Region,0.720343,0.996006,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,12,Fergana Region,0.828902,0.997762,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,13,Namangan Region,0.909551,0.998873,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,14,Andijan Region,1.0,1.0,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,0,,0.0,0.0,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,1,Republic of Karakalpakstan,0.05506,0.917926,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,2,Navoi Region,0.085397,0.939053,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,3,Tashkent city,0.167985,0.955096,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,4,Tashkent Region,0.264358,0.962887,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,5,Khorezm Region,0.319182,0.966607,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,6,Kashkadarya Region,0.413742,0.972193,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,7,Bukhara Region,0.467648,0.975177,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,8,Syrdarya Region,0.492089,0.976525,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,9,Jizzakh Region,0.53112,0.978557,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,10,Samarkand Region,0.643921,0.984336,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,11,Andijan Region,0.73437,0.988726,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,12,Surkhandarya Region,0.810792,0.992019,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,13,Fergana Region,0.91935,0.996664,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,14,Namangan Region,1.0,1.0,15 January 2026
+nsc2026,eth_russian,Russians,0,,0.0,0.0,15 January 2026
+nsc2026,eth_russian,Russians,1,Tashkent city,0.082588,0.494167,15 January 2026
+nsc2026,eth_russian,Russians,2,Tashkent Region,0.178961,0.739289,15 January 2026
+nsc2026,eth_russian,Russians,3,Navoi Region,0.209298,0.784014,15 January 2026
+nsc2026,eth_russian,Russians,4,Syrdarya Region,0.233739,0.809406,15 January 2026
+nsc2026,eth_russian,Russians,5,Samarkand Region,0.34654,0.856009,15 January 2026
+nsc2026,eth_russian,Russians,6,Fergana Region,0.455098,0.897084,15 January 2026
+nsc2026,eth_russian,Russians,7,Bukhara Region,0.509004,0.91675,15 January 2026
+nsc2026,eth_russian,Russians,8,Jizzakh Region,0.548035,0.927523,15 January 2026
+nsc2026,eth_russian,Russians,9,Republic of Karakalpakstan,0.603095,0.9399,15 January 2026
+nsc2026,eth_russian,Russians,10,Surkhandarya Region,0.679517,0.953413,15 January 2026
+nsc2026,eth_russian,Russians,11,Khorezm Region,0.734341,0.962457,15 January 2026
+nsc2026,eth_russian,Russians,12,Namangan Region,0.814991,0.97426,15 January 2026
+nsc2026,eth_russian,Russians,13,Andijan Region,0.90544,0.986947,15 January 2026
+nsc2026,eth_russian,Russians,14,Kashkadarya Region,1.0,1.0,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,0,,0.0,0.0,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,1,Jizzakh Region,0.039031,0.185859,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,2,Andijan Region,0.12948,0.534613,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,3,Syrdarya Region,0.153921,0.597774,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,4,Fergana Region,0.262479,0.861268,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,5,Tashkent Region,0.358852,0.928427,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,6,Namangan Region,0.439502,0.971678,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,7,Tashkent city,0.522089,0.985476,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,8,Republic of Karakalpakstan,0.577149,0.990365,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,9,Navoi Region,0.607486,0.99193,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,10,Surkhandarya Region,0.683909,0.993724,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,11,Kashkadarya Region,0.778469,0.995751,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,12,Bukhara Region,0.832375,0.996873,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,13,Samarkand Region,0.945176,0.999105,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,14,Khorezm Region,1.0,1.0,15 January 2026
+nsc2026,eth_turkmen,Turkmens,0,,0.0,0.0,15 January 2026
+nsc2026,eth_turkmen,Turkmens,1,Republic of Karakalpakstan,0.05506,0.528407,15 January 2026
+nsc2026,eth_turkmen,Turkmens,2,Kashkadarya Region,0.14962,0.72306,15 January 2026
+nsc2026,eth_turkmen,Turkmens,3,Surkhandarya Region,0.226042,0.849176,15 January 2026
+nsc2026,eth_turkmen,Turkmens,4,Khorezm Region,0.280867,0.888394,15 January 2026
+nsc2026,eth_turkmen,Turkmens,5,Bukhara Region,0.334772,0.925194,15 January 2026
+nsc2026,eth_turkmen,Turkmens,6,Tashkent city,0.41736,0.962764,15 January 2026
+nsc2026,eth_turkmen,Turkmens,7,Tashkent Region,0.513733,0.98398,15 January 2026
+nsc2026,eth_turkmen,Turkmens,8,Syrdarya Region,0.538174,0.98762,15 January 2026
+nsc2026,eth_turkmen,Turkmens,9,Navoi Region,0.568511,0.989869,15 January 2026
+nsc2026,eth_turkmen,Turkmens,10,Samarkand Region,0.681312,0.993808,15 January 2026
+nsc2026,eth_turkmen,Turkmens,11,Jizzakh Region,0.720343,0.994906,15 January 2026
+nsc2026,eth_turkmen,Turkmens,12,Andijan Region,0.810792,0.997119,15 January 2026
+nsc2026,eth_turkmen,Turkmens,13,Fergana Region,0.91935,0.998814,15 January 2026
+nsc2026,eth_turkmen,Turkmens,14,Namangan Region,1.0,1.0,15 January 2026

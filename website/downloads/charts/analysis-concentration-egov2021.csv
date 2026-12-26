@@ -1,0 +1,26 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+# CRn = share of the group's national count in its n largest territorial units. D = dissimilarity index across the 14 territorial units (distributional, not neighbourhood segregation). Other ethnic groups is an aggregated residual, not a community.
+dataset,group_id,group_label,cr1,cr3,cr5,dissimilarity_D,peak_lq_region,peak_lq,reference_date
+egov2021,eth_uzbek,Uzbeks,0.119681,0.343219,0.532429,0.34671,Khorezm Region,1.158346,1 January 2021 (inferred; see notes)
+egov2021,eth_karakalpak,Karakalpaks,0.945268,0.986783,0.99468,0.911604,Republic of Karakalpakstan,16.981249,1 January 2021 (inferred; see notes)
+egov2021,eth_russian,Russians,0.456904,0.711167,0.802904,0.498679,Tashkent city,5.860388,1 January 2021 (inferred; see notes)
+egov2021,eth_ukrainian,Ukrainians,0.417171,0.680399,0.803445,0.402884,Tashkent city,5.350763,1 January 2021 (inferred; see notes)
+egov2021,eth_belarusian,Belarusians,0.328294,0.652916,0.793251,0.378341,Tashkent city,4.210793,1 January 2021 (inferred; see notes)
+egov2021,eth_kazakh,Kazakhs,0.432371,0.85603,0.935931,0.684741,Republic of Karakalpakstan,6.499178,1 January 2021 (inferred; see notes)
+egov2021,eth_georgian,Georgians,0.37928,0.578808,0.711334,0.331716,Tashkent city,4.864755,1 January 2021 (inferred; see notes)
+egov2021,eth_azerbaijani,Azerbaijanis,0.281361,0.544777,0.719853,0.384679,Tashkent city,3.608817,1 January 2021 (inferred; see notes)
+egov2021,eth_lithuanian,Lithuanians,0.338649,0.702627,0.833959,0.423671,Tashkent city,4.343614,1 January 2021 (inferred; see notes)
+egov2021,eth_moldovan,Moldovans,0.241922,0.575183,0.757217,0.413888,Tashkent city,3.102958,1 January 2021 (inferred; see notes)
+egov2021,eth_latvian,Latvians,0.283654,0.600962,0.735577,0.343641,Fergana Region,2.566193,1 January 2021 (inferred; see notes)
+egov2021,eth_kyrgyz,Kyrgyz,0.369135,0.777892,0.918828,0.576546,Andijan Region,4.001402,1 January 2021 (inferred; see notes)
+egov2021,eth_tajik,Tajiks,0.201601,0.525099,0.759231,0.326854,Surkhandarya Region,2.598886,1 January 2021 (inferred; see notes)
+egov2021,eth_armenian,Armenians,0.452067,0.748056,0.84087,0.479482,Tashkent city,5.798349,1 January 2021 (inferred; see notes)
+egov2021,eth_turkmen,Turkmens,0.502583,0.838304,0.942975,0.612284,Republic of Karakalpakstan,9.028637,1 January 2021 (inferred; see notes)
+egov2021,eth_estonian,Estonians,0.25188,0.607143,0.796992,0.403117,Tashkent city,3.230684,1 January 2021 (inferred; see notes)
+egov2021,eth_tatar,Tatars,0.45162,0.694406,0.774121,0.496127,Tashkent city,5.792614,1 January 2021 (inferred; see notes)
+egov2021,eth_jewish,Jews,0.377598,0.654435,0.84298,0.401305,Tashkent city,4.843178,1 January 2021 (inferred; see notes)
+egov2021,eth_german,Germans,0.342966,0.653232,0.823067,0.536986,Tashkent Region,3.982877,1 January 2021 (inferred; see notes)
+egov2021,eth_korean,Koreans,0.393433,0.796763,0.866362,0.610855,Tashkent city,4.597985,1 January 2021 (inferred; see notes)
+egov2021,eth_lyuli,Lyuli,0.365528,0.715824,0.927229,0.512076,Kashkadarya Region,3.787334,1 January 2021 (inferred; see notes)
+egov2021,eth_other,Other ethnic groups,0.21594,0.519423,0.699733,0.288804,Syrdarya Region,2.924652,1 January 2021 (inferred; see notes)

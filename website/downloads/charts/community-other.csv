@@ -1,34 +1,42 @@
 # EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
 # Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
 # Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
-dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
-nsc2026,Republic of Uzbekistan,eth_other,Other ethnic groups,300019,0.768347,39047321,15 January 2026
-nsc2026,Republic of Karakalpakstan,eth_other,Other ethnic groups,4771,0.221914,2149932,15 January 2026
-nsc2026,Andijan Region,eth_other,Other ethnic groups,14955,0.423441,3531777,15 January 2026
-nsc2026,Bukhara Region,eth_other,Other ethnic groups,9769,0.464113,2104874,15 January 2026
-nsc2026,Jizzakh Region,eth_other,Other ethnic groups,5194,0.340801,1524055,15 January 2026
-nsc2026,Kashkadarya Region,eth_other,Other ethnic groups,6413,0.173685,3692323,15 January 2026
-nsc2026,Navoi Region,eth_other,Other ethnic groups,5746,0.485062,1184591,15 January 2026
-nsc2026,Namangan Region,eth_other,Other ethnic groups,6423,0.203959,3149161,15 January 2026
-nsc2026,Samarkand Region,eth_other,Other ethnic groups,26016,0.590659,4404575,15 January 2026
-nsc2026,Surkhandarya Region,eth_other,Other ethnic groups,5005,0.167723,2984084,15 January 2026
-nsc2026,Syrdarya Region,eth_other,Other ethnic groups,13783,1.444212,954361,15 January 2026
-nsc2026,Tashkent Region,eth_other,Other ethnic groups,72145,1.917173,3763093,15 January 2026
-nsc2026,Fergana Region,eth_other,Other ethnic groups,11742,0.277005,4238911,15 January 2026
-nsc2026,Khorezm Region,eth_other,Other ethnic groups,3734,0.174425,2140746,15 January 2026
-nsc2026,Tashkent city,eth_other,Other ethnic groups,114323,3.545077,3224838,15 January 2026
-egov2021,Republic of Uzbekistan,eth_other,Other ethnic groups,345383,0.999404,34558891,1 January 2021 (inferred; see notes)
-egov2021,Republic of Karakalpakstan,eth_other,Other ethnic groups,8155,0.423915,1923734,1 January 2021 (inferred; see notes)
-egov2021,Andijan Region,eth_other,Other ethnic groups,33393,1.047425,3188104,1 January 2021 (inferred; see notes)
-egov2021,Bukhara Region,eth_other,Other ethnic groups,11955,0.613991,1947098,1 January 2021 (inferred; see notes)
-egov2021,Jizzakh Region,eth_other,Other ethnic groups,11585,0.821331,1410516,1 January 2021 (inferred; see notes)
-egov2021,Kashkadarya Region,eth_other,Other ethnic groups,15759,0.472478,3335393,1 January 2021 (inferred; see notes)
-egov2021,Navoi Region,eth_other,Other ethnic groups,10315,1.017629,1013631,1 January 2021 (inferred; see notes)
-egov2021,Namangan Region,eth_other,Other ethnic groups,13326,0.464735,2867441,1 January 2021 (inferred; see notes)
-egov2021,Samarkand Region,eth_other,Other ethnic groups,74582,1.889241,3947722,1 January 2021 (inferred; see notes)
-egov2021,Surkhandarya Region,eth_other,Other ethnic groups,6357,0.237131,2680800,1 January 2021 (inferred; see notes)
-egov2021,Syrdarya Region,eth_other,Other ethnic groups,25164,2.922909,860923,1 January 2021 (inferred; see notes)
-egov2021,Tashkent Region,eth_other,Other ethnic groups,71425,2.40014,2975868,1 January 2021 (inferred; see notes)
-egov2021,Fergana Region,eth_other,Other ethnic groups,31685,0.829458,3819963,1 January 2021 (inferred; see notes)
-egov2021,Khorezm Region,eth_other,Other ethnic groups,1091,0.057624,1893320,1 January 2021 (inferred; see notes)
-egov2021,Tashkent city,eth_other,Other ethnic groups,30591,1.135364,2694378,1 January 2021 (inferred; see notes)
+# Source: Demoscope Weekly historical census archive (demoscope.ru); original materials incl. RGAE fond 1562, opis 336. Attribution required; NOT CC BY, rights remain with the source; permission request sent 26 December 2026, reply pending.
+# Empty count = not separately published, never zero. Historical rows carry the comparability status in share_of_group_or_status.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date,location_quotient,share_of_group_or_status
+nsc2026,Republic of Uzbekistan,eth_other,Other ethnic groups,300019,0.768347,39047321,15 January 2026,,1.0
+nsc2026,Republic of Karakalpakstan,eth_other,Other ethnic groups,4771,0.221914,2149932,15 January 2026,0.28882,0.015902
+nsc2026,Andijan Region,eth_other,Other ethnic groups,14955,0.423441,3531777,15 January 2026,0.551107,0.049847
+nsc2026,Bukhara Region,eth_other,Other ethnic groups,9769,0.464113,2104874,15 January 2026,0.604041,0.032561
+nsc2026,Jizzakh Region,eth_other,Other ethnic groups,5194,0.340801,1524055,15 January 2026,0.443551,0.017312
+nsc2026,Kashkadarya Region,eth_other,Other ethnic groups,6413,0.173685,3692323,15 January 2026,0.22605,0.021375
+nsc2026,Navoi Region,eth_other,Other ethnic groups,5746,0.485062,1184591,15 January 2026,0.631306,0.019152
+nsc2026,Namangan Region,eth_other,Other ethnic groups,6423,0.203959,3149161,15 January 2026,0.265452,0.021409
+nsc2026,Samarkand Region,eth_other,Other ethnic groups,26016,0.590659,4404575,15 January 2026,0.768739,0.086715
+nsc2026,Surkhandarya Region,eth_other,Other ethnic groups,5005,0.167723,2984084,15 January 2026,0.218291,0.016682
+nsc2026,Syrdarya Region,eth_other,Other ethnic groups,13783,1.444212,954361,15 January 2026,1.879635,0.04594
+nsc2026,Tashkent Region,eth_other,Other ethnic groups,72145,1.917173,3763093,15 January 2026,2.495191,0.240468
+nsc2026,Fergana Region,eth_other,Other ethnic groups,11742,0.277005,4238911,15 January 2026,0.360521,0.039138
+nsc2026,Khorezm Region,eth_other,Other ethnic groups,3734,0.174425,2140746,15 January 2026,0.227013,0.012446
+nsc2026,Tashkent city,eth_other,Other ethnic groups,114323,3.545077,3224838,15 January 2026,4.6139,0.381053
+egov2021,Republic of Uzbekistan,eth_other,Other ethnic groups,345383,0.999404,34558891,1 January 2021 (inferred; see notes),,1.0
+egov2021,Republic of Karakalpakstan,eth_other,Other ethnic groups,8155,0.423915,1923734,1 January 2021 (inferred; see notes),0.424168,0.023611
+egov2021,Andijan Region,eth_other,Other ethnic groups,33393,1.047425,3188104,1 January 2021 (inferred; see notes),1.04805,0.096684
+egov2021,Bukhara Region,eth_other,Other ethnic groups,11955,0.613991,1947098,1 January 2021 (inferred; see notes),0.614357,0.034614
+egov2021,Jizzakh Region,eth_other,Other ethnic groups,11585,0.821331,1410516,1 January 2021 (inferred; see notes),0.82182,0.033542
+egov2021,Kashkadarya Region,eth_other,Other ethnic groups,15759,0.472478,3335393,1 January 2021 (inferred; see notes),0.47276,0.045628
+egov2021,Navoi Region,eth_other,Other ethnic groups,10315,1.017629,1013631,1 January 2021 (inferred; see notes),1.018235,0.029865
+egov2021,Namangan Region,eth_other,Other ethnic groups,13326,0.464735,2867441,1 January 2021 (inferred; see notes),0.465012,0.038583
+egov2021,Samarkand Region,eth_other,Other ethnic groups,74582,1.889241,3947722,1 January 2021 (inferred; see notes),1.890368,0.21594
+egov2021,Surkhandarya Region,eth_other,Other ethnic groups,6357,0.237131,2680800,1 January 2021 (inferred; see notes),0.237272,0.018406
+egov2021,Syrdarya Region,eth_other,Other ethnic groups,25164,2.922909,860923,1 January 2021 (inferred; see notes),2.924652,0.072858
+egov2021,Tashkent Region,eth_other,Other ethnic groups,71425,2.40014,2975868,1 January 2021 (inferred; see notes),2.401571,0.206799
+egov2021,Fergana Region,eth_other,Other ethnic groups,31685,0.829458,3819963,1 January 2021 (inferred; see notes),0.829953,0.091739
+egov2021,Khorezm Region,eth_other,Other ethnic groups,1091,0.057624,1893320,1 January 2021 (inferred; see notes),0.057658,0.003159
+egov2021,Tashkent city,eth_other,Other ethnic groups,30591,1.135364,2694378,1 January 2021 (inferred; see notes),1.136041,0.088571
+census1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR).",eth_other,Other ethnic groups,,,5272801,17 December 1926,,incompatible
+census1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan.",eth_other,Other ethnic groups,,,6271269,17 January 1939,,incompatible
+census1959,Uzbek SSR within its 1959 boundaries.,eth_other,Other ethnic groups,,,8105704,15 January 1959,,incompatible
+census1970,Uzbek SSR within its 1970 boundaries.,eth_other,Other ethnic groups,,,11959582,15 January 1970,,incompatible
+census1979,Uzbek SSR within its 1979 boundaries.,eth_other,Other ethnic groups,,,15389307,17 January 1979,,incompatible
+census1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).,eth_other,Other ethnic groups,,,19810077,12 January 1989,,incompatible

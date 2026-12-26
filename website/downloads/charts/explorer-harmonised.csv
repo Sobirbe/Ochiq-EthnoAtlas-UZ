@@ -1,0 +1,204 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: Demoscope Weekly historical census archive (demoscope.ru); original materials incl. RGAE fond 1562, opis 336. Attribution required; NOT CC BY, rights remain with the source; permission request sent 26 December 2026, reply pending.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Harmonised classification: exact original-label matching only. Status direct/partial/incompatible/insufficient per observation; empty count = not separately published or no verified data (1897), never zero. Mother tongue is a separate dimension.
+year,kind,group_id,group_label,original_label,count,share_pct,denominator,comparability_status,reference_date,territory
+1897,gap,eth_uzbek,Uzbeks,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_uzbek,Uzbeks,Узбеки,3475340,65.910699,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_uzbek,Uzbeks,узбеки,4081096,65.076079,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_uzbek,Uzbeks,узбеки,5038273,62.15713,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_uzbek,Uzbeks,Узбеки,7733541,64.663974,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_uzbek,Uzbeks,Узбеки,10569007,68.677602,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_uzbek,Uzbeks,Узбеки,14142475,71.390308,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_uzbek,Uzbeks,o‘zbek,29194071,84.476296,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_uzbek,Uzbeks,Uzbeks,34901261,89.38196,39047321,partial,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_tajik,Tajiks,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_tajik,Tajiks,Таджики,967728,18.353205,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_tajik,Tajiks,таджики,317560,5.063728,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_tajik,Tajiks,таджики,311375,3.841431,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_tajik,Tajiks,Таджики,457356,3.82418,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_tajik,Tajiks,Таджики,594627,3.863897,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_tajik,Tajiks,Таджики,933560,4.712551,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_tajik,Tajiks,tojik,1657336,4.795686,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_tajik,Tajiks,Tajiks,1276941,3.27024,39047321,partial,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_kazakh,Kazakhs,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_kazakh,Kazakhs,Казаки,106980,2.028903,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_kazakh,Kazakhs,казахи,305416,4.870083,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_kazakh,Kazakhs,казахи,335267,4.136186,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_kazakh,Kazakhs,Казахи,549312,4.59307,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_kazakh,Kazakhs,Казахи,620136,4.029655,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_kazakh,Kazakhs,Казахи,808227,4.079878,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_kazakh,Kazakhs,qozoq,821172,2.376153,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_kazakh,Kazakhs,Kazakhs,707329,1.811466,39047321,partial,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_karakalpak,Karakalpaks,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_karakalpak,Karakalpaks,Каракалпаки,26563,0.503774,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_karakalpak,Karakalpaks,каракалпаки,181420,2.892875,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_karakalpak,Karakalpaks,каракалпаки,168274,2.075995,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_karakalpak,Karakalpaks,Каракалпаки,230273,1.925427,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_karakalpak,Karakalpaks,Каракалпаки,297788,1.935032,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_karakalpak,Karakalpaks,Каракалпаки,411878,2.079134,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_karakalpak,Karakalpaks,qoraqalpoq,752646,2.177865,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_karakalpak,Karakalpaks,Karakalpaks,841397,2.154814,39047321,partial,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_russian,Russians,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_russian,Russians,Русские,246521,4.675333,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_russian,Russians,русские,727331,11.597828,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_russian,Russians,русские,1090728,13.456302,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_russian,Russians,Русские,1495556,12.505086,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_russian,Russians,Русские,1665658,10.823476,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_russian,Russians,Русские,1653478,8.346651,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_russian,Russians,rus,720324,2.084338,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_russian,Russians,Russians,606526,1.55331,39047321,partial,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_other,Other ethnic groups,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_other,Other ethnic groups,,,,5272801,incompatible,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_other,Other ethnic groups,,,,6271269,incompatible,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_other,Other ethnic groups,,,,8105704,incompatible,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_other,Other ethnic groups,,,,11959582,incompatible,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_other,Other ethnic groups,,,,15389307,incompatible,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_other,Other ethnic groups,,,,19810077,incompatible,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_other,Other ethnic groups,boshqa millatlar,345383,0.999404,34558891,incompatible,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_other,Other ethnic groups,other,300019,0.768347,39047321,incompatible,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_kyrgyz,Kyrgyz,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_kyrgyz,Kyrgyz,Киргизы,90743,1.720964,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_kyrgyz,Kyrgyz,киргизы,89044,1.419872,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_kyrgyz,Kyrgyz,киргизы,92725,1.143948,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_kyrgyz,Kyrgyz,Киргизы,110864,0.926989,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_kyrgyz,Kyrgyz,Киргизы,142182,0.923901,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_kyrgyz,Kyrgyz,Киргизы,174907,0.882919,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_kyrgyz,Kyrgyz,qirg‘iz,291628,0.843858,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_kyrgyz,Kyrgyz,Kyrgyz,219091,0.561091,39047321,partial,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_turkmen,Turkmens,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_turkmen,Turkmens,Туркмены,25954,0.492224,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_turkmen,Turkmens,туркмены,46543,0.742162,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_turkmen,Turkmens,туркмены,54804,0.676116,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_turkmen,Turkmens,Туркмены,71066,0.594218,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_turkmen,Turkmens,Туркмены,92285,0.59967,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_turkmen,Turkmens,Туркмены,121578,0.613718,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_turkmen,Turkmens,turkman,206189,0.596631,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_turkmen,Turkmens,Turkmens,194757,0.498772,39047321,partial,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_tatar,Tatars,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_tatar,Tatars,Татары,28401,0.538632,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_tatar,Tatars,татары,147157,2.346527,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_tatar,Tatars,татары и татары крымские,444810,5.487617,8105704,partial,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_tatar,Tatars,Татары,442331,3.698549,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_tatar,Tatars,Татары,531205,3.45178,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_tatar,Tatars,Татары,467829,2.361571,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_tatar,Tatars,tatar,187330,0.54206,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_tatar,Tatars,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_korean,Koreans,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_korean,Koreans,Корейцы,30,0.000569,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_korean,Koreans,корейцы,72944,1.163146,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_korean,Koreans,корейцы,138453,1.708093,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_korean,Koreans,Корейцы,151058,1.263071,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_korean,Koreans,Корейцы,163062,1.05958,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_korean,Koreans,Корейцы,183140,0.924479,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_korean,Koreans,koreys,174210,0.504096,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_korean,Koreans,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_ukrainian,Ukrainians,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_ukrainian,Ukrainians,Украинцы,25804,0.489379,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_ukrainian,Ukrainians,украинцы,70577,1.125402,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_ukrainian,Ukrainians,украинцы,87927,1.084755,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_ukrainian,Ukrainians,Украинцы,114979,0.961396,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_ukrainian,Ukrainians,Украинцы,113826,0.739643,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_ukrainian,Ukrainians,Украинцы,153197,0.773329,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_ukrainian,Ukrainians,ukrain,67869,0.196387,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_ukrainian,Ukrainians,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_azerbaijani,Azerbaijanis,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_azerbaijani,Azerbaijanis,,,,5272801,insufficient,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_azerbaijani,Azerbaijanis,азербайджанцы,3645,0.058122,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_azerbaijani,Azerbaijanis,азербайджанцы,40511,0.499784,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_azerbaijani,Azerbaijanis,Азербайджанцы,40431,0.338064,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_azerbaijani,Azerbaijanis,Азербайджанцы,59779,0.388445,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_azerbaijani,Azerbaijanis,Азербайджанцы,44410,0.224179,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_azerbaijani,Azerbaijanis,ozarbayjon,41182,0.119165,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_azerbaijani,Azerbaijanis,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_armenian,Armenians,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_armenian,Armenians,Армяне,14976,0.284024,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_armenian,Armenians,армяне,20394,0.325197,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_armenian,Armenians,армяне,27370,0.337663,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_armenian,Armenians,Армяне,34470,0.288221,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_armenian,Armenians,Армяне,42374,0.275347,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_armenian,Armenians,Армяне,50537,0.255108,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_armenian,Armenians,arman,34079,0.098611,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_armenian,Armenians,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_lyuli,Lyuli,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_lyuli,Lyuli,,,,5272801,incompatible,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_lyuli,Lyuli,,,,6271269,incompatible,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_lyuli,Lyuli,,,,8105704,incompatible,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_lyuli,Lyuli,,,,11959582,incompatible,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_lyuli,Lyuli,,,,15389307,incompatible,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_lyuli,Lyuli,,,,19810077,incompatible,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_lyuli,Lyuli,lo‘li,23306,0.067439,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_lyuli,Lyuli,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_belarusian,Belarusians,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_belarusian,Belarusians,Белоруссы,3515,0.066663,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_belarusian,Belarusians,белорусы,4045,0.064501,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_belarusian,Belarusians,белорусы,9520,0.117448,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_belarusian,Belarusians,Белорусы,17652,0.147597,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_belarusian,Belarusians,Белорусы,19073,0.123937,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_belarusian,Belarusians,Белорусы,29427,0.148546,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_belarusian,Belarusians,belorus,18520,0.05359,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_belarusian,Belarusians,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_jewish,Jews,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_jewish,Jews,Евреи,19611,0.371928,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_jewish,Jews,евреи,50676,0.808066,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_jewish,Jews,евреи,94344,1.163921,8105704,partial,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_jewish,Jews,Евреи,93322,0.780312,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_jewish,Jews,Евреи,73920,0.480334,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_jewish,Jews,Евреи,65493,0.330604,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_jewish,Jews,yahudiy,9865,0.028545,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_jewish,Jews,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_moldovan,Moldovans,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_moldovan,Moldovans,Молдаване,173,0.003281,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_moldovan,Moldovans,молдаване,515,0.008212,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_moldovan,Moldovans,молдаване,1435,0.017704,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_moldovan,Moldovans,Молдаване,2737,0.022885,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_moldovan,Moldovans,Молдаване,3152,0.020482,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_moldovan,Moldovans,Молдаване,5955,0.03006,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_moldovan,Moldovans,moldavan,4642,0.013432,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_moldovan,Moldovans,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_german,Germans,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_german,Germans,Немцы,4646,0.088113,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_german,Germans,немцы,10049,0.160239,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_german,Germans,немцы,17958,0.221548,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_german,Germans,Немцы,52419,0.438301,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_german,Germans,Немцы,39517,0.256782,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_german,Germans,Немцы,39809,0.200953,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_german,Germans,nemis,3945,0.011415,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_german,Germans,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_georgian,Georgians,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_georgian,Georgians,Грузины,697,0.013219,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_georgian,Georgians,грузины,2648,0.042224,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_georgian,Georgians,грузины,2474,0.030522,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_georgian,Georgians,Грузины,3216,0.026891,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_georgian,Georgians,Грузины,4088,0.026564,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_georgian,Georgians,Грузины,4704,0.023745,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_georgian,Georgians,gruzin,3388,0.009804,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_georgian,Georgians,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_lithuanian,Lithuanians,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_lithuanian,Lithuanians,Литовцы,311,0.005898,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_lithuanian,Lithuanians,литовцы,334,0.005326,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_lithuanian,Lithuanians,литовцы,953,0.011757,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_lithuanian,Lithuanians,Литовцы,1400,0.011706,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_lithuanian,Lithuanians,Литовцы,1040,0.006758,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_lithuanian,Lithuanians,Литовцы,1628,0.008218,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_lithuanian,Lithuanians,litvalik,1066,0.003085,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_lithuanian,Lithuanians,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_estonian,Estonians,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_estonian,Estonians,Эсты,216,0.004096,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_estonian,Estonians,эстонцы,499,0.007957,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_estonian,Estonians,эстонцы,658,0.008118,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_estonian,Estonians,Эстонцы,827,0.006915,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_estonian,Estonians,Эстонцы,1064,0.006914,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_estonian,Estonians,Эстонцы,854,0.004311,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_estonian,Estonians,eston,532,0.001539,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_estonian,Estonians,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
+1897,gap,eth_latvian,Latvians,,,,,insufficient,"9 February 1897 (28 January, old style)",Russian Turkestan oblasts; the Bukhara Emirate and Khiva Khanate were enumerated for the Russian population only — not modern Uzbekistan
+1926,census,eth_latvian,Latvians,Латыши,736,0.013958,5272801,partial,17 December 1926,"Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR)."
+1939,census,eth_latvian,Latvians,латыши,937,0.014941,6271269,direct,17 January 1939,"Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan."
+1959,census,eth_latvian,Latvians,латыши,950,0.01172,8105704,direct,15 January 1959,Uzbek SSR within its 1959 boundaries.
+1970,census,eth_latvian,Latvians,Латыши,1199,0.010025,11959582,direct,15 January 1970,Uzbek SSR within its 1970 boundaries.
+1979,census,eth_latvian,Latvians,Латыши,1464,0.009513,15389307,direct,17 January 1979,Uzbek SSR within its 1979 boundaries.
+1989,census,eth_latvian,Latvians,Латыши,1131,0.005709,19810077,direct,12 January 1989,Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).
+2021,administrative estimate,eth_latvian,Latvians,latish,208,0.000602,34558891,partial,1 January 2021 (inferred; see notes),"Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file"
+2026,census,eth_latvian,Latvians,,,,39047321,insufficient,15 January 2026,"Republic of Uzbekistan, national + 14 territorial units"
