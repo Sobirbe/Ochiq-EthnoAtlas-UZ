@@ -22,10 +22,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site"><div class="wrap">
   <div class="masthead">
-    <div class="masthead-text">
-      <a class="title" href=".././">EthnoAtlas UZ</a>
-      <span class="subtitle">Historical Ethnodemographic Atlas of Uzbekistan</span>
-    </div>
+    <a class="brand" href=".././"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 38a18 18 0 0 1 36 0" fill="none" stroke="#102A43" stroke-width="4"/><path d="M13 38a11 11 0 0 1 22 0" fill="none" stroke="#006D77" stroke-width="4"/><path d="M20 38a4 4 0 0 1 8 0" fill="none" stroke="#159E9C" stroke-width="4"/><path d="M4 43h40" stroke="#B88942" stroke-width="3"/></svg><span class="brand-text"><span class="title">EthnoAtlas UZ</span><span class="subtitle">Historical Ethnodemographic Atlas of Uzbekistan</span></span></a>
     <div class="site-search" data-site-search>
       <label class="visually-hidden" for="site-search-input">Search the atlas</label>
       <input id="site-search-input" type="search" autocomplete="off"
@@ -36,9 +33,11 @@
        aria-label="Search results" hidden></div>
       <noscript><p class="search-noscript">Search needs JavaScript; use the navigation below.</p></noscript>
     </div>
+    <p class="lang">Language: <strong aria-current="true" lang="en">English</strong> · <a href="../uz/research/" hreflang="uz-Latn" lang="uz">Özbek</a> · <a href="../ru/research/" hreflang="ru" lang="ru">Русский</a> · <a href="../kaa/research/" hreflang="kaa" lang="kaa">Qaraqalpaqsha</a></p>
   </div>
-  <nav class="main" aria-label="Main navigation"><ul><li><a href=".././">Home</a></li><li><a href="../atlas/">Atlas</a></li><li><a href="../communities/">Ethnic communities</a></li><li><a href="../regions/">Regions</a></li><li><a href="../trends/">Trends and comparison</a></li><li><a href="../analysis/">Analysis</a></li><li><a href="../districts-1939/">Historical districts 1939</a></li><li><a href="../languages/">Languages</a></li><li><a href="../research/" aria-current="page">Research and data</a></li><li><a href="../about/">About</a></li></ul></nav>
-  <p class="lang">Language: <strong aria-current="true" lang="en">English</strong> · <a href="../uz/research/" hreflang="uz-Latn" lang="uz">Özbek</a> · <a href="../ru/research/" hreflang="ru" lang="ru">Русский</a> · <a href="../kaa/research/" hreflang="kaa" lang="kaa">Qaraqalpaqsha</a></p>
+  <input class="nav-toggle" type="checkbox" id="nav-toggle">
+  <label class="nav-toggle-label" for="nav-toggle">Menu</label>
+  <nav class="main" aria-label="Main navigation"><ul><li><a href=".././">Home</a></li><li class="has-sub"><a href="../atlas/">Explore Atlas</a><ul class="sub"><li><a href="../regions/">Regions</a></li><li><a href="../compare/">Compare regions</a></li><li><a href="../trends/">Trends and comparison</a></li><li><a href="../explorer/">Historical explorer</a></li><li><a href="../districts-1939/">Historical districts 1939</a></li><li><a href="../languages/">Languages</a></li></ul></li><li><a href="../communities/">Communities</a></li><li><a href="../analysis/">Analysis</a></li><li><a href="../research/" aria-current="page">Research &amp; Data</a></li><li><a href="../about/">About</a></li></ul></nav>
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap">
 
@@ -46,36 +45,49 @@
 <ul class="status-chips" aria-label="Dataset status"><li><a class="chip" href="../about/#notes-on-use">1926 · historical boundaries</a></li><li><a class="chip" href="../about/#notes-on-use">1939 · historical classification</a></li><li><a class="chip" href="../about/#notes-on-use">2021 · administrative estimate</a></li><li><a class="chip" href="../about/#sources">2026 · census, final</a></li></ul>
 <h2>Dataset metadata</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Dataset metadata: status, dates, original title and table, source, revision history and verification"><table><caption>Dataset metadata: status, dates, original title and table, source, revision history and verification</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Status</th><th scope="col">Published</th><th scope="col">Reference date</th><th scope="col">Original title / table</th><th scope="col">Source</th><th scope="col">Revision history · verified</th></tr></thead><tbody><tr><th scope="row">2026 census, ethnic composition</th><td>Final results</td><td>13 November 2026</td><td>15 January 2026</td><td>Population and Agricultural Census 2026 — final data (yakuniy natijalar); tables 2.1, 2.3, 2.4, 2.10</td><td><a href="https://stat.uz/census2026/index.html">stat.uz/census2026</a></td><td>Preliminary volume 30 June 2026 carried identical ethnic figures (120/120 cells); final tables ingested and supersede it. Verified 26 December 2026.</td></tr><tr><th scope="row">2021 ethnic composition</th><td>Administrative estimate (not a census)</td><td>Dataset 2-001-1779, accessed 26 December 2026</td><td>1 January 2021 (inferred)</td><td>Permanent population by ethnic composition, national + 14 territorial units, 21 named groups + other</td><td><a href="https://data.egov.uz/eng/data/6117a05996188a0f14ac917b">data.egov.uz 2-001-1779</a></td><td>No revision known. Verified 26 December 2026.</td></tr><tr><th scope="row">Historical censuses 1926–1989 (national)</th><td>Historical census tables, derived</td><td>Archive accessed 26 December 2026</td><td>Each census date (see Trends)</td><td>Demoscope Weekly historical census archive, Uzbek SSR national tables (per-census URLs in About)</td><td><a href="https://www.demoscope.ru/weekly/ssp/">demoscope.ru/weekly/ssp</a></td><td>Permission requested 26 December 2026, reply pending. Verified 26 December 2026.</td></tr><tr><th scope="row">1939 districts and cities</th><td>Historical census table, derived, disclosure-reviewed</td><td>Archive accessed 26 December 2026</td><td>17 January 1939</td><td>ussr_nac_39_ra.xls (RGAE fond 1562, opis 336); 141 leaf units published, subunits held</td><td><a href="https://www.demoscope.ru/weekly/ssp/ussr_nac_39_ra.xls">ussr_nac_39_ra.xls</a></td><td>Disclosure review 26 December 2026. Verified 26 December 2026.</td></tr><tr><th scope="row">Region boundaries</th><td>Candidate research boundaries (not official)</td><td>Vendored 26 December 2026</td><td>Contemporary 14 territorial units</td><td>OpenStreetMap admin boundaries + HDX COD-AB + pdlpad/SOATO, aggregated and simplified</td><td><a href="https://www.openstreetmap.org/">openstreetmap.org</a></td><td>ODbL derivative; see About. Verified 26 December 2026.</td></tr></tbody></table></div>
-<h2>Downloads</h2>
-<ul class="tight">
-<li><a href="../downloads/published_aggregates.csv">published_aggregates.csv</a>
-— tidy counts and shares with dataset type, geography, group,
-denominator, reference date, source, source link, licence and
-licence link on every row.</li>
-<li><a href="../data/published_aggregates.json">published_aggregates.json</a>
-— the same aggregates plus diversity values, source labels and
-provenance, exactly as consumed by the site build.</li>
-<li><a href="../downloads/historical_national.csv">historical_national.csv</a>
-— derived national ethnic-composition tables for the 1926, 1939,
-1959, 1970, 1979 and 1989 censuses (category lists as ingested, with stated exclusions,
-original labels, counts, recomputed shares, denominators, territory
-and classification notes, source and attribution on every row).
-<strong>Not CC BY</strong>.</li>
-<li><a href="../data/historical_national.json">historical_national.json</a>
-— the same historical aggregates with per-census provenance, as
-consumed by the site build.</li>
-<li><a href="../downloads/districts_1939.csv">districts_1939.csv</a>
-— derived 1939 district/city table (141 whole districts and
-cities, oblast-selected nationalities plus residual, counts,
-recomputed shares, small-count flags, source and attribution on
-every row). <strong>Not CC BY</strong>.</li>
-<li><a href="../data/districts_1939.json">districts_1939.json</a>
-— the same 1939 district aggregates with provenance, as consumed
-by the site build.</li>
-<li><a href="../downloads/README.txt">README.txt</a> — contents,
-licences, caveats and citation for the download bundle. Read it
-before reusing the data.</li>
-</ul>
+<h2 id="downloads">Dataset catalogue and downloads</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Dataset catalogue: published datasets, formats and licences"><table><caption>Dataset catalogue: published datasets, formats and licences</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Formats</th><th scope="col">Licence and status</th></tr></thead><tbody><tr><th scope="row">Published aggregates: 2026 census + 2021 estimate</th><td><a href="../downloads/published_aggregates.csv">CSV</a> · <a href="../data/published_aggregates.json">JSON</a> · <a href="../downloads/published_aggregates.xlsx">XLSX</a></td><td>2026 rows CC BY 4.0 (NSC); 2021 rows CC BY-SA 4.0 (data.egov.uz). Licence on every row.</td></tr><tr><th scope="row">Historical national tables 1926–1989 (derived)</th><td><a href="../downloads/historical_national.csv">CSV</a> · <a href="../data/historical_national.json">JSON</a> · <a href="../downloads/historical_national.xlsx">XLSX</a></td><td>Not CC BY. Demoscope Weekly attribution; permission requested 26 December 2026, reply pending.</td></tr><tr><th scope="row">1939 districts and cities (derived, disclosure-reviewed)</th><td><a href="../downloads/districts_1939.csv">CSV</a> · <a href="../data/districts_1939.json">JSON</a> · <a href="../downloads/districts_1939.xlsx">XLSX</a></td><td>Not CC BY. Demoscope Weekly attribution; permission requested 26 December 2026, reply pending.</td></tr><tr><th scope="row">Candidate region boundaries (14 territorial units)</th><td><a href="../downloads/region_boundaries.geojson">GeoJSON</a> · <a href="../data/region_boundaries.json">JSON</a></td><td>ODbL 1.0 derivative database; © OpenStreetMap contributors, HDX COD-AB (CC BY-IGO), pdlpad/SOATO (CC BY 4.0). Candidate research boundaries, not official.</td></tr><tr><th scope="row">Data dictionary</th><td><a href="../downloads/data_dictionary.csv">CSV</a></td><td>CC BY 4.0 (project documentation).</td></tr><tr><th scope="row">Classification correspondence summary</th><td><a href="../downloads/classification_correspondence.csv">CSV</a></td><td>CC BY 4.0 (project compilation); underlying category lists keep their source terms.</td></tr><tr><th scope="row">Per-chart data (every chart and table on the site)</th><td>CSV link under each visual</td><td>Same licence as the dataset shown; attribution header in every file.</td></tr><tr><th scope="row">Download bundle notes</th><td><a href="../downloads/README.txt">README.txt</a></td><td>Read before reusing the data.</td></tr></tbody></table></div>
+<p>CSV and JSON are the canonical exports. XLSX files are
+generated twins of the CSV datasets with the same rows, licence
+columns and attribution notes. Map figures download as SVG or PNG
+from the map options on the home page; any page prints to PDF
+through the print stylesheet (navigation and controls are hidden,
+tables and charts are not clipped). Parquet is not offered: the
+build environment has no Parquet library, and an unverified export
+is worse than a stated gap — the CSV files import directly into
+DuckDB, pandas and R.</p>
+<h2 id="correspondence">Classification correspondence</h2>
+<p>Ethnic categories are preserved as published in each census; the
+project crosswalk records how each published category relates to
+later classifications. A category that a later table does not name
+separately is inside that table's residual — it has not disappeared.
+Unresolved and candidate correspondences are stated, never guessed,
+and aggregates are never split.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Classification correspondence summary: how published categories relate across censuses"><table><caption>Classification correspondence summary: how published categories relate across censuses</caption><thead><tr><th scope="col">Correspondence</th><th scope="col" class=num>Rows</th></tr></thead><tbody><tr><th scope="row">Correspondence rows in the project crosswalk</th><td class="num">1,684</td></tr><tr><th scope="row">Same published label</th><td class="num">612</td></tr><tr><th scope="row">Not named in the 2026 published-7 table (inside the residual, not disappeared)</th><td class="num">705</td></tr><tr><th scope="row">Resolved to the published residual only</th><td class="num">826</td></tr><tr><th scope="row">Candidate renamed category, unverified</th><td class="num">14</td></tr><tr><th scope="row">Unresolved (absent, residual or consolidation)</th><td class="num">159</td></tr></tbody></table></div>
+<p><a href="../downloads/classification_correspondence.csv">classification_correspondence.csv</a>
+— this summary as data, with the full relation and mapping-status
+breakdown.</p>
+<h2 id="boundaries">Boundary documentation</h2>
+<p>Modern maps use candidate research boundaries aggregated to the
+14 territorial units — not official administrative boundaries. The
+GeoJSON export keeps the undissolved candidate rings with ODbL
+attribution in every feature; dissolve before area analysis. No
+verified historical boundary geometry is held, so historical
+counts are never drawn on modern polygons. The full boundary
+research register (unit, names, hierarchy, year, source, scale,
+georeferencing, confidence, licence, verification) is summarised
+on the <a href="../explorer/">Historical explorer</a> and kept in
+the project repository.</p>
+<h2 id="publications">Publications and literature</h2>
+<p>The project literature catalogue records the scholarship this
+atlas builds on, with verification status per record; unverified
+records are labelled as such and are never cited as read. Search
+the site header for an author or title to find a record.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Literature catalogue: verification status"><table><caption>Literature catalogue: verification status</caption><thead><tr><th scope="col">Literature</th><th scope="col" class=num>Records</th></tr></thead><tbody><tr><th scope="row">Literature records catalogued</th><td class="num">35</td></tr><tr><th scope="row">Bibliographically verified</th><td class="num">31</td></tr><tr><th scope="row">Identified, not yet verified</th><td class="num">4</td></tr></tbody></table></div>
+<p>Full catalogue: <a href="https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ/blob/main/literature/literature_master.csv">literature_master.csv</a>
+in the project repository.</p>
+<h2 id="revisions">Revision register</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Revision register: dataset and site revisions, newest first"><table><caption>Revision register: dataset and site revisions, newest first</caption><thead><tr><th scope="col">Date</th><th scope="col">Version</th><th scope="col">Revision</th></tr></thead><tbody><tr><th scope="row">26 December 2026</th><td>0.7.0</td><td>Phase 2 website: advanced map, comparison, analysis workspace, community profiles, historical explorer, research centre. Data unchanged from the verified extraction of the same date.</td></tr><tr><th scope="row">26 December 2026</th><td>—</td><td>2026 census confirmed as final results (presented 13 November 2026); preliminary volume carried identical ethnic figures (120/120 cells) and is superseded.</td></tr><tr><th scope="row">26 December 2026</th><td>—</td><td>Historical national tables 1926–1989 and the 1939 district/city table published with Demoscope Weekly attribution on the project owner's decision; permission requested the same day, reply pending.</td></tr></tbody></table></div>
 <h2 id="corrections">Corrections register</h2>
 <p>Corrections to published figures or wording are recorded here,
 newest first. No figure is changed silently.</p>
@@ -93,7 +105,40 @@ volume of 30 June 2026 carried identical ethnic figures.</li>
 <p>To report an error, cite the original published table through
 the <a href="https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ">project
 repository</a>.</p>
-<h2>Methodology in brief</h2>
+<h2 id="cite">Citation generator</h2>
+<p>Choose a dataset and a format; the citation is generated in
+your browser. No DOI has been registered for this project, so no
+DOI is shown — cite the URL and your access date. Figures must
+also be cited to their original source under its licence.</p>
+<div class="cite-controls">
+<label for="cite-dataset">Dataset</label>
+<select id="cite-dataset">
+<option value="atlas">Whole atlas</option>
+<option value="nsc2026">2026 census ethnic composition</option>
+<option value="egov2021">2021 ethnic composition (estimate)</option>
+<option value="historical">Historical tables 1926–1989</option>
+<option value="districts1939">1939 districts and cities</option>
+</select>
+<label for="cite-format">Format</label>
+<select id="cite-format">
+<option value="apa">APA</option>
+<option value="bibtex">BibTeX</option>
+<option value="ris">RIS</option>
+</select>
+<label for="cite-accessed">Access date</label>
+<input id="cite-accessed" type="date">
+</div>
+<label class="visually-hidden" for="cite-output">Generated citation</label>
+<textarea id="cite-output" rows="7" readonly></textarea>
+<p><button type="button" id="cite-copy">Copy citation</button>
+<button type="button" id="cite-download">Download citation</button></p>
+<noscript><p>The generator needs JavaScript; ready-made plain,
+APA and BibTeX citations are in About, under Sources and
+licences.</p></noscript>
+<h2 id="url-parameters">Shareable links</h2>
+<p>Map, comparison, explorer and analysis selections are stored in the URL with stable ids, identical in every language, so a link opens the same view for every reader and the language switcher carries the selection across.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Shareable URL parameters: stable ids, identical in every language"><table><caption>Shareable URL parameters: stable ids, identical in every language</caption><thead><tr><th scope="col">Parameter</th><th scope="col">Values</th><th scope="col">Page</th></tr></thead><tbody><tr><th scope="row">dataset</th><td>nsc2026 · egov2021</td><td>Map, Compare regions</td></tr><tr><th scope="row">group</th><td>stable group id, for example eth_korean</td><td>Map, Historical explorer</td></tr><tr><th scope="row">mode</th><td>share · count · largest · second · fractionalisation · shannon · effective · lq (map); original · harmonised (explorer)</td><td>Map, Historical explorer</td></tr><tr><th scope="row">classification</th><td>adaptive · fixed · continuous · quantile · equal</td><td>Map</td></tr><tr><th scope="row">region / regions</th><td>region slug; comma-separated slugs (two to four)</td><td>Map, Compare regions</td></tr><tr><th scope="row">year</th><td>1897 · 1926 · 1939 · 1959 · 1970 · 1979 · 1989 · 2021 · 2026</td><td>Historical explorer</td></tr><tr><th scope="row">comparable</th><td>1 (comparable observations only)</td><td>Historical explorer</td></tr><tr><th scope="row">rank_nsc2026 / rank_egov2021</th><td>f · h · eff · hhi · cr1 · cr3 · cr5</td><td>Analysis</td></tr><tr><th scope="row">legend / labels / values</th><td>1 · 0 (map option toggles)</td><td>Map</td></tr></tbody></table></div>
+<h2 id="methodology">Methodology in brief</h2>
 <ul class="tight">
 <li>Census observations, administrative estimates, reconstructions and projections are always distinguished and never mixed into one series.</li>
 <li>Categories are preserved as published, with original source
@@ -155,8 +200,15 @@ deferred until a reviewed transliteration can be checked.</p>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Independent research project. Principal researcher: Sobir Shukurov. This site is not an official publication and does not imply institutional endorsement.</p>
-<p><a href="../about/#sources">Sources &amp; licences — About</a> · Sobir Shukurov · <a href="https://orcid.org/0000-0002-2561-3589">ORCID 0000-0002-2561-3589</a></p>
+<nav class="footer-links" aria-label="Footer">
+<a href="../research/#methodology">Methodology</a>
+<a href="../about/#sources">How to cite</a>
+<a href="../about/#sources">Sources &amp; licences — About</a>
+<a href="../research/#corrections">Corrections</a>
+<a href="https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ">GitHub</a>
+</nav>
+<p class="footer-meta">Sobir Shukurov · <a href="https://orcid.org/0000-0002-2561-3589">ORCID 0000-0002-2561-3589</a> · Data last verified: 26 December 2026</p>
 </div></footer>
-<script src="../assets/js/site.js" defer></script><script src="../assets/js/search.js" defer></script>
+<script src="../assets/js/site.js" defer></script><script src="../assets/js/search.js" defer></script><script src="../assets/js/research.js" defer></script>
 </body>
 </html>
