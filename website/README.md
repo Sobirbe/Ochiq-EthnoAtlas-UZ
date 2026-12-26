@@ -10,7 +10,7 @@ mini-map + census-stepper updates are built locally pending a batched push.
 Independent research project; principal researcher Sobir Shukurov.
 Nothing here implies institutional endorsement.
 
-## Routes (44 pages)
+## Routes (44 pages × 4 languages = 176 pages)
 
 | Route | Content |
 |---|---|
@@ -116,7 +116,9 @@ download row; estimate-vs-census labelling; historical values
 against the extracted JSON/CSV (and local processed dataset when
 present), About Demoscope reference + permission-status wording,
 absence of held district data and superseded preliminary wording
-from all public files; independence notice; locale stub discipline; and data
+from all public files; independence notice; i18n mirror completeness, switcher/
+hreflang, identical embedded values across languages and
+untranslated-string sentinels; and data
 integrity (exact count sums, share consistency, truncated groups
 absent rather than zero-filled, download bundle matches the JSON).
 
@@ -146,13 +148,28 @@ automated checks are a floor, not an audit.
 
 ## Internationalisation
 
-Interface strings live in `locales/*.json` with a shared key set.
-English (`en.json`) is the only published language. Uzbek Latin,
-Uzbek Cyrillic and Russian are **unreviewed seed stubs** and are shown
-in the language line as “not yet available”, never rendered (their
-footer/nav strings predate tranche B and need review with the rest).
-Karakalpak (`kaa.json`) is blank until verified from a reliable
-source — never invented.
+The site is published in four languages: English (root), Uzbek
+Latin (`/uz/`, latest orthography Ö Ğ Ş Ç as on the owner's other
+sites), Russian (`/ru/`) and Karakalpak (`/kaa/`), each mirroring
+all 44 routes, with a language switcher and `hreflang` alternates
+on every page. `scripts/build.py` renders the English source;
+`scripts/build_i18n.py` then generates the mirrors from the
+committed dictionaries `locales/strings_{uz,ru,kaa}.json`
+(1,443 strings each; a missing key aborts the build, so
+untranslated text is never silently rendered). Map, mini-map and
+census-stepper JavaScript is localised by page language; visible
+numbers use locale formatting (space thousands, comma decimal in
+percentages) with values identical across languages (checked).
+Original Russian historical category labels stay original.
+The Karakalpak version, added at the owner's instruction, is a
+**machine-assisted translation pending native-speaker review** and
+is labelled as such in its footer and About page; region/group
+names follow forms attested on the owner's other sites
+(Ochiq Tuman / Ochiq EcoAtlas) where they exist. Uzbek (Cyrillic)
+is **deferred**: a mechanical transliteration of the new Latin
+orthography cannot yet be spot-checked reliably enough, so no
+Cyrillic version is published rather than a flawed one
+(`locales/uz-Cyrl.json` seed retained, not rendered).
 
 ## Limitations / next steps
 
@@ -164,5 +181,5 @@ source — never invented.
 - 2026 final ethnic tables name seven groups + other; no fuller
   group list has been located in the final release.
 - 2021 estimate reference date (1 January 2021) is inferred.
-- UZ/RU translation review, Karakalpak verification and an
-  assistive-technology audit remain open.
+- Karakalpak native-speaker review, Uzbek (Cyrillic) reviewed
+  transliteration, and an assistive-technology audit remain open.

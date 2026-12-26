@@ -21,7 +21,8 @@ Not started / In progress / Completed and verified / Completed with limitations 
 | 8 Analysis | In progress | Historical demographic report tranche 10 (1926–2026 national series, 2021 estimate marked, regional 2021 vs 2026); derived results/figures local pending Demoscope terms |
 | 7 Database | In progress | Processed CSV 2,638 obs local tranche 10 (egov 2021 estimate + NSC 2026 final ingested, prelim superseded); duckdb/pyarrow unavailable, CSV interchange |
 | 9 Website | In progress | 44 pages tranche 10, NSC CC BY + egov CC BY-SA aggregates only, Demoscope series removed pending permission, accessibility pass, checks 4,583/0; not deployed — Pages Actions route documented for Sobir |
-| 10–12 | Not started | Manuscript outline prep done tranche 4 (Phase 11) |
+| 10 Multilingual | Completed with limitations | EN/UZ-Latn (Ö Ğ Ş Ç)/RU/KAA mirrors of all 44 pages (176 total), switcher+hreflang, localised JS, identical values checked; KAA machine-assisted pending native review (labelled); UZ-Cyrl deferred |
+| 11–12 | Not started | Manuscript outline prep done tranche 4 (Phase 11) |
 
 ## Tranche 1 results (2026-12-26)
 - Phase 0 documents: README, ROADMAP, PROJECT_PROGRESS, AGENTS, DATA_SOURCES, METHODOLOGY, RESEARCH_ETHICS, CHANGELOG, LICENSE (MIT code / CC BY 4.0 data — owner confirmation pending). Directory structure per spec.
@@ -161,3 +162,21 @@ Not started / In progress / Completed and verified / Completed with limitations 
   Chrome interaction verified (Russians dataset/measure switch,
   Tatars no 2026 view, stepper 1926/2021/2026); screenshots in
   ~/workspace/your_files/ethnoatlas-minimap/.
+
+- 2026-12-26: Phase 10 multilingual built locally (not pushed;
+  parent batches push with Sobir present). Sobir "Ok, next" +
+  explicit Karakalpak addition overriding earlier hold. Full
+  UZ-Latn (latest orthography Ö Ğ Ş Ç)/RU/KAA mirrors of all 44
+  pages (176 total) via scripts/build_i18n.py + committed
+  dictionaries locales/strings_{uz,ru,kaa}.json (1,443 strings
+  each; missing key aborts build). Switcher EN|Özbek|Русский|
+  Qaraqalpaqsha + hreflang/x-default every page; map/mini-map/
+  stepper/filter JS localised; locale number formatting, embedded
+  values identical across languages (checker); original Russian
+  historical labels preserved. KAA labelled machine-assisted
+  pending native-speaker review (footer + About); region/group
+  names from Ochiq Tuman/EcoAtlas attested forms where available,
+  flagged list in handoff. UZ-Cyrl deferred (transliteration not
+  yet reliably checkable). check_site 26,445 checks 0 failures;
+  repo tests 32/32; screenshots ~/workspace/your_files/
+  ethnoatlas-i18n/ (UZ home, RU trends, KAA home, desktop+mobile).

@@ -1,49 +1,61 @@
 key,category,en,uz_latn,uz_cyrl,ru,kaa_latn,status,notes
-uzb,geography,Uzbekistan,O'zbekiston Respublikasi,Ўзбекистон Республикаси,Республика Узбекистан,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_qr,geography,Republic of Karakalpakstan,Qoraqalpog'iston Respublikasi,Қорақалпоғистон Республикаси,Республика Каракалпакстан,Qaraqalpaqstan Respublikası,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_andijon,geography,Andijan Region,Andijon viloyati,Андижон вилояти,Андижанская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_buxoro,geography,Bukhara Region,Buxoro viloyati,Бухоро вилояти,Бухарская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_jizzax,geography,Jizzakh Region,Jizzax viloyati,Жиззах вилояти,Джизакская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_qashqadaryo,geography,Kashkadarya Region,Qashqadaryo viloyati,Қашқадарё вилояти,Кашкадарьинская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_navoiy,geography,Navoi Region,Navoiy viloyati,Навоий вилояти,Навоийская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_namangan,geography,Namangan Region,Namangan viloyati,Наманган вилояти,Наманганская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_samarqand,geography,Samarkand Region,Samarqand viloyati,Самарқанд вилояти,Самаркандская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_surxondaryo,geography,Surkhandarya Region,Surxondaryo viloyati,Сурхондарё вилояти,Сурхандарьинская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_sirdaryo,geography,Sirdarya Region,Sirdaryo viloyati,Сирдарё вилояти,Сырдарьинская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_toshkent_sh,geography,Tashkent city,Toshkent shahri,Тошкент шаҳри,Город Ташкент,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_toshkent,geography,Tashkent Region,Toshkent viloyati,Тошкент вилояти,Ташкентская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_fargona,geography,Fergana Region,Farg'ona viloyati,Фарғона вилояти,Ферганская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-uzb_xorazm,geography,Khorezm Region,Xorazm viloyati,Хоразм вилояти,Хорезмская область,,from_geography_registry,"Karakalpak blank = unverified, never invented"
-eth_uzbek,ethnic_group,Uzbeks,O'zbeklar,Ўзбеклар,Узбеки,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_tajik,ethnic_group,Tajiks,Tojiklar,Тожиклар,Таджики,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_karakalpak,ethnic_group,Karakalpaks,Qoraqalpoqlar,Қорақалпоқлар,Каракалпаки,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_kazakh,ethnic_group,Kazakhs,Qozoqlar,Қозоқлар,Казахи,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_russian,ethnic_group,Russians,Ruslar,Руслар,Русские,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_kyrgyz,ethnic_group,Kyrgyz,Qirg'izlar,Қирғизлар,Киргизы,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_turkmen,ethnic_group,Turkmens,Turkmanlar,Туркманлар,Туркмены,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_other,ethnic_group,Other,Boshqalar,Бошқалар,Другие,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_tatar,ethnic_group,Tatars,Tatarlar,Татарлар,Татары,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_korean,ethnic_group,Koreans,Koreyslar,Кореислар,Корейцы,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_ukrainian,ethnic_group,Ukrainians,Ukrainlar,Украинлар,Украинцы,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_qurama,ethnic_group,Qurama (Kuramiys),Qurama,Қурама,Курама,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-eth_kipchak,ethnic_group,Kipchaks,Qipchoqlar,Қипчоқлар,Кипчаки,,seed_unreviewed,display label only; original census labels preserved in ethnicity_registry
-nav_home,ui,Home,Bosh sahifa,Бош саҳифа,Главная,,seed_unreviewed,
-nav_atlas,ui,Atlas,Atlas,Атлас,Атлас,,seed_unreviewed,
-nav_communities,ui,Ethnic communities,Etnik jamoalar,Этник жамоалар,Этнические сообщества,,seed_unreviewed,
-nav_regions,ui,Regions,Hududlar,Ҳудудлар,Регионы,,seed_unreviewed,
-nav_trends,ui,Historical trends,Tarixiy tendensiyalar,Тарихий тенденциялар,Исторические тенденции,,seed_unreviewed,
-nav_languages,ui,Languages,Tillar,Тиллар,Языки,,seed_unreviewed,
-nav_research,ui,Research and data,Tadqiqot va ma'lumotlar,Тадқиқот ва маълумотлар,Исследования и данные,,seed_unreviewed,
-nav_about,ui,About,Loyiha haqida,Лойиҳа ҳақида,О проекте,,seed_unreviewed,
-term_population,ui,Population,Aholi,Аҳоли,Население,,seed_unreviewed,
-term_share,ui,Share of population (%),Aholi ulushi (%),Аҳоли улуши (%),Доля населения (%),,seed_unreviewed,
-term_census,ui,Census,Aholi ro'yxati,Аҳоли рўйхати,Перепись населения,,seed_unreviewed,
-term_estimate,ui,Administrative estimate,Ma'muriy baho,Маъмурий баҳо,Административная оценка,,seed_unreviewed,
-term_mother_tongue,ui,Mother tongue,Ona tili,Она тили,Родной язык,,seed_unreviewed,
-term_urban,ui,Urban,Shahar,Шаҳар,Городское,,seed_unreviewed,
-term_rural,ui,Rural,Qishloq,Қишлоқ,Сельское,,seed_unreviewed,
-term_no_data,ui,No data,Ma'lumot yo'q,Маълумот йўқ,Нет данных,,seed_unreviewed,
-term_suppressed,ui,Suppressed,Yashirilgan,Яширилган,Скрыто,,seed_unreviewed,
-term_source,ui,Source,Manba,Манба,Источник,,seed_unreviewed,
-term_reference_date,ui,Reference date,Hisob sanasi,Ҳисоб санаси,Дата учёта,,seed_unreviewed,
-term_download,ui,Download data,Ma'lumotlarni yuklab olish,Маълумотларни юклаб олиш,Скачать данные,,seed_unreviewed,
+uzb,geography,Uzbekistan,Özbekiston Respublikasi,Ўзбекистон Республикаси,Республика Узбекистан,Ózbekstan Respublikası,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_qr,geography,Republic of Karakalpakstan,Qoraqalpoğiston Respublikasi,Қорақалпоғистон Республикаси,Республика Каракалпакстан,Qaraqalpaqstan Respublikası,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_andijon,geography,Andijan Region,Andijon viloyati,Андижон вилояти,Андижанская область,Andijan wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_buxoro,geography,Bukhara Region,Buxoro viloyati,Бухоро вилояти,Бухарская область,Buxara wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_jizzax,geography,Jizzakh Region,Jizzax viloyati,Жиззах вилояти,Джизакская область,Jizzax wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_qashqadaryo,geography,Kashkadarya Region,Qaşqadaryo viloyati,Қашқадарё вилояти,Кашкадарьинская область,Qashqadaryo wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_navoiy,geography,Navoi Region,Navoiy viloyati,Навоий вилояти,Навоийская область,Nawayı wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_namangan,geography,Namangan Region,Namangan viloyati,Наманган вилояти,Наманганская область,Namangan wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_samarqand,geography,Samarkand Region,Samarqand viloyati,Самарқанд вилояти,Самаркандская область,Samarqand wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_surxondaryo,geography,Surkhandarya Region,Surxondaryo viloyati,Сурхондарё вилояти,Сурхандарьинская область,Surxondaryo wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_sirdaryo,geography,Sirdarya Region,Sirdaryo viloyati,Сирдарё вилояти,Сырдарьинская область,Sirdaryo wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_toshkent_sh,geography,Tashkent city,Toşkent şahri,Тошкент шаҳри,Город Ташкент,Tashkent qalası,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_toshkent,geography,Tashkent Region,Toşkent viloyati,Тошкент вилояти,Ташкентская область,Tashkent wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_fargona,geography,Fergana Region,Farğona viloyati,Фарғона вилояти,Ферганская область,Ferǵana wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+uzb_xorazm,geography,Khorezm Region,Xorazm viloyati,Хоразм вилояти,Хорезмская область,Xorezm wálayatı,published_2026-12-26,KAA form attested on owner sites (Ochiq Tuman/EcoAtlas) or standard orthography; native review pending
+eth_uzbek,ethnic_group,Uzbeks,Özbeklar,Ўзбеклар,Узбеки,Ózbekler,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_tajik,ethnic_group,Tajiks,Tojiklar,Тожиклар,Таджики,Tájikler,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_karakalpak,ethnic_group,Karakalpaks,Qoraqalpoqlar,Қорақалпоқлар,Каракалпаки,Qaraqalpaqlar,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_kazakh,ethnic_group,Kazakhs,Qozoqlar,Қозоқлар,Казахи,Qazaqlar,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_russian,ethnic_group,Russians,Ruslar,Руслар,Русские,Ruslar,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_kyrgyz,ethnic_group,Kyrgyz,Qirğizlar,Қирғизлар,Киргизы,Qırǵızlar,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_turkmen,ethnic_group,Turkmens,Turkmanlar,Туркманлар,Туркмены,Túrkmenler,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_other,ethnic_group,Other,Boşqalar,Бошқалар,Другие,Basqalar,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_tatar,ethnic_group,Tatars,Tatarlar,Татарлар,Татары,Tatarlar,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_korean,ethnic_group,Koreans,Koreyslar,Кореислар,Корейцы,Koreysler,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_ukrainian,ethnic_group,Ukrainians,Ukrainlar,Украинлар,Украинцы,Ukrainler,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_qurama,ethnic_group,Qurama (Kuramiys),Qurama,Қурама,Курама,Qurama,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+eth_kipchak,ethnic_group,Kipchaks,Qipçoqlar,Қипчоқлар,Кипчаки,Qıpşaqlar,published_2026-12-26,display label only; original census labels preserved in ethnicity_registry; KAA machine-assisted pending native review
+nav_home,ui,Home,Boş sahifa,Бош саҳифа,Главная,,published_2026-12-26,
+nav_atlas,ui,Atlas,Atlas,Атлас,Атлас,,published_2026-12-26,
+nav_communities,ui,Ethnic communities,Etnik jamoalar,Этник жамоалар,Этнические сообщества,,published_2026-12-26,
+nav_regions,ui,Regions,Hududlar,Ҳудудлар,Регионы,,published_2026-12-26,
+nav_trends,ui,Historical trends,Tarixiy tendensiyalar,Тарихий тенденциялар,Исторические тенденции,,published_2026-12-26,
+nav_languages,ui,Languages,Tillar,Тиллар,Языки,,published_2026-12-26,
+nav_research,ui,Research and data,Tadqiqot va ma'lumotlar,Тадқиқот ва маълумотлар,Исследования и данные,,published_2026-12-26,
+nav_about,ui,About,Loyiha haqida,Лойиҳа ҳақида,О проекте,,published_2026-12-26,
+term_population,ui,Population,Aholi,Аҳоли,Население,,published_2026-12-26,
+term_share,ui,Share of population (%),Aholi uluşi (%),Аҳоли улуши (%),Доля населения (%),,published_2026-12-26,
+term_census,ui,Census,Aholi röyxati,Аҳоли рўйхати,Перепись населения,,published_2026-12-26,
+term_estimate,ui,Administrative estimate,Ma'muriy baho,Маъмурий баҳо,Административная оценка,,published_2026-12-26,
+term_mother_tongue,ui,Mother tongue,Ona tili,Она тили,Родной язык,,published_2026-12-26,
+term_urban,ui,Urban,Şahar,Шаҳар,Городское,,published_2026-12-26,
+term_rural,ui,Rural,Qişloq,Қишлоқ,Сельское,,published_2026-12-26,
+term_no_data,ui,No data,Ma'lumot yöq,Маълумот йўқ,Нет данных,,published_2026-12-26,
+term_suppressed,ui,Suppressed,Yaşirilgan,Яширилган,Скрыто,,published_2026-12-26,
+term_source,ui,Source,Manba,Манба,Источник,,published_2026-12-26,
+term_reference_date,ui,Reference date,Hisob sanasi,Ҳисоб санаси,Дата учёта,,published_2026-12-26,
+term_download,ui,Download data,Ma'lumotlarni yuklab oliş,Маълумотларни юклаб олиш,Скачать данные,,published_2026-12-26,
+eth_azerbaijani,ethnic_group,Azerbaijanis,Ozarbayjonliklar,Озарбайжонликлар,Азербайджанцы,Ázerbayjanlılar,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_armenian,ethnic_group,Armenians,Armanlar,Арманлар,Армяне,Armyanlar,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_lyuli,ethnic_group,Lyuli,Löli,Лўли,Люли,Lóliler,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_belarusian,ethnic_group,Belarusians,Belaruslar,Беларуслар,Белорусы,Belaruslar,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_jewish,ethnic_group,Jews,Yahudiylar,Яҳудийлар,Евреи,Evreyler,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_moldovan,ethnic_group,Moldovans,Moldavanlar,Молдаванлар,Молдаване,Moldavanlar,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_german,ethnic_group,Germans,Nemislar,Немислар,Немцы,Nemisler,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_georgian,ethnic_group,Georgians,Gruzinlar,Грузинлар,Грузины,Gruzinler,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_lithuanian,ethnic_group,Lithuanians,Litvaliklar,Литваликлар,Литовцы,Litvalılar,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_estonian,ethnic_group,Estonians,Estonlar,Эстонлар,Эстонцы,Estonlar,published_2026-12-26,display label only; KAA machine-assisted pending native review
+eth_latvian,ethnic_group,Latvians,Latişlar,Латишлар,Латыши,Latıshlar,published_2026-12-26,display label only; KAA machine-assisted pending native review
+nav_kaa,ui,Karakalpak (language name),Qoraqalpoqça,Қорақалпоқча,Каракалпакский,Qaraqalpaqsha,published_2026-12-26,display label only; KAA machine-assisted pending native review

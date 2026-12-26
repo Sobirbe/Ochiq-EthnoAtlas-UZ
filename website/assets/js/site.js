@@ -18,9 +18,12 @@
       if (match) shown += 1;
     });
     if (status) {
-      status.textContent = q
-        ? shown + " of " + items.length + " shown"
-        : "";
+      var lang = (document.documentElement.lang || "en").split("-")[0];
+      status.textContent = !q ? ""
+        : lang === "uz" ? items.length + " tadan " + shown + " tasi körsatildi"
+        : lang === "ru" ? "Показано " + shown + " из " + items.length
+        : lang === "kaa" ? items.length + " den " + shown + " i kórsetildi"
+        : shown + " of " + items.length + " shown";
     }
   });
 })();

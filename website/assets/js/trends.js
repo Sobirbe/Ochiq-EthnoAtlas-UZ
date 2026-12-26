@@ -18,8 +18,42 @@
   var play = document.getElementById("stepper-play");
   var timer = null;
 
-  function fmt(n) { return n.toLocaleString("en-US"); }
-  function share(v) { return v >= 0.1 ? v.toFixed(2) : v.toFixed(3); }
+
+  var LANG = (document.documentElement.lang || "en").split("-")[0];
+  var STR = {
+    en: {nsp: "not separately published", ref: "Reference date: ",
+      terr: ". Territory: ", denom: ". Denominator: ",
+      persons: " persons.", scroll: "Scrollable table: seven groups, ",
+      caption: "Seven groups named in the 2026 census, ",
+      group: "Ethnic group", shareH: "Share (%)",
+      countH: "Count (persons)", play: "▶ Play", pause: "⏸ Pause",
+      reduced: "Play is disabled because reduced motion is preferred; use Previous/Next or the slider."},
+    uz: {nsp: "alohida eʼlon qilinmagan", ref: "Hisob sanasi: ",
+      terr: ". Hudud: ", denom: ". Maxraj: ", persons: " kişi.",
+      scroll: "Aylantiriladigan jadval: yetti guruh, ",
+      caption: "2026-yilgi aholi röyxatida nomi keltirilgan yetti guruh, ",
+      group: "Etnik guruh", shareH: "Uluş (%)", countH: "Son (kişi)",
+      play: "▶ Ijro etiş", pause: "⏸ Töxtatiş",
+      reduced: "Harakat kamaytirilishi afzal körilgani uçun ijro öçirilgan; Oldingi/Keyingi tugmalaridan yoki slayderdan foydalaning."},
+    ru: {nsp: "отдельно не опубликовано", ref: "Дата учёта: ",
+      terr: ". Территория: ", denom: ". Знаменатель: ",
+      persons: " человек.", scroll: "Прокручиваемая таблица: семь групп, ",
+      caption: "Семь групп, названных в переписи 2026 года, ",
+      group: "Этническая группа", shareH: "Доля (%)",
+      countH: "Численность (человек)", play: "▶ Воспроизвести",
+      pause: "⏸ Пауза",
+      reduced: "Воспроизведение отключено, поскольку предпочитается уменьшенное движение; используйте кнопки «Назад»/«Вперёд» или ползунок."},
+    kaa: {nsp: "ayrım járiyalanbaǵan", ref: "Esap sánesi: ",
+      terr: ". Aymaq: ", denom: ". Bóliwshi: ", persons: " adam.",
+      scroll: "Aylantırılatuǵın keste: jeti topar, ",
+      caption: "2026-jılǵı xalıq sanawında atı atalǵan jeti topar, ",
+      group: "Etnikalıq topar", shareH: "Úles (%)",
+      countH: "San (adam)", play: "▶ Oynatıw", pause: "⏸ Toqtatıw",
+      reduced: "Háreket azaytılıwı maqul kórilgeni ushın oynatıw óshirilgen; Aldınǵı/Keyingi túymelerin yamasa slayderdi qollanıń."}
+  };
+  var T = STR[LANG] || STR.en;
+  function fmt(n) { return LANG === "en" ? n.toLocaleString("en-US") : n.toLocaleString("ru-RU"); }
+  function share(v) { var t = v >= 0.1 ? v.toFixed(2) : v.toFixed(3); return LANG === "en" ? t : t.replace(".", ","); }
 
   function apply(index) {
     var stop = stops[index];
@@ -43,17 +77,16 @@
     readout.innerHTML =
       "<h3>" + (stop.kind === "estimate" ? "□ " : "● ") +
       stop.label + "</h3>" +
-      "<p>Reference date: " + stop.reference_date +
-      ". Territory: " + stop.territory + ". Denominator: " +
-      fmt(stop.denominator) + " persons.</p>" +
+      "<p>" + T.ref + stop.reference_date + T.terr + stop.territory +
+      T.denom + fmt(stop.denominator) + T.persons + "</p>" +
       "<p class=\"stepper-warning\">" + stop.warning + "</p>" +
       "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" " +
-      "aria-label=\"Scrollable table: seven groups, " + stop.label +
-      "\"><table><caption>Seven groups named in the 2026 census, " +
+      "aria-label=\"" + T.scroll + stop.label +
+      "\"><table><caption>" + T.caption +
       stop.label + "</caption><thead><tr>" +
-      "<th scope=\"col\">Ethnic group</th>" +
-      "<th scope=\"col\" class=\"num\">Share (%)</th>" +
-      "<th scope=\"col\" class=\"num\">Count (persons)</th>" +
+      "<th scope=\"col\">" + T.group + "</th>" +
+      "<th scope=\"col\" class=\"num\">" + T.shareH + "</th>" +
+      "<th scope=\"col\" class=\"num\">" + T.countH + "</th>" +
       "</tr></thead><tbody>" + rows + "</tbody></table></div>";
     document.querySelectorAll(".hist-point").forEach(function (pt) {
       pt.classList.toggle("is-selected",
@@ -78,7 +111,7 @@
 
   function stopPlay() {
     if (timer) { clearInterval(timer); timer = null; }
-    play.textContent = "▶ Play";
+    play.textContent = T.play;
     play.setAttribute("aria-pressed", "false");
   }
 
@@ -95,12 +128,12 @@
   });
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     play.disabled = true;
-    play.title = "Play is disabled because reduced motion is preferred; use Previous/Next or the slider.";
+    play.title = T.reduced;
   } else {
     play.addEventListener("click", function () {
       if (timer) { stopPlay(); return; }
       if (Number(range.value) >= stops.length - 1) apply(0);
-      play.textContent = "⏸ Pause";
+      play.textContent = T.pause;
       play.setAttribute("aria-pressed", "true");
       timer = setInterval(function () {
         var i = Number(range.value);
