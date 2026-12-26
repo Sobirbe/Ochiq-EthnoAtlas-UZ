@@ -20,15 +20,27 @@
 </head>
 <body>
 <a class="skip" href="#main">Перейти к основному содержанию</a>
-<header class="site">
+<header class="site"><div class="wrap">
   <div class="masthead">
-    <a class="title" href="../">EthnoAtlas UZ</a>
-    <p class="subtitle">Исторический этнодемографический атлас Узбекистана</p>
+    <div class="masthead-text">
+      <a class="title" href="../">EthnoAtlas UZ</a>
+      <span class="subtitle">Исторический этнодемографический атлас Узбекистана</span>
+    </div>
+    <div class="site-search" data-site-search>
+      <label class="visually-hidden" for="site-search-input">Поиск по атласу</label>
+      <input id="site-search-input" type="search" autocomplete="off"
+       placeholder="Поиск: регион, группа, район, год"
+       role="combobox" aria-expanded="false" aria-controls="site-search-results"
+       aria-autocomplete="list">
+      <div class="search-results" id="site-search-results" role="listbox"
+       aria-label="Результаты поиска" hidden></div>
+      <noscript><p class="search-noscript">Для поиска нужен JavaScript; используйте навигацию ниже.</p></noscript>
+    </div>
   </div>
   <p class="independent">Независимый исследовательский проект. Главный исследователь: Sobir Shukurov. Этот сайт не является официальной публикацией и не подразумевает институциональной поддержки.</p>
   <nav class="main" aria-label="Основная навигация"><ul><li><a href="../">Главная</a></li><li><a href="../atlas/">Атлас</a></li><li><a href="../communities/">Этнические сообщества</a></li><li><a href="../regions/">Регионы</a></li><li><a href="../trends/">Тенденции и сравнение</a></li><li><a href="../districts-1939/">Исторические районы 1939</a></li><li><a href="../languages/">Языки</a></li><li><a href="./" aria-current="page">Исследования и данные</a></li><li><a href="../about/">О проекте</a></li></ul></nav>
   <p class="lang">Язык: <a href="../../research/" hreflang="en" lang="en">English</a> · <a href="../../uz/research/" hreflang="uz-Latn" lang="uz">Özbek</a> · <strong aria-current="true" lang="ru">Русский</strong> · <a href="../../kaa/research/" hreflang="kaa" lang="kaa">Qaraqalpaqsha</a></p>
-</header>
+</div></header>
 <main id="main" tabindex="-1"><div class="wrap">
 
 <h1>Исследования и данные</h1>
@@ -109,6 +121,6 @@
 <p>Только агрегированная опубликованная статистика; результаты переписей и административные оценки всегда обозначаются как таковые. Отсутствие не означает ноль.</p>
 <p><a href="../about/#sources">Источники и лицензии — О проекте</a></p>
 </div></footer>
-<script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/site.js" defer></script><script src="../../assets/js/search.js" defer></script>
 </body>
 </html>

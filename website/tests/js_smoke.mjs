@@ -59,12 +59,17 @@ function makeEl(tag, attrs = {}, classes = []) {
   classes.forEach((c) => e.classList._s.add(c)); return e;
 }
 
-function runScript(file, documentStub, lang) {
+function runScript(file, documentStub, lang, search = "") {
   const code = readFileSync(join(ROOT, "assets/js", file), "utf8");
-  const fn = new Function("document", "window", "location", code);
-  fn(documentStub,
-     { matchMedia: () => ({ matches: false }) },
-     { pathname: "/Ochiq-EthnoAtlas-UZ/" });
+  const fn = new Function("document", "window", "location",
+                          "history", code);
+  const win = { matchMedia: () => ({ matches: false }) };
+  const loc = { pathname: "/Ochiq-EthnoAtlas-UZ/", search,
+                hash: "", href: "" };
+  const hist = { replaced: null,
+    replaceState: (a, b, url) => { hist.replaced = url; } };
+  fn(documentStub, win, loc, hist);
+  return { win, loc, hist };
 }
 
 function testMapPage(rel, lang) {
@@ -186,6 +191,126 @@ function testDistricts(rel, lang) {
   } catch (e) { fail(`${rel}: districts.js threw: ${e.message}`); }
 }
 
+
+function testSearch(lang) {
+  const input = makeEl("input", {id: "site-search-input"});
+  input.value = "";
+  const results = makeEl("div", {id: "site-search-results"});
+  results.hidden = true;
+  const box = makeEl("div", {}, ["site-search"]);
+  box.children.push(input, results);
+  box.querySelector = (sel) => sel === "input" ? input : results;
+  box.contains = () => true;
+  const doc = { documentElement: { lang }, currentScript: null,
+    querySelector: (sel) => sel === "[data-site-search]" ? box : null,
+    addEventListener: () => {} };
+  try {
+    const { win } = runScript("search.js", doc, lang); runs++;
+    const idx = JSON.parse(readFileSync(
+      join(ROOT, "assets/search-index.json"), "utf8"));
+    win.__ethnoSearch.setEntries(idx.entries);
+    for (const q of ["Toshkent", "Toşkent", "Ташкент", "tatar",
+                     "1939", "samarqand"]) {
+      input.value = q; win.__ethnoSearch.run(); runs++;
+      if (!win.__ethnoSearch.results().length)
+        fail(`search ${lang}: no results for ${q}`);
+    }
+    input.value = "zzzzqq"; win.__ethnoSearch.run(); runs++;
+    if (win.__ethnoSearch.results().length)
+      fail(`search ${lang}: false positives`);
+    if (win.__ethnoSearch.norm("Toşkent") !==
+        win.__ethnoSearch.norm("Toshkent"))
+      fail(`search ${lang}: old/new spelling fold broken`);
+  } catch (e) { fail(`search ${lang}: threw ${e.message}`); }
+}
+
+function testCompare(rel, lang) {
+  const html = readFileSync(join(ROOT, rel), "utf8");
+  const jsonM = html.match(
+    /<script type="application\/json" id="compare-data">([\s\S]*?)<\/script>/);
+  if (!jsonM) { fail(`${rel}: no compare JSON`); return; }
+  const data = JSON.parse(jsonM[1]);
+  const byId = {};
+  const dataEl = makeEl("script", {id: "compare-data"});
+  dataEl.textContent = jsonM[1]; byId["compare-data"] = dataEl;
+  for (const [id, val] of [["compare-a", data.regions[0]],
+                           ["compare-b", data.regions[13]],
+                           ["compare-dataset", "nsc2026"]]) {
+    const sel = makeEl("select", {id}); sel.value = val;
+    byId[id] = sel;
+  }
+  for (const id of ["compare-table", "compare-source"]) {
+    const e = makeEl("div", {id}); byId[id] = e;
+  }
+  const doc = { documentElement: { lang },
+    getElementById: (id) => byId[id] || null };
+  try {
+    runScript("compare.js", doc, lang); runs++;
+    if (!byId["compare-table"].innerHTML.includes("<table"))
+      fail(`${rel}: compare table not rendered`);
+    byId["compare-dataset"].value = "egov2021";
+    byId["compare-dataset"].dispatch("change"); runs++;
+    if (!byId["compare-source"].innerHTML.includes("2021"))
+      fail(`${rel}: compare source line not updated`);
+    byId["compare-a"].value = data.regions[5];
+    byId["compare-a"].dispatch("change"); runs++;
+  } catch (e) { fail(`${rel}: compare.js threw: ${e.message}`); }
+}
+
+function testMapUrlState(rel, lang) {
+  // Reuse map page harness shape with a query string: selection
+  // must restore from URL and write back on change.
+  const html = readFileSync(join(ROOT, rel), "utf8");
+  const jsonM = html.match(
+    /<script type="application\/json" id="home-map-data">([\s\S]*?)<\/script>/);
+  if (!jsonM) { fail(`${rel}: no home map JSON for URL test`); return; }
+  const data = JSON.parse(jsonM[1]);
+  const uid = "home-map";
+  const byId = {};
+  const block = makeEl("section", {id: uid + "-block"}, ["map-block"]);
+  const dataEl = makeEl("script", {id: uid + "-data"});
+  dataEl.textContent = jsonM[1]; byId[uid + "-data"] = dataEl;
+  for (const suffix of ["caption", "legend", "table", "source",
+                        "tooltip", "status"]) {
+    const e = makeEl("div", {id: `${uid}-${suffix}`});
+    byId[e.id] = e; block.children.push(e);
+  }
+  block.children.push(makeEl("div", {}, ["map-wrap"]));
+  const sels = {};
+  for (const suffix of ["dataset", "group", "measure"]) {
+    const sel = makeEl("select", {id: `${uid}-${suffix}`});
+    const seg = html.split(`id="${uid}-${suffix}"`)[1]
+      .split("</select>")[0];
+    sel.options = [...seg.matchAll(/<option value="([^"]+)"/g)]
+      .map((m) => { const o = makeEl("option"); o.value = m[1];
+                    return o; });
+    sel.value = sel.options[0]?.value || "";
+    sels[suffix] = sel; byId[sel.id] = sel; block.children.push(sel);
+  }
+  for (const region of data.regions) {
+    const a = makeEl("a", {"data-region": region}, ["map-region"]);
+    a.children.push(makeEl("path"), makeEl("title"));
+    block.children.push(a);
+  }
+  const doc = { documentElement: { lang },
+    querySelectorAll: (sel) => sel === ".map-block" ? [block] : [],
+    getElementById: (id) => byId[id] || null };
+  try {
+    const { hist } = runScript("map.js", doc, lang,
+      "?dataset=egov2021&group=eth_tatar&measure=count"); runs++;
+    if (sels.dataset.value !== "egov2021" ||
+        sels.group.value !== "eth_tatar" ||
+        sels.measure.value !== "count")
+      fail(`${rel}: URL state not restored ` +
+           `${sels.dataset.value}/${sels.group.value}/` +
+           `${sels.measure.value}`);
+    sels.measure.value = "share"; sels.measure.dispatch("change");
+    runs++;
+    if (!hist.replaced || !hist.replaced.includes("measure=share"))
+      fail(`${rel}: URL state not written on change`);
+  } catch (e) { fail(`${rel}: URL state threw: ${e.message}`); }
+}
+
 for (const [prefix, lang] of [["", "en"], ["uz/", "uz-Latn"],
                               ["ru/", "ru"], ["kaa/", "kaa"]]) {
   testMapPage(prefix + "index.html", lang);
@@ -194,6 +319,9 @@ for (const [prefix, lang] of [["", "en"], ["uz/", "uz-Latn"],
   testMapPage(prefix + "communities/tatar/index.html", lang);
   testTrends(prefix + "trends/index.html", lang);
   testDistricts(prefix + "districts-1939/index.html", lang);
+  testSearch(lang);
+  testCompare(prefix + "regions/index.html", lang);
+  testMapUrlState(prefix + "index.html", lang);
 }
 console.log(`js_smoke: ${runs} executions, ${failures} failures`);
 process.exit(failures ? 1 : 0);

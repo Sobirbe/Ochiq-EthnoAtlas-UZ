@@ -143,7 +143,7 @@ def main():
         "en": dict(lang='<html lang="en">',
                    indep=("Independent research project",
                           "does not imply institutional endorsement"),
-                   labels=("Denominator", "Reference date"),
+                   labels=("Denominator", "Source:"),
                    footer="Sources & licences — About",
                    cite="How to cite",
                    census="2026 census", final="final",
@@ -152,7 +152,7 @@ def main():
         "uz": dict(lang='<html lang="uz-Latn">',
                    indep=("Mustaqil tadqiqot loyihasi",
                           "institutsional"),
-                   labels=("Maxraj", "Hisob sanasi"),
+                   labels=("Maxraj", "Manba:"),
                    footer="Manbalar va litsenziyalar — Loyiha haqida",
                    cite="Qanday iqtibos keltiriş",
                    census="2026", final="yakuniy",
@@ -161,7 +161,7 @@ def main():
         "ru": dict(lang='<html lang="ru">',
                    indep=("Независимый исследовательский проект",
                           "институциональной поддержки"),
-                   labels=("Знаменатель", "Дата учёта"),
+                   labels=("Знаменатель", "Источник:"),
                    footer="Источники и лицензии — О проекте",
                    cite="Как цитировать",
                    census="2026", final="окончательн",
@@ -170,7 +170,7 @@ def main():
         "kaa": dict(lang='<html lang="kaa">',
                     indep=("Ǵárezsiz izertlew joybarı",
                            "institucional"),
-                    labels=("Bóliwshi", "Esap sánesi"),
+                    labels=("Bóliwshi", "Derek:"),
                    footer="Derekler hám licenziyalar — Joybar haqqında",
                    cite="Qalay silteme beriw kerek",
                     census="2026", final="juwmaqlawshı",
@@ -242,7 +242,9 @@ def main():
         # short dataset labelling in place; full references once
         # in About (#sources), linked from every page footer.
         # No repeated citation/licence blocks on data pages.
-        if page.svgs or page.tables:
+        _parts = rel.parts[1:] if lang != "en" else rel.parts
+        if (page.svgs or page.tables) and _parts[0] not in (
+                "about", "research"):
             for needle in N["labels"]:
                 check(needle in text,
                       f"{rel}: data page lacks '{needle}' labelling")
@@ -1082,6 +1084,104 @@ def main():
             for region in data["regions"]:
                 check(f'data-region="{region}"' in raw,
                       f"{prefix}home: data-region key changed {region}")
+
+    # --- benchmarking top adds: search, comparator, compact
+    # source line, per-chart CSV, map-first home, URL state ---
+    for path in pages:
+        rel = path.relative_to(ROOT)
+        raw = path.read_text(encoding="utf-8")
+        check('data-site-search' in raw
+              and 'id="site-search-input"' in raw
+              and 'assets/js/search.js' in raw,
+              f"{rel}: site search missing")
+        check("__ABOUT_SOURCES__" not in raw,
+              f"{rel}: unresolved source-link placeholder")
+    idx = json.loads((ROOT / "assets/search-index.json")
+                     .read_text(encoding="utf-8"))["entries"]
+    from collections import Counter
+    types = Counter(e["type"] for e in idx)
+    check(types["region"] == 14 and types["community"] == 22
+          and types["district1939"] == 141
+          and types["census"] == 8 and types["page"] >= 9,
+          f"search index types wrong: {dict(types)}")
+    check(all(set(e["t"]) == {"en", "uz", "ru", "kaa"}
+              and all(e["t"].values()) for e in idx),
+          "search index: entry without 4-language titles")
+    check(any("Toşkent" in (e["a"] or []) for e in idx),
+          "search index: old/new Uzbek spelling alias missing")
+    check(any(any("Ташкент" in a for a in (e["a"] or []))
+              for e in idx),
+          "search index: Russian alias missing")
+    check((ROOT / "assets/search-index.json").stat().st_size < 200_000,
+          "search index too large for lazy load")
+    home_raw = (ROOT / "index.html").read_text(encoding="utf-8")
+    check(home_raw.index('id="home-map-block"')
+          < home_raw.index('class="headline"'),
+          "home: map must precede headline stats (map-first)")
+    check("Who lives where, 1926" in home_raw,
+          "home: one-line lede missing")
+    atlas_raw = (ROOT / "atlas/index.html").read_text(encoding="utf-8")
+    check(atlas_raw.index("Data coverage")
+          < atlas_raw.index('id="atlas-map-block"'),
+          "atlas: coverage/method must precede map (differentiated)")
+    for prefix in ("", "uz/", "ru/", "kaa/"):
+        raw = (ROOT / (prefix + "index.html")).read_text(encoding="utf-8")
+        check('class="source"' in raw and "#sources" in raw,
+              f"{prefix}home: compact source line missing")
+        reg = (ROOT / (prefix + "regions/index.html")) \
+            .read_text(encoding="utf-8")
+        check('id="compare-a"' in reg and 'id="compare-data"' in reg
+              and "compare.js" in reg,
+              f"{prefix}regions: compare-two-regions tool missing")
+        prof = (ROOT / (prefix
+                + "regions/tashkent-city/index.html")) \
+            .read_text(encoding="utf-8")
+        check("Difference 2026" in prof or "Farq 2026" in prof
+              or "Разница 2026" in prof
+              or "Ayırmashılıq 2026" in prof,
+              f"{prefix}region profile: national comparator missing")
+    import csv as _csv
+    def read_chart(rel):
+        lines = [l for l in (ROOT / "downloads" / rel)
+                 .read_text(encoding="utf-8").splitlines()
+                 if not l.startswith("#")]
+        return list(_csv.DictReader(lines))
+    for rel in ("charts/home-composition-2026.csv",
+                "charts/map-regional.csv",
+                "charts/trends-seven-groups.csv",
+                "charts/languages-mother-tongue.csv"):
+        check((ROOT / "downloads" / rel).exists(),
+              f"per-chart CSV missing {rel}")
+        head = (ROOT / "downloads" / rel).read_text(
+            encoding="utf-8")[:600]
+        check("EthnoAtlas UZ" in head and "Source:" in head,
+              f"{rel}: attribution header missing")
+    comp = read_chart("charts/home-composition-2026.csv")
+    uzb = [r for r in comp if r["group_id"] == "eth_uzbek"][0]
+    check(int(uzb["count"]) == data["datasets"]["nsc2026"]
+          ["national"]["eth_uzbek"]["count"],
+          "home CSV: Uzbek count mismatch")
+    for region in data["regions"]:
+        slug_r = re.sub(r"[^a-z0-9]+", "-", region.lower()).strip("-")
+        rows = read_chart(f"charts/region-{slug_r}.csv")
+        check(len(rows) == 44,
+              f"region CSV {region}: {len(rows)} rows != 44")
+    for g in data["groups"]:
+        rows = read_chart(
+            f"charts/community-{g['id'].replace('eth_', '')}.csv")
+        check(len(rows) == 30,
+              f"community CSV {g['id']}: {len(rows)} rows != 30")
+    trends_rows = read_chart("charts/trends-seven-groups.csv")
+    check(len(trends_rows) == 56,
+          f"trends CSV rows {len(trends_rows)} != 56")
+    map_js = (ROOT / "assets/js/map.js").read_text(encoding="utf-8")
+    check("URLSearchParams" in map_js and "replaceState" in map_js,
+          "map.js: shareable URL state missing")
+    search_js = (ROOT / "assets/js/search.js").read_text(
+        encoding="utf-8")
+    check("ArrowDown" in search_js and "search-index.json" in search_js,
+          "search.js: keyboard/lazy-load missing")
+
     # JS execution smoke test (node) — catches the C1 class
     node = shutil.which("node")
     check(node is not None, "node required for JS smoke test")

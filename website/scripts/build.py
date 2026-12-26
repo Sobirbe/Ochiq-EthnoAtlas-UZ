@@ -405,6 +405,7 @@ Class counts (n) show how many of the 14 units fall in each class.</p>
 </figure>
 <h3>Ranked list (same figures as the map)</h3>
 <div id="{uid}-table">{tbl}</div>
+{csv_link("charts/map-regional.csv", depth)}
 <script type="application/json" id="{uid}-data">{map_data_json()}</script>
 </section>"""
 
@@ -584,6 +585,11 @@ each class.</p>
 <p class="source">Boundaries: candidate research boundaries, not official administrative boundaries.</p>
 <div id="{uid}-source">{source_line(default_key)}</div>
 </figure>
+<p class="national-marker"><span>National benchmark:</span>
+{share(ds["national"][gid]["share_pct"])}%
+<span>of the national population in this dataset — compare each
+region's share with that marker.</span></p>
+{csv_link(f"charts/community-{SLUG[gid]}.csv", 2)}
 <script type="application/json" id="{uid}-data">{json.dumps(data, separators=(",", ":"), ensure_ascii=False)}</script>
 </section>"""
 
@@ -595,17 +601,17 @@ def hist_source_line(census=None, depth=1):
     Sobir instruction 2026-12-26: do not repeat reference blocks
     under every figure."""
     if census is not None:
-        return ('<p class="source"><strong>Dataset type:</strong> '
-                'census (national table, derived). '
-                f'<strong>{LOCALE["denominator"]}:</strong> '
-                f'{fmt(census["denominator"])}. '
-                f'<strong>{LOCALE["reference_date"]}:</strong> '
-                f'{esc(census["reference_date"])}. '
-                f'<strong>Territory:</strong> '
-                f'{esc(census["territory"])}</p>')
-    return ('<p class="source">Censuses 1926–1989 (national tables, '
-            'derived); denominators and reference dates per census '
-            'in the tables below.</p>')
+        return (f'<p class="source"><span>Source: Demoscope '
+                f'Weekly, {census["year"]} census (derived)</span> · '
+                f'<span>{LOCALE["denominator"]}</span>: '
+                f'<span>{fmt(census["denominator"])}</span> · '
+                f'<span>{esc(census["reference_date"])}</span> · '
+                f'<span>{esc(census["territory"])}</span> · '
+                f'<a href="__ABOUT_SOURCES__">About</a></p>')
+    return ('<p class="source"><span>Source: Demoscope Weekly, '
+            'censuses 1926–1989 (derived); denominators and '
+            'reference dates per census in the tables below</span> · '
+            '<a href="__ABOUT_SOURCES__">About</a></p>')
 
 def hist_about_href(depth):
     return "../" * depth + "about/#demoscope-reference"
@@ -737,17 +743,30 @@ def historical_chart():
 
 
 # ------------------------------------------------------- source lines ----
+SOURCE_SHORT = {"nsc2026": "NSC Census 2026 (final)",
+                "egov2021": "data.egov.uz 2021 administrative estimate "
+                            "(not a census)"}
+
+
 def source_line(key, denominator=None):
-    """Short in-place label only: dataset type, denominator,
-    reference date. Source, licence and attribution are stated
-    once in About (#sources), linked from every page footer."""
+    """One compact line per visual: source, denominator, reference
+    date, link to the full references in About (#sources). Not the
+    old citation blocks (Sobir, 2026-12-26). __ABOUT_SOURCES__ is
+    resolved to a depth-correct relative href in write()."""
     ds = DS[key]
     denom = denominator if denominator is not None else ds["denominator"]
-    return (f'<p class="source"><strong>Dataset type:</strong> '
-            f'{esc(ds["kind_label"])}. '
-            f'<strong>{LOCALE["denominator"]}:</strong> {fmt(denom)}. '
-            f'<strong>{LOCALE["reference_date"]}:</strong> '
-            f'{esc(ds["reference_date"])}.</p>')
+    return (f'<p class="source"><span>Source: '
+            f'{esc(SOURCE_SHORT[key])}</span> · '
+            f'<span>{LOCALE["denominator"]}</span>: '
+            f'<span>{fmt(denom)}</span> · '
+            f'<span>{esc(ds["reference_date"])}</span> · '
+            f'<a href="__ABOUT_SOURCES__">About</a></p>')
+
+
+def csv_link(rel, depth):
+    """Per-chart CSV download link (one short line)."""
+    return (f'<p class="csv-download"><a href="{"../" * depth}'
+            f'downloads/{rel}" download>Download this data (CSV)</a></p>')
 
 def both_source_lines():
     return source_line("egov2021") + source_line("nsc2026")
@@ -871,6 +890,10 @@ def page(depth, current, title, description, body, extra_js=None):
         + [f'<span>{name} ({esc(LOCALE["language_pending"])})</span>'
            for name in ("Uzbek (Latin)", "Uzbek (Cyrillic)", "Russian",
                         "Karakalpak")])
+    js_files = (["search.js"] + ([extra_js] if isinstance(extra_js, str)
+                else list(extra_js or [])))
+    js_tags = "".join(f'<script src="{p}assets/js/{j}" defer></script>'
+                      for j in js_files)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -888,15 +911,27 @@ def page(depth, current, title, description, body, extra_js=None):
 </head>
 <body>
 <a class="skip" href="#main">{esc(LOCALE['skip_to_content'])}</a>
-<header class="site">
+<header class="site"><div class="wrap">
   <div class="masthead">
-    <a class="title" href="{p}./">{esc(LOCALE['site_title'])}</a>
-    <p class="subtitle">{esc(LOCALE['site_subtitle'])}</p>
+    <div class="masthead-text">
+      <a class="title" href="{p}./">{esc(LOCALE['site_title'])}</a>
+      <span class="subtitle">{esc(LOCALE['site_subtitle'])}</span>
+    </div>
+    <div class="site-search" data-site-search>
+      <label class="visually-hidden" for="site-search-input">Search the atlas</label>
+      <input id="site-search-input" type="search" autocomplete="off"
+       placeholder="Search regions, groups, districts, years"
+       role="combobox" aria-expanded="false" aria-controls="site-search-results"
+       aria-autocomplete="list">
+      <div class="search-results" id="site-search-results" role="listbox"
+       aria-label="Search results" hidden></div>
+      <noscript><p class="search-noscript">Search needs JavaScript; use the navigation below.</p></noscript>
+    </div>
   </div>
   <p class="independent">{esc(LOCALE['independent_notice'])}</p>
   <nav class="main" aria-label="{esc(LOCALE['nav_label'])}"><ul>{nav}</ul></nav>
   <p class="lang">{esc(LOCALE['language_label'])}: {langs}</p>
-</header>
+</div></header>
 <main id="main" tabindex="-1"><div class="wrap">
 {body}
 </div></main>
@@ -905,7 +940,7 @@ def page(depth, current, title, description, body, extra_js=None):
 <p>{esc(LOCALE['footer_note'])}</p>
 <p><a href="{p}about/#sources">Sources &amp; licences — About</a></p>
 </div></footer>
-<script src="{p}assets/js/site.js" defer></script>{f'<script src="{p}assets/js/{extra_js}" defer></script>' if extra_js else ""}
+<script src="{p}assets/js/site.js" defer></script>{js_tags}
 </body>
 </html>
 """
@@ -915,6 +950,9 @@ SITE_URL = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/"
 
 
 def write(rel, content):
+    depth = rel.count("/")
+    content = content.replace("__ABOUT_SOURCES__",
+                              "../" * depth + "about/#sources")
     if "__CANONICAL__" in content:
         url = SITE_URL + rel.replace("index.html", "")
         content = content.replace("__CANONICAL__", url)
@@ -954,6 +992,7 @@ def composition_2026():
             f'{source_line("nsc2026")}</figure>'
             f'<h3>{esc(LOCALE["data_table_for_chart"])}</h3>{tbl}'
             f'{source_line("nsc2026")}'
+            f'{csv_link("charts/home-composition-2026.csv", 0)}'
             f'<p>“Other ethnic groups” is the published residual '
             f'category: every group not among the seven named, '
             f'including groups named in the 2021 administrative '
@@ -966,10 +1005,8 @@ def home():
     nat = NSC["national"]
     body = f"""
 <h1>Ethnic composition of Uzbekistan</h1>
-<p class="lede">An independent historical atlas of who lives in
-Uzbekistan, built only from published aggregates — with the dataset
-type, territory, classification and gaps stated with each
-dataset; full references are collected in About.</p>
+<p class="lede">Who lives where, 1926–2026 — explore the map, or
+search above for a region, group, district or census year.</p>
 {territorial_map("home-map", 0)}
 <div class="headline">
   <div class="stat"><span class="value">{fmt(NSC['denominator'])}</span>
@@ -1039,23 +1076,26 @@ does not present the difference as a measured rate of change.
 
 def atlas():
     body = f"""
-<h1>Atlas</h1>
-<p class="lede">The territorial map of the two published regional
-datasets. Historical national tables are published on the
+<h1>Atlas — coverage and method</h1>
+<p class="lede">What is mapped, what is not, and why. For exploring,
+start from the <a href="../">home map</a>; this page states the
+coverage and method behind it.</p>
+<h2>Data coverage</h2>
+{coverage_table()}
+{historical_notice()}
+{district_notice()}
+<h2>The territorial map</h2>
+<p>The two published regional datasets on candidate research
+boundaries. Historical national tables are on the
 <a href="../trends/">Trends</a> page and the 1939 district/city
-table on the <a href="../districts-1939/">1939 districts</a> page,
-but neither is mapped — 1939 boundary geometry is not yet verified
-and historical counts are never drawn on modern boundaries: see
-the coverage statement below.</p>
+table on the <a href="../districts-1939/">1939 districts</a> page;
+neither is mapped — 1939 boundary geometry is not yet verified
+and historical counts are never drawn on modern boundaries.</p>
 {territorial_map("atlas-map", 1)}
 <p>Full composition of each unit in both datasets is on its
 <a href="../regions/">regional profile</a>. The 2021 administrative
 estimate is not a census; switching between the two datasets on the
 map is not a measured change over time.</p>
-<h2>Data coverage</h2>
-{coverage_table()}
-{historical_notice()}
-{district_notice()}
 {cite_block('Atlas — territorial map')}"""
     return write("atlas/index.html", page(1, "atlas/", "Atlas",
                  "Interactive territorial map of ethnic composition "
@@ -1215,15 +1255,20 @@ def community_page(group):
         nv = NSC["regional"][r]["groups"].get(gid)
         rrows.append([f'<a href="../../regions/{slug(r)}/">{esc(r)}</a>',
                       fmt(ev["count"]), share(ev["share_pct"]),
+                      share(EGOV["national"][gid]["share_pct"]),
                       fmt(nv["count"]) if nv else NSP,
-                      share(nv["share_pct"]) if nv else NSP])
+                      share(nv["share_pct"]) if nv else NSP,
+                      share(NSC["national"][gid]["share_pct"])
+                      if gid in NSC["national"] else NSP])
     rtbl = table(f"{label}: count and share of population by "
                  "territorial unit, 2021 administrative estimate and "
                  "2026 census (final results), ranked by "
                  + ("the 2026 share" if n else "the 2021 share"),
                  [LOCALE["geography"], "2021 estimate count",
-                  "2021 estimate (%)", "2026 census count",
-                  "2026 census (%)"], rrows, numeric_cols=(1, 2, 3, 4))
+                  "2021 estimate (%)", "National share 2021 (%)",
+                  "2026 census count", "2026 census (%)",
+                  "National share 2026 (%)"], rrows,
+                 numeric_cols=(1, 2, 3, 4, 5, 6))
     extra = ""
     if n:
         sex = NSC["sex_national"][gid]
@@ -1364,6 +1409,30 @@ def region_page(region):
                 [LOCALE["group"], "2021 estimate count",
                  "2021 estimate (%)", "2026 census count",
                  "2026 census (%)"], rows, numeric_cols=(1, 2, 3, 4))
+    comp_rows = []
+    for g in GROUPS:
+        gid = g["id"]
+        e, n = ev["groups"][gid], nv["groups"].get(gid)
+        en, nn = EGOV["national"][gid], NSC["national"].get(gid)
+        def diff(a, b):
+            return f"{a - b:+.2f}"
+        comp_rows.append([
+            f'<a href="../../communities/{SLUG[gid]}/">'
+            f'{esc(g["label"])}</a>',
+            share(n["share_pct"]) if n else NSP,
+            share(nn["share_pct"]) if nn else NSP,
+            diff(n["share_pct"], nn["share_pct"]) if n and nn else NSP,
+            share(e["share_pct"]), share(en["share_pct"]),
+            diff(e["share_pct"], en["share_pct"])])
+    comp_tbl = table(
+        f"{region} compared with Uzbekistan: group share of the "
+        "population (%) in the region, nationally, and the "
+        "difference in percentage points, 2026 census and 2021 "
+        "estimate shown separately",
+        [LOCALE["group"], "Region 2026 (%)", "Uzbekistan 2026 (%)",
+         "Difference 2026 (pp)", "Region 2021 (%)",
+         "Uzbekistan 2021 (%)", "Difference 2021 (pp)"],
+        comp_rows, numeric_cols=(1, 2, 3, 4, 5, 6))
     f21 = EGOV["diversity"]["regional_fractionalization"][region]
     f26 = NSC["diversity"]["regional_fractionalization"][region]
     body = f"""
@@ -1406,6 +1475,15 @@ page).</div>
 {tbl}
 {source_line("egov2021", ev["denominator"])}
 {source_line("nsc2026", nv["denominator"])}
+{csv_link(f"charts/region-{slug(region)}.csv", 2)}
+<h2>Compared with Uzbekistan</h2>
+<p>Each group's share in this region against its national share,
+within the same dataset only. The 2026 census and the 2021
+estimate are different measurements; their columns are not a
+change over time.</p>
+{comp_tbl}
+{source_line("nsc2026", nv["denominator"])}
+{source_line("egov2021", ev["denominator"])}
 <p>Fractionalization is computed by EthnoAtlas UZ from the published
 counts above; splitting “other ethnic groups” would raise it
 mechanically. National denominators: 2021 estimate
@@ -1450,6 +1528,60 @@ def regions_index():
                  "Uzbek share 2026 (%)", "F 2021 estimate",
                  "F 2026 census"], rows,
                 numeric_cols=(1, 2, 3, 4, 5, 6))
+    opts_a = "".join(
+        f'<option value="{esc(r)}"'
+        f'{" selected" if i == 0 else ""}>{esc(r)}</option>'
+        for i, r in enumerate(REGIONS))
+    opts_b = "".join(
+        f'<option value="{esc(r)}"'
+        f'{" selected" if i == 13 else ""}>{esc(r)}</option>'
+        for i, r in enumerate(REGIONS))
+    def compare_rows(a, b, key):
+        ds = DS[key]
+        rows = []
+        for g in GROUPS:
+            gid = g["id"]
+            va = ds["regional"][a]["groups"].get(gid)
+            vb = ds["regional"][b]["groups"].get(gid)
+            rows.append([
+                esc(g["label"]),
+                share(va["share_pct"]) if va else NSP,
+                share(vb["share_pct"]) if vb else NSP,
+                f"{va['share_pct'] - vb['share_pct']:+.2f}"
+                if va and vb else NSP,
+                fmt(va["count"]) if va else NSP,
+                fmt(vb["count"]) if vb else NSP])
+        return rows
+    a0, b0 = REGIONS[0], REGIONS[13]
+    comp_tbl = table(
+        f"{a0} compared with {b0}, 2026 census (final results): "
+        "share of each region's population (%), difference in "
+        "percentage points, and counts",
+        [LOCALE["group"], f"{a0} (%)", f"{b0} (%)",
+         "Difference (pp)", f"{a0} count", f"{b0} count"],
+        compare_rows(a0, b0, "nsc2026"),
+        numeric_cols=(1, 2, 3, 4, 5))
+    compare_block = f"""
+<h2>Compare two regions</h2>
+<p>Side-by-side composition within one dataset at a time. The
+2026 census and the 2021 administrative estimate are different
+measurements and are never compared with each other as change.</p>
+<div class="map-controls compare-controls">
+  <div><label for="compare-a">First region</label>
+  <select id="compare-a">{opts_a}</select></div>
+  <div><label for="compare-b">Second region</label>
+  <select id="compare-b">{opts_b}</select></div>
+  <div><label for="compare-dataset">Dataset</label>
+  <select id="compare-dataset">
+    <option value="nsc2026" selected>2026 census (final results)</option>
+    <option value="egov2021">2021 administrative estimate (not a census)</option>
+  </select></div>
+</div>
+<noscript><style>.compare-controls{{display:none}}</style><p class="map-note">Interactive comparison needs JavaScript; the table below compares the default pair in the 2026 census.</p></noscript>
+<div id="compare-table">{comp_tbl}</div>
+<div id="compare-source">{source_line("nsc2026")}</div>
+<script type="application/json" id="compare-data">{map_data_json()}</script>
+"""
     body = f"""
 <h1>Regions</h1>
 <p class="lede">The 14 territorial units published in both the 2021
@@ -1462,6 +1594,7 @@ profiled side by side.</p>
  placeholder="Type a region name" autocomplete="off">
 <p id="filter-status" data-filter-status aria-live="polite"></p></div>
 <div class="cards" data-filter-list>{''.join(cards)}</div>
+{compare_block}
 <h2>Compositional heterogeneity</h2>
 {tbl}{both_source_lines()}
 <p>Fractionalization F is computed by EthnoAtlas UZ from the
@@ -1476,7 +1609,8 @@ conflict or integration.</p>
                  page(1, "regions/", "Regions",
                       "Regional profiles: 2021 administrative estimate "
                       "and 2026 census final ethnic composition of 14 "
-                      "territorial units.", body))
+                      "territorial units.", body,
+                 extra_js="compare.js"))
 
 
 
@@ -1560,7 +1694,7 @@ altered. District and city names are the original Russian labels;
 1939 districts do not correspond to modern districts.</div>
 <h2>1939 oblasts</h2>
 {summary}
-<p class="source"><strong>Dataset type:</strong> census (district/city table, derived). <strong>Denominator:</strong> {fmt(DIST['denominator'])}. <strong>Reference date:</strong> {esc(DIST['reference_date'])}. <strong>Territory:</strong> {esc(DIST['territory'])}</p>
+<p class="source"><span>Source: Demoscope Weekly, 1939 census district/city table (derived)</span> · <span>Denominator</span>: <span>{fmt(DIST['denominator'])}</span> · <span>{esc(DIST['reference_date'])}</span> · <span>{esc(DIST['territory'])}</span> · <a href="__ABOUT_SOURCES__">About</a></p>
 <h2>District and city tables</h2>
 <noscript><style>.filter{{display:none}}</style><p class="map-note">Filtering and search need JavaScript; all district tables are shown below.</p></noscript>
 <div class="filter">
@@ -1876,6 +2010,7 @@ and 89.4% in the 2026 census; the Russian share peaked at 13.5% in
 1939) and Karakalpak share (0.5% in 1926, 2.9% in 1939) move with
 the territory itself and must not be read as population change
 alone.</p>
+{csv_link("charts/trends-seven-groups.csv", 1)}
 <h2>Full historical tables, census by census</h2>
 <p>Categories as ingested from the published tables (stated exclusions: 1926 Georgian sub-rows are not double-counted; 1959 is the 88-category aggregate as published), original Russian label preserved,
 counts as published, shares recomputed on the published
@@ -1986,6 +2121,7 @@ it records one census answer (mother tongue as named by the
 respondent). Ethnicity × language cross-tabulations are shown only
 where the source itself publishes them — never inferred from ethnic
 shares.</p>
+{csv_link("charts/languages-mother-tongue.csv", 1)}
 <p>Data coverage for the whole site is stated on the <a href="../research/">Research and data</a> page.</p>
 {cite_block('Languages')}"""
     return write("languages/index.html",
@@ -2737,6 +2873,233 @@ This project does not imply institutional endorsement.
             "downloads/README.txt"]
 
 
+# ------------------------------------------------- per-chart CSVs ----
+ATTR = {
+    "nsc2026": "# Source: National Statistics Committee of the "
+               "Republic of Uzbekistan, Population Census 2026 final "
+               "results (www.stat.uz). Licence CC BY 4.0; attribute "
+               "the Committee and link www.stat.uz.\n",
+    "egov2021": "# Source: data.egov.uz dataset 2-001-1779, 2021 "
+                "administrative estimate (not a census). Licence "
+                "CC BY-SA 4.0; attribute data.egov.uz, adaptations "
+                "of egov-derived material under CC BY-SA 4.0.\n",
+    "hist": "# Source: Demoscope Weekly historical census archive "
+            "(demoscope.ru); original materials incl. RGAE fond "
+            "1562, opis 336. Attribution required; NOT CC BY, "
+            "rights remain with the source; permission request "
+            "sent 26 December 2026, reply pending.\n"}
+
+
+def _write_csv(rel, header_comment, columns, rows):
+    path = ROOT / "downloads" / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        fh.write("# EthnoAtlas UZ (independent research project; "
+                 "principal researcher Sobir Shukurov) - chart data, "
+                 "values exactly as shown on the website. Missing "
+                 "group = not separately published, never zero.\n")
+        fh.write(header_comment)
+        w = csv.writer(fh)
+        w.writerow(columns)
+        w.writerows(rows)
+    return f"downloads/{rel}"
+
+
+def chart_csvs():
+    out = []
+    cols = ["dataset", "geography", "group_id", "group_label",
+            "count", "share_pct", "denominator", "reference_date"]
+    # home composition 2026
+    out.append(_write_csv(
+        "charts/home-composition-2026.csv", ATTR["nsc2026"], cols,
+        [["nsc2026", "Republic of Uzbekistan", g, LABEL[g],
+          NSC["national"][g]["count"],
+          round(NSC["national"][g]["share_pct"], 6),
+          NSC["denominator"], NSC["reference_date"]]
+         for g in NSC["national"]]))
+    # map data: every dataset x group x region (current-view data)
+    rows = []
+    for key in ("nsc2026", "egov2021"):
+        ds = DS[key]
+        for r in REGIONS:
+            for g, v in ds["regional"][r]["groups"].items():
+                rows.append([key, r, g, LABEL[g], v["count"],
+                             round(v["share_pct"], 6),
+                             ds["regional"][r]["denominator"],
+                             ds["reference_date"]])
+    out.append(_write_csv("charts/map-regional.csv",
+                          ATTR["nsc2026"] + ATTR["egov2021"],
+                          cols, rows))
+    # region profiles
+    for r in REGIONS:
+        rows = []
+        for key in ("nsc2026", "egov2021"):
+            ds = DS[key]
+            for g in GROUPS:
+                gid = g["id"]
+                v = ds["regional"][r]["groups"].get(gid)
+                nat = ds["national"].get(gid)
+                rows.append([key, r, gid, LABEL[gid],
+                             v["count"] if v else "",
+                             round(v["share_pct"], 6) if v else "",
+                             ds["regional"][r]["denominator"],
+                             round(nat["share_pct"], 6) if nat else "",
+                             ds["reference_date"]])
+        out.append(_write_csv(
+            f"charts/region-{slug(r)}.csv",
+            ATTR["nsc2026"] + ATTR["egov2021"],
+            cols[:7] + ["national_share_pct", "reference_date"], rows))
+    # community profiles
+    for g in GROUPS:
+        gid = g["id"]
+        rows = []
+        for key in ("nsc2026", "egov2021"):
+            ds = DS[key]
+            nat = ds["national"].get(gid)
+            rows.append([key, "Republic of Uzbekistan", gid,
+                         LABEL[gid],
+                         nat["count"] if nat else "",
+                         round(nat["share_pct"], 6) if nat else "",
+                         ds["denominator"], ds["reference_date"]])
+            for r in REGIONS:
+                v = ds["regional"][r]["groups"].get(gid)
+                rows.append([key, r, gid, LABEL[gid],
+                             v["count"] if v else "",
+                             round(v["share_pct"], 6) if v else "",
+                             ds["regional"][r]["denominator"],
+                             ds["reference_date"]])
+        out.append(_write_csv(
+            f"charts/community-{SLUG[gid]}.csv",
+            ATTR["nsc2026"] + ATTR["egov2021"], cols, rows))
+    # trends seven groups across censuses + estimate
+    rows = []
+    for census in HIST_CENSUSES:
+        by_gid = {r["group_id"]: r for r in census["rows"]}
+        for gid in NAMED_2026:
+            r = by_gid.get(gid)
+            rows.append([f"census{census['year']}", census["year"],
+                         gid, LABEL[gid],
+                         r["count"] if r else "",
+                         round(r["share_pct"], 6) if r else "",
+                         census["denominator"],
+                         census["reference_date"],
+                         census["territory"]])
+    for key in ("egov2021", "nsc2026"):
+        ds = DS[key]
+        year = 2021 if key == "egov2021" else 2026
+        for gid in NAMED_2026:
+            v = ds["national"][gid]
+            rows.append([key, year, gid, LABEL[gid], v["count"],
+                         round(v["share_pct"], 6),
+                         ds["denominator"], ds["reference_date"],
+                         ds["territory"]])
+    out.append(_write_csv(
+        "charts/trends-seven-groups.csv",
+        ATTR["hist"] + ATTR["egov2021"] + ATTR["nsc2026"] +
+        "# 2021 is an administrative estimate, not a census; "
+        "territory/classification differ between rows.\n",
+        ["dataset", "year", "group_id", "group_label", "count",
+         "share_pct", "denominator", "reference_date", "territory"],
+        rows))
+    # languages mother tongue
+    tongue = NSC["mother_tongue_own_national"]
+    out.append(_write_csv(
+        "charts/languages-mother-tongue.csv", ATTR["nsc2026"],
+        ["dataset", "group_id", "group_label", "group_count",
+         "named_own_language_mother_tongue", "share_of_group_pct",
+         "reference_date"],
+        [["nsc2026", g, LABEL[g], v["total"],
+          v["mother_tongue_own_language"],
+          round(100 * v["mother_tongue_own_language"] / v["total"], 6),
+          NSC["reference_date"]] for g, v in tongue.items()]))
+    return out
+
+
+# ------------------------------------------------------- search ----
+REGION_ALIASES = {
+    "Republic of Karakalpakstan": ["Karakalpakstan", "Qoraqalpoğiston",
+        "Qoraqalpogiston", "Qaraqalpaqstan", "Каракалпакстан",
+        "Республика Каракалпакстан"],
+    "Andijan Region": ["Andijan", "Andijon", "Андижан"],
+    "Bukhara Region": ["Bukhara", "Buxoro", "Бухара"],
+    "Jizzakh Region": ["Jizzakh", "Jizzax", "Джизак"],
+    "Kashkadarya Region": ["Kashkadarya", "Qashqadaryo", "Кашкадарья"],
+    "Navoi Region": ["Navoi", "Navoiy", "Nawayı", "Навои"],
+    "Namangan Region": ["Namangan", "Наманган"],
+    "Samarkand Region": ["Samarkand", "Samarqand", "Самарканд"],
+    "Surkhandarya Region": ["Surkhandarya", "Surxondaryo",
+        "Сурхандарья"],
+    "Syrdarya Region": ["Syrdarya", "Sirdaryo", "Сырдарья"],
+    "Tashkent Region": ["Tashkent Region", "Toshkent viloyati",
+        "Toşkent viloyati", "Ташкентская область"],
+    "Fergana Region": ["Fergana", "Farg'ona", "Farğona", "Фергана"],
+    "Khorezm Region": ["Khorezm", "Xorazm", "Xorezm", "Хорезм"],
+    "Tashkent city": ["Tashkent", "Toshkent", "Toşkent", "Ташкент",
+        "Tashkent qalası", "Toşkent şahri"]}
+
+
+def search_index():
+    """Static client-side search index (lazy-loaded by search.js).
+    Titles localized from the strings dictionaries; aliases carry
+    old/new Uzbek spellings, Russian labels, transliterations."""
+    dicts = {lang: json.loads((ROOT / "locales" /
+             f"strings_{lang}.json").read_text(encoding="utf-8"))
+             for lang in ("uz", "ru", "kaa")}
+
+    def titles(en):
+        return {"en": en,
+                **{lang: dicts[lang].get(en, en) for lang in dicts}}
+
+    entries = []
+    pages = [("Home", "", ["map", "explore"]),
+             ("Atlas — coverage and method", "atlas/", ["atlas", "map"]),
+             ("Ethnic communities", "communities/", ["groups"]),
+             ("Regions", "regions/", ["compare two regions"]),
+             ("Trends and comparison", "trends/",
+              ["history", "censuses", "stepper"]),
+             ("Historical districts 1939", "districts-1939/",
+              ["1939 districts", "район"]),
+             ("Languages", "languages/", ["mother tongue"]),
+             ("Research and data", "research/",
+              ["downloads", "csv", "methodology"]),
+             ("About", "about/", ["sources", "licences", "references"])]
+    for title, url, aliases in pages:
+        entries.append({"type": "page", "url": url,
+                        "t": titles(title), "a": aliases})
+    for r in REGIONS:
+        entries.append({"type": "region",
+                        "url": f"regions/{slug(r)}/",
+                        "t": titles(r),
+                        "a": REGION_ALIASES.get(r, []) + [SHORT[r]]})
+    for g in GROUPS:
+        aliases = [g["source_labels"].get("egov2021", "")]
+        entries.append({"type": "community",
+                        "url": f"communities/{SLUG[g['id']]}/",
+                        "t": titles(g["label"]),
+                        "a": [a for a in aliases if a]})
+    for o in DIST["oblasts"]:
+        for u in o["units"]:
+            entries.append({
+                "type": "district1939", "url": "districts-1939/",
+                "t": {"en": f"{u['name_translit']} ({o['label_en']}, 1939)",
+                      "uz": f"{u['name_translit']} (1939)",
+                      "ru": f"{u['name_ru']} ({o['label_ru']}, 1939)",
+                      "kaa": f"{u['name_translit']} (1939)"},
+                "a": [u["name_ru"], u["name_translit"],
+                      o["label_ru"], o["label_en"]]})
+    for year in (1926, 1939, 1959, 1970, 1979, 1989, 2021, 2026):
+        kind = "estimate" if year == 2021 else "census"
+        entries.append({"type": "census", "url": "trends/",
+                        "t": titles(f"{year} {kind}"),
+                        "a": [str(year), kind]})
+    path = ROOT / "assets" / "search-index.json"
+    path.write_text(json.dumps({"entries": entries},
+                               ensure_ascii=False,
+                               separators=(",", ":")),
+                    encoding="utf-8")
+    return ["assets/search-index.json"]
+
+
 def clean_stale():
     """Remove generated profile directories that no longer correspond
     to a published group/region (e.g. a renamed region), so stale
@@ -2767,6 +3130,8 @@ def main():
     written += [trends(), districts_1939(), languages(),
                 research(), about()]
     written += downloads()
+    written += chart_csvs()
+    written += search_index()
     pages = [w for w in written if w.endswith(".html")]
     # Phase 10: Uzbek (Latin) / Russian / Karakalpak mirrors +
     # language switcher and hreflang on every page (build_i18n.py;

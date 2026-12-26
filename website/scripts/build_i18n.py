@@ -251,7 +251,7 @@ def translate_page(raw, lang, rel, table):
     raw = re.sub(r'<script type="application/json" id="([^"]+)">'
                  r'(.*?)</script>', stash, raw, flags=re.S)
     # attributes
-    raw = re.sub(r'\b(aria-label|title|alt)="([^"]*)"',
+    raw = re.sub(r'\b(aria-label|title|alt|placeholder)="([^"]*)"',
                  lambda m: f'{m.group(1)}="{t.attr(m.group(2))}"',
                  raw)
     # data-region values are language-invariant keys (C1 fix)

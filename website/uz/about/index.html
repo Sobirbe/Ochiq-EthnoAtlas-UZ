@@ -20,15 +20,27 @@
 </head>
 <body>
 <a class="skip" href="#main">Asosiy mazmunga ötiş</a>
-<header class="site">
+<header class="site"><div class="wrap">
   <div class="masthead">
-    <a class="title" href="../">EthnoAtlas UZ</a>
-    <p class="subtitle">Özbekistonning tarixiy etnodemografik atlasi</p>
+    <div class="masthead-text">
+      <a class="title" href="../">EthnoAtlas UZ</a>
+      <span class="subtitle">Özbekistonning tarixiy etnodemografik atlasi</span>
+    </div>
+    <div class="site-search" data-site-search>
+      <label class="visually-hidden" for="site-search-input">Atlasdan qidirish</label>
+      <input id="site-search-input" type="search" autocomplete="off"
+       placeholder="Hudud, guruh, tuman yoki yil qidiring"
+       role="combobox" aria-expanded="false" aria-controls="site-search-results"
+       aria-autocomplete="list">
+      <div class="search-results" id="site-search-results" role="listbox"
+       aria-label="Qidiruv natijalari" hidden></div>
+      <noscript><p class="search-noscript">Qidiruv uchun JavaScript kerak; quyidagi navigatsiyadan foydalaning.</p></noscript>
+    </div>
   </div>
   <p class="independent">Mustaqil tadqiqot loyihasi. Asosiy tadqiqotçi: Sobir Shukurov. Bu sayt rasmiy naşr emas va institutsional qöllab-quvvatlaşni anglatmaydi.</p>
   <nav class="main" aria-label="Asosiy navigatsiya"><ul><li><a href="../">Boş sahifa</a></li><li><a href="../atlas/">Atlas</a></li><li><a href="../communities/">Etnik jamoalar</a></li><li><a href="../regions/">Hududlar</a></li><li><a href="../trends/">Tendensiyalar va taqqoslaş</a></li><li><a href="../districts-1939/">Tarixiy tumanlar 1939</a></li><li><a href="../languages/">Tillar</a></li><li><a href="../research/">Tadqiqot va maʼlumotlar</a></li><li><a href="./" aria-current="page">Loyiha haqida</a></li></ul></nav>
   <p class="lang">Til: <a href="../../about/" hreflang="en" lang="en">English</a> · <strong aria-current="true" lang="uz-Latn">Özbek</strong> · <a href="../../ru/about/" hreflang="ru" lang="ru">Русский</a> · <a href="../../kaa/about/" hreflang="kaa" lang="kaa">Qaraqalpaqsha</a></p>
-</header>
+</div></header>
 <main id="main" tabindex="-1"><div class="wrap">
 
 <h1>EthnoAtlas UZ haqida</h1>
@@ -91,6 +103,6 @@ sayt mazmuni CC BY 4.0 litsenziyasi bilan qamrab olingan; manbani körsatiş tal
 <p>Faqat agregatlangan eʼlon qilingan statistika; aholi röyxati natijalari va maʼmuriy baholar har doim şunday deb belgilanadi. Mavjud emaslik nol degani emas.</p>
 <p><a href="./#sources">Manbalar va litsenziyalar — Loyiha haqida</a></p>
 </div></footer>
-<script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/site.js" defer></script><script src="../../assets/js/search.js" defer></script>
 </body>
 </html>
