@@ -1149,8 +1149,15 @@ def main():
     check(home_raw.index('id="home-map-block"')
           < home_raw.index("Ethnic composition, 2026 census"),
           "home: map must precede composition chart (map-first)")
-    check("Who lives where, 1926" in home_raw,
-          "home: one-line lede missing")
+    check("Who lives where" not in home_raw
+          and "Explore the map</h2>" not in home_raw,
+          "home: removed lede / old map heading still present")
+    check(home_raw.index("<h1>One homeland, many peoples</h1>")
+          < home_raw.index("Read the introduction")
+          < home_raw.index(
+              '<h2 id="home-map-h">Ethnic composition of '
+              'Uzbekistan</h2>'),
+          "home: heading order must be intro, link, map section")
     atlas_raw = (ROOT / "atlas/index.html").read_text(encoding="utf-8")
     check("Data coverage" in atlas_raw
           and 'id="atlas-map-block"' not in atlas_raw,

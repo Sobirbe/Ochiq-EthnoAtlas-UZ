@@ -353,7 +353,7 @@ def territorial_map(uid, depth):
                  "Denominator (persons)"], rows, numeric_cols=(1, 2, 3))
     return f"""
 <section class="map-block" id="{uid}-block" aria-labelledby="{uid}-h">
-<h2 id="{uid}-h">Explore the map</h2>
+<h2 id="{uid}-h">Ethnic composition of Uzbekistan</h2>
 <div class="map-controls">
   <div><label for="{uid}-dataset">Dataset</label>
   <select id="{uid}-dataset">
@@ -984,11 +984,9 @@ def composition_2026():
 def home():
     nat = NSC["national"]
     body = f"""
-<h1>Ethnic composition of Uzbekistan</h1>
-<p class="lede">Who lives where, 1926–2026 — explore the map, or
-search above for a region, group, district or census year.</p>
-<h2>One homeland, many peoples</h2>
+<h1>One homeland, many peoples</h1>
 <p class="lede">Some countries are built by one people. Uzbekistan was built by many — more than 130 nationalities sharing one homeland at the heart of the Silk Road. This atlas invites you to meet them, through a century of censuses from 1926 to 2026.</p>
+<p class="lede">Explore the maps. Meet the communities. Discover an open country where many peoples share one home — and one future.</p>
 <p class="lede"><a href="about/#introduction">Read the introduction</a></p>
 {territorial_map("home-map", 0)}
 {composition_2026()}

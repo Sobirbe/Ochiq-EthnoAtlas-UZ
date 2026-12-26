@@ -116,13 +116,21 @@ main:focus{outline:none}
 /* Interactive territorial map: controls, legend, tooltip.
    Map panel is fixed light like other charts so sequential shading
    and labels keep verifiable contrast in both colour schemes. */
-.map-controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;
-  justify-content:center;margin:1rem 0 .4rem}
+/* Dataset, ethnic group and share/count stay in a single row
+   (Sobir, 2026-12-26): proportional flex widths, selects shrink
+   and truncate their longest option instead of wrapping. */
+.map-controls{display:flex;flex-wrap:nowrap;gap:.6rem;
+  align-items:flex-end;justify-content:center;margin:1rem 0 .4rem}
+.map-controls>div{flex:1 1 0;min-width:0}
+.map-controls>div:first-child{flex-grow:1.45}
+.map-controls>div:last-child{flex-grow:.85}
 .map-controls label{display:block;font-weight:600;font-size:.92rem;
-  margin-bottom:.25rem}
+  margin-bottom:.25rem;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
 .map-controls select{font:inherit;padding:.5rem .6rem;min-height:2.75rem;
   border:2px solid var(--muted);border-radius:6px;
-  background:var(--surface);color:var(--text);max-width:100%}
+  background:var(--surface);color:var(--text);width:100%;
+  max-width:100%;text-overflow:ellipsis}
 .map-note{color:var(--muted);font-size:.92rem;max-width:46rem;
   margin:.5rem auto;text-align:center}
 .map-wrap{position:relative}
@@ -155,8 +163,12 @@ svg.territorial-map{width:100%;height:auto;display:block}
   pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 @media (max-width:40rem){
   .map-label{font-size:19px}
-  .map-controls select{width:100%}
-  .map-controls>div{flex:1 1 100%}
+  /* Single row on mobile too: smaller type and padding, no wrap. */
+  .map-controls{gap:.35rem}
+  .map-controls>div:first-child{flex-grow:1.7}
+  .map-controls>div:last-child{flex-grow:.75}
+  .map-controls label{font-size:.74rem}
+  .map-controls select{font-size:.8rem;padding:.45rem .25rem}
 }
 @media (forced-colors:active){
   .map-region path,.map-marker .dot{stroke:CanvasText}
