@@ -268,3 +268,5 @@ Not started / In progress / Completed and verified / Completed with limitations 
 - 2026-12-26 declutter built locally (not pushed): removed duplicated headings/notices/source lines, home stats/coverage/start-exploring, Atlas duplicated map (coverage/method only), profile stat boxes, Research duplicate sources/coverage/changelog, About duplicate independence/licence text; Languages kept. check_site 36,587/0 with declutter guards, JS smoke 240/0, repo tests 32/32, HTML -10.2%. Screenshots ~/workspace/your_files/ethnoatlas-declutter/.
 
 - 2026-12-26: Map controls (dataset / ethnic group / share-count) forced to a single row desktop+mobile all languages (proportional flex, truncation on narrow screens); homepage heading cleanup — "Who lives where" lede removed, H1 "One homeland, many peoples" intro + motto + Read the introduction, map section headed "Ethnic composition of Uzbekistan". check_site 36,584 checks 0 failures, JS smoke 240/0. Not pushed.
+
+- 2026-12-26: "Notes on use" block removed from all region/community profiles (Sobir); consolidated once in About #notes-on-use, all 4 languages; footer Sources & licences link remains.
