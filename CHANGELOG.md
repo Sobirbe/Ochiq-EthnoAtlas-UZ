@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-26
+- Tranche 7: Phase 4 validation/digitization logs finalised; crosswalk +361 and 1939 geography +363 rows from ingested lists; processed CSV (local), indicators + tests 18/18; first descriptive analysis 1926/1939/2026 + 2026 regions (derived CSV/figures local pending terms).
 - Tranche 5 (approval batch early): Demoscope 1939 district Excel + 1926/1939 republic pages + NSC 2026 preliminary PDF downloaded locally with SHA-256 manifest; aholi.stat.uz xlsx inspected (agriculture only, no ethnic list); Geographical Society origin retry failed (empty reply); raw files held local pending redistribution terms; initial GitHub push.
 - Phase 0: project structure and foundation documents created locally (no GitHub repository yet).
 - Phase 1 tranche 1: mandatory starting literature A–I verification begun; literature master/search log/review skeleton created.

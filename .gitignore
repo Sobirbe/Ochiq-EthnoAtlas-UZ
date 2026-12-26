@@ -9,3 +9,6 @@ __pycache__/
 
 # Derived observations held local until redistribution terms verified.
 data/interim/*.csv
+data/processed/*.csv
+analysis/analytical_results.csv
+analysis/figures/*.png

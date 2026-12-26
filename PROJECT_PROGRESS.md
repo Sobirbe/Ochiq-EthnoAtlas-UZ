@@ -1,6 +1,6 @@
 # Project progress — EthnoAtlas UZ
 
-Last updated: 2026-12-26 (tranche 5, approval batch executed early at Sobir instruction).
+Last updated: 2026-12-26 (tranche 7).
 
 ## Authorization
 Sobir Shukurov granted full autonomous execution authorization for Phases 0–12 on 2026-12-26 (routine research, development, commits to the authorized repo, deployment to free hosting). Exceptions: expenditure; restricted/confidential data; irreversible deletion; credential disclosure; formal journal submission/external publication; unresolvable legal/ethical/scientific issues; platform-mandated confirmations.
@@ -15,11 +15,11 @@ Not started / In progress / Completed and verified / Completed with limitations 
 | 1 Literature review | Completed with limitations | Synthesis + research_gap_assessment.md + historical_source_inventory.csv (37 rows) done tranche 3; gaps: eLIBRARY, Soviet catalogue work, full texts A/J/M, Karakalpak |
 | 2 Benchmarking | Completed with limitations | 11 platforms; design_requirements.md, methodology_best_practices.md, privacy_and_disclosure_requirements.md done tranche 3; live-interaction/accessibility second pass still open |
 | 3 Data discovery/feasibility | In progress | Census inventory 15 rows, availability matrix 17 rows; downloads pending approval (see below) |
-| 4 Data acquisition | In progress | Tranche 5 downloads acquired locally with SHA-256 (download_manifest.csv); raw held local pending redistribution terms; Geographical Society origin still unreachable |
+| 4 Data acquisition | Completed with limitations | Tranche 5 downloads acquired locally with SHA-256 (download_manifest.csv); raw held local pending redistribution terms; Geographical Society origin still unreachable |
 | 5 Classification harmonization | In progress | ethnicity_registry.csv (50 rows) + ethnicity_crosswalk.csv (33) seeded from verified sources only, tranche 3 |
 | 6 Geographical harmonization | In progress | geography_registry.csv (15 contemporary units) + boundary_change_log.csv (8 changes) seeded tranche 3; official SOATO list + Karakalpak names to verify |
-| 8 Analysis | In progress (prep) | analysis/statistical_methodology.md definitions/sensitivity plan; no results (no data yet) |
-| 7 Database | In progress (foundations) | Schema + validators + tests tranche 4; database build waits on acquired data; duckdb/pyarrow not installed, CSV interchange |
+| 8 Analysis | In progress | First descriptive analysis done tranche 7 (1926/1939/2026 national, 2026 regional); 1989 excluded, full table not acquired |
+| 7 Database | In progress | Processed CSV built tranche 7 (387 obs, local); duckdb/pyarrow unavailable, CSV interchange; codebook regenerated |
 | 9 Website | In progress (design prep only) | IA + data contracts + i18n seed tranche 4; no coding until data acquired/validated |
 | 10–12 | Not started | Manuscript outline prep done tranche 4 (Phase 11) |
 
@@ -78,3 +78,10 @@ Not started / In progress / Completed and verified / Completed with limitations 
 - `pipelines/ingest_first_tables.py` (xlrd for .xls; venv /tmp/ethno-venv): 1926 Uzbek SSR 173 groups, group sum 5,267,658 = USSR citizens, +5,143 foreigners = published 5,272,801 (incl. Tajik ASSR, excl. Karakalpakstan; Georgian sub-rows excluded to avoid double count; "nationality not indicated" sub-block retained). 1939 Uzbek SSR 94 groups sum exactly to published 6,271,269. 1939 district workbook: 1 sheet (Ray+Ter, 4,577×207), 102 ethnic columns, 357 Uzbek SSR rows across 6 oblasts (Bukhara 85, Samarkand 56, Tashkent 54, Fergana 103, Khorezm 26, Karakalpak ASSR 33); oblast totals sum exactly to republic total 6,271,269. NSC 2026 p.62 ethnic-by-region: 15 geographies × 8 groups, every row sums exactly to its total; male/female repeat sections excluded by page anchor.
 - Registries extended from source labels only: +256 ethnicity rows (1926/1939 categories as published, RU labels preserved, EN display = original label, harmonisation not yet assessed), +2 historical geography rows (uzb_ssr_1926, uzb_ssr_1939). Validators: 173 + 94 + 120 observations, zero errors/warnings. Derived CSVs in data/interim/ (gitignored until redistribution terms verified).
 - Redistribution: no explicit Demoscope reuse licence found in search (journal ISSN 1726-2887, © Demoscope Weekly; facts cited with attribution in literature); NSC official publication terms likewise unverified. Raw + derived tables stay local; code, registries, manifest, reports publish. Next: district-level 1939 observation build (needs historical district geography registry + disclosure review before any district publication), harmonisation crosswalk 1926/1939→modern, terms verification letters if Sobir approves.
+
+## Tranche 7 results (2026-12-26)
+- Phase 4 completed with limitations: reports/validation_report.md + reports/digitization_log.csv finalised; USSR-vs-Uzbek SSR capture correction documented; source_access_log updated. Raw/derived held local pending redistribution terms.
+- Phase 5/6 expansion from ingested lists: ethnicity_crosswalk +361 rows (1926→1939→1989→2026 relations; named→2026 residual = publication truncation; no same-id ≠ zero; «Казаки» not merged with Kazakhs); geography_registry +363 rows (1939 oblasts/districts/cities as published, boundary_version uzbek_ssr_1939, no modern mapping, district publication disclosure-gated).
+- Phase 7: data/processed/historical_ethnicity.csv (387 obs with shares, local/gitignored); indicators module + 7 new tests, 18/18 passing; codebook regenerated.
+- Phase 8 first analysis: analysis/first_analysis.md + analytical_results.csv (182 rows, local) + 2 figures (local). Headlines: Uzbek share 65.9% (1926, incl. Tajik ASSR) / 65.1% (1939) / 89.4% (2026 prelim.); F=0.528/0.556/0.199 with 2026 truncation lower-bound caveat; 2026 regional LQs (Karakalpaks in Karakalpakstan 16.7, Russians in Tashkent city 6.0). No causal claims; 1989 excluded (10 groups only).
+- Next: 1959–1989 republic tables; final 2026 tables/full group list; 1939 district observation build + disclosure review; harmonisation assessment; website only after data contracts validated on processed data.

@@ -1,0 +1,7 @@
+source_file,method,table,rows_extracted,checks,corrections,ambiguities,status
+data/raw/demoscope/ussr_nac_26_uzssr.html,HTML parse (CP1251),1926 Uzbek SSR national composition reg=6,173,category sum + foreigners = published total exact,Georgian sub-rows excluded to avoid double count,not-indicated sub-block retained as published,validated
+data/raw/demoscope/sng_nac_39_uzssr.html,HTML parse (CP1251),1939 Uzbek SSR national composition reg=8,94,category sum = published total exact,none,none,validated
+data/raw/demoscope/ussr_nac_39_ra.xls,xlrd read,Ray+Ter district workbook,357 Uzbek SSR rows,oblast totals sum to republic total exact,none,district observations pending geography/disclosure review,inventoried
+data/raw/nsc2026/english_natija_merged-2_p42445.pdf,pdf text extraction p.62 anchor,Ethnic composition by region,120,15 geographies row sums exact,male/female repeat sections excluded by page anchor,preliminary; 7 named + Other only,validated
+data/raw/demoscope/ussr_nac_26.html,HTML capture,USSR total (selector default),0,identified as USSR not Uzbek SSR,superseded by reg=6 capture,do not use as Uzbekistan data,corrected
+data/raw/demoscope/sng_nac_39.html,HTML capture,USSR total (selector default),0,identified as USSR not Uzbek SSR,superseded by reg=8 capture,do not use as Uzbekistan data,corrected
