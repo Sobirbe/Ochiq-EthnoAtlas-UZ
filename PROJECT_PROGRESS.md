@@ -270,3 +270,7 @@ Not started / In progress / Completed and verified / Completed with limitations 
 - 2026-12-26: Map controls (dataset / ethnic group / share-count) forced to a single row desktop+mobile all languages (proportional flex, truncation on narrow screens); homepage heading cleanup — "Who lives where" lede removed, H1 "One homeland, many peoples" intro + motto + Read the introduction, map section headed "Ethnic composition of Uzbekistan". check_site 36,584 checks 0 failures, JS smoke 240/0. Not pushed.
 
 - 2026-12-26: "Notes on use" block removed from all region/community profiles (Sobir); consolidated once in About #notes-on-use, all 4 languages; footer Sources & licences link remains.
+
+- 2026-12-26: Homepage dataset-warning paragraph (seven named groups + other / switching dataset is not a trend) moved to Research "Dataset note" (Sobir); removed from home map all 4 languages, dataset labels kept, overlapping Research Methodology bullets trimmed, About Notes on use unchanged. check_site 36,676/0, JS smoke 240/0. Not pushed.
+
+- 2026-12-26: Dataset-warning paragraph restored on homepage below map graph in small type (Sobir revised instruction, superseding Research move); Research Dataset note removed, About Notes on use unchanged, all 4 languages. check_site 36,677/0, JS smoke 240/0. Not pushed.

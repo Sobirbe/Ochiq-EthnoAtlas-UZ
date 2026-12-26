@@ -368,12 +368,6 @@ def territorial_map(uid, depth):
     <option value="count">Count (persons)</option>
   </select></div>
 </div>
-<p class="map-note" id="{uid}-note">2026 census (final results)
-publishes seven named groups + other; groups named only in the 2021
-estimate (for example Tatars, Koreans and Ukrainians) are inside
-“Other ethnic groups” in 2026 — not separately published, never
-zero. The 2021 estimate and the 2026 census are different
-measurements; switching dataset is not a trend.</p>
 <figure class="chart map-figure">
 <figcaption id="{uid}-caption">Uzbeks, share of each territorial
 unit's population (%), 2026 census (final results)</figcaption>
@@ -396,6 +390,7 @@ unit's population (%), 2026 census (final results)</figcaption>
 <p class="source">Boundaries: candidate research boundaries, not official administrative boundaries.</p>
 <div id="{uid}-source">{source_line("nsc2026")}</div>
 </figure>
+<p class="dataset-note">2026 census (final results) publishes seven named groups + other; groups named only in the 2021 estimate (for example Tatars, Koreans and Ukrainians) are inside “Other ethnic groups” in 2026 — not separately published, never zero. The 2021 estimate and the 2026 census are different measurements; switching dataset is not a trend.</p>
 <div id="{uid}-table">{tbl}</div>
 {csv_link("charts/map-regional.csv", depth)}
 <script type="application/json" id="{uid}-data">{map_data_json()}</script>
@@ -1978,10 +1973,7 @@ before reusing the data.</li>
 </ul>
 <h2>Methodology in brief</h2>
 <ul class="tight">
-<li>Census observations, administrative estimates, reconstructions
-and projections are always distinguished; the 2021 administrative
-estimate <span>(not a census)</span> is never presented as a census or mixed into a census
-series.</li>
+<li>Census observations, administrative estimates, reconstructions and projections are always distinguished and never mixed into one series.</li>
 <li>Categories are preserved as published, with original source
 labels kept in the data file. The 2026 residual “other ethnic
 groups” (seven named groups) and the 2021 residual (21 named groups)
@@ -1993,9 +1985,7 @@ disclosure and quality review — completed for the 1939
 district/city table on 26 December 2026 (leaf units only, small
 counts flagged, subunits held, table only); there are no
 mahalla-level ethnicity maps.</li>
-<li>{esc(LOCALE['missing_not_zero'])} A group inside a residual
-“other” category is a publication truncation, not a disappearance.
-A reported 0 in a source cell is shown as 0.</li>
+<li>A reported 0 in a source cell is shown as 0.</li>
 <li>Shares use published totals as denominators; counts and shares
 are both shown. Diversity indices are computed on as-published
 categories and are not comparable across datasets with different

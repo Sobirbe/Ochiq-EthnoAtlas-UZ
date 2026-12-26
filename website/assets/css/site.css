@@ -133,6 +133,10 @@ main:focus{outline:none}
   max-width:100%;text-overflow:ellipsis}
 .map-note{color:var(--muted);font-size:.92rem;max-width:46rem;
   margin:.5rem auto;text-align:center}
+/* Census/estimate warning under the home map graph, small type
+   (Sobir, 2026-12-26). */
+.dataset-note{color:var(--muted);font-size:.82rem;line-height:1.45;
+  max-width:46rem;margin:.6rem auto 0}
 .map-wrap{position:relative}
 svg.territorial-map{width:100%;height:auto;display:block}
 .map-region path{stroke-width:1.6;stroke-linejoin:round}

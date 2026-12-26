@@ -156,7 +156,8 @@ def main():
                    cite="How to cite",
                    census="2026 census", final="final",
                    estimate="2021 administrative estimate",
-                   sharealike="share-alike", notcensus="not a census", notes="Notes on use"),
+                   sharealike="share-alike", notcensus="not a census", notes="Notes on use",
+                   datasetnote="switching dataset is not a trend"),
         "uz": dict(lang='<html lang="uz-Latn">',
                    indep=("Mustaqil tadqiqot loyihasi",
                           "institutsional"),
@@ -165,7 +166,8 @@ def main():
                    cite="Qanday iqtibos keltiriş",
                    census="2026-yilgi aholi röyxati", final="yakuniy",
                    estimate="maʼmuriy baho", sharealike="CC BY-SA 4.0",
-                   notcensus="emas", notes="Foydalaniş böyiça izohlar"),
+                   notcensus="emas", notes="Foydalaniş böyiça izohlar",
+                   datasetnote="maʼlumotlar töplamini almaştiriş tendensiya emas"),
         "ru": dict(lang='<html lang="ru">',
                    indep=("Независимый исследовательский проект",
                           "институциональной поддержки"),
@@ -174,7 +176,8 @@ def main():
                    cite="Как цитировать",
                    census="переписи 2026", final="окончательн",
                    estimate="административная оценка", sharealike="CC BY-SA 4.0",
-                   notcensus="не перепис", notes="Примечания по использованию"),
+                   notcensus="не перепис", notes="Примечания по использованию",
+                   datasetnote="переключение набора данных — не тенденция"),
         "kaa": dict(lang='<html lang="kaa">',
                     indep=("Ǵárezsiz izertlew joybarı",
                            "institucional"),
@@ -183,7 +186,8 @@ def main():
                    cite="Qalay silteme beriw kerek",
                     census="2026-jılǵı xalıq sanaw", final="juwmaqlawshı",
                     estimate="administrativ bahalaw", sharealike="CC BY-SA 4.0",
-                    notcensus="emes", notes="Paydalanıw boyınsha eskertpeler"),
+                    notcensus="emes", notes="Paydalanıw boyınsha eskertpeler",
+                    datasetnote="maǵlıwmatlar toplamın almastırıw tendenciya emes"),
     }
     for path in pages:
         rel = path.relative_to(ROOT)
@@ -245,6 +249,21 @@ def main():
         else:
             check(N["notes"] not in text,
                   f"{rel}: repeated Notes on use block back")
+        # Dataset-note paragraph: homepage only, below the map
+        # graph in small type (Sobir, 2026-12-26); not duplicated
+        # in Research; About Notes on use is the full version
+        if rel.as_posix() in ("index.html", "uz/index.html",
+                              "ru/index.html", "kaa/index.html"):
+            check(text.count(N["datasetnote"]) == 1,
+                  f"{rel}: dataset note missing/repeated on homepage")
+            check('<p class="dataset-note">' in raw,
+                  f"{rel}: dataset note not in small-font styling")
+            check(raw.index('class="territorial-map"')
+                  < raw.index('<p class="dataset-note">'),
+                  f"{rel}: dataset note not below the map graph")
+        if rel.name == "index.html" and "research" in rel.parts:
+            check(N["datasetnote"] not in text,
+                  f"{rel}: dataset note duplicated in Research")
         check(not re.search(r"lorem ipsum|\bTODO\b|\bFIXME\b", raw),
               f"{rel}: placeholder text present")
         for svg in page.svgs:
@@ -351,7 +370,6 @@ def main():
         check(raw.count('class="map-region') == 15,
               f"{rel}: expected 14 regions + Tashkent city marker")
         for needle in ("2021 administrative estimate (not a census)",
-                       "not separately published, never",
                        "candidate research",
                        "not official administrative boundaries",
                        "Aral Sea water"):
