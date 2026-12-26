@@ -256,6 +256,7 @@ def _class(value, breaks):
 
 def map_data_json():
     data = {"regions": REGIONS,
+            "region_slugs": {r: slug(r) for r in REGIONS},
             "labels": {g["id"]: g["label"] for g in GROUPS},
             "datasets": {}}
     for key, ds in DS.items():
@@ -515,7 +516,9 @@ def mini_map(group):
                 "2026 — a publication truncation, never zero — so "
                 "this map shows the 2021 administrative estimate "
                 "only and no 2026 shading.")
-    data = {"regions": REGIONS, "labels": {gid: label},
+    data = {"regions": REGIONS,
+            "region_slugs": {r: slug(r) for r in REGIONS},
+            "labels": {gid: label},
             "fixed_group": gid, "default_dataset": default_key,
             "datasets": {}}
     for key in (["nsc2026", "egov2021"] if in_2026 else ["egov2021"]):
@@ -1984,12 +1987,18 @@ table is held for disclosure review), and
 basics, attribution/licence labelling, historical values against
 the extracted data, absence of held district data, and data
 integrity. Interface strings live in
-<code>website/locales/</code>: English is the published language;
-Uzbek (Latin), Uzbek (Cyrillic) and Russian are unreviewed seed stubs
-and Karakalpak is blank until verified — unreviewed text is never
-rendered.</p>
+<code>website/locales/</code>: the site is published in English,
+Uzbek (Latin, latest orthography Ö Ğ Ş Ç), Russian and Karakalpak.
+The Karakalpak version is a machine-assisted translation pending
+native-speaker review and is labelled as such; Uzbek (Cyrillic) is
+deferred until a reviewed transliteration can be checked.</p>
 <h2>Changelog</h2>
 <ul class="tight">
+<li>0.4.0 (26 December 2026) — full Uzbek (Latin, latest
+orthography Ö Ğ Ş Ç), Russian and Karakalpak versions of all 44
+pages with a language switcher; the Karakalpak version is
+machine-assisted and pending native-speaker review. Uzbek
+(Cyrillic) deferred.</li>
 <li>0.3.0 (26 December 2026) — interactive territorial map (home +
 atlas; 2026 census / 2021 estimate, group and share/count controls,
 candidate research boundaries with attribution); historical national
@@ -2070,10 +2079,12 @@ with the 2026 census as change over time.</li>
 <li>No verified historical boundary geometry and no district-level table yet —
 the corresponding sections state their coverage instead of showing
 placeholders or synthetic maps.</li>
-<li>English is the only published interface language so far. Uzbek
-(Latin and Cyrillic) and Russian translations are unreviewed seeds;
-Karakalpak labels are blank until verified from reliable sources and
-are never invented.</li>
+<li>The site is published in English, Uzbek (Latin, latest
+orthography Ö Ğ Ş Ç), Russian and Karakalpak. The Karakalpak
+version is a machine-assisted translation pending native-speaker
+review; region and group names follow the forms used on the
+project owner's other sites where attested. Uzbek (Cyrillic) is
+deferred until a reviewed transliteration can be checked.</li>
 </ul>
 <h2 id="demoscope-reference">Historical census tables: source
 reference and permission status</h2>
@@ -2377,7 +2388,13 @@ def main():
     written += [trends(), languages(), research(), about()]
     written += downloads()
     pages = [w for w in written if w.endswith(".html")]
-    print(f"Built {len(pages)} pages, {len(written)} files:")
+    # Phase 10: Uzbek (Latin) / Russian / Karakalpak mirrors +
+    # language switcher and hreflang on every page (build_i18n.py;
+    # dictionaries in website/locales/strings_{uz,ru,kaa}.json).
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_i18n
+    written += build_i18n.generate()
+    print(f"Built {len(pages)} EN pages, {len(written)} files:")
     for rel in written:
         print(" ", rel)
 

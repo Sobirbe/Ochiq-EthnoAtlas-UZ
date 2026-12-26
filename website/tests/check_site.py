@@ -132,23 +132,60 @@ def main():
     check(data.get("schema_version") == 2, "data schema_version != 2")
     check(len(data["groups"]) == 22, "expected 22 published groups")
     check(len(data["regions"]) == 14, "expected 14 regions")
-    expected_pages = 44  # home, atlas, comm. index+22, reg. index+14,
-    # trends, languages, research, about
+    expected_pages = 176  # 44 EN pages x 4 languages (EN root +
+    # uz/ + ru/ + kaa/ mirrors, Phase 10)
     check(len(pages) == expected_pages,
           f"expected {expected_pages} pages, found {len(pages)}")
 
     parsed_pages, titles = {}, {}
+    LANG_NEEDLES = {
+        "en": dict(lang='<html lang="en">',
+                   indep=("Independent research project",
+                          "does not imply institutional endorsement"),
+                   labels=("Source", "Denominator", "Reference date",
+                           "Licence"),
+                   census="2026 census", final="final",
+                   estimate="2021 administrative estimate",
+                   sharealike="share-alike", notcensus="not a census"),
+        "uz": dict(lang='<html lang="uz-Latn">',
+                   indep=("Mustaqil tadqiqot loyihasi",
+                          "institutsional"),
+                   labels=("Manba", "Maxraj", "Hisob sanasi",
+                           "Litsenziya"),
+                   census="2026", final="yakuniy",
+                   estimate="2021", sharealike="CC BY-SA 4.0",
+                   notcensus="emas"),
+        "ru": dict(lang='<html lang="ru">',
+                   indep=("Независимый исследовательский проект",
+                          "институциональной поддержки"),
+                   labels=("Источник", "Знаменатель", "Дата учёта",
+                           "Лицензия"),
+                   census="2026", final="окончательн",
+                   estimate="2021", sharealike="CC BY-SA 4.0",
+                   notcensus="не перепис"),
+        "kaa": dict(lang='<html lang="kaa">',
+                    indep=("Ǵárezsiz izertlew joybarı",
+                           "institucional"),
+                    labels=("Derek", "Bóliwshi", "Esap sánesi",
+                            "Licenziya"),
+                    census="2026", final="juwmaqlawshı",
+                    estimate="2021", sharealike="CC BY-SA 4.0",
+                    notcensus="emes"),
+    }
     for path in pages:
         rel = path.relative_to(ROOT)
+        lang = rel.parts[0] if rel.parts[0] in ("uz", "ru", "kaa") \
+            else "en"
+        N = LANG_NEEDLES[lang]
         raw = path.read_text(encoding="utf-8")
         page = Page()
         page.feed(raw)
         parsed_pages[path.resolve()] = page
-        titles.setdefault(page.title.strip(), []).append(str(rel))
+        titles.setdefault((lang, page.title.strip()), []).append(str(rel))
         text = " ".join(" ".join(page.text).split())
         check(raw.lstrip().lower().startswith("<!doctype html>"),
               f"{rel}: missing doctype")
-        check('<html lang="en">' in raw, f"{rel}: missing lang=en")
+        check(N["lang"] in raw, f"{rel}: missing {N['lang']}")
         check(bool(page.title.strip()), f"{rel}: empty <title>")
         check(page.h1 == 1, f"{rel}: {page.h1} h1 elements")
         # heading order: first heading is h1, never skip a level down
@@ -166,9 +203,8 @@ def main():
         check(page.main_attrs.get("id") == "main"
               and page.main_attrs.get("tabindex") == "-1",
               f"{rel}: skip-link target main#main tabindex=-1 missing")
-        check("Independent research project" in text
-              and "Sobir Shukurov" in text
-              and "does not imply institutional endorsement" in text,
+        check(N["indep"][0] in text and "Sobir Shukurov" in text
+              and N["indep"][1] in text,
               f"{rel}: independence notice missing/incomplete")
         check(not re.search(r"lorem ipsum|\bTODO\b|\bFIXME\b", raw),
               f"{rel}: placeholder text present")
@@ -200,29 +236,29 @@ def main():
                   f"{rel}: scroll region not keyboard-focusable/labelled")
         # attribution + licence + source link on every data view
         if page.svgs or page.tables:
-            for needle in ("Source", "Denominator", "Reference date",
-                           "Licence"):
+            for needle in N["labels"]:
                 check(needle in text,
                       f"{rel}: data page lacks '{needle}' labelling")
-        if "2026 census" in text:
+        if N["census"] in text and "CC BY" in text:
             check("CC BY 4.0" in text
                   and "https://www.stat.uz/" in raw
                   and "www.stat.uz" in text,
                   f"{rel}: 2026 census view lacks CC BY 4.0 / "
                   "www.stat.uz attribution")
-            check("final" in text.lower(),
+            check(N["final"] in text.lower(),
                   f"{rel}: 2026 census not labelled final results")
-        if "2021 administrative estimate" in text:
+        if N["estimate"] in text and "CC BY-SA" in text:
             check("CC BY-SA 4.0" in text
                   and "https://data.egov.uz/" in raw
                   and "data.egov.uz" in text
-                  and "share-alike" in text.lower(),
+                  and N["sharealike"].lower() in text.lower(),
                   f"{rel}: 2021 estimate view lacks CC BY-SA 4.0 / "
                   "data.egov.uz / share-alike notice")
-            check("not a census" in text.lower(),
+            check(N["notcensus"] in text.lower(),
                   f"{rel}: 2021 estimate not labelled 'not a census'")
-    for title, owners in titles.items():
-        check(len(owners) == 1, f"duplicate <title> {title!r}: {owners}")
+    for (lang, title), owners in titles.items():
+        check(len(owners) == 1,
+              f"duplicate <title> {lang} {title!r}: {owners}")
 
     # internal links + fragment targets
     for path in pages:
@@ -485,7 +521,8 @@ def main():
                   f"{path.relative_to(ROOT)}: held/superseded content "
                   f"{needle!r} present in public file")
 
-    # locales: stubs marked unreviewed, Karakalpak blank, same key set
+    # locales (Phase 10): EN/UZ-Latn/RU/KAA published, UZ-Cyrl
+    # deferred; string dictionaries complete and in sync
     locales = {}
     for name in ("en", "uz-Latn", "uz-Cyrl", "ru", "kaa"):
         locales[name] = json.loads(
@@ -494,13 +531,105 @@ def main():
     for name, loc in locales.items():
         check(set(loc) - {"_meta"} == en_keys,
               f"locale {name}: key set differs from en")
-    for name in ("uz-Latn", "uz-Cyrl", "ru"):
-        check(locales[name]["_meta"]["status"] == "unreviewed_stub",
-              f"locale {name}: not marked unreviewed_stub")
-    check(all(v == "" for k, v in locales["kaa"].items() if k != "_meta"),
-          "locale kaa: Karakalpak strings must stay blank until verified")
+    for name in ("uz-Latn", "ru", "kaa"):
+        check(locales[name]["_meta"]["status"] == "published",
+              f"locale {name}: not marked published")
+        check(all(locales[name][k] for k in en_keys),
+              f"locale {name}: empty published string")
+    check(locales["uz-Cyrl"]["_meta"]["status"] == "deferred",
+          "locale uz-Cyrl: must stay deferred until reviewed "
+          "transliteration is checked")
     check(all(locales["en"][k] for k in en_keys),
           "locale en: empty source string")
+    string_dicts = {}
+    for lang in ("uz", "ru", "kaa"):
+        string_dicts[lang] = json.loads(
+            (ROOT / "locales" / f"strings_{lang}.json")
+            .read_text(encoding="utf-8"))
+        check(len(string_dicts[lang]) > 1000,
+              f"strings_{lang}: dictionary suspiciously small")
+        check(all(v.strip() for v in string_dicts[lang].values()),
+              f"strings_{lang}: empty translation")
+    check(set(string_dicts["uz"]) == set(string_dicts["ru"])
+          == set(string_dicts["kaa"]),
+          "string dictionaries: key sets differ across languages")
+
+    # i18n mirrors: counterparts, switcher, hreflang, identical
+    # embedded values, no untranslated sentinel strings, Karakalpak
+    # machine-assisted notice, no stale pending-language wording
+    en_rels = [p.relative_to(ROOT).as_posix() for p in pages
+               if p.relative_to(ROOT).parts[0]
+               not in ("uz", "ru", "kaa")]
+    check(len(en_rels) == 44, f"expected 44 EN pages, {len(en_rels)}")
+    SENTINELS = ["Choose a dataset and an ethnic group",
+                 "not separately published",
+                 "Independent research project",
+                 "Historical Ethnodemographic Atlas of Uzbekistan",
+                 "Ethnic communities", "Trends and comparison",
+                 "Research and data", "Skip to main content",
+                 "not yet available", "translation unreviewed",
+                 "Where Russians live", "Ranked list",
+                 "permission has not been granted or claimed",
+                 "Aral Sea water", "Highest shares"]
+    def json_numbers(raw):
+        nums = []
+        for block in re.findall(
+                r'<script type="application/json"[^>]*>(.*?)</script>',
+                raw, re.S):
+            def walk(o):
+                if isinstance(o, (int, float)):
+                    nums.append(o)
+                elif isinstance(o, dict):
+                    for v in o.values():
+                        walk(v)
+                elif isinstance(o, list):
+                    for v in o:
+                        walk(v)
+            walk(json.loads(block))
+        return nums
+    for rel in en_rels:
+        en_raw = (ROOT / rel).read_text(encoding="utf-8")
+        check('class="lang"' in en_raw
+              and 'hreflang="uz"' in en_raw
+              and 'hreflang="ru"' in en_raw
+              and 'hreflang="kaa"' in en_raw
+              and 'hreflang="x-default"' in en_raw,
+              f"{rel}: EN switcher/hreflang incomplete")
+        check("not yet available" not in en_raw,
+              f"{rel}: stale pending-language wording")
+        for lang in ("uz", "ru", "kaa"):
+            mrel = f"{lang}/{rel}"
+            mpath = ROOT / mrel
+            check(mpath.exists(), f"missing mirror {mrel}")
+            if not mpath.exists():
+                continue
+            raw = mpath.read_text(encoding="utf-8")
+            check('class="lang"' in raw
+                  and f'lang="{lang}"' in raw
+                  and 'aria-current="true"' in raw
+                  and 'hreflang="en"' in raw
+                  and 'hreflang="x-default"' in raw,
+                  f"{mrel}: switcher/hreflang incomplete")
+            check(json_numbers(raw) == json_numbers(en_raw),
+                  f"{mrel}: embedded map/stepper values differ "
+                  "from EN")
+            for sentinel in SENTINELS:
+                check(sentinel not in raw,
+                      f"{mrel}: untranslated EN sentinel "
+                      f"{sentinel!r}")
+            check("ussr_nac_39_ra" not in raw
+                  and "permission is confirmed" not in raw.lower(),
+                  f"{mrel}: held/overclaimed content present")
+            if lang == "kaa":
+                check("mashina járdeminde awdarılǵan" in raw
+                      and "tekseriliwi kútilmekte" in raw,
+                      f"{mrel}: Karakalpak machine-assisted / "
+                      "pending-review notice missing")
+    kaa_about = (ROOT / "kaa/about/index.html").read_text(
+        encoding="utf-8")
+    check("Awdarma haqqında" in kaa_about
+          and "Inglis nusqası" in kaa_about,
+          "kaa/about: translation-status notice missing")
 
     # CSS accessibility: focus, motion, forced colours, contrast
     css = (ROOT / "assets" / "css" / "site.css").read_text(encoding="utf-8")
