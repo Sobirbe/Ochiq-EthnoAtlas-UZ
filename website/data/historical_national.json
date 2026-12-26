@@ -1,0 +1,5311 @@
+{
+ "schema_version": 1,
+ "dataset": "historical_national",
+ "kind": "census",
+ "source": "Demoscope Weekly historical census archive (demoscope.ru), Uzbek SSR national ethnic-composition tables 1926–1989",
+ "source_url": "https://www.demoscope.ru/weekly/ssp/census_types.php?ct=6",
+ "attribution": "Source: Demoscope Weekly historical census archive (demoscope.ru); original census materials as cited per census (incl. RGAE fond 1562, opis 336). Derived tables by EthnoAtlas UZ: counts as published, shares recomputed on the published denominator.",
+ "licence_status": "Not under the site's CC BY claim. Attribution required; rights remain with the source. Published on the project owner's decision (26 December 2026) with full attribution; a permission request was sent to the Demoscope Weekly editors on 26 December 2026 and a reply is pending — permission has not been granted or claimed.",
+ "profile_labels": {
+  "eth_uzbek": [
+   "узбеки"
+  ],
+  "eth_tajik": [
+   "таджики"
+  ],
+  "eth_kazakh": [
+   "казахи",
+   "казаки"
+  ],
+  "eth_karakalpak": [
+   "каракалпаки"
+  ],
+  "eth_russian": [
+   "русские"
+  ],
+  "eth_kyrgyz": [
+   "киргизы"
+  ],
+  "eth_turkmen": [
+   "туркмены"
+  ],
+  "eth_tatar": [
+   "татары",
+   "татары и татары крымские"
+  ],
+  "eth_korean": [
+   "корейцы"
+  ],
+  "eth_ukrainian": [
+   "украинцы"
+  ],
+  "eth_azerbaijani": [
+   "азербайджанцы"
+  ],
+  "eth_armenian": [
+   "армяне"
+  ],
+  "eth_lyuli": [],
+  "eth_belarusian": [
+   "белорусы",
+   "белоруссы"
+  ],
+  "eth_jewish": [
+   "евреи"
+  ],
+  "eth_moldovan": [
+   "молдаване"
+  ],
+  "eth_german": [
+   "немцы"
+  ],
+  "eth_georgian": [
+   "грузины"
+  ],
+  "eth_lithuanian": [
+   "литовцы"
+  ],
+  "eth_estonian": [
+   "эстонцы"
+  ],
+  "eth_latvian": [
+   "латыши"
+  ],
+  "eth_other": []
+ },
+ "censuses": [
+  {
+   "year": 1926,
+   "reference_date": "17 December 1926",
+   "territory": "Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR).",
+   "classification": "1926 census nationality list as published (173 categories, incl. reported zeros and a 'nationality not indicated' sub-block; Georgian sub-rows excluded at ingestion to avoid double counting).",
+   "table": "ussr_nac_26.php?reg=6",
+   "table_url": "https://www.demoscope.ru/weekly/ssp/ussr_nac_26.php?reg=6",
+   "original_source": "1926 All-Union census published tables, as transcribed in the Demoscope Weekly historical census archive.",
+   "denominator": 5272801,
+   "reconciliation": "Published categories sum to 5,267,658 (USSR citizens); the denominator adds 5,143 foreigners = 5,272,801.",
+   "caveat": "Territory differs from every later census here: the Tajik ASSR is included and Karakalpakstan excluded, so 1926 shares (above all Tajik and Karakalpak) are not directly comparable with 1939 onwards.",
+   "categories": 173,
+   "category_sum": 5267658,
+   "fractionalization": 0.5286426257945035,
+   "rows": [
+    {
+     "group_id": "eth_uzbek",
+     "original_label": "Узбеки",
+     "count": 3475340,
+     "share_pct": 65.91069907625946,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tajik",
+     "original_label": "Таджики",
+     "count": 967728,
+     "share_pct": 18.353205440523926,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_russian",
+     "original_label": "Русские",
+     "count": 246521,
+     "share_pct": 4.6753329018106315,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kazaki",
+     "original_label": "Казаки",
+     "count": 106980,
+     "share_pct": 2.0289026648265316,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kyrgyz",
+     "original_label": "Киргизы",
+     "count": 90743,
+     "share_pct": 1.7209638672121326,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_qurama",
+     "original_label": "Курама",
+     "count": 50078,
+     "share_pct": 0.9497418924021597,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kipchak",
+     "original_label": "Кипчаки",
+     "count": 32784,
+     "share_pct": 0.6217568233657974,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_uygury",
+     "original_label": "г) Уйгуры",
+     "count": 31941,
+     "share_pct": 0.6057691158835693,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tatar",
+     "original_label": "Татары",
+     "count": 28401,
+     "share_pct": 0.538632123609444,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_araby",
+     "original_label": "Арабы",
+     "count": 27977,
+     "share_pct": 0.5305908567381928,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_karakalpak",
+     "original_label": "Каракалпаки",
+     "count": 26563,
+     "share_pct": 0.5037739903326525,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_turkmen",
+     "original_label": "Туркмены",
+     "count": 25954,
+     "share_pct": 0.4922241518312563,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_ukrainian",
+     "original_label": "Украинцы",
+     "count": 25804,
+     "share_pct": 0.4893793640230306,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_tyurki",
+     "original_label": "Тюрки",
+     "count": 21565,
+     "share_pct": 0.40898566056257385,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_evrei",
+     "original_label": "Евреи",
+     "count": 19611,
+     "share_pct": 0.3719275580474211,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_evrei_sredne_aziatskie",
+     "original_label": "Евреи средне-азиатские",
+     "count": 18172,
+     "share_pct": 0.3446365603405097,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_armyane",
+     "original_label": "Армяне",
+     "count": 14976,
+     "share_pct": 0.2840236147732486,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_persy",
+     "original_label": "Персы",
+     "count": 9830,
+     "share_pct": 0.18642842769905407,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_irani",
+     "original_label": "Ирани",
+     "count": 9185,
+     "share_pct": 0.17419584012368378,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_prochie",
+     "original_label": "ж) Прочие",
+     "count": 5554,
+     "share_pct": 0.10533300991256829,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_nemtsy",
+     "original_label": "Немцы",
+     "count": 4646,
+     "share_pct": 0.08811256104677571,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kashgartsy",
+     "original_label": "Кашгарцы",
+     "count": 4421,
+     "share_pct": 0.08384537933443724,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_tsygane",
+     "original_label": "Цыгане",
+     "count": 3710,
+     "share_pct": 0.07036108512344767,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_belorussy",
+     "original_label": "Белоруссы",
+     "count": 3515,
+     "share_pct": 0.06666286097275433,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_polyaki",
+     "original_label": "Поляки",
+     "count": 3411,
+     "share_pct": 0.06469047475905121,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_yagnobtsy",
+     "original_label": "Ягнобцы",
+     "count": 1829,
+     "share_pct": 0.03468744600829805,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_mordva",
+     "original_label": "Мордва",
+     "count": 1805,
+     "share_pct": 0.034232279958981954,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_afgantsy",
+     "original_label": "Афганцы",
+     "count": 1294,
+     "share_pct": 0.024541036158959917,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_bashkiry",
+     "original_label": "Башкиры",
+     "count": 765,
+     "share_pct": 0.0145084178219508,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_latyshi",
+     "original_label": "Латыши",
+     "count": 736,
+     "share_pct": 0.013958425512360508,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_gruziny",
+     "original_label": "Грузины",
+     "count": 697,
+     "share_pct": 0.01321878068222184,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_tyurki_ferganskie_i_samarkandskie",
+     "original_label": "Тюрки ферганские и самаркандские",
+     "count": 533,
+     "share_pct": 0.010108479345228466,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_tyurki_osmanskie",
+     "original_label": "Тюрки османские",
+     "count": 374,
+     "share_pct": 0.00709300426850928,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_greki",
+     "original_label": "Греки",
+     "count": 347,
+     "share_pct": 0.006580942463028663,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_lezgi",
+     "original_label": "Лезги",
+     "count": 329,
+     "share_pct": 0.006239567926041586,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_bolgary",
+     "original_label": "Болгары",
+     "count": 321,
+     "share_pct": 0.006087845909602885,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_chuvashi",
+     "original_label": "Чуваши",
+     "count": 315,
+     "share_pct": 0.005974054397273859,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_prochie_narodnosti",
+     "original_label": "Прочие народности",
+     "count": 314,
+     "share_pct": 0.005955089145219021,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_litovtsy",
+     "original_label": "Литовцы",
+     "count": 311,
+     "share_pct": 0.005898193389054509,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_madyary",
+     "original_label": "Мадьяры",
+     "count": 276,
+     "share_pct": 0.005234409567135191,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_osetiny",
+     "original_label": "Осетины",
+     "count": 234,
+     "share_pct": 0.0044378689808320096,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_sart_kalmyki",
+     "original_label": "Сарт-калмыки",
+     "count": 233,
+     "share_pct": 0.0044189037287771715,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_esty",
+     "original_label": "Эсты",
+     "count": 216,
+     "share_pct": 0.004096494443844932,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_chekhi_i_slovaki",
+     "original_label": "Чехи и словаки",
+     "count": 190,
+     "share_pct": 0.003603397890419153,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_moldavane",
+     "original_label": "Молдаване",
+     "count": 173,
+     "share_pct": 0.003280988605486913,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_dungane",
+     "original_label": "Дунгане",
+     "count": 132,
+     "share_pct": 0.0025034132712385693,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_rumyny",
+     "original_label": "Румыны",
+     "count": 116,
+     "share_pct": 0.002199969238361167,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kitaytsy",
+     "original_label": "Китайцы",
+     "count": 108,
+     "share_pct": 0.002048247221922466,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_berberi",
+     "original_label": "Бербери",
+     "count": 64,
+     "share_pct": 0.0012137761315096094,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_mishari",
+     "original_label": "Мишари",
+     "count": 50,
+     "share_pct": 0.0009482626027418824,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_indusy",
+     "original_label": "Индусы",
+     "count": 37,
+     "share_pct": 0.000701714326028993,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_serby",
+     "original_label": "Сербы",
+     "count": 34,
+     "share_pct": 0.00064481856986448,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_frantsuzy",
+     "original_label": "Французы",
+     "count": 34,
+     "share_pct": 0.00064481856986448,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_evrei_gruzinskie",
+     "original_label": "Евреи грузинские",
+     "count": 31,
+     "share_pct": 0.000587922813699967,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_karaimy",
+     "original_label": "Караимы",
+     "count": 30,
+     "share_pct": 0.0005689575616451294,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_korean",
+     "original_label": "Корейцы",
+     "count": 30,
+     "share_pct": 0.0005689575616451294,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_cherkesy",
+     "original_label": "Черкесы",
+     "count": 27,
+     "share_pct": 0.0005120618054806165,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_finny",
+     "original_label": "Финны",
+     "count": 26,
+     "share_pct": 0.0004930965534257788,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_italyantsy",
+     "original_label": "Итальянцы",
+     "count": 25,
+     "share_pct": 0.0004741313013709412,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_anglichane",
+     "original_label": "Англичане",
+     "count": 20,
+     "share_pct": 0.00037930504109675293,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_evrei_gorskie",
+     "original_label": "Евреи горские",
+     "count": 20,
+     "share_pct": 0.00037930504109675293,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_votyaki",
+     "original_label": "Вотяки",
+     "count": 19,
+     "share_pct": 0.0003603397890419153,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_mariytsy",
+     "original_label": "Марийцы",
+     "count": 19,
+     "share_pct": 0.0003603397890419153,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kalmyki",
+     "original_label": "Калмыки",
+     "count": 18,
+     "share_pct": 0.00034137453698707766,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_nogaytsy",
+     "original_label": "Ногайцы",
+     "count": 16,
+     "share_pct": 0.00030344403287740234,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_shvedy",
+     "original_label": "Шведы",
+     "count": 15,
+     "share_pct": 0.0002844787808225647,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_aysory",
+     "original_label": "Айсоры",
+     "count": 13,
+     "share_pct": 0.0002465482767128894,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_ingushi",
+     "original_label": "Ингуши",
+     "count": 9,
+     "share_pct": 0.00017068726849353883,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_mongoly",
+     "original_label": "Монголы",
+     "count": 8,
+     "share_pct": 0.00015172201643870117,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_akhvakhtsy",
+     "original_label": "Ахвахцы",
+     "count": 6,
+     "share_pct": 0.00011379151232902588,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_gollandtsy",
+     "original_label": "Голландцы",
+     "count": 6,
+     "share_pct": 0.00011379151232902588,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_taranchi",
+     "original_label": "Таранчи",
+     "count": 6,
+     "share_pct": 0.00011379151232902588,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_zyryane",
+     "original_label": "Зыряне",
+     "count": 5,
+     "share_pct": 9.482626027418823e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kumyki",
+     "original_label": "Кумыки",
+     "count": 5,
+     "share_pct": 9.482626027418823e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_checheny",
+     "original_label": "Чечены",
+     "count": 5,
+     "share_pct": 9.482626027418823e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_yakuty",
+     "original_label": "Якуты",
+     "count": 3,
+     "share_pct": 5.689575616451294e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_yapontsy",
+     "original_label": "Японцы",
+     "count": 3,
+     "share_pct": 5.689575616451294e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kabardintsy",
+     "original_label": "Кабардинцы",
+     "count": 2,
+     "share_pct": 3.793050410967529e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_tavlintsy",
+     "original_label": "а) Тавлинцы",
+     "count": 2,
+     "share_pct": 3.793050410967529e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kryasheny",
+     "original_label": "б) Кряшены",
+     "count": 2,
+     "share_pct": 3.793050410967529e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_albantsy",
+     "original_label": "Албанцы",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_vepsy",
+     "original_label": "Вепсы",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kaytaki",
+     "original_label": "Кайтаки",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_karapapakhi",
+     "original_label": "Карапапахи",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_karachai",
+     "original_label": "Карачаи",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_karely",
+     "original_label": "Карелы",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kurdy",
+     "original_label": "Курды",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_latgaltsy",
+     "original_label": "Латгальцы",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_lopari",
+     "original_label": "Лопари",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_tungusy",
+     "original_label": "Тунгусы",
+     "count": 1,
+     "share_pct": 1.8965252054837646e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kumandintsy",
+     "original_label": "Kумандинцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_abkhazy",
+     "original_label": "Абхазы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_avary",
+     "original_label": "Авары",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_aguly",
+     "original_label": "Агулы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_ayny",
+     "original_label": "Айны",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_aleuty",
+     "original_label": "Алеуты",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_altaytsy",
+     "original_label": "Алтайцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_andii",
+     "original_label": "Андии",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_archintsy",
+     "original_label": "Арчинцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_bagulaly",
+     "original_label": "Багулалы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_balkary",
+     "original_label": "Балкары",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_batsbii",
+     "original_label": "Бацбии",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_beludzhi",
+     "original_label": "Белуджи",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_besermyane",
+     "original_label": "Бесермяне",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_beskesek_abaza",
+     "original_label": "Бескесек-абаза",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_botlikhtsy",
+     "original_label": "Ботлихцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_bosha",
+     "original_label": "Боша",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_budukhi",
+     "original_label": "Будухи",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_buryaty",
+     "original_label": "Буряты",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_bukhartsy",
+     "original_label": "Бухарцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_voguly",
+     "original_label": "Вогулы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_vod",
+     "original_label": "Водь",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_gagauzy",
+     "original_label": "Гагаузы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_gilyaki",
+     "original_label": "Гиляки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_godoberintsy",
+     "original_label": "Годоберинцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_goldy",
+     "original_label": "Гольды",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_dargintsy",
+     "original_label": "Даргинцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_dzheki",
+     "original_label": "Джеки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_dzhemshidy",
+     "original_label": "Джемшиды",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_didoi",
+     "original_label": "Дидои",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_dolgany",
+     "original_label": "Долганы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_evrei_krymskie",
+     "original_label": "Евреи крымские",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_eniseytsy",
+     "original_label": "Енисейцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_iezidy",
+     "original_label": "Иезиды",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_izhory",
+     "original_label": "Ижоры",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kamchadaly",
+     "original_label": "Камчадалы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kapuchiny",
+     "original_label": "Капучины",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_karagas",
+     "original_label": "Карагас",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_karatai",
+     "original_label": "Каратаи",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_koryaki",
+     "original_label": "Коряки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_kubachintsy",
+     "original_label": "Кубачинцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_laki",
+     "original_label": "Лаки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_lamuty",
+     "original_label": "Ламуты",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_mandzhury",
+     "original_label": "Манджуры",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_manegry",
+     "original_label": "Манегры",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_nagaybaki",
+     "original_label": "Нагайбаки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_negidaltsy",
+     "original_label": "Негидальцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_olchi",
+     "original_label": "Ольчи",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_oroki",
+     "original_label": "Ороки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_orochi",
+     "original_label": "Орочи",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_orochony",
+     "original_label": "Орочоны",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_ostyaki",
+     "original_label": "Остяки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_ostyako_samoedy",
+     "original_label": "Остяко-самоеды",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_permyaki",
+     "original_label": "Пермяки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_rutuly",
+     "original_label": "Рутулы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_samogiry",
+     "original_label": "Самогиры",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_samoedy",
+     "original_label": "Самоеды",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_soyoty",
+     "original_label": "Сойоты",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_tabasarany",
+     "original_label": "Табасараны",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_talyshi",
+     "original_label": "Талыши",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_taty",
+     "original_label": "Таты",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_telengety",
+     "original_label": "Теленгеты",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_teleuty",
+     "original_label": "Телеуты",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_tindii",
+     "original_label": "Тиндии",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_udekhe",
+     "original_label": "Удехе",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_udiny",
+     "original_label": "Удины",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_finny_leningradskie",
+     "original_label": "Финны ленинградские",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_khvarshiny",
+     "original_label": "Хваршины",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_khemshiny",
+     "original_label": "Хемшины",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_khinalugi",
+     "original_label": "Хиналуги",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_khunzaly",
+     "original_label": "Хунзалы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_tsakhury",
+     "original_label": "Цахуры",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_chamalaly",
+     "original_label": "Чамалалы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_chernevye_tatary",
+     "original_label": "Черневые татары",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_chuvantsy",
+     "original_label": "Чуванцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_chukchi",
+     "original_label": "Чукчи",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_shortsy",
+     "original_label": "Шорцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_eskimosy",
+     "original_label": "Эскимосы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_yukagiry",
+     "original_label": "Юкагиры",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_yuraki",
+     "original_label": "Юраки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_teptyari",
+     "original_label": "в) Тептяри",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_oyraty",
+     "original_label": "д) Ойраты",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1926_khakasy",
+     "original_label": "е) Хакасы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    }
+   ]
+  },
+  {
+   "year": 1939,
+   "reference_date": "17 January 1939",
+   "territory": "Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan.",
+   "classification": "1939 census nationality list as published (94 categories).",
+   "table": "sng_nac_39.php?reg=8",
+   "table_url": "https://www.demoscope.ru/weekly/ssp/sng_nac_39.php?reg=8",
+   "original_source": "1939 census materials, Russian State Archive of the Economy (RGAE), fond 1562, opis 336, as cited by Demoscope Weekly.",
+   "denominator": 6271269,
+   "reconciliation": "94 published categories sum exactly to 6,271,269.",
+   "caveat": "Territory and classification both changed since 1926; the fall in the Tajik share and rise in the Karakalpak share between 1926 and 1939 are inseparable from that territorial change.",
+   "categories": 94,
+   "category_sum": 6271269,
+   "fractionalization": 0.5560443148725186,
+   "rows": [
+    {
+     "group_id": "eth_uzbek",
+     "original_label": "узбеки",
+     "count": 4081096,
+     "share_pct": 65.07607949842368,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_russian",
+     "original_label": "русские",
+     "count": 727331,
+     "share_pct": 11.597828126970793,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tajik",
+     "original_label": "таджики",
+     "count": 317560,
+     "share_pct": 5.063727931300667,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kazakh",
+     "original_label": "казахи",
+     "count": 305416,
+     "share_pct": 4.870082913043596,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_karakalpak",
+     "original_label": "каракалпаки",
+     "count": 181420,
+     "share_pct": 2.8928754291994174,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tatar",
+     "original_label": "татары",
+     "count": 147157,
+     "share_pct": 2.346526675860978,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kyrgyz",
+     "original_label": "киргизы",
+     "count": 89044,
+     "share_pct": 1.4198721183862468,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_korean",
+     "original_label": "корейцы",
+     "count": 72944,
+     "share_pct": 1.1631457684242217,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_ukrainian",
+     "original_label": "украинцы",
+     "count": 70577,
+     "share_pct": 1.1254022112589972,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_evrei",
+     "original_label": "евреи",
+     "count": 50676,
+     "share_pct": 0.8080661186755025,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_uygury",
+     "original_label": "уйгуры",
+     "count": 50638,
+     "share_pct": 0.807460180706648,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_turkmen",
+     "original_label": "туркмены",
+     "count": 46543,
+     "share_pct": 0.7421623916945678,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_armyane",
+     "original_label": "армяне",
+     "count": 20394,
+     "share_pct": 0.3251973404425803,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_araby",
+     "original_label": "арабы",
+     "count": 18939,
+     "share_pct": 0.3019962945298631,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_irantsy",
+     "original_label": "иранцы",
+     "count": 18181,
+     "share_pct": 0.28990942662481867,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_mordovtsy",
+     "original_label": "мордовцы",
+     "count": 17666,
+     "share_pct": 0.28169737257323835,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_nemtsy",
+     "original_label": "немцы",
+     "count": 10049,
+     "share_pct": 0.1602387012899622,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_bashkiry",
+     "original_label": "башкиры",
+     "count": 7516,
+     "share_pct": 0.11984815194500507,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_tsygane",
+     "original_label": "цыгане",
+     "count": 5487,
+     "share_pct": 0.0874942535553809,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_belorusy",
+     "original_label": "белорусы",
+     "count": 4045,
+     "share_pct": 0.06450050221095603,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_polyaki",
+     "original_label": "поляки",
+     "count": 3652,
+     "share_pct": 0.058233827954119015,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_azerbaydzhantsy",
+     "original_label": "азербайджанцы",
+     "count": 3645,
+     "share_pct": 0.05812220780196161,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_chuvashi",
+     "original_label": "чуваши",
+     "count": 2919,
+     "share_pct": 0.04654560344963675,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_gruziny",
+     "original_label": "грузины",
+     "count": 2648,
+     "share_pct": 0.04222430898754303,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_osetiny",
+     "original_label": "осетины",
+     "count": 1932,
+     "share_pct": 0.030807161995443026,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_ne_ukazavshie_natsionalnost",
+     "original_label": "не указавшие национальность",
+     "count": 989,
+     "share_pct": 0.01577033292623869,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_kabardintsy",
+     "original_label": "кабардинцы",
+     "count": 971,
+     "share_pct": 0.015483309677833944,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_latyshi",
+     "original_label": "латыши",
+     "count": 937,
+     "share_pct": 0.014941154653069418,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_greki",
+     "original_label": "греки",
+     "count": 832,
+     "share_pct": 0.013266852370708385,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_drugie",
+     "original_label": "другие",
+     "count": 747,
+     "share_pct": 0.011911464808797071,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_lezginy",
+     "original_label": "лезгины",
+     "count": 746,
+     "share_pct": 0.011895519072774585,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_afgantsy",
+     "original_label": "афганцы",
+     "count": 732,
+     "share_pct": 0.011672278768459781,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_karachaevtsy",
+     "original_label": "карачаевцы",
+     "count": 701,
+     "share_pct": 0.011177960951762713,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_bolgary",
+     "original_label": "болгары",
+     "count": 518,
+     "share_pct": 0.008259891259647769,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_moldavane",
+     "original_label": "молдаване",
+     "count": 515,
+     "share_pct": 0.00821205405158031,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_dungane",
+     "original_label": "дунгане",
+     "count": 501,
+     "share_pct": 0.007988813747265506,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_estontsy",
+     "original_label": "эстонцы",
+     "count": 499,
+     "share_pct": 0.007956922275220534,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_turki",
+     "original_label": "турки",
+     "count": 474,
+     "share_pct": 0.007558278874658383,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_kitaytsy",
+     "original_label": "китайцы",
+     "count": 451,
+     "share_pct": 0.007191526946141204,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_litovtsy",
+     "original_label": "литовцы",
+     "count": 334,
+     "share_pct": 0.005325875831510337,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_assiriytsy",
+     "original_label": "ассирийцы",
+     "count": 332,
+     "share_pct": 0.005293984359465365,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_laki",
+     "original_label": "лаки",
+     "count": 330,
+     "share_pct": 0.005262092887420393,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_balkartsy",
+     "original_label": "балкарцы",
+     "count": 311,
+     "share_pct": 0.004959123902993158,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_udmurty",
+     "original_label": "удмурты",
+     "count": 273,
+     "share_pct": 0.004353185934138689,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_adygeytsy",
+     "original_label": "адыгейцы",
+     "count": 237,
+     "share_pct": 0.0037791394373291915,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_mariytsy",
+     "original_label": "марийцы",
+     "count": 229,
+     "share_pct": 0.003651573549149303,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_chekhi",
+     "original_label": "чехи",
+     "count": 224,
+     "share_pct": 0.0035718448690368726,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_komi",
+     "original_label": "коми",
+     "count": 199,
+     "share_pct": 0.0031732014684747217,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_abaziny",
+     "original_label": "абазины",
+     "count": 171,
+     "share_pct": 0.002726720859845113,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_kurdy",
+     "original_label": "курды",
+     "count": 156,
+     "share_pct": 0.0024875348195078223,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_nogaytsy",
+     "original_label": "ногайцы",
+     "count": 152,
+     "share_pct": 0.002423751875417878,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_chechentsy",
+     "original_label": "чеченцы",
+     "count": 134,
+     "share_pct": 0.0021367286270131294,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_ingushi",
+     "original_label": "ингуши",
+     "count": 131,
+     "share_pct": 0.002088891418945671,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_kumyki",
+     "original_label": "кумыки",
+     "count": 105,
+     "share_pct": 0.0016743022823610342,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_finny",
+     "original_label": "финны",
+     "count": 90,
+     "share_pct": 0.0014351162420237434,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_rumyny",
+     "original_label": "румыны",
+     "count": 85,
+     "share_pct": 0.0013553875619113133,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_serby",
+     "original_label": "сербы",
+     "count": 82,
+     "share_pct": 0.0013075503538438552,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_kalmyki",
+     "original_label": "калмыки",
+     "count": 72,
+     "share_pct": 0.0011480929936189949,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_buryaty",
+     "original_label": "буряты",
+     "count": 63,
+     "share_pct": 0.0010045813694166204,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_avary",
+     "original_label": "авары",
+     "count": 60,
+     "share_pct": 0.0009567441613491624,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_abkhazy",
+     "original_label": "абхазы",
+     "count": 55,
+     "share_pct": 0.0008770154812367322,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_karely",
+     "original_label": "карелы",
+     "count": 53,
+     "share_pct": 0.00084512400919176,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_oyroty",
+     "original_label": "ойроты",
+     "count": 36,
+     "share_pct": 0.0005740464968094974,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_dargintsy",
+     "original_label": "даргинцы",
+     "count": 28,
+     "share_pct": 0.0004464806086296091,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_italyantsy",
+     "original_label": "итальянцы",
+     "count": 26,
+     "share_pct": 0.00041458913658463703,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_frantsuzy",
+     "original_label": "французы",
+     "count": 26,
+     "share_pct": 0.00041458913658463703,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_yakuty",
+     "original_label": "якуты",
+     "count": 24,
+     "share_pct": 0.0003826976645396649,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_slovaki",
+     "original_label": "словаки",
+     "count": 23,
+     "share_pct": 0.0003667519285171789,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_khakasy",
+     "original_label": "хакасы",
+     "count": 22,
+     "share_pct": 0.0003508061924946929,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_shvedy",
+     "original_label": "шведы",
+     "count": 16,
+     "share_pct": 0.0002551317763597766,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_gollandtsy",
+     "original_label": "голландцы",
+     "count": 11,
+     "share_pct": 0.00017540309624734644,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_talyshi",
+     "original_label": "талыши",
+     "count": 11,
+     "share_pct": 0.00017540309624734644,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_shortsy",
+     "original_label": "шорцы",
+     "count": 11,
+     "share_pct": 0.00017540309624734644,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_latgaltsy",
+     "original_label": "латгальцы",
+     "count": 9,
+     "share_pct": 0.00014351162420237436,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_prochie_narody_dagestana",
+     "original_label": "прочие народы Дагестана",
+     "count": 9,
+     "share_pct": 0.00014351162420237436,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_anglichane",
+     "original_label": "англичане",
+     "count": 8,
+     "share_pct": 0.0001275658881798883,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_vepsy",
+     "original_label": "вепсы",
+     "count": 7,
+     "share_pct": 0.00011162015215740227,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_albantsy",
+     "original_label": "албанцы",
+     "count": 5,
+     "share_pct": 7.972868011243019e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_beludzhi",
+     "original_label": "белуджи",
+     "count": 4,
+     "share_pct": 6.378294408994415e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_nentsy",
+     "original_label": "ненцы",
+     "count": 4,
+     "share_pct": 6.378294408994415e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_yapontsy",
+     "original_label": "японцы",
+     "count": 4,
+     "share_pct": 6.378294408994415e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_ispantsy",
+     "original_label": "испанцы",
+     "count": 2,
+     "share_pct": 3.189147204497208e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_mansi",
+     "original_label": "манси",
+     "count": 2,
+     "share_pct": 3.189147204497208e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_prochie_narody_severa",
+     "original_label": "прочие народы Севера",
+     "count": 2,
+     "share_pct": 3.189147204497208e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_selkupy",
+     "original_label": "селькупы",
+     "count": 2,
+     "share_pct": 3.189147204497208e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_tuvintsy",
+     "original_label": "тувинцы",
+     "count": 2,
+     "share_pct": 3.189147204497208e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_ude",
+     "original_label": "удэ",
+     "count": 2,
+     "share_pct": 3.189147204497208e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_amerikantsy",
+     "original_label": "американцы",
+     "count": 1,
+     "share_pct": 1.594573602248604e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_baski",
+     "original_label": "баски",
+     "count": 1,
+     "share_pct": 1.594573602248604e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_belgiytsy",
+     "original_label": "бельгийцы",
+     "count": 1,
+     "share_pct": 1.594573602248604e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_nanaytsy",
+     "original_label": "нанайцы",
+     "count": 1,
+     "share_pct": 1.594573602248604e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_nivkhi",
+     "original_label": "нивхи",
+     "count": 1,
+     "share_pct": 1.594573602248604e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_norvezhtsy",
+     "original_label": "норвежцы",
+     "count": 1,
+     "share_pct": 1.594573602248604e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1939_evenki",
+     "original_label": "эвенки",
+     "count": 1,
+     "share_pct": 1.594573602248604e-05,
+     "value_status": "reported"
+    }
+   ]
+  },
+  {
+   "year": 1959,
+   "reference_date": "15 January 1959",
+   "territory": "Uzbek SSR within its 1959 boundaries.",
+   "classification": "1959 census nationality list as published (88 aggregate categories incl. 4 reported zeros from the Excel template; 35 'of which' subcomponents are registered in the project database but are not additive rows here).",
+   "table": "sng_nac_59.php?reg=13 (+ sng_nac_59.xls)",
+   "table_url": "https://www.demoscope.ru/weekly/ssp/sng_nac_59.php?reg=13",
+   "original_source": "1959 census materials, RGAE fond 1562, opis 336, ed. 1566a–1566d, Tables 3–4, as cited by Demoscope Weekly.",
+   "denominator": 8105704,
+   "reconciliation": "88 published aggregate categories sum exactly to 8,105,704; HTML page and Excel file agree exactly.",
+   "caveat": "Some categories are aggregates (e.g. 'Tatars and Crimean Tatars' combined); they are shown as published and never split.",
+   "categories": 88,
+   "category_sum": 8105704,
+   "fractionalization": 0.588119311089629,
+   "rows": [
+    {
+     "group_id": "eth_uzbek",
+     "original_label": "узбеки",
+     "count": 5038273,
+     "share_pct": 62.15713033685908,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_russian",
+     "original_label": "русские",
+     "count": 1090728,
+     "share_pct": 13.456301883217053,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_tatary_i_tatary_krymskie",
+     "original_label": "татары и татары крымские",
+     "count": 444810,
+     "share_pct": 5.487617115058729,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kazakh",
+     "original_label": "казахи",
+     "count": 335267,
+     "share_pct": 4.1361860734120075,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tajik",
+     "original_label": "таджики",
+     "count": 311375,
+     "share_pct": 3.8414306764717785,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_karakalpak",
+     "original_label": "каракалпаки",
+     "count": 168274,
+     "share_pct": 2.075994879655117,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_korean",
+     "original_label": "корейцы",
+     "count": 138453,
+     "share_pct": 1.7080934610985055,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_evrei",
+     "original_label": "евреи",
+     "count": 94344,
+     "share_pct": 1.1639211103686984,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kyrgyz",
+     "original_label": "киргизы",
+     "count": 92725,
+     "share_pct": 1.1439475213997452,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_ukrainian",
+     "original_label": "украинцы",
+     "count": 87927,
+     "share_pct": 1.0847546369815626,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_turkmen",
+     "original_label": "туркмены",
+     "count": 54804,
+     "share_pct": 0.6761164730417,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_azerbaydzhantsy",
+     "original_label": "азербайджанцы",
+     "count": 40511,
+     "share_pct": 0.4997838559118369,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_armyane",
+     "original_label": "армяне",
+     "count": 27370,
+     "share_pct": 0.33766345279817767,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_turki",
+     "original_label": "турки",
+     "count": 21269,
+     "share_pct": 0.2623954686724312,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_greki",
+     "original_label": "греки",
+     "count": 20047,
+     "share_pct": 0.24731966526288154,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_uygury",
+     "original_label": "уйгуры",
+     "count": 19377,
+     "share_pct": 0.23905388106942962,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_nemtsy",
+     "original_label": "немцы",
+     "count": 17958,
+     "share_pct": 0.22154769036717847,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_mordva",
+     "original_label": "мордва",
+     "count": 14602,
+     "share_pct": 0.1801447474519178,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_bashkiry",
+     "original_label": "башкиры",
+     "count": 13500,
+     "share_pct": 0.16654938300238942,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_belorusy",
+     "original_label": "белорусы",
+     "count": 9520,
+     "share_pct": 0.11744815749501833,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_irantsy",
+     "original_label": "иранцы",
+     "count": 8883,
+     "share_pct": 0.10958949401557225,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_osetiny",
+     "original_label": "осетины",
+     "count": 8755,
+     "share_pct": 0.10801035912488292,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_tsygane",
+     "original_label": "цыгане",
+     "count": 7860,
+     "share_pct": 0.09696875188139117,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_araby",
+     "original_label": "арабы",
+     "count": 5407,
+     "share_pct": 0.06670611214029035,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_chuvashi",
+     "original_label": "чуваши",
+     "count": 5226,
+     "share_pct": 0.06447311670892497,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_narodnosti_dagestana",
+     "original_label": "народности Дагестана",
+     "count": 3283,
+     "share_pct": 0.040502342547914405,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_polyaki",
+     "original_label": "поляки",
+     "count": 2941,
+     "share_pct": 0.036283091511853875,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_gruziny",
+     "original_label": "грузины",
+     "count": 2474,
+     "share_pct": 0.03052171655910455,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_yugoslavy",
+     "original_label": "югославы",
+     "count": 2413,
+     "share_pct": 0.02976916008776042,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_bolgary",
+     "original_label": "болгары",
+     "count": 2072,
+     "share_pct": 0.0255622460430334,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_moldavane",
+     "original_label": "молдаване",
+     "count": 1435,
+     "share_pct": 0.01770358256358732,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_kurdy",
+     "original_label": "курды",
+     "count": 1354,
+     "share_pct": 0.016704286265572982,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_prochie_natsionalnosti",
+     "original_label": "прочие национальности",
+     "count": 1105,
+     "share_pct": 0.013632375423528912,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_chechentsy",
+     "original_label": "чеченцы",
+     "count": 997,
+     "share_pct": 0.012299980359509797,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_litovtsy",
+     "original_label": "литовцы",
+     "count": 953,
+     "share_pct": 0.011757152740835343,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_latyshi",
+     "original_label": "латыши",
+     "count": 950,
+     "share_pct": 0.01172014176683481,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_kitaytsy",
+     "original_label": "китайцы",
+     "count": 928,
+     "share_pct": 0.011448727957497585,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_udmurty",
+     "original_label": "удмурты",
+     "count": 748,
+     "share_pct": 0.009228069517465725,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_estontsy",
+     "original_label": "эстонцы",
+     "count": 658,
+     "share_pct": 0.008117740297449796,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_dungane",
+     "original_label": "дунгане",
+     "count": 580,
+     "share_pct": 0.00715545497343599,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_mariytsy",
+     "original_label": "марийцы",
+     "count": 507,
+     "share_pct": 0.006254854606089736,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_karachaevtsy",
+     "original_label": "карачаевцы",
+     "count": 503,
+     "share_pct": 0.006205506640755695,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_afgantsy",
+     "original_label": "афганцы",
+     "count": 451,
+     "share_pct": 0.005563983091413158,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_kabardintsy",
+     "original_label": "кабардинцы",
+     "count": 397,
+     "share_pct": 0.0048977855594036,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_kalmyki",
+     "original_label": "калмыки",
+     "count": 371,
+     "share_pct": 0.004577023784732332,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_vengry",
+     "original_label": "венгры",
+     "count": 269,
+     "share_pct": 0.003318650668714278,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_ingushi",
+     "original_label": "ингуши",
+     "count": 229,
+     "share_pct": 0.002825171015373865,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_balkartsy",
+     "original_label": "балкарцы",
+     "count": 227,
+     "share_pct": 0.0028004970327068445,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_cherkesy",
+     "original_label": "черкесы",
+     "count": 223,
+     "share_pct": 0.002751149067372803,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_komi_i_komi_permyaki",
+     "original_label": "коми и коми-пермяки",
+     "count": 200,
+     "share_pct": 0.002467398266702066,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_chekhi",
+     "original_label": "чехи",
+     "count": 180,
+     "share_pct": 0.002220658440031859,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_finny",
+     "original_label": "финны",
+     "count": 174,
+     "share_pct": 0.002146636492030797,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_narodnosti_severa",
+     "original_label": "народности Севера",
+     "count": 161,
+     "share_pct": 0.001986255604695163,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_aysory",
+     "original_label": "айсоры",
+     "count": 152,
+     "share_pct": 0.0018752226826935698,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_natsionalnost_ne_ukazana",
+     "original_label": "национальность не указана",
+     "count": 149,
+     "share_pct": 0.001838211708693039,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_taty",
+     "original_label": "таты",
+     "count": 144,
+     "share_pct": 0.0017765267520254873,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_abkhazy",
+     "original_label": "абхазы",
+     "count": 126,
+     "share_pct": 0.0015544609080223014,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_karaimy",
+     "original_label": "караимы",
+     "count": 125,
+     "share_pct": 0.001542123916688791,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_buryaty",
+     "original_label": "буряты",
+     "count": 122,
+     "share_pct": 0.00150511294268826,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_abaziny",
+     "original_label": "абазины",
+     "count": 107,
+     "share_pct": 0.0013200580726856052,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_karely",
+     "original_label": "карелы",
+     "count": 77,
+     "share_pct": 0.0009499483326802953,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_altaytsy",
+     "original_label": "алтайцы",
+     "count": 75,
+     "share_pct": 0.0009252743500132746,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_yakuty",
+     "original_label": "якуты",
+     "count": 74,
+     "share_pct": 0.0009129373586797642,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_khakasy",
+     "original_label": "хакасы",
+     "count": 69,
+     "share_pct": 0.0008512524020122126,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_frantsuzy",
+     "original_label": "французы",
+     "count": 64,
+     "share_pct": 0.000789567445344661,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_rumyny",
+     "original_label": "румыны",
+     "count": 53,
+     "share_pct": 0.0006538605406760474,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_shortsy",
+     "original_label": "шорцы",
+     "count": 46,
+     "share_pct": 0.0005675016013414751,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_adygeytsy",
+     "original_label": "адыгейцы",
+     "count": 43,
+     "share_pct": 0.0005304906273409441,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_tuvintsy",
+     "original_label": "тувинцы",
+     "count": 36,
+     "share_pct": 0.0004441316880063718,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_gagauzy",
+     "original_label": "гагаузы",
+     "count": 29,
+     "share_pct": 0.00035777274867179954,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_mongoly",
+     "original_label": "монголы",
+     "count": 29,
+     "share_pct": 0.00035777274867179954,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_slovaki",
+     "original_label": "словаки",
+     "count": 21,
+     "share_pct": 0.0002590768180037169,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_albantsy",
+     "original_label": "албанцы",
+     "count": 18,
+     "share_pct": 0.0002220658440031859,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_italyantsy",
+     "original_label": "итальянцы",
+     "count": 15,
+     "share_pct": 0.0001850548700026549,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_ispantsy",
+     "original_label": "испанцы",
+     "count": 14,
+     "share_pct": 0.0001727178786691446,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_vepsy",
+     "original_label": "вепсы",
+     "count": 13,
+     "share_pct": 0.00016038088733563426,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_beludzhi",
+     "original_label": "белуджи",
+     "count": 12,
+     "share_pct": 0.00014804389600212394,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_talyshi",
+     "original_label": "талыши",
+     "count": 11,
+     "share_pct": 0.0001357069046686136,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_indiytsy",
+     "original_label": "индийцы",
+     "count": 9,
+     "share_pct": 0.00011103292200159296,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_yapontsy",
+     "original_label": "японцы",
+     "count": 7,
+     "share_pct": 8.63589393345723e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_izhortsy",
+     "original_label": "ижорцы",
+     "count": 6,
+     "share_pct": 7.402194800106197e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_kryzy",
+     "original_label": "крызы",
+     "count": 5,
+     "share_pct": 6.168495666755164e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_amerikantsy",
+     "original_label": "американцы",
+     "count": 3,
+     "share_pct": 3.7010974000530985e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_anglichane",
+     "original_label": "англичане",
+     "count": 2,
+     "share_pct": 2.4673982667020657e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_vetnamtsy",
+     "original_label": "вьетнамцы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_livy",
+     "original_label": "ливы",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_tofalary",
+     "original_label": "тофалары",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1959_udiny",
+     "original_label": "удины",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    }
+   ]
+  },
+  {
+   "year": 1970,
+   "reference_date": "15 January 1970",
+   "territory": "Uzbek SSR within its 1970 boundaries.",
+   "classification": "1970 census nationality list as published (123 categories incl. 1 reported zero, Kets, from the Excel template).",
+   "table": "sng_nac_70.php?reg=4 (+ sng_nac_70.xls)",
+   "table_url": "https://www.demoscope.ru/weekly/ssp/sng_nac_70.php?reg=4",
+   "original_source": "1970 census materials, RGAE fond 1562, opis 336, ed. 3998–4185, Table 7s, as cited by Demoscope Weekly.",
+   "denominator": 11959582,
+   "reconciliation": "123 published categories sum exactly to 11,959,582; HTML page and Excel file agree exactly.",
+   "caveat": "Denominator is the ethnic-table total 11,959,582, which differs from the present-population total (c. 11.80 million) in other 1970 tables; the variant is unresolved and denominators must not be spliced.",
+   "categories": 123,
+   "category_sum": 11959582,
+   "fractionalization": 0.5602695856924571,
+   "rows": [
+    {
+     "group_id": "eth_uzbek",
+     "original_label": "Узбеки",
+     "count": 7733541,
+     "share_pct": 64.66397404190214,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_russian",
+     "original_label": "Русские",
+     "count": 1495556,
+     "share_pct": 12.505085880091796,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kazakh",
+     "original_label": "Казахи",
+     "count": 549312,
+     "share_pct": 4.593070226032983,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tajik",
+     "original_label": "Таджики",
+     "count": 457356,
+     "share_pct": 3.8241804772106582,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tatar",
+     "original_label": "Татары",
+     "count": 442331,
+     "share_pct": 3.6985489961103992,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_karakalpak",
+     "original_label": "Каракалпаки",
+     "count": 230273,
+     "share_pct": 1.9254268251181355,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_korean",
+     "original_label": "Корейцы",
+     "count": 151058,
+     "share_pct": 1.2630708999695808,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_tatary_krymskie",
+     "original_label": "Татары крымские",
+     "count": 135426,
+     "share_pct": 1.1323639906478338,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_ukrainian",
+     "original_label": "Украинцы",
+     "count": 114979,
+     "share_pct": 0.9613964769002796,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kyrgyz",
+     "original_label": "Киргизы",
+     "count": 110864,
+     "share_pct": 0.9269889198468643,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_evrei",
+     "original_label": "Евреи",
+     "count": 93322,
+     "share_pct": 0.7803115526947346,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_turkmen",
+     "original_label": "Туркмены",
+     "count": 71066,
+     "share_pct": 0.5942180922376719,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_nemtsy",
+     "original_label": "Немцы",
+     "count": 52419,
+     "share_pct": 0.4383012717334101,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_turki",
+     "original_label": "Турки",
+     "count": 46398,
+     "share_pct": 0.3879567028345974,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_azerbaydzhantsy",
+     "original_label": "Азербайджанцы",
+     "count": 40431,
+     "share_pct": 0.3380636547330835,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_armyane",
+     "original_label": "Армяне",
+     "count": 34470,
+     "share_pct": 0.2882207756090472,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_greki",
+     "original_label": "Греки",
+     "count": 32422,
+     "share_pct": 0.2710964312966791,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_uygury",
+     "original_label": "Уйгуры",
+     "count": 24039,
+     "share_pct": 0.20100200826416842,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_bashkiry",
+     "original_label": "Башкиры",
+     "count": 21069,
+     "share_pct": 0.17616836441273617,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_belorusy",
+     "original_label": "Белорусы",
+     "count": 17652,
+     "share_pct": 0.14759713173921965,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_persy",
+     "original_label": "Персы",
+     "count": 16316,
+     "share_pct": 0.13642617275419827,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_mordva",
+     "original_label": "Мордва",
+     "count": 14418,
+     "share_pct": 0.12055605287877118,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_tsygane",
+     "original_label": "Цыгане",
+     "count": 11371,
+     "share_pct": 0.09507857381637586,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_evrei_sredneaziatskie",
+     "original_label": "Евреи среднеазиатские",
+     "count": 9415,
+     "share_pct": 0.07872348715866491,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_chuvashi",
+     "original_label": "Чуваши",
+     "count": 9050,
+     "share_pct": 0.07567154102877509,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_osetiny",
+     "original_label": "Осетины",
+     "count": 4059,
+     "share_pct": 0.033939313263624094,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_polyaki",
+     "original_label": "Поляки",
+     "count": 3482,
+     "share_pct": 0.029114729929524293,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_araby",
+     "original_label": "Арабы",
+     "count": 3425,
+     "share_pct": 0.028638124643486702,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_gruziny",
+     "original_label": "Грузины",
+     "count": 3216,
+     "share_pct": 0.026890571928015545,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_moldavane",
+     "original_label": "Молдаване",
+     "count": 2737,
+     "share_pct": 0.022885415226050542,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_litsa_drugikh_natsionalnostey_i_ne_ukazavshie_natsionalnosti",
+     "original_label": "Лица других национальностей и не указавшие национальности",
+     "count": 2094,
+     "share_pct": 0.01750897313969669,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_udmurty",
+     "original_label": "Удмурты",
+     "count": 1947,
+     "share_pct": 0.016279833191494484,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_mariytsy",
+     "original_label": "Марийцы",
+     "count": 1939,
+     "share_pct": 0.016212941221524297,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_laktsy",
+     "original_label": "Лакцы",
+     "count": 1771,
+     "share_pct": 0.014808209852150351,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_lezginy",
+     "original_label": "Лезгины",
+     "count": 1598,
+     "share_pct": 0.013361671001545037,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_bolgary",
+     "original_label": "Болгары",
+     "count": 1528,
+     "share_pct": 0.012776366264305892,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_litovtsy",
+     "original_label": "Литовцы",
+     "count": 1400,
+     "share_pct": 0.011706094744782887,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_dargintsy",
+     "original_label": "Даргинцы",
+     "count": 1346,
+     "share_pct": 0.011254573947484118,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_latyshi",
+     "original_label": "Латыши",
+     "count": 1199,
+     "share_pct": 0.010025433999281914,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_dungane",
+     "original_label": "Дунгане",
+     "count": 1095,
+     "share_pct": 0.009155838389669472,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_afgantsy",
+     "original_label": "Афганцы",
+     "count": 871,
+     "share_pct": 0.00728286323050421,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_kurdy",
+     "original_label": "Курды",
+     "count": 867,
+     "share_pct": 0.007249417245519116,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_kitaytsy",
+     "original_label": "Китайцы",
+     "count": 866,
+     "share_pct": 0.007241055749272842,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_estontsy",
+     "original_label": "Эстонцы",
+     "count": 827,
+     "share_pct": 0.006914957395668176,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_chechentsy",
+     "original_label": "Чеченцы",
+     "count": 530,
+     "share_pct": 0.00443159301052495,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_ingushi",
+     "original_label": "Ингуши",
+     "count": 425,
+     "share_pct": 0.0035536359046662333,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_karachaevtsy",
+     "original_label": "Карачаевцы",
+     "count": 405,
+     "share_pct": 0.0033864059797407637,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_finny",
+     "original_label": "Финны",
+     "count": 393,
+     "share_pct": 0.0032860680247854815,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_avartsy",
+     "original_label": "Аварцы",
+     "count": 380,
+     "share_pct": 0.0031773685735839263,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_vetnamtsy",
+     "original_label": "Вьетнамцы",
+     "count": 373,
+     "share_pct": 0.003118838099860012,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_kumyki",
+     "original_label": "Кумыки",
+     "count": 363,
+     "share_pct": 0.003035223137397277,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_kabardintsy",
+     "original_label": "Кабардинцы",
+     "count": 345,
+     "share_pct": 0.002884716204964354,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_italyantsy",
+     "original_label": "Итальянцы",
+     "count": 340,
+     "share_pct": 0.0028429087237329866,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_buryaty",
+     "original_label": "Буряты",
+     "count": 326,
+     "share_pct": 0.0027258477762851577,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_komi",
+     "original_label": "Коми",
+     "count": 315,
+     "share_pct": 0.0026338713175761493,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_balkartsy",
+     "original_label": "Балкарцы",
+     "count": 289,
+     "share_pct": 0.0024164724151730385,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_karely",
+     "original_label": "Карелы",
+     "count": 257,
+     "share_pct": 0.002148904535292287,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_kalmyki",
+     "original_label": "Калмыки",
+     "count": 239,
+     "share_pct": 0.0019983976028593643,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_tabasarany",
+     "original_label": "Табасараны",
+     "count": 232,
+     "share_pct": 0.0019398671291354498,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_khakasy",
+     "original_label": "Хакасы",
+     "count": 215,
+     "share_pct": 0.0017977216929488003,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_vengry",
+     "original_label": "Венгры",
+     "count": 211,
+     "share_pct": 0.0017642757079637064,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_cherkesy",
+     "original_label": "Черкесы",
+     "count": 174,
+     "share_pct": 0.0014549003468515872,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_yakuty",
+     "original_label": "Якуты",
+     "count": 173,
+     "share_pct": 0.0014465388506053139,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_komi_permyaki",
+     "original_label": "Коми-пермяки",
+     "count": 169,
+     "share_pct": 0.00141309286562022,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_rumyny",
+     "original_label": "Румыны",
+     "count": 153,
+     "share_pct": 0.001279308925679844,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_nogaytsy",
+     "original_label": "Ногайцы",
+     "count": 151,
+     "share_pct": 0.001262585933187297,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_assiriytsy",
+     "original_label": "Ассирийцы",
+     "count": 149,
+     "share_pct": 0.00124586294069475,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_taty",
+     "original_label": "Таты",
+     "count": 144,
+     "share_pct": 0.0012040554594633826,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_chekhi",
+     "original_label": "Чехи",
+     "count": 131,
+     "share_pct": 0.0010953560082618272,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_altaytsy",
+     "original_label": "Алтайцы",
+     "count": 129,
+     "share_pct": 0.0010786330157692803,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_shortsy",
+     "original_label": "Шорцы",
+     "count": 118,
+     "share_pct": 0.0009866565570602719,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_abkhazy",
+     "original_label": "Абхазы",
+     "count": 113,
+     "share_pct": 0.0009448490758289043,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_gagauzy",
+     "original_label": "Гагаузы",
+     "count": 98,
+     "share_pct": 0.000819426632134802,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_adygeytsy",
+     "original_label": "Адыгейцы",
+     "count": 88,
+     "share_pct": 0.0007358116696720671,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_abaziny",
+     "original_label": "Абазины",
+     "count": 87,
+     "share_pct": 0.0007274501734257936,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_evrei_gorskie",
+     "original_label": "Евреи горские",
+     "count": 85,
+     "share_pct": 0.0007107271809332467,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_tsakhury",
+     "original_label": "Цахуры",
+     "count": 74,
+     "share_pct": 0.0006187507222242383,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_krymchaki",
+     "original_label": "Крымчаки",
+     "count": 71,
+     "share_pct": 0.0005936662334854178,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_slovaki",
+     "original_label": "Словаки",
+     "count": 70,
+     "share_pct": 0.0005853047372391443,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_serby",
+     "original_label": "Сербы",
+     "count": 69,
+     "share_pct": 0.0005769432409928709,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_ispantsy",
+     "original_label": "Испанцы",
+     "count": 66,
+     "share_pct": 0.0005518587522540503,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_mongoly",
+     "original_label": "Монголы",
+     "count": 55,
+     "share_pct": 0.00045988229354504195,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_narody_indii_i_pakistana",
+     "original_label": "Народы Индии и Пакистана",
+     "count": 52,
+     "share_pct": 0.0004347978048062215,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_udiny",
+     "original_label": "Удины",
+     "count": 48,
+     "share_pct": 0.00040135181982112753,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_nivkhi",
+     "original_label": "Нивхи",
+     "count": 44,
+     "share_pct": 0.00036790583483603355,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_karaimy",
+     "original_label": "Караимы",
+     "count": 42,
+     "share_pct": 0.0003511828423434866,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_tuvintsy",
+     "original_label": "Тувинцы",
+     "count": 42,
+     "share_pct": 0.0003511828423434866,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_mansi",
+     "original_label": "Манси",
+     "count": 39,
+     "share_pct": 0.0003260983536046661,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_avstriytsy",
+     "original_label": "Австрийцы",
+     "count": 35,
+     "share_pct": 0.00029265236861957217,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_gollandtsy",
+     "original_label": "Голландцы",
+     "count": 35,
+     "share_pct": 0.00029265236861957217,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_albantsy",
+     "original_label": "Албанцы",
+     "count": 34,
+     "share_pct": 0.0002842908723732987,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_koryaki",
+     "original_label": "Коряки",
+     "count": 34,
+     "share_pct": 0.0002842908723732987,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_khorvaty",
+     "original_label": "Хорваты",
+     "count": 34,
+     "share_pct": 0.0002842908723732987,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_anglichane",
+     "original_label": "Англичане",
+     "count": 28,
+     "share_pct": 0.00023412189489565772,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_evrei_gruzinskie",
+     "original_label": "Евреи грузинские",
+     "count": 21,
+     "share_pct": 0.0001755914211717433,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_frantsuzy",
+     "original_label": "Французы",
+     "count": 21,
+     "share_pct": 0.0001755914211717433,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_nentsy",
+     "original_label": "Ненцы",
+     "count": 18,
+     "share_pct": 0.00015050693243292282,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_khanty",
+     "original_label": "Ханты",
+     "count": 17,
+     "share_pct": 0.00014214543618664934,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_nanaytsy",
+     "original_label": "Нанайцы",
+     "count": 16,
+     "share_pct": 0.00013378393994037583,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_yapontsy",
+     "original_label": "Японцы",
+     "count": 16,
+     "share_pct": 0.00013378393994037583,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_beludzhi",
+     "original_label": "Белуджи",
+     "count": 15,
+     "share_pct": 0.00012542244369410235,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_dolgany",
+     "original_label": "Долганы",
+     "count": 13,
+     "share_pct": 0.00010869945120155538,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_itelmeny",
+     "original_label": "Ительмены",
+     "count": 13,
+     "share_pct": 0.00010869945120155538,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_eveny",
+     "original_label": "Эвены",
+     "count": 13,
+     "share_pct": 0.00010869945120155538,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_tofalary",
+     "original_label": "Тофалары",
+     "count": 12,
+     "share_pct": 0.00010033795495528188,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_aguly",
+     "original_label": "Агулы",
+     "count": 10,
+     "share_pct": 8.36149624627349e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_orochi",
+     "original_label": "Орочи",
+     "count": 10,
+     "share_pct": 8.36149624627349e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_rutultsy",
+     "original_label": "Рутульцы",
+     "count": 10,
+     "share_pct": 8.36149624627349e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_chukchi",
+     "original_label": "Чукчи",
+     "count": 10,
+     "share_pct": 8.36149624627349e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_vepsy",
+     "original_label": "Вепсы",
+     "count": 9,
+     "share_pct": 7.525346621646141e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_udegeytsy",
+     "original_label": "Удэгейцы",
+     "count": 9,
+     "share_pct": 7.525346621646141e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_evenki",
+     "original_label": "Эвенки",
+     "count": 8,
+     "share_pct": 6.689196997018792e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_yukagiry",
+     "original_label": "Юкагиры",
+     "count": 8,
+     "share_pct": 6.689196997018792e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_aleuty",
+     "original_label": "Алеуты",
+     "count": 6,
+     "share_pct": 5.016897747764094e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_nganasany",
+     "original_label": "Нганасаны",
+     "count": 6,
+     "share_pct": 5.016897747764094e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_negidaltsy",
+     "original_label": "Негидальцы",
+     "count": 6,
+     "share_pct": 5.016897747764094e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_selkupy",
+     "original_label": "Селькупы",
+     "count": 5,
+     "share_pct": 4.180748123136745e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_ulchi",
+     "original_label": "Ульчи",
+     "count": 5,
+     "share_pct": 4.180748123136745e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_saamy",
+     "original_label": "Саамы",
+     "count": 4,
+     "share_pct": 3.344598498509396e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_eskimosy",
+     "original_label": "Эскимосы",
+     "count": 4,
+     "share_pct": 3.344598498509396e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_izhortsy",
+     "original_label": "Ижорцы",
+     "count": 3,
+     "share_pct": 2.508448873882047e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_amerikantsy",
+     "original_label": "Американцы",
+     "count": 1,
+     "share_pct": 8.36149624627349e-06,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1970_kety",
+     "original_label": "Кеты",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    }
+   ]
+  },
+  {
+   "year": 1979,
+   "reference_date": "17 January 1979",
+   "territory": "Uzbek SSR within its 1979 boundaries.",
+   "classification": "1979 census nationality list as published (125 categories, incl. both 'persons of other nationalities and not indicating nationality' and 'persons not indicating nationality' as separate published rows).",
+   "table": "sng_nac_79.php?reg=4 (+ sng_nac_79.xls)",
+   "table_url": "https://www.demoscope.ru/weekly/ssp/sng_nac_79.php?reg=4",
+   "original_source": "1979 census materials, RGAE fond 1562, opis 336, ed. 6174–6238, Table 9s, as cited by Demoscope Weekly.",
+   "denominator": 15389307,
+   "reconciliation": "125 published categories sum exactly to 15,389,307; HTML page and Excel file agree exactly.",
+   "caveat": "Denominator is the ethnic-table total; it differs slightly from the present-population total (c. 15.39 million) in other 1979 tables.",
+   "categories": 125,
+   "category_sum": 15389307,
+   "fractionalization": 0.51151682370392,
+   "rows": [
+    {
+     "group_id": "eth_uzbek",
+     "original_label": "Узбеки",
+     "count": 10569007,
+     "share_pct": 68.6776019219059,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_russian",
+     "original_label": "Русские",
+     "count": 1665658,
+     "share_pct": 10.823476326776769,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kazakh",
+     "original_label": "Казахи",
+     "count": 620136,
+     "share_pct": 4.029655136517843,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tajik",
+     "original_label": "Таджики",
+     "count": 594627,
+     "share_pct": 3.863897185233877,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tatar",
+     "original_label": "Татары",
+     "count": 531205,
+     "share_pct": 3.4517798624720397,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_karakalpak",
+     "original_label": "Каракалпаки",
+     "count": 297788,
+     "share_pct": 1.93503190234622,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_korean",
+     "original_label": "Корейцы",
+     "count": 163062,
+     "share_pct": 1.0595798758189696,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kyrgyz",
+     "original_label": "Киргизы",
+     "count": 142182,
+     "share_pct": 0.9239012516937897,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_tatary_krymskie",
+     "original_label": "Татары крымские",
+     "count": 117559,
+     "share_pct": 0.7639005447093882,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_ukrainian",
+     "original_label": "Украинцы",
+     "count": 113826,
+     "share_pct": 0.7396434420341345,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_turkmen",
+     "original_label": "Туркмены",
+     "count": 92285,
+     "share_pct": 0.5996696277486699,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_evrei",
+     "original_label": "Евреи",
+     "count": 73920,
+     "share_pct": 0.4803335198914415,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_azerbaydzhantsy",
+     "original_label": "Азербайджанцы",
+     "count": 59779,
+     "share_pct": 0.3884450417422955,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_turki",
+     "original_label": "Турки",
+     "count": 48726,
+     "share_pct": 0.31662244440246723,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_armyane",
+     "original_label": "Армяне",
+     "count": 42374,
+     "share_pct": 0.2753470315459949,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_nemtsy",
+     "original_label": "Немцы",
+     "count": 39517,
+     "share_pct": 0.25678219298633786,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_uygury",
+     "original_label": "Уйгуры",
+     "count": 29104,
+     "share_pct": 0.1891183274204615,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_bashkiry",
+     "original_label": "Башкиры",
+     "count": 25879,
+     "share_pct": 0.16816221809078213,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_evrei_sredneaziatskie",
+     "original_label": "Евреи среднеазиатские",
+     "count": 25643,
+     "share_pct": 0.16662868574913736,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_persy",
+     "original_label": "Персы",
+     "count": 20026,
+     "share_pct": 0.13012931641431288,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_belorusy",
+     "original_label": "Белорусы",
+     "count": 19073,
+     "share_pct": 0.12393670488216266,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_greki",
+     "original_label": "Греки",
+     "count": 14025,
+     "share_pct": 0.09113470801511725,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_tsygane",
+     "original_label": "Цыгане",
+     "count": 12581,
+     "share_pct": 0.08175156945013834,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_mordva",
+     "original_label": "Мордва",
+     "count": 12263,
+     "share_pct": 0.079685199599956,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_chuvashi",
+     "original_label": "Чуваши",
+     "count": 9389,
+     "share_pct": 0.06100989472755336,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_osetiny",
+     "original_label": "Осетины",
+     "count": 5081,
+     "share_pct": 0.0330164314741398,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_gruziny",
+     "original_label": "Грузины",
+     "count": 4088,
+     "share_pct": 0.026563899206117597,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_polyaki",
+     "original_label": "Поляки",
+     "count": 3654,
+     "share_pct": 0.023743759221906482,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_mariytsy",
+     "original_label": "Марийцы",
+     "count": 3427,
+     "share_pct": 0.02226870904583293,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_moldavane",
+     "original_label": "Молдаване",
+     "count": 3152,
+     "share_pct": 0.02048175398671298,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_bolgary",
+     "original_label": "Болгары",
+     "count": 2443,
+     "share_pct": 0.01587465894338192,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_laktsy",
+     "original_label": "Лакцы",
+     "count": 2248,
+     "share_pct": 0.014607545356005959,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_lezginy",
+     "original_label": "Лезгины",
+     "count": 2049,
+     "share_pct": 0.013314439695042798,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_araby",
+     "original_label": "Арабы",
+     "count": 2039,
+     "share_pct": 0.0132494595110748,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_udmurty",
+     "original_label": "Удмурты",
+     "count": 1987,
+     "share_pct": 0.01291156255444121,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_latyshi",
+     "original_label": "Латыши",
+     "count": 1464,
+     "share_pct": 0.009513098932914913,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_litsa_drugikh_natsionalnostey_i_ne_ukazavshie_natsionalnosti",
+     "original_label": "Лица других национальностей и не указавшие национальности",
+     "count": 1415,
+     "share_pct": 0.009194696031471723,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_dargintsy",
+     "original_label": "Даргинцы",
+     "count": 1385,
+     "share_pct": 0.00899975547956773,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_dungane",
+     "original_label": "Дунгане",
+     "count": 1106,
+     "share_pct": 0.007186808346860583,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_estontsy",
+     "original_label": "Эстонцы",
+     "count": 1064,
+     "share_pct": 0.006913891574194991,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_litovtsy",
+     "original_label": "Литовцы",
+     "count": 1040,
+     "share_pct": 0.006757939132671796,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_kurdy",
+     "original_label": "Курды",
+     "count": 982,
+     "share_pct": 0.006381054065657407,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_afgantsy",
+     "original_label": "Афганцы",
+     "count": 826,
+     "share_pct": 0.005367363195756638,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_kitaytsy",
+     "original_label": "Китайцы",
+     "count": 656,
+     "share_pct": 0.004262700068300671,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_buryaty",
+     "original_label": "Буряты",
+     "count": 623,
+     "share_pct": 0.004048265461206278,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_chechentsy",
+     "original_label": "Чеченцы",
+     "count": 573,
+     "share_pct": 0.0037233645413662876,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_avartsy",
+     "original_label": "Аварцы",
+     "count": 529,
+     "share_pct": 0.0034374517319070963,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_vetnamtsy",
+     "original_label": "Вьетнамцы",
+     "count": 500,
+     "share_pct": 0.003249009198399902,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_kumyki",
+     "original_label": "Кумыки",
+     "count": 395,
+     "share_pct": 0.0025667172667359225,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_kabardintsy",
+     "original_label": "Кабардинцы",
+     "count": 315,
+     "share_pct": 0.0020468757949919382,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_mongoly",
+     "original_label": "Монголы",
+     "count": 313,
+     "share_pct": 0.0020338797581983385,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_tabasarany",
+     "original_label": "Табасараны",
+     "count": 305,
+     "share_pct": 0.0019818956110239402,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_karachaevtsy",
+     "original_label": "Карачаевцы",
+     "count": 289,
+     "share_pct": 0.0018779273166751433,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_tuvintsy",
+     "original_label": "Тувинцы",
+     "count": 267,
+     "share_pct": 0.0017349709119455477,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_assiriytsy",
+     "original_label": "Ассирийцы",
+     "count": 260,
+     "share_pct": 0.001689484783167949,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_ingushi",
+     "original_label": "Ингуши",
+     "count": 258,
+     "share_pct": 0.0016764887463743493,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_cherkesy",
+     "original_label": "Черкесы",
+     "count": 243,
+     "share_pct": 0.0015790184704223523,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_komi",
+     "original_label": "Коми",
+     "count": 231,
+     "share_pct": 0.0015010422496607547,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_khakasy",
+     "original_label": "Хакасы",
+     "count": 231,
+     "share_pct": 0.0015010422496607547,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_kubintsy",
+     "original_label": "Кубинцы",
+     "count": 223,
+     "share_pct": 0.0014490581024863562,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_kalmyki",
+     "original_label": "Калмыки",
+     "count": 221,
+     "share_pct": 0.0014360620656927567,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_evrei_gorskie",
+     "original_label": "Евреи горские",
+     "count": 216,
+     "share_pct": 0.0014035719737087577,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_finny",
+     "original_label": "Финны",
+     "count": 202,
+     "share_pct": 0.0013125997161535603,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_shortsy",
+     "original_label": "Шорцы",
+     "count": 198,
+     "share_pct": 0.0012866076425663612,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_vengry",
+     "original_label": "Венгры",
+     "count": 172,
+     "share_pct": 0.0011176591642495662,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_taty",
+     "original_label": "Таты",
+     "count": 159,
+     "share_pct": 0.0010331849250911687,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_beludzhi",
+     "original_label": "Белуджи",
+     "count": 149,
+     "share_pct": 0.0009682047411231708,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_balkartsy",
+     "original_label": "Балкарцы",
+     "count": 144,
+     "share_pct": 0.0009357146491391718,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_karely",
+     "original_label": "Карелы",
+     "count": 144,
+     "share_pct": 0.0009357146491391718,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_komi_permyaki",
+     "original_label": "Коми-пермяки",
+     "count": 143,
+     "share_pct": 0.0009292166307423719,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_narody_indii_i_pakistana",
+     "original_label": "Народы Индии и Пакистана",
+     "count": 139,
+     "share_pct": 0.0009032245571551728,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_rumyny",
+     "original_label": "Румыны",
+     "count": 131,
+     "share_pct": 0.0008512404099807743,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_chekhi",
+     "original_label": "Чехи",
+     "count": 130,
+     "share_pct": 0.0008447423915839746,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_altaytsy",
+     "original_label": "Алтайцы",
+     "count": 125,
+     "share_pct": 0.0008122522995999755,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_adygeytsy",
+     "original_label": "Адыгейцы",
+     "count": 122,
+     "share_pct": 0.0007927582444095761,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_yakuty",
+     "original_label": "Якуты",
+     "count": 119,
+     "share_pct": 0.0007732641892191766,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_tofalary",
+     "original_label": "Тофалары",
+     "count": 116,
+     "share_pct": 0.0007537701340287773,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_gagauzy",
+     "original_label": "Гагаузы",
+     "count": 111,
+     "share_pct": 0.0007212800420447783,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_abkhazy",
+     "original_label": "Абхазы",
+     "count": 110,
+     "share_pct": 0.0007147820236479784,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_nogaytsy",
+     "original_label": "Ногайцы",
+     "count": 99,
+     "share_pct": 0.0006433038212831806,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_abaziny",
+     "original_label": "Абазины",
+     "count": 86,
+     "share_pct": 0.0005588295821247831,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_krymchaki",
+     "original_label": "Крымчаки",
+     "count": 72,
+     "share_pct": 0.0004678573245695859,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_koryaki",
+     "original_label": "Коряки",
+     "count": 70,
+     "share_pct": 0.0004548612877759863,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_italyantsy",
+     "original_label": "Итальянцы",
+     "count": 65,
+     "share_pct": 0.0004223711957919873,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_evrei_gruzinskie",
+     "original_label": "Евреи грузинские",
+     "count": 57,
+     "share_pct": 0.0003703870486175888,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_tsakhury",
+     "original_label": "Цахуры",
+     "count": 51,
+     "share_pct": 0.00033139893823679,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_evenki",
+     "original_label": "Эвенки",
+     "count": 49,
+     "share_pct": 0.0003184029014431904,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_litsa_ne_ukazavshie_natsionalnosti",
+     "original_label": "Лица, не указавшие национальности",
+     "count": 47,
+     "share_pct": 0.0003054068646495908,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_udegeytsy",
+     "original_label": "Удэгейцы",
+     "count": 40,
+     "share_pct": 0.00025992073587199216,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_ispantsy",
+     "original_label": "Испанцы",
+     "count": 37,
+     "share_pct": 0.00024042668068159273,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_saamy",
+     "original_label": "Саамы",
+     "count": 36,
+     "share_pct": 0.00023392866228479295,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_ulchi",
+     "original_label": "Ульчи",
+     "count": 31,
+     "share_pct": 0.0002014385703007939,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_karaimy",
+     "original_label": "Караимы",
+     "count": 29,
+     "share_pct": 0.00018844253350719432,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_aguly",
+     "original_label": "Агулы",
+     "count": 28,
+     "share_pct": 0.00018194451511039452,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_nentsy",
+     "original_label": "Ненцы",
+     "count": 28,
+     "share_pct": 0.00018194451511039452,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_udiny",
+     "original_label": "Удины",
+     "count": 28,
+     "share_pct": 0.00018194451511039452,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_albantsy",
+     "original_label": "Албанцы",
+     "count": 24,
+     "share_pct": 0.00015595244152319528,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_kety",
+     "original_label": "Кеты",
+     "count": 24,
+     "share_pct": 0.00015595244152319528,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_avstriytsy",
+     "original_label": "Австрийцы",
+     "count": 23,
+     "share_pct": 0.0001494544231263955,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_slovaki",
+     "original_label": "Словаки",
+     "count": 22,
+     "share_pct": 0.0001429564047295957,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_orochi",
+     "original_label": "Орочи",
+     "count": 20,
+     "share_pct": 0.00012996036793599608,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_nanaytsy",
+     "original_label": "Нанайцы",
+     "count": 17,
+     "share_pct": 0.00011046631274559667,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_frantsuzy",
+     "original_label": "Французы",
+     "count": 17,
+     "share_pct": 0.00011046631274559667,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_vepsy",
+     "original_label": "Вепсы",
+     "count": 16,
+     "share_pct": 0.00010396829434879686,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_serby",
+     "original_label": "Сербы",
+     "count": 16,
+     "share_pct": 0.00010396829434879686,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_dolgany",
+     "original_label": "Долганы",
+     "count": 15,
+     "share_pct": 9.747027595199705e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_gollandtsy",
+     "original_label": "Голландцы",
+     "count": 13,
+     "share_pct": 8.447423915839745e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_selkupy",
+     "original_label": "Селькупы",
+     "count": 10,
+     "share_pct": 6.498018396799804e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_eveny",
+     "original_label": "Эвены",
+     "count": 9,
+     "share_pct": 5.848216557119824e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_yukagiry",
+     "original_label": "Юкагиры",
+     "count": 9,
+     "share_pct": 5.848216557119824e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_aleuty",
+     "original_label": "Алеуты",
+     "count": 7,
+     "share_pct": 4.548612877759863e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_mansi",
+     "original_label": "Манси",
+     "count": 7,
+     "share_pct": 4.548612877759863e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_negidaltsy",
+     "original_label": "Негидальцы",
+     "count": 6,
+     "share_pct": 3.898811038079882e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_nivkhi",
+     "original_label": "Нивхи",
+     "count": 6,
+     "share_pct": 3.898811038079882e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_khanty",
+     "original_label": "Ханты",
+     "count": 6,
+     "share_pct": 3.898811038079882e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_anglichane",
+     "original_label": "Англичане",
+     "count": 5,
+     "share_pct": 3.249009198399902e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_rutultsy",
+     "original_label": "Рутульцы",
+     "count": 5,
+     "share_pct": 3.249009198399902e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_chukchi",
+     "original_label": "Чукчи",
+     "count": 5,
+     "share_pct": 3.249009198399902e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_yapontsy",
+     "original_label": "Японцы",
+     "count": 5,
+     "share_pct": 3.249009198399902e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_amerikantsy",
+     "original_label": "Американцы",
+     "count": 4,
+     "share_pct": 2.5992073587199215e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_itelmeny",
+     "original_label": "Ительмены",
+     "count": 4,
+     "share_pct": 2.5992073587199215e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_nganasany",
+     "original_label": "Нганасаны",
+     "count": 4,
+     "share_pct": 2.5992073587199215e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_khorvaty",
+     "original_label": "Хорваты",
+     "count": 4,
+     "share_pct": 2.5992073587199215e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_eskimosy",
+     "original_label": "Эскимосы",
+     "count": 4,
+     "share_pct": 2.5992073587199215e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1979_izhortsy",
+     "original_label": "Ижорцы",
+     "count": 1,
+     "share_pct": 6.498018396799804e-06,
+     "value_status": "reported"
+    }
+   ]
+  },
+  {
+   "year": 1989,
+   "reference_date": "12 January 1989",
+   "territory": "Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).",
+   "classification": "1989 census nationality list as published (130 categories incl. 1 reported zero, Oroki, from the Excel template; full category list).",
+   "table": "sng_nac_89.php?reg=4 (+ sng_nac_89.xls)",
+   "table_url": "https://www.demoscope.ru/weekly/ssp/sng_nac_89.php?reg=4",
+   "original_source": "1989 census materials, Goskomstat working archive, Table 9s (nationality by mother tongue), as cited by Demoscope Weekly.",
+   "denominator": 19810077,
+   "reconciliation": "130 published categories sum exactly to 19,810,077; HTML page and Excel file agree exactly.",
+   "caveat": "Denominator is the ethnic-table total 19,810,077, below the present-population total (19.905 million) in other 1989 tables; the gap is unresolved and denominators must not be spliced. The next census is 2026 (37 years later, seven named groups + other).",
+   "categories": 130,
+   "category_sum": 19810077,
+   "fractionalization": 0.47807922477195985,
+   "rows": [
+    {
+     "group_id": "eth_uzbek",
+     "original_label": "Узбеки",
+     "count": 14142475,
+     "share_pct": 71.39030807401707,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_russian",
+     "original_label": "Русские",
+     "count": 1653478,
+     "share_pct": 8.34665105037199,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tajik",
+     "original_label": "Таджики",
+     "count": 933560,
+     "share_pct": 4.712551092052797,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kazakh",
+     "original_label": "Казахи",
+     "count": 808227,
+     "share_pct": 4.0798781347493,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_tatar",
+     "original_label": "Татары",
+     "count": 467829,
+     "share_pct": 2.361570830845332,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_karakalpak",
+     "original_label": "Каракалпаки",
+     "count": 411878,
+     "share_pct": 2.079133766113075,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_tatary_krymskie",
+     "original_label": "Татары крымские",
+     "count": 188772,
+     "share_pct": 0.9529089664820586,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_korean",
+     "original_label": "Корейцы",
+     "count": 183140,
+     "share_pct": 0.9244789911720181,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_kyrgyz",
+     "original_label": "Киргизы",
+     "count": 174907,
+     "share_pct": 0.8829193344377207,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_ukrainian",
+     "original_label": "Украинцы",
+     "count": 153197,
+     "share_pct": 0.7733286448104164,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth_turkmen",
+     "original_label": "Туркмены",
+     "count": 121578,
+     "share_pct": 0.6137179577848183,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_turki",
+     "original_label": "Турки",
+     "count": 106302,
+     "share_pct": 0.5366056881050992,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_evrei",
+     "original_label": "Евреи",
+     "count": 65493,
+     "share_pct": 0.33060446963431794,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_armyane",
+     "original_label": "Армяне",
+     "count": 50537,
+     "share_pct": 0.2551075394608512,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_azerbaydzhantsy",
+     "original_label": "Азербайджанцы",
+     "count": 44410,
+     "share_pct": 0.2241788358520767,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_nemtsy",
+     "original_label": "Немцы",
+     "count": 39809,
+     "share_pct": 0.2009532825137429,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_uygury",
+     "original_label": "Уйгуры",
+     "count": 35762,
+     "share_pct": 0.18052428569560836,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_bashkiry",
+     "original_label": "Башкиры",
+     "count": 34771,
+     "share_pct": 0.17552178116218325,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_belorusy",
+     "original_label": "Белорусы",
+     "count": 29427,
+     "share_pct": 0.1485456114077699,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_evrei_sredneaziatskie",
+     "original_label": "Евреи среднеазиатские",
+     "count": 28369,
+     "share_pct": 0.14320489516522322,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_persy",
+     "original_label": "Персы",
+     "count": 24779,
+     "share_pct": 0.12508280507945527,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_tsygane",
+     "original_label": "Цыгане",
+     "count": 16397,
+     "share_pct": 0.08277100588755915,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_mordva",
+     "original_label": "Мордва",
+     "count": 11914,
+     "share_pct": 0.06014110899215586,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_greki",
+     "original_label": "Греки",
+     "count": 10453,
+     "share_pct": 0.05276607455892272,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_chuvashi",
+     "original_label": "Чуваши",
+     "count": 10074,
+     "share_pct": 0.05085290683120515,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_moldavane",
+     "original_label": "Молдаване",
+     "count": 5955,
+     "share_pct": 0.030060458624163854,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_osetiny",
+     "original_label": "Осетины",
+     "count": 5823,
+     "share_pct": 0.02939413107783478,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_gruziny",
+     "original_label": "Грузины",
+     "count": 4704,
+     "share_pct": 0.02374549074190878,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_lezginy",
+     "original_label": "Лезгины",
+     "count": 3071,
+     "share_pct": 0.01550221132406502,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_polyaki",
+     "original_label": "Поляки",
+     "count": 3007,
+     "share_pct": 0.01517914342281456,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_mariytsy",
+     "original_label": "Марийцы",
+     "count": 2964,
+     "share_pct": 0.014962082176661907,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_laktsy",
+     "original_label": "Лакцы",
+     "count": 2807,
+     "share_pct": 0.014169556231406874,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_araby",
+     "original_label": "Арабы",
+     "count": 2805,
+     "share_pct": 0.014159460359492797,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_udmurty",
+     "original_label": "Удмурты",
+     "count": 2466,
+     "share_pct": 0.012448210070056769,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_bolgary",
+     "original_label": "Болгары",
+     "count": 2166,
+     "share_pct": 0.010933829282945241,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_dargintsy",
+     "original_label": "Даргинцы",
+     "count": 2030,
+     "share_pct": 0.010247309992788015,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_kurdy",
+     "original_label": "Курды",
+     "count": 1839,
+     "share_pct": 0.009283154224993673,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_afgantsy",
+     "original_label": "Афганцы",
+     "count": 1655,
+     "share_pct": 0.008354334008898602,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_litovtsy",
+     "original_label": "Литовцы",
+     "count": 1628,
+     "share_pct": 0.008218039738058566,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_litsa_drugikh_natsionalnostey",
+     "original_label": "Лица других национальностей",
+     "count": 1593,
+     "share_pct": 0.00804136197956222,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_dungane",
+     "original_label": "Дунгане",
+     "count": 1353,
+     "share_pct": 0.006829857349872997,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_latyshi",
+     "original_label": "Латыши",
+     "count": 1131,
+     "share_pct": 0.005709215567410465,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_chechentsy",
+     "original_label": "Чеченцы",
+     "count": 1006,
+     "share_pct": 0.005078223572780661,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_kabardintsy",
+     "original_label": "Кабардинцы",
+     "count": 907,
+     "share_pct": 0.004578477913033856,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_estontsy",
+     "original_label": "Эстонцы",
+     "count": 854,
+     "share_pct": 0.00431093730731082,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_kitaytsy",
+     "original_label": "Китайцы",
+     "count": 816,
+     "share_pct": 0.004119115740943359,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_avartsy",
+     "original_label": "Аварцы",
+     "count": 767,
+     "share_pct": 0.0038717668790484764,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_narody_indii_i_pakistana",
+     "original_label": "Народы Индии и Пакистана",
+     "count": 756,
+     "share_pct": 0.0038162395835210534,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_kumyki",
+     "original_label": "Кумыки",
+     "count": 713,
+     "share_pct": 0.0035991783373684008,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_buryaty",
+     "original_label": "Буряты",
+     "count": 635,
+     "share_pct": 0.0032054393327194033,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_evrei_gorskie",
+     "original_label": "Евреи горские",
+     "count": 617,
+     "share_pct": 0.0031145764854927115,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_kalmyki",
+     "original_label": "Калмыки",
+     "count": 517,
+     "share_pct": 0.0026097828897888686,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_balkartsy",
+     "original_label": "Балкарцы",
+     "count": 488,
+     "share_pct": 0.002463392747034754,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_ingushi",
+     "original_label": "Ингуши",
+     "count": 474,
+     "share_pct": 0.002392721643636216,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_komi",
+     "original_label": "Коми",
+     "count": 472,
+     "share_pct": 0.002382625771722139,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_tabasarany",
+     "original_label": "Табасараны",
+     "count": 457,
+     "share_pct": 0.002306906732366563,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_karachaevtsy",
+     "original_label": "Карачаевцы",
+     "count": 329,
+     "share_pct": 0.0016607709298656437,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_khakasy",
+     "original_label": "Хакасы",
+     "count": 288,
+     "share_pct": 0.001453805555627068,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_shortsy",
+     "original_label": "Шорцы",
+     "count": 283,
+     "share_pct": 0.001428565875841876,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_kubintsy",
+     "original_label": "Кубинцы",
+     "count": 253,
+     "share_pct": 0.0012771277971307228,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_taty",
+     "original_label": "Таты",
+     "count": 242,
+     "share_pct": 0.0012216005016033001,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_vetnamtsy",
+     "original_label": "Вьетнамцы",
+     "count": 233,
+     "share_pct": 0.0011761690779899543,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_litsa_ne_ukazavshie_natsionalnosti",
+     "original_label": "Лица, не указавшие национальности",
+     "count": 231,
+     "share_pct": 0.0011660732060758774,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_vengry",
+     "original_label": "Венгры",
+     "count": 211,
+     "share_pct": 0.0010651144869351088,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_cherkesy",
+     "original_label": "Черкесы",
+     "count": 211,
+     "share_pct": 0.0010651144869351088,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_evrei_gruzinskie",
+     "original_label": "Евреи грузинские",
+     "count": 210,
+     "share_pct": 0.0010600665509780704,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_karely",
+     "original_label": "Карелы",
+     "count": 194,
+     "share_pct": 0.0009792995756654555,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_altaytsy",
+     "original_label": "Алтайцы",
+     "count": 191,
+     "share_pct": 0.0009641557677943402,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_gagauzy",
+     "original_label": "Гагаузы",
+     "count": 190,
+     "share_pct": 0.0009591078318373018,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_assiriytsy",
+     "original_label": "Ассирийцы",
+     "count": 186,
+     "share_pct": 0.0009389160880091481,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_yakuty",
+     "original_label": "Якуты",
+     "count": 183,
+     "share_pct": 0.0009237722801380328,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_finny",
+     "original_label": "Финны",
+     "count": 181,
+     "share_pct": 0.0009136764082239559,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_krymchaki",
+     "original_label": "Крымчаки",
+     "count": 173,
+     "share_pct": 0.0008732929205676485,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_komi_permyaki",
+     "original_label": "Коми-пермяки",
+     "count": 171,
+     "share_pct": 0.0008631970486535716,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_rumyny",
+     "original_label": "Румыны",
+     "count": 158,
+     "share_pct": 0.000797573881212072,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_koryaki",
+     "original_label": "Коряки",
+     "count": 143,
+     "share_pct": 0.0007218548418564956,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_adygeytsy",
+     "original_label": "Адыгейцы",
+     "count": 139,
+     "share_pct": 0.0007016630980283418,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_abkhazy",
+     "original_label": "Абхазы",
+     "count": 129,
+     "share_pct": 0.0006511837384579575,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_aguly",
+     "original_label": "Агулы",
+     "count": 128,
+     "share_pct": 0.0006461358025009191,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_mongoly",
+     "original_label": "Монголы",
+     "count": 119,
+     "share_pct": 0.0006007043788875732,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_italyantsy",
+     "original_label": "Итальянцы",
+     "count": 104,
+     "share_pct": 0.0005249853395319968,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_chekhi",
+     "original_label": "Чехи",
+     "count": 94,
+     "share_pct": 0.00047450597996161247,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_nogaytsy",
+     "original_label": "Ногайцы",
+     "count": 91,
+     "share_pct": 0.0004593621720904972,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_abaziny",
+     "original_label": "Абазины",
+     "count": 79,
+     "share_pct": 0.000398786940606036,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_tuvintsy",
+     "original_label": "Тувинцы",
+     "count": 73,
+     "share_pct": 0.00036849932486380545,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_nentsy",
+     "original_label": "Ненцы",
+     "count": 60,
+     "share_pct": 0.0003028761574223058,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_karaimy",
+     "original_label": "Караимы",
+     "count": 55,
+     "share_pct": 0.00027763647763711367,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_ispantsy",
+     "original_label": "Испанцы",
+     "count": 54,
+     "share_pct": 0.00027258854168007524,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_rutultsy",
+     "original_label": "Рутульцы",
+     "count": 53,
+     "share_pct": 0.0002675406057230368,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_udiny",
+     "original_label": "Удины",
+     "count": 46,
+     "share_pct": 0.0002322050540237678,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_slovaki",
+     "original_label": "Словаки",
+     "count": 42,
+     "share_pct": 0.00021201331019561409,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_dolgany",
+     "original_label": "Долганы",
+     "count": 37,
+     "share_pct": 0.00018677363041042194,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_evenki",
+     "original_label": "Эвенки",
+     "count": 37,
+     "share_pct": 0.00018677363041042194,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_khanty",
+     "original_label": "Ханты",
+     "count": 36,
+     "share_pct": 0.0001817256944533835,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_avstriytsy",
+     "original_label": "Австрийцы",
+     "count": 34,
+     "share_pct": 0.00017162982253930662,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_eveny",
+     "original_label": "Эвены",
+     "count": 31,
+     "share_pct": 0.00015648601466819134,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_izhortsy",
+     "original_label": "Ижорцы",
+     "count": 29,
+     "share_pct": 0.00014639014275411448,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_serby",
+     "original_label": "Сербы",
+     "count": 26,
+     "share_pct": 0.0001312463348829992,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_tsakhury",
+     "original_label": "Цахуры",
+     "count": 24,
+     "share_pct": 0.00012115046296892233,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_mansi",
+     "original_label": "Манси",
+     "count": 23,
+     "share_pct": 0.0001161025270118839,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_beludzhi",
+     "original_label": "Белуджи",
+     "count": 20,
+     "share_pct": 0.00010095871914076861,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_gollandtsy",
+     "original_label": "Голландцы",
+     "count": 19,
+     "share_pct": 9.591078318373018e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_itelmeny",
+     "original_label": "Ительмены",
+     "count": 19,
+     "share_pct": 9.591078318373018e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_yapontsy",
+     "original_label": "Японцы",
+     "count": 19,
+     "share_pct": 9.591078318373018e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_albantsy",
+     "original_label": "Албанцы",
+     "count": 16,
+     "share_pct": 8.076697531261488e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_negidaltsy",
+     "original_label": "Негидальцы",
+     "count": 15,
+     "share_pct": 7.571903935557645e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_nanaytsy",
+     "original_label": "Нанайцы",
+     "count": 14,
+     "share_pct": 7.067110339853802e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_udegeytsy",
+     "original_label": "Удэгейцы",
+     "count": 14,
+     "share_pct": 7.067110339853802e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_khorvaty",
+     "original_label": "Хорваты",
+     "count": 14,
+     "share_pct": 7.067110339853802e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_ulchi",
+     "original_label": "Ульчи",
+     "count": 13,
+     "share_pct": 6.56231674414996e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_vepsy",
+     "original_label": "Вепсы",
+     "count": 10,
+     "share_pct": 5.047935957038431e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_chuvantsy",
+     "original_label": "Чуванцы",
+     "count": 10,
+     "share_pct": 5.047935957038431e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_anglichane",
+     "original_label": "Англичане",
+     "count": 9,
+     "share_pct": 4.543142361334588e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_frantsuzy",
+     "original_label": "Французы",
+     "count": 9,
+     "share_pct": 4.543142361334588e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_talyshi",
+     "original_label": "Талыши",
+     "count": 8,
+     "share_pct": 4.038348765630744e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_aleuty",
+     "original_label": "Алеуты",
+     "count": 7,
+     "share_pct": 3.533555169926901e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_kety",
+     "original_label": "Кеты",
+     "count": 5,
+     "share_pct": 2.5239679785192153e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_saamy",
+     "original_label": "Саамы",
+     "count": 5,
+     "share_pct": 2.5239679785192153e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_amerikantsy",
+     "original_label": "Американцы",
+     "count": 4,
+     "share_pct": 2.019174382815372e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_nivkhi",
+     "original_label": "Нивхи",
+     "count": 4,
+     "share_pct": 2.019174382815372e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_selkupy",
+     "original_label": "Селькупы",
+     "count": 4,
+     "share_pct": 2.019174382815372e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_yukagiry",
+     "original_label": "Юкагиры",
+     "count": 4,
+     "share_pct": 2.019174382815372e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_livy",
+     "original_label": "Ливы",
+     "count": 3,
+     "share_pct": 1.5143807871115291e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_nganasany",
+     "original_label": "Нганасаны",
+     "count": 3,
+     "share_pct": 1.5143807871115291e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_chukchi",
+     "original_label": "Чукчи",
+     "count": 3,
+     "share_pct": 1.5143807871115291e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_eskimosy",
+     "original_label": "Эскимосы",
+     "count": 3,
+     "share_pct": 1.5143807871115291e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_tofalary",
+     "original_label": "Тофалары",
+     "count": 2,
+     "share_pct": 1.009587191407686e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_entsy",
+     "original_label": "Энцы",
+     "count": 2,
+     "share_pct": 1.009587191407686e-05,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_orochi",
+     "original_label": "Орочи",
+     "count": 1,
+     "share_pct": 5.04793595703843e-06,
+     "value_status": "reported"
+    },
+    {
+     "group_id": "eth1989_oroki",
+     "original_label": "Ороки",
+     "count": 0,
+     "share_pct": 0.0,
+     "value_status": "reported"
+    }
+   ]
+  }
+ ]
+}

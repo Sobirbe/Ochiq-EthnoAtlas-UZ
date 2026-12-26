@@ -10,14 +10,22 @@ scripts/extract_published.py from the raw downloads):
   * nsc2026 -- NSC Population Census 2026 final results, tables
     2.1/2.3/2.4/2.10, seven named groups + other. Licence CC BY 4.0,
     attribution + link to www.stat.uz.
-Historical (1926-1989) series are NOT published: the republishing
-archive's (Demoscope Weekly) terms are undocumented, so they are held
-pending source permission and shown only as coverage notices, with no
-historical counts or shares anywhere on the site.
+Historical national series (1926-1989) ARE published
+(data/historical_national.json, produced by
+scripts/extract_historical.py from the validated processed dataset):
+derived national tables with full attribution to the Demoscope
+Weekly historical census archive, on the project owner's explicit
+decision of 26 December 2026. A permission request was sent to the
+editors that day; a reply is pending and permission is NOT claimed.
+Historical derived tables are not under the site's CC BY claim.
+1939 district/city and all regional historical tables remain held
+(disclosure review / not acquired).
 Missing means "not separately published" and is never rendered as
 zero; a reported 0 in a source cell is shown as 0.
-No map (no verified boundary geometry), no colour assigned to any
-ethnic group (colour/pattern encodes dataset or value only).
+Interactive territorial map of the 14 units (candidate research
+boundaries, ODbL/HDX/pdlpad; Aral outlines Natural Earth public
+domain); no colour assigned to any ethnic group (single-hue
+sequential shading encodes value only).
 
 Output: static HTML in website/ (relative links; works from file://,
 any sub-path, or any static host). No deployment is performed.
@@ -34,6 +42,9 @@ ROOT = Path(__file__).resolve().parent.parent          # website/
 DATA_JSON = ROOT / "data" / "published_aggregates.json"
 LOCALE = json.loads((ROOT / "locales" / "en.json").read_text(encoding="utf-8"))
 DATA = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+HIST = json.loads((ROOT / "data" / "historical_national.json")
+                  .read_text(encoding="utf-8"))
+HIST_CENSUSES = HIST["censuses"]
 DS = DATA["datasets"]
 EGOV, NSC = DS["egov2021"], DS["nsc2026"]
 GROUPS = DATA["groups"]                       # 21 named + other, 2021 order
@@ -161,6 +172,388 @@ def trend_chart():
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------- map ----
+# Interactive territorial map (Stats NZ / ONS style): the map is the
+# primary navigation for a first-time visitor. One dataset, one group,
+# one measure at a time; single-hue sequential shading encodes value
+# only, never identity. Geometry: data/region_boundaries.json
+# (candidate research boundaries aggregated from district polygons;
+# provenance/licence in that file and DATA_SOURCES.md). The default
+# view (2026 census, Uzbeks, share) is server-rendered, so the map,
+# legend and ranked table are complete with JavaScript disabled;
+# assets/js/map.js only re-shades and re-ranks on control changes.
+import math as _math
+BOUND = json.loads((ROOT / "data" / "region_boundaries.json")
+                   .read_text(encoding="utf-8"))
+# site region name -> SOATO region code (SIAT classifier; verified
+# against district_names.json region rows in extract_boundaries.py)
+REGION_CODE = {
+    "Republic of Karakalpakstan": "1735", "Andijan Region": "1703",
+    "Bukhara Region": "1706", "Jizzakh Region": "1708",
+    "Kashkadarya Region": "1710", "Navoi Region": "1712",
+    "Namangan Region": "1714", "Samarkand Region": "1718",
+    "Surkhandarya Region": "1722", "Syrdarya Region": "1724",
+    "Tashkent Region": "1727", "Fergana Region": "1730",
+    "Khorezm Region": "1733", "Tashkent city": "1726"}
+SHORT = {"Republic of Karakalpakstan": "Karakalpakstan",
+         "Tashkent city": "Tashkent city"}
+for _r in REGIONS:
+    SHORT.setdefault(_r, _r.replace(" Region", ""))
+LABEL_POS = {
+    "Republic of Karakalpakstan": (58.6, 42.9), "Khorezm Region": (60.9, 41.55),
+    "Navoi Region": (64.3, 41.9), "Bukhara Region": (63.6, 39.6),
+    "Kashkadarya Region": (66.1, 38.75), "Surkhandarya Region": (67.5, 38.15),
+    "Samarkand Region": (66.6, 39.85), "Jizzakh Region": (67.85, 40.35),
+    "Syrdarya Region": (68.65, 40.7), "Tashkent Region": (70.05, 41.75),
+    "Tashkent city": (68.95, 41.42), "Namangan Region": (71.35, 41.25),
+    "Andijan Region": (72.45, 40.8), "Fergana Region": (71.35, 40.3)}
+MAP_PALETTE = ["#eff3ff", "#bdd7e7", "#6baed6", "#3182bd", "#08519c"]
+# stroke one step darker than fill: region edges stay visible even
+# for the lightest class, internal district borders stay hidden
+MAP_STROKE = ["#b9c9dd", "#8fb0cf", "#4a86b8", "#1f639e", "#063a63"]
+_LON0, _LAT1, _KX = 55.7, 46.95, _math.cos(_math.radians(41.5))
+_SCALE = 960.0 / ((73.4 - _LON0) * _KX)
+MAP_H = round((_LAT1 - 36.95) * _SCALE)
+
+
+def _xy(lon, lat):
+    return ((lon - _LON0) * _KX * _SCALE, (_LAT1 - lat) * _SCALE)
+
+
+def _path(rings):
+    out = []
+    for ring in rings:
+        pts = [_xy(x, y) for x, y in ring]
+        out.append("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z")
+    return "".join(out)
+
+
+def _centroid(rings):
+    def area_c(r):
+        a = cx = cy = 0.0
+        for (x1, y1), (x2, y2) in zip(r, r[1:] + r[:1]):
+            f = x1 * y2 - x2 * y1
+            a += f; cx += (x1 + x2) * f; cy += (y1 + y2) * f
+        return a / 2, (cx / (3 * a) if a else 0, cy / (3 * a) if a else 0)
+    ring = max(rings, key=lambda r: abs(area_c(r)[0]))
+    return _xy(*area_c(ring)[1])
+
+
+def _bins(values):
+    """Five quantile classes (fewer if values tie); returns breaks."""
+    s = sorted(values)
+    breaks = []
+    for q in (0.2, 0.4, 0.6, 0.8):
+        b = s[min(len(s) - 1, int(q * len(s)))]
+        if not breaks or b > breaks[-1]:
+            breaks.append(b)
+    return breaks
+
+
+def _class(value, breaks):
+    return sum(1 for b in breaks if value > b)
+
+
+def map_data_json():
+    data = {"regions": REGIONS,
+            "labels": {g["id"]: g["label"] for g in GROUPS},
+            "datasets": {}}
+    for key, ds in DS.items():
+        data["datasets"][key] = {
+            "kind_label": ds["kind_label"],
+            "reference_date": ds["reference_date"],
+            "groups": {gid: {r: [ds["regional"][r]["groups"][gid]["count"],
+                                 round(ds["regional"][r]["groups"][gid]
+                                       ["share_pct"], 4),
+                                 ds["regional"][r]["denominator"]]
+                             for r in REGIONS}
+                       for gid in ds["national"]}}
+    return json.dumps(data, separators=(",", ":"), ensure_ascii=False)
+
+
+def territorial_map(uid, depth):
+    """uid prefixes element ids; depth = page depth for relative links."""
+    p = "../" * depth
+    default = {r: NSC["regional"][r]["groups"]["eth_uzbek"]["share_pct"]
+               for r in REGIONS}
+    breaks = _bins(list(default.values()))
+    # Aral basemap context (Natural Earth, public domain), drawn above
+    # region fills, cross-border unclipped; never a data value.
+    # Exposed bed under the region fills (so it never masks a data
+    # value; the cross-border part stays visible), water above.
+    aral_bed = f'<path class="aral-bed" d="{_path(BOUND["aral"]["dry"])}"/>'
+    aral_water = (f'<path class="aral-water" '
+                  f'd="{_path(BOUND["aral"]["water"])}"/>')
+    shapes, labels = [], []
+    for region in REGIONS:
+        rings = BOUND["regions"][REGION_CODE[region]]["rings"]
+        cls = _class(default[region], breaks)
+        cell = NSC["regional"][region]["groups"]["eth_uzbek"]
+        title = (f'{region}: Uzbeks {share(cell["share_pct"])}% '
+                 f'({fmt(cell["count"])} of '
+                 f'{fmt(NSC["regional"][region]["denominator"])}) — '
+                 f'2026 census (final results). Open region profile.')
+        shapes.append(
+            f'<a class="map-region" href="{p}regions/{slug(region)}/" '
+            f'data-region="{esc(region)}" aria-label="{esc(title)}">'
+            f'<title>{esc(title)}</title>'
+            f'<path d="{_path(rings)}" fill="{MAP_PALETTE[cls]}" '
+            f'stroke="{MAP_STROKE[cls]}"/></a>')
+        cx, cy = _xy(*LABEL_POS[region])
+        labels.append(f'<text class="map-label" x="{cx:.0f}" y="{cy:.0f}" '
+                      f'text-anchor="middle">{esc(SHORT[region])}</text>')
+    # Tashkent city is too small to tap at national scale: marker dot
+    # with a generous hit circle, same link and data as the polygon.
+    tc = BOUND["regions"][REGION_CODE["Tashkent city"]]["rings"]
+    cx, cy = _centroid(tc)
+    cell = NSC["regional"]["Tashkent city"]["groups"]["eth_uzbek"]
+    title = (f'Tashkent city: Uzbeks {share(cell["share_pct"])}% '
+             f'({fmt(cell["count"])} of '
+             f'{fmt(NSC["regional"]["Tashkent city"]["denominator"])}) — '
+             f'2026 census (final results). Open region profile.')
+    marker = (f'<a class="map-region map-marker" '
+              f'href="{p}regions/tashkent-city/" '
+              f'data-region="Tashkent city" aria-label="{esc(title)}">'
+              f'<title>{esc(title)}</title>'
+              f'<circle class="hit" cx="{cx:.0f}" cy="{cy:.0f}" r="16"/>'
+              f'<circle class="dot" cx="{cx:.0f}" cy="{cy:.0f}" r="6" '
+              f'fill="{MAP_PALETTE[_class(default["Tashkent city"], breaks)]}"/>'
+              f'</a>')
+    legend_items = []
+    edges = [min(default.values())] + breaks + [max(default.values())]
+    for i in range(len(edges) - 1):
+        legend_items.append(
+            f'<li><span class="swatch" style="background:'
+            f'{MAP_PALETTE[i]}"></span>{share(edges[i])}–'
+            f'{share(edges[i + 1])}%</li>')
+    group_opts = "".join(
+        f'<option value="{g["id"]}"'
+        f'{" selected" if g["id"] == "eth_uzbek" else ""}>'
+        f'{esc(g["label"])}</option>' for g in GROUPS)
+    ranked = sorted(REGIONS, key=lambda r: -default[r])
+    rows = [[f'<a href="{p}regions/{slug(r)}/">{esc(r)}</a>',
+             share(default[r]),
+             fmt(NSC["regional"][r]["groups"]["eth_uzbek"]["count"]),
+             fmt(NSC["regional"][r]["denominator"])] for r in ranked]
+    tbl = table("Uzbeks by territorial unit, 2026 census (final "
+                "results), ranked by share of the unit's population",
+                [LOCALE["geography"], "Share (%)", "Count (persons)",
+                 "Denominator (persons)"], rows, numeric_cols=(1, 2, 3))
+    return f"""
+<section class="map-block" id="{uid}-block" aria-labelledby="{uid}-h">
+<h2 id="{uid}-h">Explore the map</h2>
+<p class="lede">Choose a dataset and an ethnic group, then tap a
+region to open its profile. Darker shading means a higher value;
+shading encodes the value only, never the group.</p>
+<div class="map-controls">
+  <div><label for="{uid}-dataset">Dataset</label>
+  <select id="{uid}-dataset">
+    <option value="nsc2026" selected>2026 census (final results)</option>
+    <option value="egov2021">2021 administrative estimate (not a census)</option>
+  </select></div>
+  <div><label for="{uid}-group">Ethnic group</label>
+  <select id="{uid}-group">{group_opts}</select></div>
+  <div><label for="{uid}-measure">Show</label>
+  <select id="{uid}-measure">
+    <option value="share" selected>Share of region (%)</option>
+    <option value="count">Count (persons)</option>
+  </select></div>
+</div>
+<p class="map-note" id="{uid}-note">2026 census (final results)
+publishes seven named groups + other; groups named only in the 2021
+estimate (for example Tatars, Koreans and Ukrainians) are inside
+“Other ethnic groups” in 2026 — not separately published, never
+zero. The 2021 estimate and the 2026 census are different
+measurements; switching dataset is not a trend.</p>
+<figure class="chart map-figure">
+<figcaption id="{uid}-caption">Uzbeks, share of each territorial
+unit's population (%), 2026 census (final results)</figcaption>
+<div class="map-wrap">
+<svg class="territorial-map" viewBox="0 0 960 {MAP_H}" role="group"
+ aria-label="Map of the 14 territorial units of Uzbekistan. Each
+ region is a link to its profile; exact values are in the ranked
+ table below the map.">
+{aral_bed}{''.join(shapes)}{aral_water}{marker}{''.join(labels)}
+</svg>
+<div class="map-tooltip" id="{uid}-tooltip" hidden></div>
+</div>
+<p class="map-legend-note">Five equal-count (quantile) classes,
+recalculated for each dataset, group and measure.</p>
+<ul class="map-legend" id="{uid}-legend" aria-label="Map legend, value classes">
+{''.join(legend_items)}
+<li class="legend-aral"><span class="swatch aral-water-swatch"></span>Aral Sea water</li>
+<li class="legend-aral"><span class="swatch aral-bed-swatch"></span>Exposed Aral bed</li>
+</ul>
+<p class="source"><strong>Boundaries:</strong> candidate research
+boundaries, not official administrative boundaries — district
+polygons from OpenStreetMap contributors (<a
+href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a>) with
+HDX COD-AB material (OCHA, CC BY-IGO) and pdlpad/SOATO (CC BY 4.0),
+aggregated to the 14 territorial units and simplified for display;
+Aral Sea outlines from Natural Earth (public domain), shown
+cross-border as basemap context only. Full provenance in the
+repository (DATA_SOURCES.md).</p>
+<div id="{uid}-source">{source_line("nsc2026")}</div>
+</figure>
+<h3>Ranked list (same figures as the map)</h3>
+<div id="{uid}-table">{tbl}</div>
+<script type="application/json" id="{uid}-data">{map_data_json()}</script>
+</section>"""
+
+# ---------------------------------------------------------- historical ----
+def hist_source_line(census=None, depth=1):
+    """Attribution for every historical view: Demoscope Weekly
+    archive, original source, denominator, reference date, and the
+    honest permission status (request sent 2026-12-26, reply
+    pending, permission not claimed)."""
+    base = ('<p class="source"><strong>Source:</strong> Demoscope '
+            'Weekly historical census archive — <a href="'
+            'https://www.demoscope.ru/weekly/ssp/census_types.php?ct=6">'
+            'demoscope.ru</a>')
+    if census is not None:
+        base += (f', table <a href="{esc(census["table_url"])}">'
+                 f'{esc(census["table"])}</a>. '
+                 f'<strong>Original source:</strong> '
+                 f'{esc(census["original_source"])} '
+                 f'<strong>Dataset type:</strong> census (national '
+                 f'table, derived). <strong>Denominator:</strong> '
+                 f'{fmt(census["denominator"])}. '
+                 f'<strong>Reference date:</strong> '
+                 f'{esc(census["reference_date"])}. '
+                 f'<strong>Territory:</strong> '
+                 f'{esc(census["territory"])}</p>')
+    else:
+        base += ('. <strong>Dataset type:</strong> censuses '
+                 '1926–1989 (national tables, derived); denominators '
+                 'and reference dates per census in the tables '
+                 'below.</p>')
+    return base + (
+        '<p class="source"><strong>Attribution and rights:</strong> '
+        'historical derived tables are published with full '
+        'attribution to Demoscope Weekly and the original census '
+        'materials; they are <strong>not</strong> under this '
+        "site's CC BY claim and rights remain with the source. "
+        "Publication is on the project owner's decision of "
+        '26 December 2026; a permission request was sent to the '
+        'Demoscope Weekly editors on 26 December 2026 and a reply '
+        'is pending — permission has not been granted or claimed. '
+        'See the full reference in <a href="'
+        + hist_about_href(depth) + '">About</a>.</p>')
+
+
+def hist_about_href(depth):
+    return "../" * depth + "about/#demoscope-reference"
+
+
+def hist_profile_rows(gid):
+    """[(census, row_or_None)] for a community profile, exact
+    original-label matching only (see extract_historical.py)."""
+    labels = HIST["profile_labels"].get(gid, [])
+    out = []
+    for census in HIST_CENSUSES:
+        match = None
+        for row in census["rows"]:
+            if row["original_label"].lower() in labels:
+                match = row
+                break
+        out.append((census, match))
+    return out
+
+
+def hist_series_value(gid, year):
+    for census, row in hist_profile_rows(gid):
+        if census["year"] == year:
+            return row
+    return None
+
+
+def historical_chart():
+    """Small multiples: share (%) of the seven groups named in 2026,
+    census points 1926-1989 + 2026, with the 2021 administrative
+    estimate as a separate unconnected marker. Dashed connectors
+    join census points only; nothing is interpolated and no values
+    exist between censuses. Each panel has its own labelled scale.
+    No colour is assigned to any group (single blue, marker shape
+    encodes dataset type)."""
+    years = [c["year"] for c in HIST_CENSUSES] + [2026]
+    panels = []
+    pw, ph, pad_l, pad_b, pad_t = 340, 190, 44, 34, 30
+    for gid in NAMED_2026:
+        pts = []
+        for census, row in hist_profile_rows(gid):
+            if row:
+                pts.append((census["year"], row["share_pct"]))
+        pts.append((2026, NSC["national"][gid]["share_pct"]))
+        est = EGOV["national"][gid]["share_pct"]
+        ymax = max([v for _, v in pts] + [est]) * 1.15
+        def xy(year, val):
+            x = pad_l + (pw - pad_l - 12) * (year - 1926) / (2026 - 1926)
+            y = pad_t + (ph - pad_t - pad_b) * (1 - val / ymax)
+            return x, y
+        el = [f'<text x="{pad_l}" y="16" font-size="14" '
+              f'font-weight="bold" fill="currentColor">'
+              f'{esc(LABEL[gid])}</text>',
+              f'<text x="{pw - 12}" y="16" text-anchor="end" '
+              f'font-size="11" fill="currentColor">max '
+              f'{share(ymax / 1.15)}%</text>']
+        # axis + year ticks
+        el.append(f'<line x1="{pad_l}" y1="{ph - pad_b}" x2="{pw - 12}" '
+                  f'y2="{ph - pad_b}" stroke="currentColor" '
+                  f'stroke-width="1"></line>')
+        for year in years + [2021]:
+            x, _ = xy(year, 0)
+            anchor = "end" if year in (2021, 2026) else "middle"
+            dx = -3 if year == 2021 else 0
+            el.append(f'<text x="{x + dx:.0f}" y="{ph - pad_b + 15}" '
+                      f'text-anchor="{anchor}" font-size="10" '
+                      f'fill="currentColor">{year}</text>')
+        # dashed census connectors; 1989->2026 segment lighter (gap)
+        for (y1, v1), (y2, v2) in zip(pts, pts[1:]):
+            x1, yy1 = xy(y1, v1); x2, yy2 = xy(y2, v2)
+            dash = "2 4" if y1 == 1989 else "5 3"
+            el.append(f'<line x1="{x1:.1f}" y1="{yy1:.1f}" x2="{x2:.1f}" '
+                      f'y2="{yy2:.1f}" stroke="#2171b5" '
+                      f'stroke-width="1.6" stroke-dasharray="{dash}">'
+                      f'</line>')
+        for year, val in pts:
+            x, y = xy(year, val)
+            el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" '
+                      f'fill="#08306b"></circle>')
+            anchor = "end" if year == 2026 else "middle"
+            el.append(f'<text x="{x:.1f}" y="{y - 7:.1f}" '
+                      f'text-anchor="{anchor}" font-size="10.5" '
+                      f'fill="currentColor">{share(val)}</text>')
+        x, y = xy(2021, est)
+        el.append(f'<rect x="{x - 4:.1f}" y="{y - 4:.1f}" width="8" '
+                  f'height="8" fill="#ffffff" stroke="#08306b" '
+                  f'stroke-width="1.8"></rect>')
+        el.append(f'<text x="{x - 6:.1f}" y="{y + 4:.1f}" '
+                  f'text-anchor="end" font-size="10.5" '
+                  f'font-style="italic" fill="currentColor">'
+                  f'{share(est)}</text>')
+        panels.append(f'<svg viewBox="0 0 {pw} {ph}" role="img" '
+                      f'focusable="false" aria-label="{esc(LABEL[gid])} '
+                      f'share of population at each census 1926 to '
+                      f'2026, with the 2021 administrative estimate '
+                      f'as a separate marker. Exact values are in '
+                      f'the data table below.">'
+                      + "".join(el) + "</svg>")
+    grid = "".join(f'<div class="hist-panel">{p}</div>' for p in panels)
+    return ('<div class="hist-grid">' + grid + "</div>"
+            '<p class="source">● census point (1926–1989 historical '
+            'censuses; 2026 census final results). □ 2021 '
+            'administrative estimate — not a census, shown '
+            'unconnected. Dashed lines join census points only to '
+            'guide the eye: no values exist between censuses and '
+            'nothing is interpolated. The 1989→2026 segment spans a '
+            '37-year census gap. 1926 territory includes the Tajik '
+            'ASSR and excludes Karakalpakstan; the 1926 Kazakh '
+            'point is the category published as «Казаки» (period '
+            'label for Kazakhs in this table; original label '
+            'preserved in the tables). Each panel has its own '
+            'scale, labelled at top right.</p>')
+
+
 # ------------------------------------------------------- source lines ----
 def source_line(key, denominator=None):
     """Attribution + licence + source link + denominator + reference
@@ -203,19 +596,25 @@ def table(caption, headers, rows, numeric_cols=()):
             + "</tbody></table></div>")
 
 
-def historical_notice():
-    return """<div class="warning" id="historical-coverage">
-<strong>Historical series held pending source permission.</strong>
-Census ethnic-composition tables for 1926–1989 have been located by
-the project in the Demoscope Weekly historical census archive, but
-that archive's redistribution terms are undocumented. Until source
-permission is confirmed, no historical counts or shares are published
-on this site — this section is a coverage notice, not data. The gap
-is a rights and verification gap; it is not evidence that any
-population or group was absent. When permission and validation allow,
-historical series will be added on their own territories and
-classifications, never silently harmonised onto modern boundaries.
-</div>"""
+def historical_notice(depth=1):
+    """What remains held: regional/district historical tables.
+    National historical tables are published (Trends page)."""
+    return """<div class="notice" id="historical-coverage">
+<strong>Historical national tables published; regional and district
+historical tables held.</strong> National ethnic-composition tables
+for the 1926, 1939, 1959, 1970, 1979 and 1989 censuses are published
+on the <a href="{trends}">Trends</a> page and in the community
+profiles, derived from the Demoscope Weekly historical census
+archive with full attribution (see
+<a href="{about}">About</a> for the reference and permission
+status). Regional (oblast) historical tables were not openly
+available in that archive for 1959–1989 and are not published here.
+The 1939 district/city table is held pending separate disclosure
+and data-quality review. Historical counts are never drawn on
+modern boundaries and district counts are never inferred from
+regional or national shares.
+</div>""".replace("{trends}", "../" * depth + "trends/").replace(
+        "{about}", "../" * depth + "about/#demoscope-reference")
 
 
 def district_notice():
@@ -224,8 +623,8 @@ def district_notice():
 No district-level ethnic table is published here. The 2021 estimate
 and the 2026 census final tables used on this site stop at the 14
 territorial units; district-level 2026 results have not been released
-in the sources used, and historical district tables are held pending
-source permission plus separate disclosure and data-quality review.
+in the sources used, and the 1939 historical district table is held pending
+separate disclosure and data-quality review.
 District counts are never inferred from regional shares, and there
 are no mahalla-level ethnicity maps.
 </div>"""
@@ -234,20 +633,26 @@ are no mahalla-level ethnicity maps.
 def coverage_table():
     rows = [
         ["1926–1989 censuses (historical series)",
-         "Held pending source permission — not published here",
-         "Held pending source permission — not published here",
-         "Held pending source permission and disclosure review",
-         "No verified boundary geometry in the project yet"],
+         "Published here (national tables, full category lists, "
+         "with Demoscope Weekly attribution)",
+         "Not published here — no open regional historical table "
+         "acquired for 1959–1989",
+         "Held pending disclosure and data-quality review "
+         "(1939 district/city table)",
+         "Not mapped: no verified historical boundary geometry; "
+         "historical counts are not drawn on modern boundaries"],
         ["2021 administrative estimate (data.egov.uz 2-001-1779)",
          "Published here (21 named groups + other)",
          "Published here (14 territorial units)",
          "Not in the source file",
-         "No verified boundary geometry in the project yet"],
+         "Regional map on the home and atlas pages (candidate "
+         "research boundaries)"],
         ["2026 census, final results (NSC tables 2.1/2.3/2.4/2.10)",
          "Published here (7 named groups + other)",
          "Published here (14 territorial units)",
          "Not released in the sources used — pending release",
-         "No verified boundary geometry in the project yet"],
+         "Regional map on the home and atlas pages (candidate "
+         "research boundaries)"],
         ["Languages (mother tongue)",
          "Published here in part: share of each named 2026 group "
          "naming its own group's language as mother tongue (table 2.10)",
@@ -265,7 +670,7 @@ NAV = [("nav_home", ""), ("nav_atlas", "atlas/"),
        ("nav_research", "research/"), ("nav_about", "about/")]
 
 
-def page(depth, current, title, description, body):
+def page(depth, current, title, description, body, extra_js=None):
     p = "../" * depth
     nav = "".join(
         f'<li><a href="{p}{path or "./"}"'
@@ -308,9 +713,14 @@ href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
 via <a href="https://www.stat.uz/">www.stat.uz</a>; 2021 administrative
 estimate via <a href="https://data.egov.uz/">data.egov.uz</a>, <a
 href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-(share-alike for egov-derived views and downloads).</p>
+(share-alike for egov-derived views and downloads). Historical
+1926–1989 national tables: derived from the Demoscope Weekly
+historical census archive (<a
+href="https://www.demoscope.ru/">demoscope.ru</a>) with attribution;
+not under the CC BY claim above — rights remain with the source;
+permission request sent 26 December 2026, reply pending.</p>
 </div></footer>
-<script src="{p}assets/js/site.js" defer></script>
+<script src="{p}assets/js/site.js" defer></script>{f'<script src="{p}assets/js/{extra_js}" defer></script>' if extra_js else ""}
 </body>
 </html>
 """
@@ -333,7 +743,11 @@ def cite_block(title):
             f'<a href="https://www.stat.uz/">www.stat.uz</a>); the 2021 '
             f'administrative estimate to '
             f'<a href="https://data.egov.uz/">data.egov.uz</a> '
-            f'(CC BY-SA 4.0, share-alike for adaptations).</p>')
+            f'(CC BY-SA 4.0, share-alike for adaptations); '
+            f'historical 1926–1989 figures to the Demoscope Weekly '
+            f'historical census archive (demoscope.ru) and the '
+            f'original census materials cited per census — '
+            f'attribution required, not CC BY.</p>')
 
 
 # --------------------------------------------------------------- pages ----
@@ -377,6 +791,7 @@ def home():
 Uzbekistan, built only from published aggregates — with the dataset
 type, territory, classification, licence and gaps stated next to
 every figure.</p>
+{territorial_map("home-map", 0)}
 <div class="headline">
   <div class="stat"><span class="value">{fmt(NSC['denominator'])}</span>
   <span class="label">residents counted, 2026 census (final results),
@@ -392,19 +807,25 @@ every figure.</p>
 <h2>Ethnic composition, 2026 census (final results)</h2>
 {composition_2026()}
 <h2>What is — and is not — on this site</h2>
-<p>This site publishes two clearly licensed datasets: the 2026 census
-final ethnic tables (seven named groups + other, national and
-regional) and the 2021 administrative estimate from data.egov.uz
-(21 named groups + other, national and regional). Sections without
-publishable data are not filled with placeholders: historical census
-series are held pending source permission, the
-<a href="atlas/">atlas map</a> waits for verified boundary geometry,
-and district data wait for release and review. Each such section
-states its coverage instead of showing an empty dashboard.</p>
+<p>This site publishes three datasets, each labelled with its type
+and licence: the 2026 census final ethnic tables (seven named
+groups + other, national and regional, CC BY 4.0), the 2021
+administrative estimate from data.egov.uz (21 named groups + other,
+national and regional, CC BY-SA 4.0), and derived national tables
+for the historical censuses of 1926, 1939, 1959, 1970, 1979 and
+1989 from the Demoscope Weekly historical census archive (full
+attribution; not under the CC BY claim — see
+<a href="about/#demoscope-reference">About</a>). Sections without
+publishable data are not filled with placeholders: regional and
+district historical tables are held and district data wait for
+release and review; the <a href="atlas/">atlas map</a> shows the
+two published regional datasets on candidate research boundaries.
+Each such section states its coverage instead of showing an empty
+dashboard.</p>
 {coverage_table()}
 <p class="source"><strong>Coverage statement:</strong> project status
 as documented in PROJECT_PROGRESS.md (26 December 2026).</p>
-{historical_notice()}
+{historical_notice(0)}
 {district_notice()}
 <div class="warning"><strong>An estimate is not a census.</strong>
 Differences between the 2021 administrative estimate and the 2026
@@ -422,8 +843,9 @@ does not present the difference as a measured rate of change.
   <p>2021 estimate and 2026 census composition of the 14 territorial
   units, side by side.</p></div>
   <div class="card"><h3><a href="trends/">Trends and comparison</a></h3>
-  <p>The 2021 administrative estimate against the 2026 census,
-  group by group — and why the difference is not a trend line.</p></div>
+  <p>Historical censuses 1926–1989, the 2021 administrative
+  estimate and the 2026 census, group by group — with territory,
+  classification and truncation breaks stated.</p></div>
   <div class="card"><h3><a href="research/">Research and data</a></h3>
   <p>Sources, licences, methodology, coverage, downloads of the
   published aggregates shown here, and how to cite them.</p></div>
@@ -431,69 +853,115 @@ does not present the difference as a measured rate of change.
 {cite_block('Ethnic composition of Uzbekistan')}"""
     return write("index.html", page(0, "", "Home",
                  "Historical Ethnodemographic Atlas of Uzbekistan: "
-                 "2026 census final ethnic composition and the 2021 "
-                 "administrative estimate, with licences and coverage.",
-                 body))
+                 "historical censuses 1926-1989, 2026 census final "
+                 "ethnic composition and the 2021 administrative "
+                 "estimate, with licences and coverage.",
+                 body, extra_js="map.js"))
 
 
 def atlas():
-    ranked = sorted(REGIONS,
-                    key=lambda r: -NSC["regional"][r]["groups"]
-                    ["eth_uzbek"]["share_pct"])
-    items = [(r, NSC["regional"][r]["groups"]["eth_uzbek"]["share_pct"],
-              f"{share(NSC['regional'][r]['groups']['eth_uzbek']['share_pct'])}%")
-             for r in ranked]
-    chart = bar_chart(items, "Ranked bar chart of the Uzbek share of "
-                      "population by territorial unit, 2026 census "
-                      "final results, from highest to lowest. Exact "
-                      "values are in the data table below. This ranked "
-                      "list is the accessible alternative to a map, "
-                      "which is not published yet.", max_value=100,
-                      sequential=True)
-    rows = [[f'<a href="../regions/{slug(r)}/">{esc(r)}</a>',
-             share(EGOV["regional"][r]["groups"]["eth_uzbek"]["share_pct"]),
-             share(NSC["regional"][r]["groups"]["eth_uzbek"]["share_pct"]),
-             fmt(NSC["regional"][r]["denominator"])] for r in ranked]
-    tbl = table("Uzbek share of population (%) by territorial unit: "
-                "2021 administrative estimate and 2026 census "
-                "(final results), ranked by the 2026 share",
-                [LOCALE["geography"],
-                 "2021 administrative estimate (%)",
-                 "2026 census, final (%)",
-                 "2026 denominator (persons)"],
-                rows, numeric_cols=(1, 2, 3))
     body = f"""
 <h1>Atlas</h1>
-<div class="warning"><strong>No map is published yet.</strong> The
-project does not yet hold verified boundary geometry for any census
-vintage, and historical counts must not be drawn on modern boundaries
-without a defensible transformation. Rather than an empty dashboard
-or a synthetic map, this page states the coverage and gives the
-regional figures as a ranked, keyboard-accessible list. A choropleth
-will be added only with verified boundaries per census year, a
-colourblind-safe sequential palette, missing data visually distinct
-from zero, and this list kept as its text alternative.</div>
+<p class="lede">The territorial map of the two published regional
+datasets. Historical national tables are published on the
+<a href="../trends/">Trends</a> page but are not mapped — historical
+counts are never drawn on modern boundaries — and district data are
+not mapped: see the coverage statement below.</p>
+{territorial_map("atlas-map", 1)}
+<p>Full composition of each unit in both datasets is on its
+<a href="../regions/">regional profile</a>. The 2021 administrative
+estimate is not a census; switching between the two datasets on the
+map is not a measured change over time.</p>
 <h2>Data coverage</h2>
 {coverage_table()}
 <p class="source"><strong>Coverage statement:</strong> project status
 as documented in PROJECT_PROGRESS.md (26 December 2026).</p>
 {historical_notice()}
 {district_notice()}
-<h2>Regional figures available now</h2>
-<figure class="chart"><figcaption>Uzbek share of population by
-territorial unit, 2026 census (final results) — darker shading means
-a higher share; shading encodes value only, never identity
-</figcaption>{chart}{source_line("nsc2026")}</figure>
-<h3>{esc(LOCALE['data_table_for_chart'])}</h3>
-{tbl}{both_source_lines()}
-<p>Full composition of each unit in both datasets is on its
-<a href="../regions/">regional profile</a>. The 2021 column is an
-administrative estimate, not a census; the two columns are not a
-measured change over time.</p>
-{cite_block('Atlas — data coverage')}"""
+{cite_block('Atlas — territorial map')}"""
     return write("atlas/index.html", page(1, "atlas/", "Atlas",
-                 "Atlas data coverage: no verified boundary geometry "
-                 "yet; regional shares as a ranked list.", body))
+                 "Interactive territorial map of ethnic composition "
+                 "by the 14 territorial units: 2026 census final "
+                 "results and the 2021 administrative estimate.",
+                 body, extra_js="map.js"))
+
+
+def historical_profile_section(gid, label):
+    """Historical national series for one community profile:
+    exact original-label matching; a census with no matching
+    category reads 'not separately published', never zero."""
+    if gid == "eth_other":
+        return """<h2>Historical censuses, 1926–1989 (national)</h2>
+<p>No historical series is shown for “other ethnic groups”: it is a
+residual whose definition changes with every classification (173
+published categories in 1926, eight in 2026), so its values are not
+one series. The full published category list for each historical
+census is on the <a href="../../trends/">Trends</a> page.</p>
+""" + hist_source_line(depth=2)
+    if gid == "eth_lyuli":
+        note = ("<p>Historical census tables do not publish Lyuli as "
+                "a separate category under that label; the category "
+                "«цыгане» in those tables is not equated with Lyuli "
+                "here, so no historical series is shown rather than "
+                "a relabelled one. The full published category list "
+                "for each census is on the "
+                '<a href="../../trends/">Trends</a> page.</p>')
+        return ("<h2>Historical censuses, 1926–1989 (national)</h2>"
+                + note + hist_source_line(depth=2))
+    rows = []
+    for census, row in hist_profile_rows(gid):
+        if row:
+            rows.append([f"{census['year']} census",
+                         f'<span lang="ru">{esc(row["original_label"])}'
+                         f'</span>',
+                         fmt(row["count"]), share(row["share_pct"]),
+                         fmt(census["denominator"]),
+                         esc(census["reference_date"])])
+        else:
+            rows.append([f"{census['year']} census", NSP, NSP, NSP,
+                         fmt(census["denominator"]),
+                         esc(census["reference_date"])])
+    tbl = table(f"{label}: historical national count and share, "
+                "censuses 1926-1989, original published label "
+                "preserved; territory and classification differ "
+                "between censuses (see notes)",
+                ["Census", "Original published label",
+                 "Count (persons)", LOCALE["share_pct"],
+                 LOCALE["denominator"], LOCALE["reference_date"]],
+                rows, numeric_cols=(2, 3, 4))
+    notes = []
+    if gid == "eth_kazakh":
+        notes.append("1926: the category is published as «Казаки», "
+                     "the period label for Kazakhs in this table "
+                     "(no separate «казахи» row exists in 1926); "
+                     "the original label is preserved above and the "
+                     "count is not merged with any other category.")
+    if gid == "eth_tatar":
+        notes.append("1959: published only as the aggregate "
+                     "«татары и татары крымские» (Tatars and "
+                     "Crimean Tatars combined); shown as published, "
+                     "never split. Other censuses list Crimean "
+                     "Tatars separately in the full table.")
+    if gid == "eth_jewish":
+        notes.append("Some censuses also list Jewish subcategories "
+                     "(e.g. Central Asian, Mountain and Georgian "
+                     "Jews) as separate published rows in the full "
+                     "table; they are not added into the «евреи» "
+                     "row above.")
+    if gid == "eth_azerbaijani":
+        notes.append("1926: no «азербайджанцы» category is "
+                     "published in the Uzbek SSR table (the 1926 "
+                     "category «тюрки» is not equated with "
+                     "Azerbaijanis here).")
+    notes.append("1926 territory includes the Tajik ASSR and "
+                 "excludes Karakalpakstan; denominators are the "
+                 "published ethnic-table totals (1970/1989 differ "
+                 "from present-population totals in other tables). "
+                 "A missing row means not separately published in "
+                 "that census table, never zero.")
+    return ("<h2>Historical censuses, 1926–1989 (national)</h2>"
+            + tbl + hist_source_line(depth=2)
+            + "".join(f"<p>{esc(n)}</p>" for n in notes))
 
 
 def community_page(group):
@@ -628,9 +1096,9 @@ truncation is explicit.</div>"""
 final result. Differences between them mix any real change with
 method, coverage and classification differences (21 named groups in
 2021, seven in 2026) and are not a measured rate of change.
-{esc(LOCALE['missing_not_zero'])} Historical census series for this
-group are <a href="../../trends/#historical-coverage">held pending
-source permission</a> and are not shown.</div>
+{esc(LOCALE['missing_not_zero'])} The historical census series for
+this group (1926–1989, national tables) is shown below with its
+original published labels.</div>
 {other_note}
 <div class="headline">{''.join(stats)}</div>
 <h2>National count and share</h2>
@@ -638,6 +1106,7 @@ source permission</a> and are not shown.</div>
 population: 2021 administrative estimate and 2026 census (final
 results)</figcaption>{chart}{both_source_lines()}</figure>
 <h3>{esc(LOCALE['data_table_for_chart'])}</h3>{tbl}{both_source_lines()}
+{historical_profile_section(gid, label)}
 <h2>Regional distribution</h2>
 <figure class="chart"><figcaption>{esc(label)} share by territorial
 unit, {chart_kind} — darker shading means a higher share</figcaption>
@@ -670,9 +1139,10 @@ def communities_index():
 <h1>Ethnic communities</h1>
 <p class="lede">Profiles for every group published in the 2021
 administrative estimate (21 named groups + other) and/or the 2026
-census final tables (seven named groups + other). A group missing
-from a table is shown as “not separately published”, never as
-zero.</p>
+census final tables (seven named groups + other), each with its
+historical national series from the 1926–1989 censuses where the
+category was published. A group missing from a table is shown as
+“not separately published”, never as zero.</p>
 <h2>All community profiles</h2>
 <div class="filter"><label for="filter">Filter communities</label>
 <input id="filter" type="search" data-filter-input
@@ -731,9 +1201,9 @@ Tatars, Koreans and Ukrainians — is inside “other ethnic groups” in
 2026. {esc(LOCALE['missing_not_zero'])} Differences between the two
 columns mix any real change with method, coverage and classification
 differences and are not a measured rate of change. Historical
-composition of this unit is
-<a href="../../trends/#historical-coverage">held pending source
-permission</a>; district data are
+composition of this unit is not published here (no open regional
+historical table acquired; national historical tables are on the
+<a href="../../trends/">Trends</a> page); district data are
 <a href="../../atlas/#district-coverage">pending release and
 review</a>.</div>
 <div class="headline">
@@ -835,7 +1305,42 @@ conflict or integration.</p>
 
 
 def trends():
+    # seven-group long table: historical censuses + 2021 estimate
+    # (marked) + 2026 census
+    head = ["Census / dataset"] + [LABEL[g] for g in NAMED_2026]
     rows = []
+    for census in HIST_CENSUSES:
+        cells = [f"{census['year']} census "
+                 f"({esc(census['reference_date'])}; denominator "
+                 f"{fmt(census['denominator'])})"]
+        for gid in NAMED_2026:
+            row = hist_series_value(gid, census["year"])
+            cells.append(f"{share(row['share_pct'])}% "
+                         f"({fmt(row['count'])})" if row else NSP)
+        rows.append(cells)
+    cells = [f"2021 administrative estimate — not a census "
+             f"(denominator {fmt(EGOV['denominator'])})"]
+    for gid in NAMED_2026:
+        v = EGOV["national"][gid]
+        cells.append(f"{share(v['share_pct'])}% ({fmt(v['count'])})")
+    rows.append(cells)
+    cells = [f"2026 census (final results; denominator "
+             f"{fmt(NSC['denominator'])})"]
+    for gid in NAMED_2026:
+        v = NSC["national"][gid]
+        cells.append(f"{share(v['share_pct'])}% ({fmt(v['count'])})")
+    rows.append(cells)
+    long_tbl = table(
+        "Share and count of the seven groups named in the 2026 "
+        "census, at each census 1926-1989 and 2026, with the 2021 "
+        "administrative estimate marked separately. Territory, "
+        "classification and category counts differ between rows; "
+        "1926 includes the Tajik ASSR and excludes Karakalpakstan, "
+        "and its Kazakh figure is the category published as "
+        "«Казаки»",
+        head, rows, numeric_cols=tuple(range(1, 8)))
+    # 2021 vs 2026 comparison table (existing)
+    rows2 = []
     for g in GROUPS:
         gid = g["id"]
         e = EGOV["national"][gid]
@@ -849,12 +1354,12 @@ def trends():
             diff = f"{d:+.2f}"
         else:
             diff = NSP
-        rows.append([f'<a href="../communities/{SLUG[gid]}/">'
-                     f'{esc(g["label"])}</a>',
-                     fmt(e["count"]), share(e["share_pct"]),
-                     fmt(n["count"]) if n else NSP,
-                     share(n["share_pct"]) if n else NSP,
-                     diff])
+        rows2.append([f'<a href="../communities/{SLUG[gid]}/">'
+                      f'{esc(g["label"])}</a>',
+                      fmt(e["count"]), share(e["share_pct"]),
+                      fmt(n["count"]) if n else NSP,
+                      share(n["share_pct"]) if n else NSP,
+                      diff])
     tbl = table("National ethnic composition: 2021 administrative "
                 "estimate (not a census; 21 named groups + other) "
                 "against 2026 census final results (seven named "
@@ -864,37 +1369,94 @@ def trends():
                  "2021 estimate (%)", "2026 census count",
                  "2026 census (%)",
                  "Difference in share (percentage points)"],
-                rows, numeric_cols=(1, 2, 3, 4, 5))
-    f21 = EGOV["diversity"]["national_fractionalization"]
-    f26 = NSC["diversity"]["national_fractionalization"]
-    div_rows = [
-        ["2021 administrative estimate", "22", f"{f21:.3f}"],
-        ["2026 census (final results)", "8", f"{f26:.3f}"],
-    ]
-    div_tbl = table("Fractionalization F on as-published categories — "
-                    "not comparable across datasets because the "
-                    "category counts differ",
+                rows2, numeric_cols=(1, 2, 3, 4, 5))
+    # fractionalization across all datasets, k stated
+    div_rows = []
+    for census in HIST_CENSUSES:
+        div_rows.append([f"{census['year']} census",
+                         str(census["categories"]),
+                         f"{census['fractionalization']:.3f}"])
+    div_rows.append(["2021 administrative estimate (not a census)",
+                     "22",
+                     f"{EGOV['diversity']['national_fractionalization']:.3f}"])
+    div_rows.append(["2026 census (final results)", "8",
+                     f"{NSC['diversity']['national_fractionalization']:.3f}"])
+    div_tbl = table("Fractionalization F on as-published categories, "
+                    "with the published category count k — F is not "
+                    "comparable across rows with different k, and "
+                    "the 2026 value is a truncation lower bound "
+                    "(seven named groups + other)",
                     ["Dataset", "Published categories (k)",
                      "Fractionalization F"], div_rows,
                     numeric_cols=(1, 2))
+    # full per-census tables in details elements
+    full = []
+    for census in HIST_CENSUSES:
+        frows = [[f'<span lang="ru">{esc(r["original_label"])}</span>',
+                  fmt(r["count"]), share(r["share_pct"])]
+                 for r in census["rows"]]
+        ftbl = table(
+            f"Ethnic composition, {census['year']} census, national "
+            f"table as published ({census['categories']} categories; "
+            f"denominator {fmt(census['denominator'])}; reference "
+            f"date {census['reference_date']}). "
+            f"{census['reconciliation']}",
+            ["Original published label", "Count (persons)",
+             LOCALE["share_pct"]], frows, numeric_cols=(1, 2))
+        full.append(
+            f"<details><summary>{census['year']} census — full "
+            f"published category list ({census['categories']} "
+            f"categories, denominator "
+            f"{fmt(census['denominator'])})</summary>"
+            f"<p><strong>Territory:</strong> "
+            f"{esc(census['territory'])} "
+            f"<strong>Classification:</strong> "
+            f"{esc(census['classification'])} "
+            f"<strong>Caveat:</strong> {esc(census['caveat'])}</p>"
+            f"{ftbl}{hist_source_line(census)}</details>")
     body = f"""
 <h1>Trends and comparison</h1>
-<p class="lede">The 2021 administrative estimate and the 2026 census
-side by side — deliberately not joined by a trend line, because an
-estimate and a census do not make a time series.</p>
-<div class="warning"><strong>Read the labels first.</strong> 2021 is
-an administrative estimate of permanent population (reference date
-1 January 2021, inferred — see Research and data), publishing 21
-named groups + other. 2026 is the census final result (reference
-date 15 January 2026), publishing seven named groups + other.
-Differences between them mix any real demographic change with
-differences in method, coverage, reference date and classification;
-this site does not decompose or allocate causes, and the difference
-column below must not be quoted as a rate of change.
-{esc(LOCALE['missing_not_zero'])} Groups named in 2021 but not in
-2026 — including Tatars, Koreans and Ukrainians — are inside the 2026
-“other ethnic groups”: a publication truncation, not a
-disappearance.</div>
+<p class="lede">A century of censuses — 1926, 1939, 1959, 1970,
+1979, 1989 and 2026 — with the 2021 administrative estimate marked
+separately and every territory, classification and truncation break
+stated next to the figures.</p>
+<div class="warning"><strong>Read the labels first.</strong> The
+historical rows are censuses on their own territories and
+classifications: 1926 includes the Tajik ASSR and excludes
+Karakalpakstan; later Soviet censuses use Uzbek SSR boundaries;
+denominators are the published ethnic-table totals (1970 and 1989
+differ from present-population totals in other tables — do not
+splice). 2021 is an administrative estimate, not a census (21 named
+groups + other), and 2026 is the census final result publishing
+only seven named groups + other, so Tatars, Koreans, Ukrainians and
+every other group sit inside the 2026 residual — a publication
+truncation, not a disappearance, and never a zero. Nothing is
+interpolated between censuses, and no cause is allocated to any
+change on this page. {esc(LOCALE['missing_not_zero'])}</div>
+<h2>Seven groups across a century of censuses</h2>
+<figure class="chart"><figcaption>Share of population (%) for the
+seven groups named in the 2026 census: census points 1926–1989 and
+2026 (●), 2021 administrative estimate as a separate unconnected
+marker (□). Each panel has its own scale.</figcaption>
+{historical_chart()}{hist_source_line()}{source_line("nsc2026")}
+{source_line("egov2021")}</figure>
+<h3>{esc(LOCALE['data_table_for_chart'])}</h3>{long_tbl}
+{hist_source_line()}{both_source_lines()}
+<p>Headlines, with their breaks: the Uzbek share was 65.9% in 1926
+(incl. Tajik ASSR) and 65.1% in 1939, 62.2% in 1959, 71.4% in 1989
+and 89.4% in the 2026 census; the Russian share peaked at 13.5% in
+1959 and was 1.6% in 2026. The Tajik share (18.4% in 1926, 5.1% in
+1939) and Karakalpak share (0.5% in 1926, 2.9% in 1939) move with
+the territory itself and must not be read as population change
+alone.</p>
+<h2>Full historical tables, census by census</h2>
+<p>Every published category, original Russian label preserved,
+counts as published, shares recomputed on the published
+denominator. Reported zeros are shown as 0. Downloadable derived
+CSV: <a href="../downloads/historical_national.csv">historical_national.csv</a>
+(see <a href="../research/">Research and data</a> and the full
+reference in <a href="../about/#demoscope-reference">About</a>).</p>
+{''.join(full)}
 <h2>2021 administrative estimate vs 2026 census (final)</h2>
 <figure class="chart"><figcaption>National ethnic shares for the
 seven groups named in both sources: 2021 administrative estimate
@@ -904,26 +1466,27 @@ differently in the two sources.</figcaption>{trend_chart()}
 {both_source_lines()}</figure>
 <h3>{esc(LOCALE['data_table_for_chart'])}</h3>{tbl}{both_source_lines()}
 <h2>Diversity indices, with their caveat</h2>
-{div_tbl}{both_source_lines()}
+{div_tbl}{hist_source_line()}{both_source_lines()}
 <p>Fractionalization F is computed by EthnoAtlas UZ from the
-published counts. With 22 published categories in 2021 and eight in
-2026, F is mechanically higher in the estimate; the fall from
-{f21:.3f} to {f26:.3f} must not be read as the population becoming
+published counts on as-published categories. Category counts range
+from 173 (1926) to eight (2026): splitting a residual raises F
+mechanically, so the 2026 value is a truncation lower bound and the
+fall across the table must not be read as the population becoming
 more homogeneous. Diversity indices measure compositional
-heterogeneity only.</p>
-<h2>Historical series (1926–1989)</h2>
-{historical_notice()}
+heterogeneity only — not harmony, conflict or integration.</p>
 <h2>What is not here yet</h2>
+{historical_notice()}
 {district_notice()}
 <p>No administrative estimate is ever mixed into a census series on
 this site, and no series is interpolated across missing years.</p>
 {cite_block('Trends and comparison')}"""
     return write("trends/index.html",
                  page(1, "trends/", "Trends and comparison",
-                      "2021 administrative estimate against 2026 census "
-                      "final results, group by group, with "
-                      "comparability caveats and historical coverage "
-                      "notice.", body))
+                      "Historical censuses 1926-1989 and 2026, the "
+                      "2021 administrative estimate marked "
+                      "separately, full published category tables "
+                      "with Demoscope Weekly attribution and "
+                      "comparability caveats.", body))
 
 
 def languages():
@@ -965,9 +1528,9 @@ named their own group's language as mother tongue. The residual
 no single referent for a residual category. No language figure is
 published for the 2021 administrative estimate — not a census —
 (its file has no
-language dimension), and no historical language series is shown:
-<a href="../trends/#historical-coverage">historical series are held
-pending source permission</a>.</div>
+language dimension), and no historical language series is shown
+(historical national ethnic tables are on the
+<a href="../trends/">Trends</a> page).</div>
 <h2>Mother tongue within each named group, 2026 census (final)</h2>
 <figure class="chart"><figcaption>Share naming own group's language
 as mother tongue, 2026 census (final results) — darker shading means
@@ -1009,6 +1572,21 @@ def research():
             esc(ds["reference_date"]),
             esc(ds["territory"]),
         ])
+    for census in HIST_CENSUSES:
+        src_rows.append([
+            f"{census['year']} census (national table, derived)",
+            f'Demoscope Weekly historical census archive, table '
+            f'<a href="{esc(census["table_url"])}">'
+            f'{esc(census["table"])}</a> — '
+            f'<a href="https://www.demoscope.ru/">demoscope.ru</a>; '
+            f'original: {esc(census["original_source"])}',
+            "Not CC BY — attribution required, rights remain with "
+            "the source; permission request sent 26 December 2026, "
+            "reply pending (see About)",
+            fmt(census["denominator"]),
+            esc(census["reference_date"]),
+            esc(census["territory"]),
+        ])
     src_tbl = table("Sources and licences of every figure published "
                     "on this site",
                     ["Dataset", LOCALE["source"], "Licence",
@@ -1028,6 +1606,15 @@ licence link on every row.</li>
 <li><a href="../data/published_aggregates.json">published_aggregates.json</a>
 — the same aggregates plus diversity values, source labels and
 provenance, exactly as consumed by the site build.</li>
+<li><a href="../downloads/historical_national.csv">historical_national.csv</a>
+— derived national ethnic-composition tables for the 1926, 1939,
+1959, 1970, 1979 and 1989 censuses (full published category lists,
+original labels, counts, recomputed shares, denominators, territory
+and classification notes, source and attribution on every row).
+<strong>Not CC BY</strong> — see below.</li>
+<li><a href="../data/historical_national.json">historical_national.json</a>
+— the same historical aggregates with per-census provenance, as
+consumed by the site build.</li>
 <li><a href="../downloads/README.txt">README.txt</a> — contents,
 licences, caveats and citation for the download bundle. Read it
 before reusing the data.</li>
@@ -1039,8 +1626,15 @@ Committee of the Republic of Uzbekistan and a link to
 administrative estimate are CC BY-SA 4.0 (attribution and a link to
 <a href="https://data.egov.uz/">data.egov.uz</a>, and adaptations of
 egov-derived views or downloads must be shared under CC BY-SA 4.0 —
-the share-alike condition). Historical source tables are not in the
-bundle: they are held pending source permission.</p>
+the share-alike condition). Historical derived tables
+(1926–1989) are <strong>not</strong> under the CC BY claim:
+attribution to the Demoscope Weekly historical census archive and
+the original census materials is required and rights remain with
+the source. They are published on the project owner's decision of
+26 December 2026 with full attribution; a permission request was
+sent to the editors on 26 December 2026 and a reply is pending —
+permission has not been granted or claimed. Full reference:
+<a href="../about/#demoscope-reference">About</a>.</p>
 <h2>Sources and licences</h2>
 {src_tbl}
 <p>{esc(EGOV['reference_note'])}</p>
@@ -1072,7 +1666,17 @@ not harmony, conflict or integration.</li>
 sequential palette; the estimate is hatched as well as coloured). No
 colour is assigned to any ethnic group.</li>
 <li>Every published row and column sum was validated exactly against
-its published total during extraction; a mismatch aborts the build.</li>
+its published total during extraction; a mismatch aborts the build.
+Historical category sums reconcile exactly with each published
+denominator (1926: categories 5,267,658 USSR citizens + 5,143
+foreigners = 5,272,801).</li>
+<li>Historical categories are preserved as published, original
+Russian labels included — including the 1926 category «Казаки»
+(period label for Kazakhs in that table, not merged with any other
+category) and aggregates such as 1959 «татары и татары крымские»,
+which are never split. Community-profile historical series match
+original labels exactly; labels that are not the same category
+(e.g. historical «цыгане» vs Lyuli) are not equated.</li>
 </ul>
 <h2>Data coverage</h2>
 {coverage_table()}
@@ -1087,15 +1691,28 @@ script. Raw third-party downloads are parsed only inside a sandbox by
 <code>website/data/published_aggregates.json</code>;
 <code>website/scripts/build.py</code> (Python standard library only)
 renders the site from that JSON, and
+<code>website/data/historical_national.json</code> is produced by
+<code>website/scripts/extract_historical.py</code> from the
+validated processed dataset (national rows only; the 1939 district
+table is held for disclosure review), and
 <code>website/tests/check_site.py</code> checks links, accessibility
-basics, attribution/licence labelling, absence of held historical
-figures, and data integrity. Interface strings live in
+basics, attribution/licence labelling, historical values against
+the extracted data, absence of held district data, and data
+integrity. Interface strings live in
 <code>website/locales/</code>: English is the published language;
 Uzbek (Latin), Uzbek (Cyrillic) and Russian are unreviewed seed stubs
 and Karakalpak is blank until verified — unreviewed text is never
 rendered.</p>
 <h2>Changelog</h2>
 <ul class="tight">
+<li>0.3.0 (26 December 2026) — interactive territorial map (home +
+atlas; 2026 census / 2021 estimate, group and share/count controls,
+candidate research boundaries with attribution); historical national
+tables 1926–1989 published on Trends and in community profiles with
+full Demoscope Weekly attribution on the project owner's decision
+(permission request sent 26 December 2026, reply pending; not CC
+BY), downloadable derived CSV; regional/district historical tables
+still held.</li>
 <li>0.2.0 (26 December 2026) — 2026 census final results replace the
 earlier table; 2021 administrative estimate (data.egov.uz,
 CC BY-SA 4.0) added with 21 named groups; community profiles for all
@@ -1143,14 +1760,20 @@ economically predisposed.</li>
 <li>Human approval precedes any final academic publication.
 District-level publication requires separate disclosure and
 data-quality review.</li>
-<li>Publish only under a documented licence, with attribution and
-source links on every data view. Where terms are undocumented — as
-for the historical census archive — the series are held, not shown.</li>
+<li>Publish with attribution and source links on every data view,
+and state the licence position honestly per dataset — including
+where, as for the historical census archive, terms are undocumented
+and publication rests on the project owner's decision with a
+permission request pending (see the reference below).</li>
 </ul>
 <h2>Current limitations</h2>
 <ul class="tight">
-<li>Historical census series (1926–1989) are held pending source
-permission and are not published here; see the
+<li>Historical national tables (1926–1989) are published with
+attribution on the project owner's decision; Demoscope Weekly
+permission was requested on 26 December 2026 and a reply is pending
+— see the reference below. Regional historical tables are not
+published (none openly acquired for 1959–1989) and the 1939
+district/city table is held pending disclosure review; see the
 <a href="../trends/#historical-coverage">coverage notice</a>.</li>
 <li>The 2026 census final ethnic tables name seven groups + other;
 no fuller group list has been located in the final release, so
@@ -1159,7 +1782,7 @@ inside the 2026 residual.</li>
 <li>The 2021 figures are an administrative estimate, not a census,
 with an inferred reference date; they are not directly comparable
 with the 2026 census as change over time.</li>
-<li>No verified boundary geometry and no district-level table yet —
+<li>No verified historical boundary geometry and no district-level table yet —
 the corresponding sections state their coverage instead of showing
 placeholders or synthetic maps.</li>
 <li>English is the only published interface language so far. Uzbek
@@ -1167,6 +1790,68 @@ placeholders or synthetic maps.</li>
 Karakalpak labels are blank until verified from reliable sources and
 are never invented.</li>
 </ul>
+<h2 id="demoscope-reference">Historical census tables: source
+reference and permission status</h2>
+<p>The historical national ethnic-composition tables for 1926, 1939,
+1959, 1970, 1979 and 1989 published on this site (Trends page,
+community profiles and the
+<a href="../downloads/historical_national.csv">historical_national.csv</a>
+download) are derived from the <strong>Demoscope Weekly historical
+census archive</strong> (<a href="https://www.demoscope.ru/">demoscope.ru</a>,
+appendix tables at demoscope.ru/weekly/ssp/), which transcribes the
+original Soviet census materials. Tables used, per census:</p>
+<ul class="tight">
+<li>1926 — <a href="https://www.demoscope.ru/weekly/ssp/ussr_nac_26.php?reg=6">ussr_nac_26.php?reg=6</a>
+(Uzbek SSR incl. Tajik ASSR, excl. Karakalpakstan; denominator
+5,272,801). Original: 1926 All-Union census published tables.</li>
+<li>1939 — <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_39.php?reg=8">sng_nac_39.php?reg=8</a>
+(denominator 6,271,269). Original: 1939 census materials, Russian
+State Archive of the Economy (RGAE), fond 1562, opis 336, as cited
+by Demoscope Weekly.</li>
+<li>1959 — <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_59.php?reg=13">sng_nac_59.php?reg=13</a>
+and Excel file sng_nac_59.xls (denominator 8,105,704). Original:
+RGAE fond 1562, opis 336, ed. 1566a–1566d, Tables 3–4.</li>
+<li>1970 — <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_70.php?reg=4">sng_nac_70.php?reg=4</a>
+and sng_nac_70.xls (denominator 11,959,582, ethnic-table total).
+Original: RGAE fond 1562, opis 336, ed. 3998–4185, Table 7s.</li>
+<li>1979 — <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_79.php?reg=4">sng_nac_79.php?reg=4</a>
+and sng_nac_79.xls (denominator 15,389,307). Original: RGAE fond
+1562, opis 336, ed. 6174–6238, Table 9s.</li>
+<li>1989 — <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_89.php?reg=4">sng_nac_89.php?reg=4</a>
+and sng_nac_89.xls (denominator 19,810,077, ethnic-table total).
+Original: Goskomstat working archive, Table 9s (nationality by
+mother tongue).</li>
+</ul>
+<p><strong>Transformations by EthnoAtlas UZ:</strong> counts are
+reproduced as published and original Russian category labels are
+preserved; shares are recomputed on each published denominator;
+fractionalization is computed on as-published categories with the
+category count stated; community-profile series match original
+labels exactly (aggregates such as 1959 «татары и татары крымские»
+are shown as published and never split; the 1926 category «Казаки»,
+the period label for Kazakhs in that table, is preserved and not
+merged with any other category). No interpolation, no district
+inference, no mapping of historical counts onto modern boundaries.
+The 1939 district/city table from the same archive is
+<strong>not</strong> published here; it is held pending separate
+disclosure and data-quality review.</p>
+<p><strong>Attribution wording:</strong> “Source: Demoscope Weekly
+historical census archive (demoscope.ru), Uzbek SSR national
+ethnic-composition tables 1926–1989; original census materials as
+cited per census (incl. RGAE fond 1562, opis 336). Derived tables by
+EthnoAtlas UZ.”</p>
+<p><strong>Permission status, stated plainly:</strong> no reuse
+terms for the Demoscope Weekly archive were found documented. A
+written permission request was sent to the Demoscope Weekly editors
+(demoscope@demoscope.ru) on 26 December 2026; <strong>a reply is
+pending and permission has not been granted or claimed</strong>.
+The historical derived tables are published on the explicit
+decision of the project owner, Sobir Shukurov (26 December 2026),
+with the full attribution above. They are <strong>not</strong>
+covered by this site's CC BY claim; attribution is required and
+rights remain with the source. If the rights holders ask for
+changes or removal, the project will comply — contact via the
+repository below or sobirbek@gmail.com.</p>
 <h2>Contact and code</h2>
 <p>Project repository:
 <a href="https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ">github.com/Sobirbe/Ochiq-EthnoAtlas-UZ</a>.
@@ -1226,6 +1911,56 @@ def downloads():
                     "reference_date", "source", "source_url",
                     "licence", "licence_url", "licence_note"])
         w.writerows(rows)
+    # historical derived CSV (national only; district held)
+    hpath = ROOT / "downloads" / "historical_national.csv"
+    with hpath.open("w", newline="", encoding="utf-8") as fh:
+        fh.write("# EthnoAtlas UZ - historical national ethnic-"
+                 "composition tables, censuses 1926-1989 (derived)\n")
+        fh.write("# Source: Demoscope Weekly historical census "
+                 "archive (demoscope.ru), Uzbek SSR national tables; "
+                 "original census materials as cited per census "
+                 "(incl. RGAE fond 1562, opis 336).\n")
+        fh.write("# Attribution required; NOT under CC BY - rights "
+                 "remain with the source. Published on the project "
+                 "owner's decision of 26 December 2026; permission "
+                 "request sent to the Demoscope Weekly editors on "
+                 "26 December 2026, reply pending - permission has "
+                 "not been granted or claimed.\n")
+        fh.write("# Counts as published, original Russian labels "
+                 "preserved, shares recomputed on the published "
+                 "denominator. 1926 territory incl. Tajik ASSR, "
+                 "excl. Karakalpakstan. Missing category = not "
+                 "separately published, never zero; reported 0 "
+                 "shown as 0. 1939 district/city table held "
+                 "pending disclosure review - not in this file.\n")
+        fh.write("# Cite: EthnoAtlas UZ (independent research "
+                 "project; principal researcher Sobir Shukurov), "
+                 "historical national tables 1926-1989, accessed "
+                 "[date]; figures also to Demoscope Weekly "
+                 "(demoscope.ru) and the original materials cited "
+                 "in the source columns.\n")
+        w = csv.writer(fh)
+        w.writerow(["dataset", "dataset_kind", "census_year",
+                    "reference_date", "geography", "territory",
+                    "classification", "group_id", "original_label",
+                    "count", "share_pct", "denominator",
+                    "value_status", "source", "source_table",
+                    "source_url", "original_source", "attribution",
+                    "licence_status"])
+        for census in HIST_CENSUSES:
+            for r in census["rows"]:
+                w.writerow([
+                    "historical_national", "census", census["year"],
+                    census["reference_date"],
+                    "Uzbek SSR (national table)",
+                    census["territory"], census["classification"],
+                    r["group_id"], r["original_label"], r["count"],
+                    r["share_pct"], census["denominator"],
+                    r["value_status"],
+                    "Demoscope Weekly historical census archive",
+                    census["table"], census["table_url"],
+                    census["original_source"],
+                    HIST["attribution"], HIST["licence_status"]])
     readme = """EthnoAtlas UZ — published aggregates download bundle
 ====================================================
 
@@ -1238,6 +1973,13 @@ published_aggregates.csv : tidy counts and shares (%) exactly as
 ../data/published_aggregates.json : the same aggregates plus
     diversity values, original source labels and provenance, as
     consumed by the site build.
+historical_national.csv : derived national ethnic-composition
+    tables for the 1926, 1939, 1959, 1970, 1979 and 1989 censuses
+    (full published category lists; attribution header at the top
+    of the file; source/attribution/licence-status columns on
+    every row).
+../data/historical_national.json : the same historical aggregates
+    with per-census provenance, as consumed by the site build.
 
 Datasets and licences (attribution required — do not strip)
 -----------------------------------------------------------
@@ -1259,6 +2001,21 @@ Datasets and licences (attribution required — do not strip)
    attribution and a link to data.egov.uz (https://data.egov.uz/).
    SHARE-ALIKE: adaptations of egov-derived views or downloads must
    be shared under CC BY-SA 4.0.
+3. historical_national — Demoscope Weekly historical census archive
+   (demoscope.ru), Uzbek SSR national ethnic-composition tables
+   1926, 1939, 1959, 1970, 1979, 1989; original census materials as
+   cited per census (incl. Russian State Archive of the Economy,
+   RGAE fond 1562, opis 336; 1989 Goskomstat working archive,
+   Table 9s). NOT CC BY: attribution to Demoscope Weekly and the
+   original materials is required and rights remain with the
+   source. Published on the project owner's decision of
+   26 December 2026 with full attribution; a permission request
+   was sent to the Demoscope Weekly editors
+   (demoscope@demoscope.ru) on 26 December 2026 and a reply is
+   pending - permission has not been granted or claimed. Counts as
+   published, original Russian labels preserved (incl. 1926
+   «Казаки», period label for Kazakhs, not merged), shares
+   recomputed on the published denominator.
 
 Caveats (do not strip these when reusing)
 -----------------------------------------
@@ -1272,26 +2029,37 @@ Caveats (do not strip these when reusing)
   ethnic groups" (publication truncation, not disappearance). The
   2021 and 2026 residuals are defined differently and are not
   comparable.
-* Historical census series (1926-1989) are deliberately absent from
-  this bundle: the republishing archive's redistribution terms are
-  undocumented and the series are held pending source permission.
-  District-level data are likewise absent, pending release and
-  disclosure review.
+* Historical national tables (1926-1989) are in
+  historical_national.csv under the attribution/rights terms
+  above - not CC BY. Territory and classification differ between
+  censuses (1926 incl. Tajik ASSR, excl. Karakalpakstan; a total
+  of 4,565,432 excl. Tajik ASSR appears in 1939 comparisons);
+  denominators are ethnic-table totals (1970/1989 differ from
+  present-population totals - do not splice). Regional historical
+  tables are absent (none openly acquired for 1959-1989) and the
+  1939 district/city table is held pending disclosure review.
+  District-level data are otherwise absent, pending release and
+  review.
 * Fractionalization values in the JSON are computed on as-published
-  categories (22 in 2021, 8 in 2026) and are not comparable across
-  datasets.
+  categories (173 in 1926 down to 8 in 2026) and are not
+  comparable across datasets; the 2026 value is a truncation
+  lower bound.
 
 Citation
 --------
 EthnoAtlas UZ (independent research project; principal researcher
 Sobir Shukurov), published aggregates bundle, accessed [date].
 Figures must also be cited to their original source under its
-licence, as named in the source and licence columns of every row.
+licence/attribution terms, as named in the source and licence
+columns of every row; historical figures to Demoscope Weekly
+(demoscope.ru) and the original materials cited per census.
 This project does not imply institutional endorsement.
 """
     (ROOT / "downloads" / "README.txt").write_text(readme,
                                                    encoding="utf-8")
-    return ["downloads/published_aggregates.csv", "downloads/README.txt"]
+    return ["downloads/published_aggregates.csv",
+            "downloads/historical_national.csv",
+            "downloads/README.txt"]
 
 
 def clean_stale():

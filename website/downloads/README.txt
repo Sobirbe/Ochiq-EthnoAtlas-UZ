@@ -10,6 +10,13 @@ published_aggregates.csv : tidy counts and shares (%) exactly as
 ../data/published_aggregates.json : the same aggregates plus
     diversity values, original source labels and provenance, as
     consumed by the site build.
+historical_national.csv : derived national ethnic-composition
+    tables for the 1926, 1939, 1959, 1970, 1979 and 1989 censuses
+    (full published category lists; attribution header at the top
+    of the file; source/attribution/licence-status columns on
+    every row).
+../data/historical_national.json : the same historical aggregates
+    with per-census provenance, as consumed by the site build.
 
 Datasets and licences (attribution required — do not strip)
 -----------------------------------------------------------
@@ -31,6 +38,21 @@ Datasets and licences (attribution required — do not strip)
    attribution and a link to data.egov.uz (https://data.egov.uz/).
    SHARE-ALIKE: adaptations of egov-derived views or downloads must
    be shared under CC BY-SA 4.0.
+3. historical_national — Demoscope Weekly historical census archive
+   (demoscope.ru), Uzbek SSR national ethnic-composition tables
+   1926, 1939, 1959, 1970, 1979, 1989; original census materials as
+   cited per census (incl. Russian State Archive of the Economy,
+   RGAE fond 1562, opis 336; 1989 Goskomstat working archive,
+   Table 9s). NOT CC BY: attribution to Demoscope Weekly and the
+   original materials is required and rights remain with the
+   source. Published on the project owner's decision of
+   26 December 2026 with full attribution; a permission request
+   was sent to the Demoscope Weekly editors
+   (demoscope@demoscope.ru) on 26 December 2026 and a reply is
+   pending - permission has not been granted or claimed. Counts as
+   published, original Russian labels preserved (incl. 1926
+   «Казаки», period label for Kazakhs, not merged), shares
+   recomputed on the published denominator.
 
 Caveats (do not strip these when reusing)
 -----------------------------------------
@@ -44,19 +66,28 @@ Caveats (do not strip these when reusing)
   ethnic groups" (publication truncation, not disappearance). The
   2021 and 2026 residuals are defined differently and are not
   comparable.
-* Historical census series (1926-1989) are deliberately absent from
-  this bundle: the republishing archive's redistribution terms are
-  undocumented and the series are held pending source permission.
-  District-level data are likewise absent, pending release and
-  disclosure review.
+* Historical national tables (1926-1989) are in
+  historical_national.csv under the attribution/rights terms
+  above - not CC BY. Territory and classification differ between
+  censuses (1926 incl. Tajik ASSR, excl. Karakalpakstan; a total
+  of 4,565,432 excl. Tajik ASSR appears in 1939 comparisons);
+  denominators are ethnic-table totals (1970/1989 differ from
+  present-population totals - do not splice). Regional historical
+  tables are absent (none openly acquired for 1959-1989) and the
+  1939 district/city table is held pending disclosure review.
+  District-level data are otherwise absent, pending release and
+  review.
 * Fractionalization values in the JSON are computed on as-published
-  categories (22 in 2021, 8 in 2026) and are not comparable across
-  datasets.
+  categories (173 in 1926 down to 8 in 2026) and are not
+  comparable across datasets; the 2026 value is a truncation
+  lower bound.
 
 Citation
 --------
 EthnoAtlas UZ (independent research project; principal researcher
 Sobir Shukurov), published aggregates bundle, accessed [date].
 Figures must also be cited to their original source under its
-licence, as named in the source and licence columns of every row.
+licence/attribution terms, as named in the source and licence
+columns of every row; historical figures to Demoscope Weekly
+(demoscope.ru) and the original materials cited per census.
 This project does not imply institutional endorsement.

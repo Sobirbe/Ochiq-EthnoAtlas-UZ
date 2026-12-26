@@ -148,3 +148,78 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   metadata). All 15 columns sum exactly (group sum = total, every region).
 - Use: a pre-census administrative-estimate table (2021), not census data; label as
   such. Licence: §3 above (attribution/link + CC BY-SA 4.0 as displayed).
+
+
+## Boundary geometry for the territorial map (2026-12-26)
+
+- File: `website/data/region_boundaries.json` (vendored; the site
+  build has no dependency on any other project). Produced by
+  `website/scripts/extract_boundaries.py` from the district
+  candidate boundaries in Sobir Shukurov's Ochiq Tuman project
+  (`data/boundary_source.geojson`, audited in its
+  `docs/BOUNDARIES.md`): a planar partition built from
+  OpenStreetMap admin_level=6 relations (**ODbL 1.0**, ©
+  OpenStreetMap contributors) with HDX COD-AB inserts/gap
+  assignment (**CC BY-IGO**, OCHA) and a pdlpad/SOATO split
+  (**CC BY 4.0**). **Candidate research boundaries, not official
+  administrative boundaries** — stated on-page next to the map.
+- Aggregation: district polygons grouped to the 14 territorial
+  units by the first four digits of the SOATO code (region
+  membership per the SIAT classifier's own region rows, via Ochiq
+  Tuman `data/district_names.json`); all 14 units match the site
+  region registry exactly (14/14, verified in check_site). Rings
+  simplified (Douglas–Peucker 0.015°) for display; internal
+  district borders are not drawn, so the map never implies
+  district-level data. ODbL attribution is carried on-page;
+  the vendored geometry is a derivative database under ODbL.
+- Aral Sea outlines: Natural Earth lakes/historic lakes
+  (**public domain**), generalised; exposed bed = historic
+  (late-1950s) minus remaining-water polygons, drawn cross-border
+  unclipped as basemap context only, never a data value. The bed
+  is drawn under the region fills so it cannot mask a value.
+- The map publishes only the two regional datasets (2026 census
+  final, CC BY 4.0; 2021 administrative estimate, CC BY-SA 4.0).
+  Historical (1926–1989) figures are never mapped on modern
+  boundaries; national historical tables are published separately
+  (next section).
+
+## Historical national tables published (2026-12-26, owner's decision)
+
+- **Decision record:** Sobir Shukurov instructed publication on
+  2026-12-26 ("Permission is confirmed; u may publish it now with
+  reference in the About section", then "Do so" after being told no
+  Demoscope email reply had arrived). Recorded honestly: published
+  on the project owner's explicit decision with full attribution;
+  permission request sent to demoscope@demoscope.ru 2026-12-26,
+  **reply pending — Demoscope has not granted permission and none
+  is claimed** anywhere on the site, in downloads or in this repo.
+- Scope published: derived **national** ethnic-composition tables
+  1926 (173 categories, denominator 5,272,801 incl. Tajik ASSR;
+  categories sum 5,267,658 + 5,143 foreigners), 1939 (94;
+  6,271,269), 1959 (88 aggregate; 8,105,704), 1970 (123;
+  11,959,582), 1979 (125; 15,389,307), 1989 (130; 19,810,077) —
+  full published category lists, original Russian labels preserved
+  (incl. 1926 «Казаки», period label for Kazakhs, not merged;
+  aggregates never split), counts as published, shares recomputed,
+  territory/classification/denominator caveats per census
+  (1970/1989 ethnic-table vs present-population totals unresolved).
+- Source: Demoscope Weekly historical census archive
+  (demoscope.ru/weekly/ssp/): ussr_nac_26.php?reg=6,
+  sng_nac_39.php?reg=8, sng_nac_59.php?reg=13, sng_nac_70.php?reg=4,
+  sng_nac_79.php?reg=4, sng_nac_89.php?reg=4 (+ Excel files).
+  Originals as cited there: RGAE fond 1562 opis 336 (1939; 1959
+  ed.1566a–d Tables 3–4; 1970 ed.3998–4185 Table 7s; 1979
+  ed.6174–6238 Table 9s), 1989 Goskomstat working archive Table 9s.
+  Full reference + attribution wording + permission status:
+  website About, #demoscope-reference (mirrored on Research and in
+  the CSV header/README).
+- **Licence carve-out:** historical derived tables are NOT under
+  the site's CC BY claim; attribution required, rights remain with
+  the source. If rights holders ask for changes/removal, comply.
+- Held: 1939 district/city table (disclosure review pending) and
+  all regional historical tables (none openly acquired 1959–1989).
+  Raw downloads and the full processed dataset stay local
+  (gitignored); published derived aggregates live in
+  `website/data/historical_national.json` +
+  `website/downloads/historical_national.csv`, produced by
+  `website/scripts/extract_historical.py` with exact-sum aborts.

@@ -12,9 +12,12 @@ pairs in both schemes, chart bars >=3:1 on the chart panel),
 attribution/licence/source-link labelling on every data view
 (CC BY 4.0 + www.stat.uz for the 2026 census final results;
 CC BY-SA 4.0 + data.egov.uz + share-alike for the 2021 administrative
-estimate), estimate-vs-census labelling, absence of held historical
-(1926-1989) figures and of superseded preliminary wording from all
-public files, independence notice, locale stub discipline, and data
+estimate), estimate-vs-census labelling, historical national
+(1926-1989) values against the extracted historical data (and the
+local processed dataset when present), Demoscope Weekly attribution
+and honest permission-status wording, absence of held district data
+and of superseded preliminary wording from all public files,
+independence notice, locale stub discipline, and data
 integrity of the published aggregates (exact count sums, shares,
 missing groups absent rather than zero-filled, download bundle
 matches the JSON and carries licence columns on every row).
@@ -170,10 +173,17 @@ def main():
         check(not re.search(r"lorem ipsum|\bTODO\b|\bFIXME\b", raw),
               f"{rel}: placeholder text present")
         for svg in page.svgs:
-            check(svg.get("role") == "img"
-                  and bool(svg.get("aria-label", "").strip())
-                  and svg.get("focusable") == "false",
-                  f"{rel}: svg without role=img/aria-label/focusable")
+            if "territorial-map" in svg.get("class", ""):
+                # interactive map: links inside must stay reachable,
+                # so role=group (not img) and no focusable=false
+                check(svg.get("role") == "group"
+                      and bool(svg.get("aria-label", "").strip()),
+                      f"{rel}: map svg without role=group/aria-label")
+            else:
+                check(svg.get("role") == "img"
+                      and bool(svg.get("aria-label", "").strip())
+                      and svg.get("focusable") == "false",
+                      f"{rel}: svg without role=img/aria-label/focusable")
         for img in page.imgs:
             check("alt" in img, f"{rel}: img without alt")
         check(page.captions == page.tables,
@@ -248,14 +258,87 @@ def main():
               f"missing region profile {region}")
     atlas = " ".join((ROOT / "atlas/index.html")
                      .read_text(encoding="utf-8").split())
-    check("No map is published yet" in atlas,
-          "atlas: no-map coverage notice missing")
+    check("No map is published yet" not in atlas,
+          "atlas: stale no-map notice still present")
+    # territorial map on home + atlas: 14 linked regions (+ Tashkent
+    # city marker), controls, legend, boundary attribution, embedded
+    # data matching the published aggregates, no historical figures
+    for rel, prefix in (("index.html", ""), ("atlas/index.html", "../")):
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        check('class="territorial-map"' in raw,
+              f"{rel}: territorial map missing")
+        for region in data["regions"]:
+            slug = re.sub(r"[^a-z0-9]+", "-", region.lower()).strip("-")
+            check(f'data-region="{region}"' in raw
+                  and f'href="{prefix}regions/{slug}/"' in raw,
+                  f"{rel}: map region link missing for {region}")
+        check(raw.count('class="map-region') == 15,
+              f"{rel}: expected 14 regions + Tashkent city marker")
+        for needle in ("Choose a dataset and an ethnic group",
+                       "2021 administrative estimate (not a census)",
+                       "not separately published, never",
+                       "candidate research",
+                       "not official administrative boundaries",
+                       "OpenStreetMap", "ODbL 1.0", "Natural Earth",
+                       "Aral Sea water", "Ranked list"):
+            check(needle in raw, f"{rel}: map lacks {needle!r}")
+        m = re.search(r'<script type="application/json"[^>]*>(.*?)</script>',
+                      raw, re.S)
+        check(m is not None, f"{rel}: embedded map data missing")
+        if m:
+            embedded = json.loads(m.group(1))
+            check(embedded["regions"] == data["regions"],
+                  f"{rel}: map regions differ from registry")
+            for key, ds in data["datasets"].items():
+                check(set(embedded["datasets"][key]["groups"])
+                      == set(ds["national"]),
+                      f"{rel}: map {key} group set mismatch")
+                for gid, cells in embedded["datasets"][key]["groups"].items():
+                    for region, (count, share_pct, denom) in cells.items():
+                        src = ds["regional"][region]["groups"][gid]
+                        check(count == src["count"]
+                              and denom == ds["regional"][region]["denominator"]
+                              and abs(share_pct - src["share_pct"]) < 1e-3,
+                              f"{rel}: map value mismatch {key} {gid} {region}")
+            check("eth_tatar" not in embedded["datasets"]["nsc2026"]["groups"],
+                  f"{rel}: truncated group present in 2026 map data")
     check("District data pending release and review" in atlas,
           "atlas: district coverage notice missing")
     trends = " ".join((ROOT / "trends/index.html")
                       .read_text(encoding="utf-8").split())
-    check("Historical series held pending source permission" in trends,
-          "trends: historical coverage notice missing")
+    check("Historical national tables published; regional and "
+          "district historical tables held" in trends,
+          "trends: historical coverage notice missing/stale")
+    for needle in ("1926", "1939", "1959", "1970", "1979", "1989",
+                   "5,272,801", "6,271,269", "8,105,704",
+                   "11,959,582", "15,389,307", "19,810,077",
+                   "Казаки", "Demoscope Weekly",
+                   "permission has not been granted or claimed",
+                   "not under", "CC BY claim",
+                   "historical_national.csv",
+                   "37-year census gap", "Tajik ASSR"):
+        check(needle in trends, f"trends: lacks {needle!r}")
+    about = " ".join((ROOT / "about/index.html")
+                     .read_text(encoding="utf-8").split())
+    for needle in ("demoscope-reference",
+                   "Demoscope Weekly historical census archive",
+                   "ussr_nac_26.php?reg=6", "sng_nac_39.php?reg=8",
+                   "sng_nac_59.php?reg=13", "sng_nac_70.php?reg=4",
+                   "sng_nac_79.php?reg=4", "sng_nac_89.php?reg=4",
+                   "RGAE", "fond 1562, opis 336",
+                   "permission request was sent",
+                   "26 December 2026", "reply is pending",
+                   "permission has not been granted or claimed",
+                   "project owner", "covered by this site's CC BY claim",
+                   "rights remain with the source",
+                   "demoscope@demoscope.ru", "sobirbek@gmail.com",
+                   "1939 district/city table",
+                   "published here; it is held pending"):
+        check(needle in about, f"about: reference lacks {needle!r}")
+    check("permission is confirmed" not in about.lower()
+          and "permission granted" not in about.lower()
+          and "with permission from demoscope" not in about.lower(),
+          "about: must not claim Demoscope granted permission")
     check("2021 administrative estimate" in trends
           and "2026 census (final" in trends,
           "trends: estimate/census labels missing")
@@ -264,16 +347,20 @@ def main():
     check("39,047,321" in home and "final results" in home,
           "home: 2026 census final headline missing")
 
-    # held historical figures + superseded wording absent from every
-    # public file (pages, data, downloads). Denominators of the held
-    # 1926/1939 tables and the old published-label line are the
-    # sentinels; years alone may appear in coverage notices.
+    # superseded wording + held district data absent from every
+    # public file (pages, data, downloads). Historical national
+    # figures are published; the 1939 district/city table is held,
+    # so district-level historical rows/labels are the sentinels.
     public_files = (pages
                     + [ROOT / "data" / "published_aggregates.json",
+                       ROOT / "data" / "historical_national.json",
                        ROOT / "downloads" / "published_aggregates.csv",
+                       ROOT / "downloads" / "historical_national.csv",
                        ROOT / "downloads" / "README.txt"])
-    forbidden = ["5,272,801", "5272801", "6,271,269", "6271269",
-                 "Казаки", "kazaki", "preliminary"]
+    forbidden = ["preliminary", "ussr_nac_39_ra",
+                 "district/city table is published",
+                 "permission is confirmed",
+                 "with permission from Demoscope"]
     for path in public_files:
         raw = path.read_text(encoding="utf-8")
         for needle in forbidden:
@@ -420,8 +507,129 @@ def main():
     readme = (ROOT / "downloads" / "README.txt").read_text(encoding="utf-8")
     for needle in ("CC BY 4.0", "www.stat.uz", "CC BY-SA 4.0",
                    "data.egov.uz", "SHARE-ALIKE", "not a census",
-                   "held pending source permission"):
+                   "historical_national", "Demoscope Weekly",
+                   "NOT CC BY", "reply is",
+                   "permission has not been granted or claimed",
+                   "1939 district/city table is held"):
         check(needle in readme, f"downloads README lacks {needle!r}")
+
+    # historical national data integrity: JSON vs CSV vs pages, and
+    # vs the local processed dataset when it is present (it is
+    # gitignored, so absence in a fresh clone is not a failure)
+    hist = json.loads((ROOT / "data" / "historical_national.json")
+                      .read_text(encoding="utf-8"))
+    check(hist["dataset"] == "historical_national"
+          and "permission has not been" in hist["licence_status"]
+          and "Not under the site's CC BY" in hist["licence_status"],
+          "historical JSON licence/permission status wrong")
+    expected_denoms = {1926: 5272801, 1939: 6271269, 1959: 8105704,
+                       1970: 11959582, 1979: 15389307,
+                       1989: 19810077}
+    check([c["year"] for c in hist["censuses"]]
+          == sorted(expected_denoms), "historical census years wrong")
+    hist_rows_total = 0
+    for census in hist["censuses"]:
+        year = census["year"]
+        check(census["denominator"] == expected_denoms[year],
+              f"historical {year}: denominator mismatch")
+        check(len(census["rows"]) == census["categories"],
+              f"historical {year}: category count mismatch")
+        total = sum(r["count"] for r in census["rows"])
+        check(total == census["category_sum"],
+              f"historical {year}: rows do not sum to category_sum")
+        if year == 1926:
+            check(total == 5267658
+                  and total + 5143 == census["denominator"],
+                  "1926: citizens + foreigners != denominator")
+        else:
+            check(total == census["denominator"],
+                  f"historical {year}: rows do not sum to denominator")
+        for r in census["rows"]:
+            hist_rows_total += 1
+            check(abs(r["share_pct"]
+                      - 100 * r["count"] / census["denominator"])
+                  < 1e-9, f"historical {year} {r['group_id']}: share")
+            check(r["count"] >= 0 and r["original_label"],
+                  f"historical {year} {r['group_id']}: count/label")
+        f = 1 - sum((r["count"] / census["denominator"]) ** 2
+                    for r in census["rows"])
+        check(abs(f - census["fractionalization"]) < 1e-12,
+              f"historical {year}: fractionalization mismatch")
+    check(hist_rows_total == 733,
+          f"historical rows {hist_rows_total}, expected 733")
+    # headline values recomputed from the JSON
+    def hist_val(year, label):
+        census = next(c for c in hist["censuses"] if c["year"] == year)
+        row = next(r for r in census["rows"]
+                   if r["original_label"].lower() == label)
+        return row
+    check(hist_val(1926, "узбеки")["count"] == 3475340
+          and abs(hist_val(1926, "узбеки")["share_pct"] - 65.91) < 0.01,
+          "1926 Uzbek headline mismatch")
+    check(hist_val(1926, "казаки")["count"] == 106980,
+          "1926 «Казаки» category missing/changed")
+    check(hist_val(1959, "русские")["count"] == 1090728
+          and abs(hist_val(1959, "русские")["share_pct"] - 13.46) < 0.01,
+          "1959 Russian peak mismatch")
+    check(hist_val(1989, "узбеки")["count"] == 14142475,
+          "1989 Uzbek headline mismatch")
+    # historical CSV matches JSON, attribution on every row, no
+    # district geography
+    hlines = [ln for ln in (ROOT / "downloads"
+                            / "historical_national.csv")
+              .read_text(encoding="utf-8").splitlines()
+              if not ln.startswith("#")]
+    hrows = list(csv.DictReader(hlines))
+    check(len(hrows) == hist_rows_total,
+          f"historical CSV rows {len(hrows)} != {hist_rows_total}")
+    json_keys = {(c["year"], r["group_id"], r["count"])
+                 for c in hist["censuses"] for r in c["rows"]}
+    for row in hrows:
+        check((int(row["census_year"]), row["group_id"],
+               int(row["count"])) in json_keys,
+              f"historical CSV row not in JSON: {row}")
+        check("Demoscope Weekly" in row["source"]
+              and "demoscope.ru" in row["source_url"]
+              and "Not under the site's CC BY"
+              in row["licence_status"]
+              and "permission has not been" in row["licence_status"]
+              and row["geography"] == "Uzbek SSR (national table)",
+              f"historical CSV attribution/geography wrong: {row}")
+    header = (ROOT / "downloads" / "historical_national.csv") \
+        .read_text(encoding="utf-8").splitlines()[:5]
+    check(all(ln.startswith("#") for ln in header)
+          and any("NOT under CC BY" in ln for ln in header)
+          and any("reply pending" in ln for ln in header),
+          "historical CSV attribution header missing")
+    # community profiles carry the historical series
+    for gid, label in (("uzbek", "Узбеки"), ("kazakh", "Казаки"),
+                       ("tatar", "татары и татары крымские")):
+        raw = (ROOT / f"communities/{gid}/index.html") \
+            .read_text(encoding="utf-8")
+        check("Historical censuses, 1926–1989 (national)" in raw
+              and label in raw and "Demoscope Weekly" in raw,
+              f"community {gid}: historical series missing")
+    lyuli = (ROOT / "communities/lyuli/index.html") \
+        .read_text(encoding="utf-8")
+    check("not equated with Lyuli" in lyuli,
+          "lyuli: historical non-equation note missing")
+    # optional: exact match against local processed dataset
+    processed = ROOT.parent / "data" / "processed" \
+        / "historical_ethnicity.csv"
+    if processed.exists():
+        prows = list(csv.DictReader(processed.open(encoding="utf-8")))
+        for census in hist["censuses"]:
+            sel = [r for r in prows
+                   if int(r["census_year"]) == census["year"]]
+            check(len(sel) == census["categories"],
+                  f"processed {census['year']}: category count")
+            pmap = {(r["group_id"], r["original_group_label"]):
+                    int(r["population_count"]) for r in sel}
+            for r in census["rows"]:
+                check(pmap.get((r["group_id"], r["original_label"]))
+                      == r["count"],
+                      f"processed mismatch {census['year']} "
+                      f"{r['group_id']}")
 
     print(f"{CHECKS} checks, {len(pages)} pages, "
           f"{len(FAILURES)} failures")

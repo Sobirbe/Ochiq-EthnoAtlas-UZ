@@ -115,3 +115,35 @@ Not started / In progress / Completed and verified / Completed with limitations 
 - Decisions needed from Sobir: send-or-not Demoscope permission draft and Fedorko 2017 data-request draft; enable Pages via Actions workflow paste (deploy gate: site now contains no Demoscope numbers, so deployable as-is on licence grounds).
 
 - Tranche 10 pushed 2026-12-26: snapshot commit 554c6930a1f973a1fdc8052d923c88c4dc2e5f58 (131 files; .github/workflows/pages.yml.example excluded — GitHub App 403 on .github tree), stale website/regions/sirdarya-region/index.html deleted in 275588a68f92c827d2abc9c466789ae0608637af. Tests 32/32, check_site 4,583/0 verified before push.
+
+- 2026-12-26: Sobir approved sending both drafts. Sent from his Gmail: Demoscope permission request to demoscope@demoscope.ru; Fedorko 2017 district-table request to viktor-f-89@mail.ru. Replies pending; derived Demoscope data remains unpublished until permission.
+
+- 2026-12-26: GitHub Pages deployed via workflow commit 3d49ac5 (Sobir authorised Muse in his signed-in browser); Actions run succeeded; live https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/ verified (2026 census headline, coverage notices, attribution).
+
+- 2026-12-26: Interactive territorial map built locally (not pushed): homepage hero + /atlas/, dataset/group/share-count controls, quantile choropleth of 14 units, tooltip, region-profile links, synced ranked table, no-JS default view. Boundaries vendored in website/data/region_boundaries.json (candidate research boundaries: OSM ODbL + HDX CC BY-IGO + pdlpad CC BY 4.0 via Ochiq Tuman boundary_source, SOATO-prefix aggregation, 14/14 registry match; Aral Natural Earth public domain, bed under fills). Only publishable 2021/2026 regional aggregates; no Demoscope/historical numbers. check_site 5,534 checks 0 failures; repo tests 32/32; JS interaction verified in headless Chrome (incl. 2026 truncation disabling); desktop/mobile screenshots taken. Awaiting batched push with Sobir present.
+
+- 2026-12-26: Historical national series published locally (not yet
+  pushed; parent batches one push with the map while Sobir present).
+  Sobir's explicit decision ("Permission is confirmed; u may publish
+  it now with reference in the About section" + "Do so" after being
+  told no Demoscope reply had arrived) recorded honestly everywhere:
+  published on project owner's decision with full Demoscope Weekly
+  attribution; permission request sent 2026-12-26, reply pending,
+  permission NOT claimed; historical tables not under CC BY,
+  rights remain with source. Scope: derived national tables
+  1926/1939/1959/1970/1979/1989 (733 category rows; denominators
+  5,272,801 incl. Tajik ASSR / 6,271,269 / 8,105,704 / 11,959,582 /
+  15,389,307 / 19,810,077; exact reconciliation incl. 1926
+  5,267,658 + 5,143 foreigners), Trends small-multiple chart (seven
+  2026-named groups, census points + unconnected 2021 estimate
+  marker, territory/truncation annotations), full per-census tables,
+  fractionalization with k (2026 truncation lower bound), community
+  historical series by exact original-label matching («Казаки»
+  preserved/not merged, 1959 Tatar aggregate unsplit, Lyuli not
+  equated with «цыгане»), downloadable historical_national.csv with
+  attribution header, About #demoscope-reference full reference.
+  Held: 1939 district/city (disclosure review) + regional historical.
+  extract_historical.py + historical_national.json added; map not
+  regressed; check_site extended (historical vs JSON/CSV/processed,
+  About reference, district absence) — 9,302 checks 0 failures;
+  repo tests 32/32.

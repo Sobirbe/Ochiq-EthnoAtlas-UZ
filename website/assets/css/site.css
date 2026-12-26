@@ -112,3 +112,57 @@ main:focus{outline:none}
   figure.chart,table,.card,.stat{border:1px solid CanvasText}
   .skip{border:2px solid Highlight}
 }
+
+/* Interactive territorial map: controls, legend, tooltip.
+   Map panel is fixed light like other charts so sequential shading
+   and labels keep verifiable contrast in both colour schemes. */
+.map-controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;
+  justify-content:center;margin:1rem 0 .4rem}
+.map-controls label{display:block;font-weight:600;font-size:.92rem;
+  margin-bottom:.25rem}
+.map-controls select{font:inherit;padding:.5rem .6rem;min-height:2.75rem;
+  border:2px solid var(--muted);border-radius:6px;
+  background:var(--surface);color:var(--text);max-width:100%}
+.map-note{color:var(--muted);font-size:.92rem;max-width:46rem;
+  margin:.5rem auto;text-align:center}
+.map-wrap{position:relative}
+svg.territorial-map{width:100%;height:auto;display:block}
+.map-region path{stroke-width:1.6;stroke-linejoin:round}
+.map-region:hover path,.map-region:focus-visible path{
+  stroke:#b45309;stroke-width:2.4}
+.map-region:focus-visible{outline:none}
+.map-marker .hit{fill:transparent}
+.map-marker .dot{stroke:#ffffff;stroke-width:1.6}
+.map-marker:hover .dot,.map-marker:focus-visible .dot{
+  stroke:#b45309;stroke-width:2.6}
+.aral-bed{fill:#e8dcc0;stroke:#c9b98a;stroke-width:.8;pointer-events:none}
+.aral-water{fill:#7fb3d9;stroke:#5b93bd;stroke-width:.8;pointer-events:none}
+.map-label{font-size:15px;font-weight:600;fill:#1a2027;
+  paint-order:stroke;stroke:#ffffff;stroke-width:3px;
+  stroke-linejoin:round;pointer-events:none}
+.map-legend-note{text-align:center;color:#46536a;font-size:.88rem;margin:.6rem 0 0}
+.map-legend{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;
+  justify-content:center;list-style:none;margin:.7rem 0 0;padding:0;
+  font-size:.9rem;font-variant-numeric:tabular-nums}
+.map-legend .swatch{display:inline-block;width:1.05rem;height:1.05rem;
+  margin-right:.4rem;border:1px solid #8a97a8;border-radius:3px;
+  vertical-align:-.18rem}
+.aral-water-swatch{background:#7fb3d9}
+.aral-bed-swatch{background:#e8dcc0}
+.map-tooltip{position:absolute;z-index:5;max-width:15rem;
+  background:#1a2027;color:#ffffff;border-radius:6px;
+  padding:.5rem .7rem;font-size:.88rem;line-height:1.45;
+  pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+@media (max-width:40rem){
+  .map-label{font-size:19px}
+  .map-controls select{width:100%}
+  .map-controls>div{flex:1 1 100%}
+}
+@media (forced-colors:active){
+  .map-region path,.map-marker .dot{stroke:CanvasText}
+  .map-legend .swatch{border:1px solid CanvasText}
+}
+.hist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.hist-panel svg{width:100%;height:auto;display:block}
+details{margin:.6rem 0;border:1px solid var(--border,#c9d2de);border-radius:6px;padding:.6rem .9rem}
+details summary{cursor:pointer;font-weight:600}
