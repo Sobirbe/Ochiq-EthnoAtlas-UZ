@@ -241,3 +241,7 @@ Not started / In progress / Completed and verified / Completed with limitations 
   was pushed or deployed by its author.
 
 - 2026-12-26 repeated citation blocks removed on Sobir's instruction (references belong in About, not repeated per page/section): short dataset labels only on data pages (type/denominator/reference date/territory + interpretation warnings), footer "Sources & licences — About" link on all 180 pages, one authoritative About #sources section (all datasets + geometry, licences, denominators, dates, permission status, how-to-cite), Research source table + download attribution unchanged. check_site 32,587/0 (JS smoke 296/0), repo tests 32/32, HTML -11.6% by bytes. Built locally, not yet pushed — parent batches with Sobir present.
+
+- 2026-12-26: Sobir confirmed licence defaults (code MIT; original content CC BY 4.0 with dataset carve-outs; egov share-alike and ODbL positions as stated).
+
+- 2026-12-26 benchmarking top adds built locally (not pushed): header site search (4 languages, lazy 56 KB index, 141 districts), region-vs-national comparator + compare-two-regions tool, compact one-line source lines linking About, per-chart CSVs (downloads/charts/), map-first homepage + Atlas as coverage/method, shareable map URL state. check_site 37,175/0, JS smoke 348/0, repo tests 32/32. Parent to batch push with Sobir present.

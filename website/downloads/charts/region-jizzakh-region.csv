@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Jizzakh Region,eth_uzbek,Uzbeks,1437373,94.31241,1524055,89.38196,15 January 2026
+nsc2026,Jizzakh Region,eth_tajik,Tajiks,27801,1.824147,1524055,3.27024,15 January 2026
+nsc2026,Jizzakh Region,eth_kazakh,Kazakhs,4509,0.295855,1524055,1.811466,15 January 2026
+nsc2026,Jizzakh Region,eth_karakalpak,Karakalpaks,1710,0.112201,1524055,2.154814,15 January 2026
+nsc2026,Jizzakh Region,eth_russian,Russians,6534,0.428725,1524055,1.55331,15 January 2026
+nsc2026,Jizzakh Region,eth_other,Other ethnic groups,5194,0.340801,1524055,0.768347,15 January 2026
+nsc2026,Jizzakh Region,eth_kyrgyz,Kyrgyz,40720,2.67182,1524055,0.561091,15 January 2026
+nsc2026,Jizzakh Region,eth_turkmen,Turkmens,214,0.014041,1524055,0.498772,15 January 2026
+nsc2026,Jizzakh Region,eth_tatar,Tatars,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_korean,Koreans,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_ukrainian,Ukrainians,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_azerbaijani,Azerbaijanis,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_armenian,Armenians,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_lyuli,Lyuli,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_belarusian,Belarusians,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_jewish,Jews,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_moldovan,Moldovans,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_german,Germans,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_georgian,Georgians,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_lithuanian,Lithuanians,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_estonian,Estonians,,,1524055,,15 January 2026
+nsc2026,Jizzakh Region,eth_latvian,Latvians,,,1524055,,15 January 2026
+egov2021,Jizzakh Region,eth_uzbek,Uzbeks,1263388,89.569207,1410516,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_tajik,Tajiks,33051,2.343185,1410516,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_kazakh,Kazakhs,28309,2.006996,1410516,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_karakalpak,Karakalpaks,195,0.013825,1410516,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_russian,Russians,14851,1.052877,1410516,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_other,Other ethnic groups,11585,0.821331,1410516,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_kyrgyz,Kyrgyz,43720,3.099575,1410516,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_turkmen,Turkmens,448,0.031761,1410516,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_tatar,Tatars,6334,0.449056,1410516,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_korean,Koreans,2671,0.189363,1410516,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_ukrainian,Ukrainians,1749,0.123997,1410516,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_azerbaijani,Azerbaijanis,1054,0.074724,1410516,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_armenian,Armenians,1377,0.097624,1410516,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_lyuli,Lyuli,499,0.035377,1410516,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_belarusian,Belarusians,489,0.034668,1410516,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_jewish,Jews,85,0.006026,1410516,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_moldovan,Moldovans,143,0.010138,1410516,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_german,Germans,465,0.032967,1410516,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_georgian,Georgians,77,0.005459,1410516,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_lithuanian,Lithuanians,15,0.001063,1410516,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_estonian,Estonians,4,0.000284,1410516,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_latvian,Latvians,7,0.000496,1410516,0.000602,1 January 2021 (inferred; see notes)

@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Namangan Region,eth_uzbek,Uzbeks,2867556,91.057777,3149161,89.38196,15 January 2026
+nsc2026,Namangan Region,eth_tajik,Tajiks,254723,8.088599,3149161,3.27024,15 January 2026
+nsc2026,Namangan Region,eth_kazakh,Kazakhs,786,0.024959,3149161,1.811466,15 January 2026
+nsc2026,Namangan Region,eth_karakalpak,Karakalpaks,2807,0.089135,3149161,2.154814,15 January 2026
+nsc2026,Namangan Region,eth_russian,Russians,7159,0.22733,3149161,1.55331,15 January 2026
+nsc2026,Namangan Region,eth_other,Other ethnic groups,6423,0.203959,3149161,0.768347,15 January 2026
+nsc2026,Namangan Region,eth_kyrgyz,Kyrgyz,9476,0.300906,3149161,0.561091,15 January 2026
+nsc2026,Namangan Region,eth_turkmen,Turkmens,231,0.007335,3149161,0.498772,15 January 2026
+nsc2026,Namangan Region,eth_tatar,Tatars,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_korean,Koreans,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_ukrainian,Ukrainians,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_azerbaijani,Azerbaijanis,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_armenian,Armenians,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_lyuli,Lyuli,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_belarusian,Belarusians,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_jewish,Jews,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_moldovan,Moldovans,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_german,Germans,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_georgian,Georgians,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_lithuanian,Lithuanians,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_estonian,Estonians,,,3149161,,15 January 2026
+nsc2026,Namangan Region,eth_latvian,Latvians,,,3149161,,15 January 2026
+egov2021,Namangan Region,eth_uzbek,Uzbeks,2553221,89.041797,2867441,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_tajik,Tajiks,255699,8.917324,2867441,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_kazakh,Kazakhs,915,0.03191,2867441,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_karakalpak,Karakalpaks,170,0.005929,2867441,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_russian,Russians,11587,0.404089,2867441,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_other,Other ethnic groups,13326,0.464735,2867441,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_kyrgyz,Kyrgyz,22932,0.799737,2867441,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_turkmen,Turkmens,432,0.015066,2867441,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_tatar,Tatars,2226,0.07763,2867441,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_korean,Koreans,2931,0.102217,2867441,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_ukrainian,Ukrainians,700,0.024412,2867441,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_azerbaijani,Azerbaijanis,715,0.024935,2867441,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_armenian,Armenians,326,0.011369,2867441,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_lyuli,Lyuli,1651,0.057577,2867441,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_belarusian,Belarusians,179,0.006242,2867441,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_jewish,Jews,188,0.006556,2867441,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_moldovan,Moldovans,76,0.00265,2867441,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_german,Germans,106,0.003697,2867441,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_georgian,Georgians,49,0.001709,2867441,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_lithuanian,Lithuanians,4,0.000139,2867441,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_estonian,Estonians,6,0.000209,2867441,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_latvian,Latvians,2,7e-05,2867441,0.000602,1 January 2021 (inferred; see notes)

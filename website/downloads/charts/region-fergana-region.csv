@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Fergana Region,eth_uzbek,Uzbeks,3928844,92.68522,4238911,89.38196,15 January 2026
+nsc2026,Fergana Region,eth_tajik,Tajiks,210203,4.958892,4238911,3.27024,15 January 2026
+nsc2026,Fergana Region,eth_kazakh,Kazakhs,1242,0.0293,4238911,1.811466,15 January 2026
+nsc2026,Fergana Region,eth_karakalpak,Karakalpaks,3908,0.092193,4238911,2.154814,15 January 2026
+nsc2026,Fergana Region,eth_russian,Russians,24913,0.587722,4238911,1.55331,15 January 2026
+nsc2026,Fergana Region,eth_other,Other ethnic groups,11742,0.277005,4238911,0.768347,15 January 2026
+nsc2026,Fergana Region,eth_kyrgyz,Kyrgyz,57729,1.361883,4238911,0.561091,15 January 2026
+nsc2026,Fergana Region,eth_turkmen,Turkmens,330,0.007785,4238911,0.498772,15 January 2026
+nsc2026,Fergana Region,eth_tatar,Tatars,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_korean,Koreans,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_ukrainian,Ukrainians,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_azerbaijani,Azerbaijanis,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_armenian,Armenians,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_lyuli,Lyuli,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_belarusian,Belarusians,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_jewish,Jews,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_moldovan,Moldovans,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_german,Germans,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_georgian,Georgians,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_lithuanian,Lithuanians,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_estonian,Estonians,,,4238911,,15 January 2026
+nsc2026,Fergana Region,eth_latvian,Latvians,,,4238911,,15 January 2026
+egov2021,Fergana Region,eth_uzbek,Uzbeks,3427301,89.72079,3819963,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_tajik,Tajiks,223516,5.851261,3819963,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_kazakh,Kazakhs,972,0.025445,3819963,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_karakalpak,Karakalpaks,984,0.025759,3819963,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_russian,Russians,41102,1.075979,3819963,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_other,Other ethnic groups,31685,0.829458,3819963,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_kyrgyz,Kyrgyz,75485,1.976066,3819963,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_turkmen,Turkmens,105,0.002749,3819963,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_tatar,Tatars,1990,0.052095,3819963,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_korean,Koreans,5661,0.148195,3819963,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_ukrainian,Ukrainians,4806,0.125813,3819963,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_azerbaijani,Azerbaijanis,1635,0.042801,3819963,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_armenian,Armenians,1786,0.046754,3819963,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_lyuli,Lyuli,216,0.005655,3819963,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_belarusian,Belarusians,553,0.014477,3819963,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_jewish,Jews,1291,0.033796,3819963,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_moldovan,Moldovans,243,0.006361,3819963,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_german,Germans,128,0.003351,3819963,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_georgian,Georgians,367,0.009607,3819963,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_lithuanian,Lithuanians,46,0.001204,3819963,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_estonian,Estonians,32,0.000838,3819963,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_latvian,Latvians,59,0.001545,3819963,0.000602,1 January 2021 (inferred; see notes)

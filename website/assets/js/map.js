@@ -68,26 +68,25 @@
   // date); full source/licence/attribution in About (#sources),
   // linked from every page footer.
   var SOURCES = {
-    nsc2026: "<p class=\"source\"><strong>Dataset type:</strong> " +
-      "2026 census (final results). <strong>Denominator:</strong> " +
-      "39,047,321. <strong>Reference date:</strong> 15 January 2026.</p>",
-    egov2021: "<p class=\"source\"><strong>Dataset type:</strong> " +
-      "2021 administrative estimate (not a census). " +
-      "<strong>Denominator:</strong> 34,558,891. " +
-      "<strong>Reference date:</strong> 1 January 2021 " +
-      "(inferred; see notes).</p>"
+    nsc2026: "Source: NSC Census 2026 (final) · Denominator: " +
+      "39,047,321 · 15 January 2026",
+    egov2021: "Source: data.egov.uz 2021 administrative estimate " +
+      "(not a census) · Denominator: 34,558,891 · " +
+      "1 January 2021 (inferred; see notes)"
   };
   var SOURCES_I18N = {
     uz: {
-      nsc2026: "<p class=\"source\"><strong>Maʼlumotlar töplami turi:</strong> 2026-yilgi aholi röyxati (yakuniy natijalar). <strong>Maxraj:</strong> 39 047 321. <strong>Hisob sanasi:</strong> 2026-yil 15-yanvar.</p>",
-      egov2021: "<p class=\"source\"><strong>Maʼlumotlar töplami turi:</strong> 2021-yilgi maʼmuriy baho (aholi röyxati emas). <strong>Maxraj:</strong> 34 558 891. <strong>Hisob sanasi:</strong> 2021-yil 1-yanvar (taxmin qilingan; izohlarni qarang).</p>"},
+      nsc2026: "Manba: Davlat statistika qömitasi, 2026-yilgi aholi röyxati (yakuniy) · Maxraj: 39 047 321 · 2026-yil 15-yanvar",
+      egov2021: "Manba: data.egov.uz, 2021-yilgi maʼmuriy baho (aholi röyxati emas) · Maxraj: 34 558 891 · 2021-yil 1-yanvar (taxmin qilingan; izohlarni qarang)"},
     ru: {
-      nsc2026: "<p class=\"source\"><strong>Тип набора данных:</strong> Перепись населения 2026 года (окончательные итоги). <strong>Знаменатель:</strong> 39 047 321. <strong>Дата учёта:</strong> 15 января 2026 года.</p>",
-      egov2021: "<p class=\"source\"><strong>Тип набора данных:</strong> Административная оценка 2021 года (не перепись). <strong>Знаменатель:</strong> 34 558 891. <strong>Дата учёта:</strong> 1 января 2021 года (выведено; см. примечания).</p>"},
+      nsc2026: "Источник: Госкомстат, перепись населения 2026 года (окончательные итоги) · Знаменатель: 39 047 321 · 15 января 2026 года",
+      egov2021: "Источник: data.egov.uz, административная оценка 2021 года (не перепись) · Знаменатель: 34 558 891 · 1 января 2021 года (выведено; см. примечания)"},
     kaa: {
-      nsc2026: "<p class=\"source\"><strong>Maǵlıwmatlar toplamınıń túri:</strong> 2026-jılǵı xalıq sanawı (juwmaqlawshı nátiyjeler). <strong>Bóliwshi:</strong> 39 047 321. <strong>Esap sánesi:</strong> 2026-jıl 15-yanvar.</p>",
-      egov2021: "<p class=\"source\"><strong>Maǵlıwmatlar toplamınıń túri:</strong> 2021-jılǵı administrativ bahalaw (xalıq sanawı emes). <strong>Bóliwshi:</strong> 34 558 891. <strong>Esap sánesi:</strong> 2021-jıl 1-yanvar (boljanǵan; eskertpelerdi qarań).</p>"}
+      nsc2026: "Derek: Mámleketlik statistika komiteti, 2026-jılǵı xalıq sanawı (juwmaqlawshı) · Bóliwshi: 39 047 321 · 2026-jıl 15-yanvar",
+      egov2021: "Derek: data.egov.uz, 2021-jılǵı administrativ bahalaw (xalıq sanawı emes) · Bóliwshi: 34 558 891 · 2021-jıl 1-yanvar (boljanǵan; eskertpelerdi qarań)"}
   };
+  var ABOUT = {en: "About", uz: "Loyiha haqida", ru: "О проекте",
+               kaa: "Joybar haqqında"};
   function fmt(n) { return LANG === "en" ? n.toLocaleString("en-US") : n.toLocaleString("ru-RU"); }
   function share(v) { var t = v >= 0.1 ? v.toFixed(2) : v.toFixed(3); return LANG === "en" ? t : t.replace(".", ","); }
   function slug(name) {
@@ -198,7 +197,10 @@
                 : fmt(cell[0]) + " (" + share(cell[1]) + "%)") +
               "</li>";
           }).join("") + "</ol>";
-        sourceBox.innerHTML = (SOURCES_I18N[LANG] || SOURCES)[dsKey];
+        sourceBox.innerHTML = "<p class=\"source\">" +
+          (SOURCES_I18N[LANG] || SOURCES)[dsKey] +
+          " · <a href=\"" + prefix + "about/#sources\">" +
+          (ABOUT[LANG] || ABOUT.en) + "</a></p>";
         return;
       }
       var rows = ranked.map(function (region) {
@@ -220,7 +222,10 @@
         "<th scope=\"col\" class=\"num\">" + T.countH + "</th>" +
         "<th scope=\"col\" class=\"num\">" + T.denomH + "</th>" +
         "</tr></thead><tbody>" + rows + "</tbody></table></div>";
-      sourceBox.innerHTML = (SOURCES_I18N[LANG] || SOURCES)[dsKey];
+      sourceBox.innerHTML = "<p class=\"source\">" +
+          (SOURCES_I18N[LANG] || SOURCES)[dsKey] +
+          " · <a href=\"" + prefix + "about/#sources\">" +
+          (ABOUT[LANG] || ABOUT.en) + "</a></p>";
     }
 
     function showTooltip(link, x, y) {
@@ -247,10 +252,32 @@
       link.addEventListener("blur", function () { tooltip.hidden = true; });
     });
 
+    function writeUrl() {
+      try {
+        var params = new URLSearchParams(location.search);
+        if (dsSel) params.set("dataset", dsSel.value);
+        if (grpSel) params.set("group", grpSel.value);
+        if (measSel) params.set("measure", measSel.value);
+        history.replaceState(null, "",
+          location.pathname + "?" + params.toString() +
+          location.hash);
+      } catch (e) { /* file:// or stub: sharing is optional */ }
+    }
+    try {
+      var q = new URLSearchParams(location.search);
+      if (dsSel && data.datasets[q.get("dataset")])
+        dsSel.value = q.get("dataset");
+      if (grpSel && data.labels[q.get("group")])
+        grpSel.value = q.get("group");
+      if (measSel && (q.get("measure") === "share" ||
+                      q.get("measure") === "count"))
+        measSel.value = q.get("measure");
+    } catch (e) { /* no query string available */ }
     [dsSel, grpSel, measSel].filter(Boolean).forEach(function (sel) {
       sel.addEventListener("change", function () {
         syncGroupOptions();
         render();
+        writeUrl();
       });
     });
     syncGroupOptions();

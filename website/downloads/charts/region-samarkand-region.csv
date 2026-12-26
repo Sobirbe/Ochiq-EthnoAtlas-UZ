@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Samarkand Region,eth_uzbek,Uzbeks,4228314,95.998229,4404575,89.38196,15 January 2026
+nsc2026,Samarkand Region,eth_tajik,Tajiks,112916,2.563607,4404575,3.27024,15 January 2026
+nsc2026,Samarkand Region,eth_kazakh,Kazakhs,2945,0.066862,4404575,1.811466,15 January 2026
+nsc2026,Samarkand Region,eth_karakalpak,Karakalpaks,4862,0.110385,4404575,2.154814,15 January 2026
+nsc2026,Samarkand Region,eth_russian,Russians,28266,0.641742,4404575,1.55331,15 January 2026
+nsc2026,Samarkand Region,eth_other,Other ethnic groups,26016,0.590659,4404575,0.768347,15 January 2026
+nsc2026,Samarkand Region,eth_kyrgyz,Kyrgyz,489,0.011102,4404575,0.561091,15 January 2026
+nsc2026,Samarkand Region,eth_turkmen,Turkmens,767,0.017414,4404575,0.498772,15 January 2026
+nsc2026,Samarkand Region,eth_tatar,Tatars,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_korean,Koreans,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_ukrainian,Ukrainians,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_azerbaijani,Azerbaijanis,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_armenian,Armenians,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_lyuli,Lyuli,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_belarusian,Belarusians,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_jewish,Jews,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_moldovan,Moldovans,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_german,Germans,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_georgian,Georgians,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_lithuanian,Lithuanians,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_estonian,Estonians,,,4404575,,15 January 2026
+nsc2026,Samarkand Region,eth_latvian,Latvians,,,4404575,,15 January 2026
+egov2021,Samarkand Region,eth_uzbek,Uzbeks,3493990,88.506486,3947722,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_tajik,Tajiks,280447,7.104021,3947722,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_kazakh,Kazakhs,5021,0.127187,3947722,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_karakalpak,Karakalpaks,1041,0.02637,3947722,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_russian,Russians,47109,1.193321,3947722,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_other,Other ethnic groups,74582,1.889241,3947722,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_kyrgyz,Kyrgyz,358,0.009069,3947722,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_turkmen,Turkmens,1606,0.040682,3947722,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_tatar,Tatars,6415,0.162499,3947722,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_korean,Koreans,5884,0.149048,3947722,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_ukrainian,Ukrainians,8114,0.205536,3947722,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_azerbaijani,Azerbaijanis,4939,0.12511,3947722,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_armenian,Armenians,7435,0.188336,3947722,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_lyuli,Lyuli,4773,0.120905,3947722,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_belarusian,Belarusians,3360,0.085112,3947722,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_jewish,Jews,1440,0.036477,3947722,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_moldovan,Moldovans,337,0.008537,3947722,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_german,Germans,165,0.00418,3947722,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_georgian,Georgians,264,0.006687,3947722,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_lithuanian,Lithuanians,280,0.007093,3947722,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_estonian,Estonians,130,0.003293,3947722,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_latvian,Latvians,32,0.000811,3947722,0.000602,1 January 2021 (inferred; see notes)

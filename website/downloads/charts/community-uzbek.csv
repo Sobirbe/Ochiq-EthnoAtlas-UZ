@@ -1,0 +1,34 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
+nsc2026,Republic of Uzbekistan,eth_uzbek,Uzbeks,34901261,89.38196,39047321,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_uzbek,Uzbeks,1024236,47.64039,2149932,15 January 2026
+nsc2026,Andijan Region,eth_uzbek,Uzbeks,3394043,96.10015,3531777,15 January 2026
+nsc2026,Bukhara Region,eth_uzbek,Uzbeks,2051436,97.461226,2104874,15 January 2026
+nsc2026,Jizzakh Region,eth_uzbek,Uzbeks,1437373,94.31241,1524055,15 January 2026
+nsc2026,Kashkadarya Region,eth_uzbek,Uzbeks,3513498,95.156843,3692323,15 January 2026
+nsc2026,Navoi Region,eth_uzbek,Uzbeks,1067347,90.102575,1184591,15 January 2026
+nsc2026,Namangan Region,eth_uzbek,Uzbeks,2867556,91.057777,3149161,15 January 2026
+nsc2026,Samarkand Region,eth_uzbek,Uzbeks,4228314,95.998229,4404575,15 January 2026
+nsc2026,Surkhandarya Region,eth_uzbek,Uzbeks,2667209,89.381164,2984084,15 January 2026
+nsc2026,Syrdarya Region,eth_uzbek,Uzbeks,845483,88.591529,954361,15 January 2026
+nsc2026,Tashkent Region,eth_uzbek,Uzbeks,3041270,80.818359,3763093,15 January 2026
+nsc2026,Fergana Region,eth_uzbek,Uzbeks,3928844,92.68522,4238911,15 January 2026
+nsc2026,Khorezm Region,eth_uzbek,Uzbeks,2112789,98.694053,2140746,15 January 2026
+nsc2026,Tashkent city,eth_uzbek,Uzbeks,2721863,84.403092,3224838,15 January 2026
+egov2021,Republic of Uzbekistan,eth_uzbek,Uzbeks,29194071,84.476296,34558891,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_uzbek,Uzbeks,777370,40.409433,1923734,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_uzbek,Uzbeks,2970593,93.177418,3188104,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_uzbek,Uzbeks,1801896,92.542646,1947098,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_uzbek,Uzbeks,1263388,89.569207,1410516,1 January 2021 (inferred; see notes)
+egov2021,Kashkadarya Region,eth_uzbek,Uzbeks,3098673,92.902785,3335393,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_uzbek,Uzbeks,896267,88.421428,1013631,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_uzbek,Uzbeks,2553221,89.041797,2867441,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_uzbek,Uzbeks,3493990,88.506486,3947722,1 January 2021 (inferred; see notes)
+egov2021,Surkhandarya Region,eth_uzbek,Uzbeks,2264979,84.488921,2680800,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_uzbek,Uzbeks,681765,79.190009,860923,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_uzbek,Uzbeks,2093920,70.363336,2975868,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_uzbek,Uzbeks,3427301,89.72079,3819963,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_uzbek,Uzbeks,1852666,97.852767,1893320,1 January 2021 (inferred; see notes)
+egov2021,Tashkent city,eth_uzbek,Uzbeks,2018042,74.898251,2694378,1 January 2021 (inferred; see notes)

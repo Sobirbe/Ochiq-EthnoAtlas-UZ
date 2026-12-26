@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Khorezm Region,eth_uzbek,Uzbeks,2112789,98.694053,2140746,89.38196,15 January 2026
+nsc2026,Khorezm Region,eth_tajik,Tajiks,201,0.009389,2140746,3.27024,15 January 2026
+nsc2026,Khorezm Region,eth_kazakh,Kazakhs,7573,0.353755,2140746,1.811466,15 January 2026
+nsc2026,Khorezm Region,eth_karakalpak,Karakalpaks,3130,0.146211,2140746,2.154814,15 January 2026
+nsc2026,Khorezm Region,eth_russian,Russians,5485,0.256219,2140746,1.55331,15 January 2026
+nsc2026,Khorezm Region,eth_other,Other ethnic groups,3734,0.174425,2140746,0.768347,15 January 2026
+nsc2026,Khorezm Region,eth_kyrgyz,Kyrgyz,196,0.009156,2140746,0.561091,15 January 2026
+nsc2026,Khorezm Region,eth_turkmen,Turkmens,7638,0.356792,2140746,0.498772,15 January 2026
+nsc2026,Khorezm Region,eth_tatar,Tatars,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_korean,Koreans,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_ukrainian,Ukrainians,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_azerbaijani,Azerbaijanis,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_armenian,Armenians,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_lyuli,Lyuli,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_belarusian,Belarusians,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_jewish,Jews,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_moldovan,Moldovans,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_german,Germans,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_georgian,Georgians,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_lithuanian,Lithuanians,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_estonian,Estonians,,,2140746,,15 January 2026
+nsc2026,Khorezm Region,eth_latvian,Latvians,,,2140746,,15 January 2026
+egov2021,Khorezm Region,eth_uzbek,Uzbeks,1852666,97.852767,1893320,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_tajik,Tajiks,433,0.02287,1893320,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_kazakh,Kazakhs,10680,0.564088,1893320,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_karakalpak,Karakalpaks,1750,0.09243,1893320,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_russian,Russians,5841,0.308506,1893320,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_other,Other ethnic groups,1091,0.057624,1893320,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_kyrgyz,Kyrgyz,80,0.004225,1893320,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_turkmen,Turkmens,9949,0.525479,1893320,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_tatar,Tatars,3484,0.184015,1893320,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_korean,Koreans,4201,0.221885,1893320,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_ukrainian,Ukrainians,1638,0.086515,1893320,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_azerbaijani,Azerbaijanis,338,0.017852,1893320,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_armenian,Armenians,139,0.007342,1893320,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_lyuli,Lyuli,4,0.000211,1893320,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_belarusian,Belarusians,375,0.019806,1893320,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_jewish,Jews,27,0.001426,1893320,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_moldovan,Moldovans,508,0.026831,1893320,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_german,Germans,23,0.001215,1893320,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_georgian,Georgians,50,0.002641,1893320,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_lithuanian,Lithuanians,21,0.001109,1893320,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_estonian,Estonians,15,0.000792,1893320,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_latvian,Latvians,7,0.00037,1893320,0.000602,1 January 2021 (inferred; see notes)

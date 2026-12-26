@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Andijan Region,eth_uzbek,Uzbeks,3394043,96.10015,3531777,89.38196,15 January 2026
+nsc2026,Andijan Region,eth_tajik,Tajiks,33753,0.955695,3531777,3.27024,15 January 2026
+nsc2026,Andijan Region,eth_kazakh,Kazakhs,797,0.022567,3531777,1.811466,15 January 2026
+nsc2026,Andijan Region,eth_karakalpak,Karakalpaks,3694,0.104593,3531777,2.154814,15 January 2026
+nsc2026,Andijan Region,eth_russian,Russians,7695,0.217879,3531777,1.55331,15 January 2026
+nsc2026,Andijan Region,eth_other,Other ethnic groups,14955,0.423441,3531777,0.768347,15 January 2026
+nsc2026,Andijan Region,eth_kyrgyz,Kyrgyz,76409,2.163472,3531777,0.561091,15 January 2026
+nsc2026,Andijan Region,eth_turkmen,Turkmens,431,0.012203,3531777,0.498772,15 January 2026
+nsc2026,Andijan Region,eth_tatar,Tatars,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_korean,Koreans,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_ukrainian,Ukrainians,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_azerbaijani,Azerbaijanis,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_armenian,Armenians,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_lyuli,Lyuli,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_belarusian,Belarusians,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_jewish,Jews,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_moldovan,Moldovans,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_german,Germans,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_georgian,Georgians,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_lithuanian,Lithuanians,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_estonian,Estonians,,,3531777,,15 January 2026
+nsc2026,Andijan Region,eth_latvian,Latvians,,,3531777,,15 January 2026
+egov2021,Andijan Region,eth_uzbek,Uzbeks,2970593,93.177418,3188104,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_tajik,Tajiks,39639,1.243341,3188104,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_kazakh,Kazakhs,925,0.029014,3188104,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_karakalpak,Karakalpaks,181,0.005677,3188104,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_russian,Russians,18581,0.582823,3188104,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_other,Other ethnic groups,33393,1.047425,3188104,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_kyrgyz,Kyrgyz,107650,3.376615,3188104,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_turkmen,Turkmens,164,0.005144,3188104,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_tatar,Tatars,8870,0.278222,3188104,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_korean,Koreans,2909,0.091245,3188104,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_ukrainian,Ukrainians,1431,0.044886,3188104,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_azerbaijani,Azerbaijanis,1502,0.047113,3188104,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_armenian,Armenians,993,0.031147,3188104,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_lyuli,Lyuli,61,0.001913,3188104,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_belarusian,Belarusians,454,0.01424,3188104,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_jewish,Jews,330,0.010351,3188104,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_moldovan,Moldovans,145,0.004548,3188104,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_german,Germans,76,0.002384,3188104,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_georgian,Georgians,184,0.005771,3188104,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_lithuanian,Lithuanians,19,0.000596,3188104,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_estonian,Estonians,2,6.3e-05,3188104,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_latvian,Latvians,2,6.3e-05,3188104,0.000602,1 January 2021 (inferred; see notes)

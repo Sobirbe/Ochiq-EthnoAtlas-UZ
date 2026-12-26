@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Republic of Karakalpakstan,eth_uzbek,Uzbeks,1024236,47.64039,2149932,89.38196,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_tajik,Tajiks,533,0.024791,2149932,3.27024,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_kazakh,Kazakhs,236563,11.003278,2149932,1.811466,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_karakalpak,Karakalpaks,772340,35.923927,2149932,2.154814,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_russian,Russians,7507,0.349174,2149932,1.55331,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_other,Other ethnic groups,4771,0.221914,2149932,0.768347,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_kyrgyz,Kyrgyz,1071,0.049816,2149932,0.561091,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_turkmen,Turkmens,102911,4.78671,2149932,0.498772,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_tatar,Tatars,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_korean,Koreans,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_ukrainian,Ukrainians,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_azerbaijani,Azerbaijanis,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_armenian,Armenians,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_lyuli,Lyuli,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_belarusian,Belarusians,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_jewish,Jews,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_moldovan,Moldovans,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_german,Germans,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_georgian,Georgians,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_lithuanian,Lithuanians,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_estonian,Estonians,,,2149932,,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_latvian,Latvians,,,2149932,,15 January 2026
+egov2021,Republic of Karakalpakstan,eth_uzbek,Uzbeks,777370,40.409433,1923734,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_tajik,Tajiks,283,0.014711,1923734,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_kazakh,Kazakhs,297083,15.443039,1923734,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_karakalpak,Karakalpaks,711452,36.982868,1923734,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_russian,Russians,10168,0.528555,1923734,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_other,Other ethnic groups,8155,0.423915,1923734,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_kyrgyz,Kyrgyz,1461,0.075946,1923734,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_turkmen,Turkmens,103627,5.386763,1923734,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_tatar,Tatars,4840,0.251594,1923734,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_korean,Koreans,6241,0.324421,1923734,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_ukrainian,Ukrainians,1048,0.054477,1923734,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_azerbaijani,Azerbaijanis,298,0.015491,1923734,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_armenian,Armenians,305,0.015855,1923734,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_lyuli,Lyuli,0,0.0,1923734,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_belarusian,Belarusians,491,0.025523,1923734,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_jewish,Jews,56,0.002911,1923734,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_moldovan,Moldovans,614,0.031917,1923734,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_german,Germans,4,0.000208,1923734,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_georgian,Georgians,166,0.008629,1923734,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_lithuanian,Lithuanians,2,0.000104,1923734,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_estonian,Estonians,58,0.003015,1923734,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_latvian,Latvians,12,0.000624,1923734,0.000602,1 January 2021 (inferred; see notes)

@@ -1,0 +1,34 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
+nsc2026,Republic of Uzbekistan,eth_tajik,Tajiks,1276941,3.27024,39047321,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_tajik,Tajiks,533,0.024791,2149932,15 January 2026
+nsc2026,Andijan Region,eth_tajik,Tajiks,33753,0.955695,3531777,15 January 2026
+nsc2026,Bukhara Region,eth_tajik,Tajiks,14461,0.687024,2104874,15 January 2026
+nsc2026,Jizzakh Region,eth_tajik,Tajiks,27801,1.824147,1524055,15 January 2026
+nsc2026,Kashkadarya Region,eth_tajik,Tajiks,119545,3.237664,3692323,15 January 2026
+nsc2026,Navoi Region,eth_tajik,Tajiks,6787,0.57294,1184591,15 January 2026
+nsc2026,Namangan Region,eth_tajik,Tajiks,254723,8.088599,3149161,15 January 2026
+nsc2026,Samarkand Region,eth_tajik,Tajiks,112916,2.563607,4404575,15 January 2026
+nsc2026,Surkhandarya Region,eth_tajik,Tajiks,273695,9.171826,2984084,15 January 2026
+nsc2026,Syrdarya Region,eth_tajik,Tajiks,60429,6.331881,954361,15 January 2026
+nsc2026,Tashkent Region,eth_tajik,Tajiks,139898,3.717633,3763093,15 January 2026
+nsc2026,Fergana Region,eth_tajik,Tajiks,210203,4.958892,4238911,15 January 2026
+nsc2026,Khorezm Region,eth_tajik,Tajiks,201,0.009389,2140746,15 January 2026
+nsc2026,Tashkent city,eth_tajik,Tajiks,21996,0.682081,3224838,15 January 2026
+egov2021,Republic of Uzbekistan,eth_tajik,Tajiks,1657336,4.795686,34558891,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_tajik,Tajiks,283,0.014711,1923734,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_tajik,Tajiks,39639,1.243341,3188104,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_tajik,Tajiks,60898,3.127629,1947098,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_tajik,Tajiks,33051,2.343185,1410516,1 January 2021 (inferred; see notes)
+egov2021,Kashkadarya Region,eth_tajik,Tajiks,135262,4.055354,3335393,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_tajik,Tajiks,14355,1.416196,1013631,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_tajik,Tajiks,255699,8.917324,2867441,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_tajik,Tajiks,280447,7.104021,3947722,1 January 2021 (inferred; see notes)
+egov2021,Surkhandarya Region,eth_tajik,Tajiks,334120,12.463444,2680800,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_tajik,Tajiks,80018,9.294443,860923,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_tajik,Tajiks,164519,5.528437,2975868,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_tajik,Tajiks,223516,5.851261,3819963,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_tajik,Tajiks,433,0.02287,1893320,1 January 2021 (inferred; see notes)
+egov2021,Tashkent city,eth_tajik,Tajiks,35096,1.302564,2694378,1 January 2021 (inferred; see notes)

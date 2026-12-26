@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Bukhara Region,eth_uzbek,Uzbeks,2051436,97.461226,2104874,89.38196,15 January 2026
+nsc2026,Bukhara Region,eth_tajik,Tajiks,14461,0.687024,2104874,3.27024,15 January 2026
+nsc2026,Bukhara Region,eth_kazakh,Kazakhs,7356,0.349475,2104874,1.811466,15 January 2026
+nsc2026,Bukhara Region,eth_karakalpak,Karakalpaks,2511,0.119295,2104874,2.154814,15 January 2026
+nsc2026,Bukhara Region,eth_russian,Russians,11928,0.566685,2104874,1.55331,15 January 2026
+nsc2026,Bukhara Region,eth_other,Other ethnic groups,9769,0.464113,2104874,0.768347,15 January 2026
+nsc2026,Bukhara Region,eth_kyrgyz,Kyrgyz,246,0.011687,2104874,0.561091,15 January 2026
+nsc2026,Bukhara Region,eth_turkmen,Turkmens,7167,0.340495,2104874,0.498772,15 January 2026
+nsc2026,Bukhara Region,eth_tatar,Tatars,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_korean,Koreans,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_ukrainian,Ukrainians,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_azerbaijani,Azerbaijanis,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_armenian,Armenians,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_lyuli,Lyuli,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_belarusian,Belarusians,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_jewish,Jews,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_moldovan,Moldovans,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_german,Germans,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_georgian,Georgians,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_lithuanian,Lithuanians,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_estonian,Estonians,,,2104874,,15 January 2026
+nsc2026,Bukhara Region,eth_latvian,Latvians,,,2104874,,15 January 2026
+egov2021,Bukhara Region,eth_uzbek,Uzbeks,1801896,92.542646,1947098,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_tajik,Tajiks,60898,3.127629,1947098,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_kazakh,Kazakhs,16510,0.847929,1947098,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_karakalpak,Karakalpaks,932,0.047866,1947098,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_russian,Russians,24978,1.282832,1947098,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_other,Other ethnic groups,11955,0.613991,1947098,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_kyrgyz,Kyrgyz,98,0.005033,1947098,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_turkmen,Turkmens,11633,0.597453,1947098,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_tatar,Tatars,4905,0.251913,1947098,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_korean,Koreans,1778,0.091315,1947098,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_ukrainian,Ukrainians,2585,0.132762,1947098,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_azerbaijani,Azerbaijanis,2144,0.110113,1947098,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_armenian,Armenians,944,0.048482,1947098,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_lyuli,Lyuli,3391,0.174157,1947098,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_belarusian,Belarusians,763,0.039187,1947098,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_jewish,Jews,1044,0.053618,1947098,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_moldovan,Moldovans,29,0.001489,1947098,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_german,Germans,533,0.027374,1947098,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_georgian,Georgians,61,0.003133,1947098,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_lithuanian,Lithuanians,8,0.000411,1947098,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_estonian,Estonians,2,0.000103,1947098,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_latvian,Latvians,11,0.000565,1947098,0.000602,1 January 2021 (inferred; see notes)

@@ -1,0 +1,10 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+dataset,group_id,group_label,group_count,named_own_language_mother_tongue,share_of_group_pct,reference_date
+nsc2026,eth_uzbek,Uzbeks,34901261,34639344,99.249549,15 January 2026
+nsc2026,eth_karakalpak,Karakalpaks,841397,773679,91.951718,15 January 2026
+nsc2026,eth_kazakh,Kazakhs,707329,545000,77.050425,15 January 2026
+nsc2026,eth_tajik,Tajiks,1276941,752839,58.956444,15 January 2026
+nsc2026,eth_kyrgyz,Kyrgyz,219091,75426,34.426791,15 January 2026
+nsc2026,eth_russian,Russians,606526,569134,93.835054,15 January 2026
+nsc2026,eth_turkmen,Turkmens,194757,110067,56.515042,15 January 2026

@@ -1,0 +1,34 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,reference_date
+nsc2026,Republic of Uzbekistan,eth_karakalpak,Karakalpaks,841397,2.154814,39047321,15 January 2026
+nsc2026,Republic of Karakalpakstan,eth_karakalpak,Karakalpaks,772340,35.923927,2149932,15 January 2026
+nsc2026,Andijan Region,eth_karakalpak,Karakalpaks,3694,0.104593,3531777,15 January 2026
+nsc2026,Bukhara Region,eth_karakalpak,Karakalpaks,2511,0.119295,2104874,15 January 2026
+nsc2026,Jizzakh Region,eth_karakalpak,Karakalpaks,1710,0.112201,1524055,15 January 2026
+nsc2026,Kashkadarya Region,eth_karakalpak,Karakalpaks,4700,0.127291,3692323,15 January 2026
+nsc2026,Navoi Region,eth_karakalpak,Karakalpaks,17776,1.500602,1184591,15 January 2026
+nsc2026,Namangan Region,eth_karakalpak,Karakalpaks,2807,0.089135,3149161,15 January 2026
+nsc2026,Samarkand Region,eth_karakalpak,Karakalpaks,4862,0.110385,4404575,15 January 2026
+nsc2026,Surkhandarya Region,eth_karakalpak,Karakalpaks,2771,0.092859,2984084,15 January 2026
+nsc2026,Syrdarya Region,eth_karakalpak,Karakalpaks,1134,0.118823,954361,15 January 2026
+nsc2026,Tashkent Region,eth_karakalpak,Karakalpaks,6555,0.174192,3763093,15 January 2026
+nsc2026,Fergana Region,eth_karakalpak,Karakalpaks,3908,0.092193,4238911,15 January 2026
+nsc2026,Khorezm Region,eth_karakalpak,Karakalpaks,3130,0.146211,2140746,15 January 2026
+nsc2026,Tashkent city,eth_karakalpak,Karakalpaks,13499,0.418595,3224838,15 January 2026
+egov2021,Republic of Uzbekistan,eth_karakalpak,Karakalpaks,752646,2.177865,34558891,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,eth_karakalpak,Karakalpaks,711452,36.982868,1923734,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,eth_karakalpak,Karakalpaks,181,0.005677,3188104,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,eth_karakalpak,Karakalpaks,932,0.047866,1947098,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,eth_karakalpak,Karakalpaks,195,0.013825,1410516,1 January 2021 (inferred; see notes)
+egov2021,Kashkadarya Region,eth_karakalpak,Karakalpaks,183,0.005487,3335393,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_karakalpak,Karakalpaks,23692,2.33734,1013631,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,eth_karakalpak,Karakalpaks,170,0.005929,2867441,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,eth_karakalpak,Karakalpaks,1041,0.02637,3947722,1 January 2021 (inferred; see notes)
+egov2021,Surkhandarya Region,eth_karakalpak,Karakalpaks,194,0.007237,2680800,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_karakalpak,Karakalpaks,124,0.014403,860923,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_karakalpak,Karakalpaks,4194,0.140934,2975868,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,eth_karakalpak,Karakalpaks,984,0.025759,3819963,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,eth_karakalpak,Karakalpaks,1750,0.09243,1893320,1 January 2021 (inferred; see notes)
+egov2021,Tashkent city,eth_karakalpak,Karakalpaks,7554,0.280362,2694378,1 January 2021 (inferred; see notes)

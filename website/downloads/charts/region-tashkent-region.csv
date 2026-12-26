@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Tashkent Region,eth_uzbek,Uzbeks,3041270,80.818359,3763093,89.38196,15 January 2026
+nsc2026,Tashkent Region,eth_tajik,Tajiks,139898,3.717633,3763093,3.27024,15 January 2026
+nsc2026,Tashkent Region,eth_kazakh,Kazakhs,335706,8.921013,3763093,1.811466,15 January 2026
+nsc2026,Tashkent Region,eth_karakalpak,Karakalpaks,6555,0.174192,3763093,2.154814,15 January 2026
+nsc2026,Tashkent Region,eth_russian,Russians,148673,3.950819,3763093,1.55331,15 January 2026
+nsc2026,Tashkent Region,eth_other,Other ethnic groups,72145,1.917173,3763093,0.768347,15 January 2026
+nsc2026,Tashkent Region,eth_kyrgyz,Kyrgyz,14714,0.391008,3763093,0.561091,15 January 2026
+nsc2026,Tashkent Region,eth_turkmen,Turkmens,4132,0.109803,3763093,0.498772,15 January 2026
+nsc2026,Tashkent Region,eth_tatar,Tatars,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_korean,Koreans,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_ukrainian,Ukrainians,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_azerbaijani,Azerbaijanis,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_armenian,Armenians,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_lyuli,Lyuli,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_belarusian,Belarusians,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_jewish,Jews,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_moldovan,Moldovans,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_german,Germans,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_georgian,Georgians,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_lithuanian,Lithuanians,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_estonian,Estonians,,,3763093,,15 January 2026
+nsc2026,Tashkent Region,eth_latvian,Latvians,,,3763093,,15 January 2026
+egov2021,Tashkent Region,eth_uzbek,Uzbeks,2093920,70.363336,2975868,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_tajik,Tajiks,164519,5.528437,2975868,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_kazakh,Kazakhs,355051,11.931006,2975868,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_karakalpak,Karakalpaks,4194,0.140934,2975868,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_russian,Russians,136043,4.57154,2975868,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_other,Other ethnic groups,71425,2.40014,2975868,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_kyrgyz,Kyrgyz,17438,0.58598,2975868,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_turkmen,Turkmens,3530,0.118621,2975868,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_tatar,Tatars,36611,1.230263,2975868,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_korean,Koreans,68540,2.303194,2975868,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_ukrainian,Ukrainians,9751,0.327669,2975868,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_azerbaijani,Azerbaijanis,5909,0.198564,2975868,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_armenian,Armenians,2652,0.089117,2975868,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_lyuli,Lyuli,538,0.018079,2975868,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_belarusian,Belarusians,2652,0.089117,2975868,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_jewish,Jews,313,0.010518,2975868,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_moldovan,Moldovans,933,0.031352,2975868,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_german,Germans,1353,0.045466,2975868,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_georgian,Georgians,309,0.010384,2975868,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_lithuanian,Lithuanians,94,0.003159,2975868,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_estonian,Estonians,59,0.001983,2975868,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,eth_latvian,Latvians,34,0.001143,2975868,0.000602,1 January 2021 (inferred; see notes)

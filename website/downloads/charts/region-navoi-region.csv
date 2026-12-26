@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Navoi Region,eth_uzbek,Uzbeks,1067347,90.102575,1184591,89.38196,15 January 2026
+nsc2026,Navoi Region,eth_tajik,Tajiks,6787,0.57294,1184591,3.27024,15 January 2026
+nsc2026,Navoi Region,eth_kazakh,Kazakhs,59027,4.982901,1184591,1.811466,15 January 2026
+nsc2026,Navoi Region,eth_karakalpak,Karakalpaks,17776,1.500602,1184591,2.154814,15 January 2026
+nsc2026,Navoi Region,eth_russian,Russians,27127,2.289989,1184591,1.55331,15 January 2026
+nsc2026,Navoi Region,eth_other,Other ethnic groups,5746,0.485062,1184591,0.768347,15 January 2026
+nsc2026,Navoi Region,eth_kyrgyz,Kyrgyz,343,0.028955,1184591,0.561091,15 January 2026
+nsc2026,Navoi Region,eth_turkmen,Turkmens,438,0.036975,1184591,0.498772,15 January 2026
+nsc2026,Navoi Region,eth_tatar,Tatars,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_korean,Koreans,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_ukrainian,Ukrainians,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_azerbaijani,Azerbaijanis,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_armenian,Armenians,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_lyuli,Lyuli,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_belarusian,Belarusians,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_jewish,Jews,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_moldovan,Moldovans,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_german,Germans,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_georgian,Georgians,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_lithuanian,Lithuanians,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_estonian,Estonians,,,1184591,,15 January 2026
+nsc2026,Navoi Region,eth_latvian,Latvians,,,1184591,,15 January 2026
+egov2021,Navoi Region,eth_uzbek,Uzbeks,896267,88.421428,1013631,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_tajik,Tajiks,14355,1.416196,1013631,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_kazakh,Kazakhs,37303,3.680136,1013631,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_karakalpak,Karakalpaks,23692,2.33734,1013631,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_russian,Russians,16583,1.636,1013631,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_other,Other ethnic groups,10315,1.017629,1013631,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_kyrgyz,Kyrgyz,628,0.061955,1013631,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_turkmen,Turkmens,776,0.076556,1013631,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_tatar,Tatars,6229,0.614523,1013631,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_korean,Koreans,982,0.096879,1013631,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_ukrainian,Ukrainians,897,0.088494,1013631,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_azerbaijani,Azerbaijanis,4210,0.415339,1013631,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_armenian,Armenians,575,0.056727,1013631,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_lyuli,Lyuli,128,0.012628,1013631,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_belarusian,Belarusians,129,0.012727,1013631,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_jewish,Jews,259,0.025552,1013631,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_moldovan,Moldovans,27,0.002664,1013631,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_german,Germans,19,0.001874,1013631,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_georgian,Georgians,185,0.018251,1013631,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_lithuanian,Lithuanians,38,0.003749,1013631,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_estonian,Estonians,25,0.002466,1013631,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,eth_latvian,Latvians,9,0.000888,1013631,0.000602,1 January 2021 (inferred; see notes)

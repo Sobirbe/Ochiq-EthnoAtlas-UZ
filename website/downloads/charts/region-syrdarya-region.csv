@@ -1,0 +1,48 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
+dataset,geography,group_id,group_label,count,share_pct,denominator,national_share_pct,reference_date
+nsc2026,Syrdarya Region,eth_uzbek,Uzbeks,845483,88.591529,954361,89.38196,15 January 2026
+nsc2026,Syrdarya Region,eth_tajik,Tajiks,60429,6.331881,954361,3.27024,15 January 2026
+nsc2026,Syrdarya Region,eth_kazakh,Kazakhs,3584,0.375539,954361,1.811466,15 January 2026
+nsc2026,Syrdarya Region,eth_karakalpak,Karakalpaks,1134,0.118823,954361,2.154814,15 January 2026
+nsc2026,Syrdarya Region,eth_russian,Russians,15401,1.61375,954361,1.55331,15 January 2026
+nsc2026,Syrdarya Region,eth_other,Other ethnic groups,13783,1.444212,954361,0.768347,15 January 2026
+nsc2026,Syrdarya Region,eth_kyrgyz,Kyrgyz,13838,1.449975,954361,0.561091,15 January 2026
+nsc2026,Syrdarya Region,eth_turkmen,Turkmens,709,0.074291,954361,0.498772,15 January 2026
+nsc2026,Syrdarya Region,eth_tatar,Tatars,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_korean,Koreans,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_ukrainian,Ukrainians,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_azerbaijani,Azerbaijanis,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_armenian,Armenians,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_lyuli,Lyuli,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_belarusian,Belarusians,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_jewish,Jews,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_moldovan,Moldovans,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_german,Germans,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_georgian,Georgians,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_lithuanian,Lithuanians,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_estonian,Estonians,,,954361,,15 January 2026
+nsc2026,Syrdarya Region,eth_latvian,Latvians,,,954361,,15 January 2026
+egov2021,Syrdarya Region,eth_uzbek,Uzbeks,681765,79.190009,860923,84.476296,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_tajik,Tajiks,80018,9.294443,860923,4.795686,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_kazakh,Kazakhs,12915,1.500134,860923,2.376153,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_karakalpak,Karakalpaks,124,0.014403,860923,2.177865,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_russian,Russians,22693,2.635892,860923,2.084338,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_other,Other ethnic groups,25164,2.922909,860923,0.999404,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_kyrgyz,Kyrgyz,18169,2.110409,860923,0.843858,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_turkmen,Turkmens,722,0.083863,860923,0.596631,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_tatar,Tatars,5891,0.684266,860923,0.54206,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_korean,Koreans,7813,0.907514,860923,0.504096,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_ukrainian,Ukrainians,912,0.105933,860923,0.196387,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_azerbaijani,Azerbaijanis,2873,0.333712,860923,0.119165,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_armenian,Armenians,882,0.102448,860923,0.098611,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_lyuli,Lyuli,57,0.006621,860923,0.067439,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_belarusian,Belarusians,396,0.045997,860923,0.05359,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_jewish,Jews,71,0.008247,860923,0.028545,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_moldovan,Moldovans,133,0.015449,860923,0.013432,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_german,Germans,205,0.023812,860923,0.011415,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_georgian,Georgians,71,0.008247,860923,0.009804,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_lithuanian,Lithuanians,28,0.003252,860923,0.003085,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_estonian,Estonians,8,0.000929,860923,0.001539,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,eth_latvian,Latvians,13,0.00151,860923,0.000602,1 January 2021 (inferred; see notes)
