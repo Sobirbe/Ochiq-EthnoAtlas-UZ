@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/sitemap.xml
