@@ -141,7 +141,7 @@ def main():
     check(data.get("schema_version") == 2, "data schema_version != 2")
     check(len(data["groups"]) == 22, "expected 22 published groups")
     check(len(data["regions"]) == 14, "expected 14 regions")
-    expected_pages = 184  # 46 EN pages x 4 languages (EN root +
+    expected_pages = 192  # 48 EN pages x 4 languages (EN root +
     # uz/ + ru/ + kaa/ mirrors, Phase 10)
     check(len(pages) == expected_pages,
           f"expected {expected_pages} pages, found {len(pages)}")
@@ -273,6 +273,10 @@ def main():
                 check(svg.get("role") == "group"
                       and bool(svg.get("aria-label", "").strip()),
                       f"{rel}: map svg without role=group/aria-label")
+            elif svg.get("aria-hidden") == "true":
+                # decorative svg (logo mark): hidden + unfocusable
+                check(svg.get("focusable") == "false",
+                      f"{rel}: decorative svg focusable")
             else:
                 check(svg.get("role") == "img"
                       and bool(svg.get("aria-label", "").strip())
@@ -305,7 +309,9 @@ def main():
               f"{rel}: footer Sources & licences link missing")
         parts = rel.parts[1:] if lang != "en" else rel.parts
         if parts[0] not in ("about", "research"):
-            check("CC BY" not in text and N["cite"] not in text,
+            # one footer "How to cite" link (Phase 2.3) is allowed;
+            # a repeated citation/licence block is not
+            check("CC BY" not in text and text.count(N["cite"]) <= 1,
                   f"{rel}: repeated licence/citation block on "
                   "data page (references belong in About)")
         if N["census"] in text:
@@ -341,7 +347,8 @@ def main():
     for route in ("index.html", "atlas/index.html",
                   "communities/index.html", "regions/index.html",
                   "trends/index.html", "districts-1939/index.html",
-                  "languages/index.html",
+                  "languages/index.html", "compare/index.html",
+                  "analysis/index.html", "explorer/index.html",
                   "research/index.html", "about/index.html"):
         check((ROOT / route).exists(), f"missing route {route}")
     for g in data["groups"]:
@@ -518,8 +525,8 @@ def main():
     check("Historical national tables and the 1939 district/city "
           "table published; regional historical tables held" in atlas,
           "atlas: historical coverage notice missing/stale")
-    check('id="atlas-map-block"' not in atlas,
-          "atlas: duplicated home map back (declutter)")
+    check('id="atlas-map-block"' in atlas,
+          "atlas: Phase 2.4 explore map missing")
     for needle in ("1926", "1939", "1959", "1970", "1979", "1989",
                    "5,272,801", "6,271,269", "8,105,704",
                    "11,959,582", "15,389,307", "19,810,077",
@@ -633,7 +640,7 @@ def main():
     en_rels = [p.relative_to(ROOT).as_posix() for p in pages
                if p.relative_to(ROOT).parts[0]
                not in ("uz", "ru", "kaa")]
-    check(len(en_rels) == 46, f"expected 46 EN pages, {len(en_rels)}")
+    check(len(en_rels) == 48, f"expected 48 EN pages, {len(en_rels)}")
     SENTINELS = [                 "not separately published",
                  "Independent research project",
                  "Historical Ethnodemographic Atlas of Uzbekistan",
@@ -715,14 +722,17 @@ def main():
                    ".chart-scroll:focus-visible",
                    ".table-scroll:focus-visible"):
         check(needle in css, f"site.css: missing {needle}")
-    light = {"text": "#1a2027", "muted": "#46536a", "accent": "#08306b",
-             "accent2": "#2171b5", "focus": "#b45309",
-             "bg": "#fbfaf7", "surface": "#ffffff",
-             "notice-bg": "#eef4fb", "warn-bg": "#fdf3e3"}
-    dark = {"text": "#eef2f7", "muted": "#b8c4d4", "accent": "#9ecae1",
-            "accent2": "#6baed6", "focus": "#fbbf24",
-            "bg": "#10151d", "surface": "#171f2b",
-            "notice-bg": "#16283f", "warn-bg": "#2b2113"}
+    # Phase 2.2 design-system palette (DESIGN_SYSTEM.md): navy/teal
+    # text colours pass AA; turquoise #159E9C and gold #B88942 are
+    # decorative only and are checked as non-text below.
+    light = {"text": "#172B4D", "muted": "#526581", "accent": "#006D77",
+             "accent2": "#102A43", "focus": "#8A5A24",
+             "bg": "#F7F9FC", "surface": "#FFFFFF",
+             "notice-bg": "#EAF2F5", "warn-bg": "#FDF3E3"}
+    dark = {"text": "#E8EEF5", "muted": "#A9BCD2", "accent": "#5EC8C4",
+            "accent2": "#7FD1CE", "focus": "#F0B429",
+            "bg": "#0D1B2A", "surface": "#12283D",
+            "notice-bg": "#16324A", "warn-bg": "#2E2410"}
     for scheme_name, scheme in (("light", light), ("dark", dark)):
         for fg in ("text", "muted", "accent", "accent2"):
             for bg in ("bg", "surface", "notice-bg", "warn-bg"):
@@ -741,9 +751,22 @@ def main():
                   f"site.css: audited {scheme_name} --{var} {value} "
                   "not found (palette changed; re-audit)")
     # chart panel is fixed light; bars and chart text on it
-    check("figure.chart{background:#ffffff" in css.replace(" ", ""),
+    check("figure.chart{background:#FFFFFF" in css.replace(" ", ""),
           "site.css: chart panel not fixed light")
-    for bar in ("#08306b", "#08519c", "#2171b5", "#4292c6"):
+    for token in ("--navy:#102A43", "--teal:#006D77",
+                  "--turquoise:#159E9C", "--gold:#B88942",
+                  "--gold-text:#8A5A24", "--border:#E2E8F0",
+                  "tabular-nums", ".key-stats", ".timeline",
+                  ".nav-toggle:checked~nav.main"):
+        check(token in css, f"site.css: design token missing {token}")
+    # decorative accents stay non-text: turquoise/gold only in
+    # border/rule/marker declarations, never as a text colour
+    for line in css.splitlines():
+        if "#159E9C" in line or "var(--turquoise)" in line:
+            check("color:" not in line.replace("border-color:", "")
+                  .replace("accent-color:", ""),
+                  f"site.css: turquoise used as text colour: {line}")
+    for bar in ("#102A43", "#006D77", "#159E9C"):
         check(contrast(bar, "#ffffff") >= 3.0,
               f"chart bar {bar} on white below 3:1")
 
@@ -1091,7 +1114,7 @@ def main():
         check((ROOT / rel).exists(), f"missing {rel}")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") \
         if (ROOT / "sitemap.xml").exists() else ""
-    check(sm.count("<url>") == 184 and "https://sobirbe.github.io/"
+    check(sm.count("<url>") == 192 and "https://sobirbe.github.io/"
           "Ochiq-EthnoAtlas-UZ/kaa/" in sm, "sitemap incomplete")
     for rel in en_rels:
         raw = (ROOT / rel).read_text(encoding="utf-8")
@@ -1102,8 +1125,8 @@ def main():
               and "Where " not in raw.split("live")[0][-40:]
               if False else 'rel="canonical"' in raw,
               f"{rel}: canonical/og missing")
-        check("quantile" not in raw.lower(),
-              f"{rel}: quantile wording remains")
+        check("quantile choropleth" not in raw.lower(),
+              f"{rel}: stale quantile-choropleth wording remains")
     trends_t = " ".join(trends_raw.split())
     for needle in ("What F means, in plain terms", "probability that two people",
                    "+13.0%", "No difference column is shown"):
@@ -1180,25 +1203,67 @@ def main():
     check("Who lives where" not in home_raw
           and "Explore the map</h2>" not in home_raw,
           "home: removed lede / old map heading still present")
-    check(home_raw.index("<h1>One homeland, many peoples</h1>")
+    # Phase 2.3 hero: century title, slogan secondary, intro link,
+    # key figures, then the map; slogan retained verbatim
+    check(home_raw.index(
+              "<h1>A Century of Ethnic Diversity in Uzbekistan</h1>")
+          < home_raw.index("One homeland, many peoples")
           < home_raw.index("Read the introduction")
+          < home_raw.index('class="key-stats"')
           < home_raw.index(
               '<h2 id="home-map-h">Ethnic composition of '
               'Uzbekistan</h2>'),
-          "home: heading order must be intro, link, map section")
+          "home: hero order must be title, slogan, link, stats, map")
+    for needle in ('href="#home-map-block">Explore Atlas</a>',
+                   'href="compare/">Compare Data</a>',
+                   'href="research/#downloads">Download Data</a>',
+                   "39,047,321", "1926–2026",
+                   'aria-label="Key figures"',
+                   "<h2>Discover the atlas</h2>",
+                   'href="analysis/#diversity"',
+                   'href="analysis/#concentration"',
+                   'href="analysis/#urban-rural"',
+                   "<h2>Census timeline</h2>",
+                   'class="is-estimate"',
+                   "Administrative estimate (not a census)",
+                   "<h2>Featured findings</h2>",
+                   "13 November 2026"):
+        check(needle in home_raw, f"home: Phase 2.3 element missing {needle!r}")
+    # six-item nav, every legacy route still linked from the header,
+    # footer provenance links, logo mark (all languages via mirrors)
+    for prefix in ("", "uz/", "ru/", "kaa/"):
+        raw = (ROOT / (prefix + "index.html")).read_text(
+            encoding="utf-8")
+        header = raw.split("</header>")[0]
+        for route in ("atlas/", "regions/", "trends/",
+                      "districts-1939/", "languages/",
+                      "communities/", "analysis/", "research/",
+                      "about/"):
+            check(f'href="{route}"' in header,
+                  f"{prefix}home: nav route {route} missing")
+        check(header.count('class="has-sub"') == 1
+              and 'id="nav-toggle"' in header
+              and 'class="logo"' in header,
+              f"{prefix}home: dropdown/menu/logo missing")
+        footer = raw.split("<footer")[1]
+        for needle in ("research/#methodology", "about/#sources",
+                       "research/#corrections",
+                       "github.com/Sobirbe/Ochiq-EthnoAtlas-UZ",
+                       "orcid.org/0000-0002-2561-3589"):
+            check(needle in footer,
+                  f"{prefix}home: footer link {needle} missing")
     atlas_raw = (ROOT / "atlas/index.html").read_text(encoding="utf-8")
     check("Data coverage" in atlas_raw
-          and 'id="atlas-map-block"' not in atlas_raw,
-          "atlas: coverage/method only, no duplicated home map")
+          and 'id="atlas-map-block"' in atlas_raw,
+          "atlas: explore map + coverage/method missing")
     for prefix in ("", "uz/", "ru/", "kaa/"):
         raw = (ROOT / (prefix + "index.html")).read_text(encoding="utf-8")
         check('class="source"' in raw and "#sources" in raw,
               f"{prefix}home: compact source line missing")
         reg = (ROOT / (prefix + "regions/index.html")) \
             .read_text(encoding="utf-8")
-        check('id="compare-a"' in reg and 'id="compare-data"' in reg
-              and "compare.js" in reg,
-              f"{prefix}regions: compare-two-regions tool missing")
+        check("/compare/" in reg,
+              f"{prefix}regions: comparison workspace link missing")
         prof = (ROOT / (prefix
                 + "regions/tashkent-city/index.html")) \
             .read_text(encoding="utf-8")
@@ -1235,8 +1300,8 @@ def main():
     for g in data["groups"]:
         rows = read_chart(
             f"charts/community-{g['id'].replace('eth_', '')}.csv")
-        check(len(rows) == 30,
-              f"community CSV {g['id']}: {len(rows)} rows != 30")
+        check(len(rows) == 36,
+              f"community CSV {g['id']}: {len(rows)} rows != 36")
     trends_rows = read_chart("charts/trends-seven-groups.csv")
     check(len(trends_rows) == 56,
           f"trends CSV rows {len(trends_rows)} != 56")
@@ -1333,6 +1398,454 @@ def main():
               and "1926 · historical boundaries" in raw
               and "2026 · census, final" in raw,
               f"{rel}: dataset status chips missing")
+
+    # --- Phase 2 Milestone 2: advanced cartography (2.4), region
+    # panel (2.5), comparison engine (2.6) ---
+    for prefix in ("", "uz/", "ru/", "kaa/"):
+        for page_rel, uid in (("index.html", "home-map"),
+                              ("atlas/index.html", "atlas-map")):
+            raw = (ROOT / (prefix + page_rel)).read_text(encoding="utf-8")
+            for suffix in ("dataset", "measure", "group",
+                           "classification", "advanced",
+                           "region-search", "toggle-legend",
+                           "toggle-labels", "toggle-values",
+                           "download-csv", "download-svg",
+                           "download-png", "zoom-in", "zoom-out",
+                           "zoom-reset", "fullscreen", "panel",
+                           "panel-title", "panel-body",
+                           "panel-profile", "panel-compare",
+                           "callout", "mode-note"):
+                check(f'id="{uid}-{suffix}"' in raw,
+                      f"{prefix}{page_rel}: map control {suffix} missing")
+            for mode in ("share", "count", "largest", "second",
+                         "fractionalisation", "shannon",
+                         "effective", "lq"):
+                check(f'value="{mode}"' in raw,
+                      f"{prefix}{page_rel}: mode {mode} missing")
+            for mode in ("urban", "sex", "historical", "change"):
+                check(f'value="{mode}" disabled' in raw,
+                      f"{prefix}{page_rel}: unsupported mode {mode} "
+                      "not disabled with reason")
+            for cls in ("adaptive", "fixed", "continuous",
+                        "quantile", "equal"):
+                check(f'value="{cls}"' in raw,
+                      f"{prefix}{page_rel}: classification {cls} missing")
+            check(raw.count('class="prop-circle"') == 14
+                  and raw.count('class="map-value"') == 14,
+                  f"{prefix}{page_rel}: circles/value labels != 14")
+        comp = (ROOT / (prefix + "compare/index.html")).read_text(
+            encoding="utf-8")
+        for cid in ("compare-dataset", "compare-r1", "compare-r2",
+                    "compare-r3", "compare-r4", "compare-summary",
+                    "compare-chart", "compare-table",
+                    "compare-indicators", "compare-sexurban",
+                    "compare-download", "compare-data",
+                    "compare-message"):
+            check(f'id="{cid}"' in comp,
+                  f"{prefix}compare: {cid} missing")
+        check("compare.js" in comp,
+              f"{prefix}compare: compare.js missing")
+    m = re.search(r'id="home-map-data">(.*?)</script>', home_raw, re.S)
+    check(m is not None, "home: map JSON missing for M2 checks")
+    if m:
+        embedded = json.loads(m.group(1))
+        for key, ds in data["datasets"].items():
+            check(embedded["datasets"][key]["national"] ==
+                  {g: ds["national"][g]["count"]
+                   for g in ds["national"]},
+                  f"map JSON {key}: national counts mismatch")
+            check(sum(embedded["datasets"][key]["national"].values())
+                  == ds["denominator"],
+                  f"map JSON {key}: national sum != denominator")
+        su = embedded["datasets"]["nsc2026"]["sex_urban"]
+        for gid, (men, women, urban, total) in su.items():
+            src = data["datasets"]["nsc2026"]["sex_national"][gid]
+            check(men + women == total == src["total"]
+                  and urban == data["datasets"]["nsc2026"]
+                  ["urban_rural_national"][gid]["urban"],
+                  f"map JSON sex/urban mismatch {gid}")
+        check("sex_urban" not in embedded["datasets"]["egov2021"],
+              "map JSON: 2021 estimate must not carry sex/urban")
+    comp_en = (ROOT / "compare/index.html").read_text(encoding="utf-8")
+    for region in ("Republic of Karakalpakstan", "Tashkent city"):
+        reg = data["datasets"]["nsc2026"]["regional"][region]
+        shares = [v["count"] / reg["denominator"]
+                  for v in reg["groups"].values()]
+        f = 1 - sum(x * x for x in shares)
+        h = -sum(x * _m.log(x) for x in shares if x > 0)
+        check(f"{f:.3f}" in comp_en and f"{h:.3f}" in comp_en
+              and f"{_m.exp(h):.2f}" in comp_en,
+              f"compare: diversity values for {region} mismatch")
+        top = max(reg["groups"].items(), key=lambda kv: kv[1]["count"])
+        check(f"{top[1]['share_pct']:.2f}%" in comp_en,
+              f"compare: largest share for {region} mismatch")
+    check("national only" in comp_en and "never compared" in comp_en,
+          "compare: national-only / incompatible explanation missing")
+    for needle in ("prop-circle", "DIVERGING", "jenksBreaks",
+                   "requestFullscreen", "download-csv",
+                   "Other ethnic groups (aggregated)"):
+        check(needle in map_js, f"map.js: {needle} missing")
+    compare_js = (ROOT / "assets/js/compare.js").read_text(
+        encoding="utf-8")
+    for needle in ("compare-r", "selectedRegions", "sex_urban",
+                   "URLSearchParams"):
+        check(needle in compare_js, f"compare.js: {needle} missing")
+
+    # --- Phase 2 Milestone 3: analytical dashboard (2.7),
+    # community profiles (2.8), historical explorer (2.9) ---
+    # mandatory validation constants, 2026 eight categories,
+    # unrounded counts
+    _counts26 = [v["count"] for v in nsc["national"].values()]
+    _tot26 = sum(_counts26)
+    _s26 = [c / _tot26 for c in _counts26]
+    _f26 = 1 - sum(x * x for x in _s26)
+    _h26 = -sum(x * _m.log(x) for x in _s26 if x > 0)
+    check(f"{_f26:.6f}" == "0.198868"
+          and f"{_h26:.6f}" == "0.525154"
+          and f"{_m.exp(_h26):.6f}" == "1.690719"
+          and f"{1 - _f26:.6f}" == "0.801132",
+          "2026 validation constants F/H/effective/HHI mismatch: "
+          f"{_f26:.6f} {_h26:.6f} {_m.exp(_h26):.6f} "
+          f"{1 - _f26:.6f}")
+    for _needle in ("0.198868", "0.525154", "1.690719", "0.801132",
+                    'id="diversity"', 'id="concentration"',
+                    'id="urban-rural"', 'id="matrix"',
+                    'id="rank-indicator-nsc2026"',
+                    'id="rank-indicator-egov2021"',
+                    'id="rank-table-nsc2026"',
+                    'id="analysis-data"', "analysis.js",
+                    "Dissimilarity D", "not a measure of neighbourhood "
+                    "segregation", "truncation lower bound",
+                    "never be compared directly",
+                    "explorer/"):
+        check(_needle in ana_raw,
+              f"analysis M3 lacks {_needle!r}")
+    for prefix in ("", "uz/", "ru/", "kaa/"):
+        _ana = (ROOT / (prefix + "analysis/index.html")) \
+            .read_text(encoding="utf-8")
+        check('id="analysis-data"' in _ana
+              and "analysis.js" in _ana
+              and 'id="rank-chart-nsc2026"' in _ana,
+              f"{prefix}analysis: M3 workspace missing")
+        _exp = (ROOT / (prefix + "explorer/index.html")) \
+            .read_text(encoding="utf-8")
+        for _cid in ("explorer-mode-original",
+                     "explorer-mode-harmonised",
+                     "explorer-mode-geography", "explorer-year",
+                     "explorer-group", "explorer-comparable",
+                     "explorer-search", "explorer-prev",
+                     "explorer-next", "explorer-readout",
+                     "explorer-data"):
+            check(f'id="{_cid}"' in _exp,
+                  f"{prefix}explorer: {_cid} missing")
+        check("explorer.js" in _exp,
+              f"{prefix}explorer: explorer.js missing")
+    check('value="geography" disabled' in
+          (ROOT / "explorer/index.html").read_text(
+              encoding="utf-8"),
+          "explorer: harmonised geography must be disabled")
+    # analytics CSVs recomputed independently
+    def _indices_of(counts):
+        total = sum(counts)
+        shares = sorted((c / total for c in counts), reverse=True)
+        hhi = sum(x * x for x in shares)
+        h = -sum(x * _m.log(x) for x in shares if x > 0)
+        return (1 - hhi, h, _m.exp(h), hhi, shares[0],
+                sum(shares[:3]), sum(shares[:5]))
+    for key in ("nsc2026", "egov2021"):
+        ds = data["datasets"][key]
+        for row in read_chart(f"charts/analysis-diversity-{key}.csv"):
+            geo = row["geography"]
+            counts = ([v["count"] for v in ds["national"].values()]
+                      if geo == "Republic of Uzbekistan" else
+                      [v["count"] for v in
+                       ds["regional"][geo]["groups"].values()])
+            idx = _indices_of(counts)
+            check(abs(float(row["hhi"]) - idx[3]) < 1e-6
+                  and abs(float(row["cr1"]) - idx[4]) < 1e-6
+                  and abs(float(row["cr3"]) - idx[5]) < 1e-6
+                  and abs(float(row["cr5"]) - idx[6]) < 1e-6
+                  and abs(float(row["hhi"])
+                          + float(row["fractionalization_F"])
+                          - 1) < 2e-6,
+                  f"diversity HHI/CR {key} {geo}: mismatch")
+        conc = read_chart(f"charts/analysis-concentration-{key}.csv")
+        check(len(conc) == len(ds["national"]),
+              f"concentration CSV {key}: {len(conc)} rows")
+        for row in conc:
+            gid = row["group_id"]
+            total = ds["national"][gid]["count"]
+            counts = {r: ds["regional"][r]["groups"][gid]["count"]
+                      for r in data["regions"]}
+            ranked = sorted(counts.values(), reverse=True)
+            rest = ds["denominator"] - total
+            d = 0.5 * sum(
+                abs(counts[r] / total
+                    - (ds["regional"][r]["denominator"]
+                       - counts[r]) / rest)
+                for r in data["regions"])
+            check(abs(float(row["cr1"]) - ranked[0] / total) < 1e-6
+                  and abs(float(row["cr3"])
+                          - sum(ranked[:3]) / total) < 1e-6
+                  and abs(float(row["cr5"])
+                          - sum(ranked[:5]) / total) < 1e-6
+                  and abs(float(row["dissimilarity_D"]) - d) < 1e-6,
+                  f"concentration {key} {gid}: CR/D mismatch")
+        heat = read_chart(f"charts/analysis-heatmap-share-{key}.csv")
+        check(len(heat) == 14 * len(ds["national"]),
+              f"heatmap CSV {key}: {len(heat)} rows")
+        for row in heat:
+            cell = ds["regional"][row["geography"]]["groups"][
+                row["group_id"]]
+            check(int(row["count"]) == cell["count"]
+                  and abs(float(row["share_pct"])
+                          - cell["share_pct"]) < 1e-6,
+                  f"heatmap {key} {row['group_id']} "
+                  f"{row['geography']}: mismatch")
+    lq21 = read_chart("charts/analysis-location-quotients-2021.csv")
+    check(len(lq21) == 22 * 14, f"LQ 2021 CSV rows {len(lq21)}")
+    for row in lq21:
+        ns = egov["national"][row["group_id"]]["share_pct"]
+        cell = egov["regional"][row["geography"]]["groups"][
+            row["group_id"]]
+        check(abs(float(row["location_quotient"])
+                  - cell["share_pct"] / ns) < 1e-6,
+              f"LQ 2021 mismatch {row['group_id']} "
+              f"{row['geography']}")
+    curves = read_chart(
+        "charts/analysis-concentration-curves-2026.csv")
+    check(len(curves) == 7 * 15,
+          f"concentration curves CSV rows {len(curves)}")
+    for gid in {r["group_id"] for r in curves}:
+        rows_g = [r for r in curves if r["group_id"] == gid]
+        check(abs(float(rows_g[-1]["cumulative_group_share"]) - 1)
+              < 1e-6
+              and abs(float(rows_g[-1]
+                            ["cumulative_population_share"]) - 1)
+              < 1e-6
+              and all(float(a["cumulative_group_share"])
+                      <= float(b["cumulative_group_share"]) + 1e-9
+                      for a, b in zip(rows_g, rows_g[1:])),
+              f"concentration curve {gid}: not cumulative to 1")
+    hist_idx = read_chart("charts/analysis-historical-indices.csv")
+    check(len(hist_idx) == 8,
+          f"historical indices CSV rows {len(hist_idx)}")
+    _hist_by_year = {c["year"]: c for c in hist["censuses"]}
+    for row in hist_idx:
+        year = int(row["year"])
+        if year in _hist_by_year:
+            idx = _indices_of([r["count"] for r in
+                               _hist_by_year[year]["rows"]])
+            check(int(row["categories_k"])
+                  == _hist_by_year[year]["categories"]
+                  and abs(float(row["fractionalization_F"])
+                          - idx[0]) < 1e-6
+                  and abs(float(row["shannon_H"]) - idx[1]) < 1e-6,
+                  f"historical indices {year}: mismatch")
+    # community profiles (2.8): summary, names, concentration,
+    # references on all 22; latest figure honest per group
+    for g in data["groups"]:
+        gid = g["id"]
+        raw = (ROOT / f"communities/{gid.replace('eth_', '')}"
+               "/index.html").read_text(encoding="utf-8")
+        for needle in ('aria-label="Profile summary"',
+                       "<h2>Names and labels</h2>",
+                       "Leading regions by count",
+                       "Leading regions by share",
+                       "<h2>References and downloads</h2>",
+                       "Dissimilarity D compares",
+                       f"community-{gid.replace('eth_', '')}.csv"):
+            check(needle in raw,
+                  f"profile {gid}: M3 section lacks {needle!r}")
+        raw = " ".join(raw.split())
+        if gid in nsc["national"]:
+            check(f"{nsc['national'][gid]['count']:,}" in raw
+                  and "Latest separately published population — "
+                      "2026 census (final results)" in raw,
+                  f"profile {gid}: latest 2026 figure missing")
+        else:
+            check(f"{egov['national'][gid]['count']:,}" in raw
+                  and "Latest separately published population — "
+                      "2021 administrative estimate (not a "
+                      "census)" in raw
+                  and "not separately published in the 2026 "
+                      "census final tables by sex" in raw,
+                  f"profile {gid}: latest must be 2021, never a "
+                  "fabricated 2026 figure")
+    korean = (ROOT / "communities/korean/index.html") \
+        .read_text(encoding="utf-8")
+    check("174,210" in korean and "never zero" in korean,
+          "korean profile: 2021 figure / truncation note missing")
+    other_p = (ROOT / "communities/other/index.html") \
+        .read_text(encoding="utf-8")
+    check("residual aggregate, not a community" in other_p
+          and "not a language community" in other_p,
+          "other profile: residual must never read as a community")
+    # historical explorer (2.9): embedded observations + statuses
+    exp_raw = (ROOT / "explorer/index.html").read_text(
+        encoding="utf-8")
+    for needle in ("1897 is a documented gap",
+                   "mother tongue, not nationality",
+                   "Harmonised geography",
+                   "Boundary research register",
+                   "reports/boundary_research_register.md",
+                   "Comparable only (direct)",
+                   "never filled, split, interpolated"):
+        check(needle in exp_raw, f"explorer lacks {needle!r}")
+    m = re.search(r'id="explorer-data">(.*?)</script>', exp_raw,
+                  re.S)
+    check(m is not None, "explorer: embedded data missing")
+    if m:
+        exp = json.loads(m.group(1))
+        check([y["year"] for y in exp["years"]]
+              == [1897, 1926, 1939, 1959, 1970, 1979, 1989,
+                  2021, 2026],
+              "explorer: year stops wrong")
+        check(exp["years"][0]["denominator"] is None
+              and exp["original"]["1897"] == [],
+              "explorer: 1897 must be a gap with no values")
+        harm = exp["harmonised"]
+        check(harm["eth_kazakh"]["1926"][2] == "partial"
+              and harm["eth_kazakh"]["1926"][3] == "Казаки",
+              "explorer: 1926 Kazakh partial/«Казаки» wrong")
+        check(harm["eth_tatar"]["1959"][2] == "partial"
+              and harm["eth_jewish"]["1959"][2] == "partial",
+              "explorer: 1959 aggregates must be partial")
+        check(harm["eth_lyuli"]["1939"][2] == "incompatible"
+              and harm["eth_lyuli"]["1939"][0] is None,
+              "explorer: Lyuli historical must be incompatible")
+        check(harm["eth_other"]["2026"][2] == "incompatible"
+              and harm["eth_korean"]["2026"][2] == "insufficient"
+              and harm["eth_korean"]["2026"][0] is None,
+              "explorer: residual/truncated status wrong")
+        check(harm["eth_uzbek"]["1989"][2] == "direct"
+              and harm["eth_uzbek"]["2021"][2] == "partial"
+              and harm["eth_uzbek"]["2026"][2] == "partial"
+              and harm["eth_azerbaijani"]["1926"][2]
+              == "insufficient",
+              "explorer: direct/partial/insufficient rules wrong")
+        for census in hist["censuses"]:
+            check(len(exp["original"][str(census["year"])])
+                  == census["categories"],
+                  f"explorer: original {census['year']} rows")
+        check(len(exp["original"]["2021"]) == 22
+              and len(exp["original"]["2026"]) == 8,
+              "explorer: original 2021/2026 row counts wrong")
+    exp_csv = read_chart("charts/explorer-harmonised.csv")
+    check(len(exp_csv) == 22 * 9,
+          f"explorer CSV rows {len(exp_csv)} != 198")
+    check(all(r["count"] == "" for r in exp_csv
+              if r["year"] == "1897"),
+          "explorer CSV: 1897 must carry no counts")
+    register = ROOT.parent / "reports" / \
+        "boundary_research_register.md"
+    check(register.exists()
+          and "No unverified geometry is published"
+          in register.read_text(encoding="utf-8"),
+          "boundary research register missing/incomplete")
+
+
+    # --- Phase 2.10-2.12: i18n parity, search, research centre ---
+    dicts = {}
+    for lang in ("uz", "ru", "kaa"):
+        dicts[lang] = json.loads((ROOT / "locales" /
+            f"strings_{lang}.json").read_text(encoding="utf-8"))
+    check(len({len(d) for d in dicts.values()}) == 1,
+          "i18n: dictionary sizes differ across languages")
+    check(set(dicts["uz"]) == set(dicts["ru"]) == set(dicts["kaa"]),
+          "i18n: dictionary keys differ across languages")
+    # terminology consistency: one Uzbek term per concept
+    check(not any("kvotsient" in v or "fraksiyalani" in v.lower()
+                  for v in dicts["uz"].values()),
+          "i18n: Uzbek terminology drift (kvotsient/fraksiyalaniş)")
+    # stable ids: no translated URL parameter values anywhere
+    site_js = (ROOT / "assets/js/site.js").read_text(encoding="utf-8")
+    check("__ethnoLangHref" in site_js and "rank_nsc2026" in site_js,
+          "site.js: language-switch state preservation missing")
+    analysis_js = (ROOT / "assets/js/analysis.js").read_text(
+        encoding="utf-8")
+    check("rank_" in analysis_js and "URLSearchParams" in analysis_js,
+          "analysis.js: URL state missing")
+    idx = json.loads((ROOT / "assets/search-index.json")
+                     .read_text(encoding="utf-8"))["entries"]
+    from collections import Counter as _Counter
+    types = _Counter(e["type"] for e in idx)
+    check(types["indicator"] >= 11 and types["publication"] >= 30,
+          f"search index indicator/publication types: {dict(types)}")
+    korean = [e for e in idx if e["url"] == "communities/korean/"][0]
+    check(any("корейцы" in a.lower() for a in korean["a"]),
+          "search: historical published label alias missing (Koreans)")
+    lyuli = [e for e in idx if e["url"] == "communities/lyuli/"][0]
+    check(not any("цыгане" in a.lower() for a in lyuli["a"]),
+          "search: non-equated label «цыгане» must not alias Lyuli")
+    check("score" in search_js and "indicator" in search_js
+          and "publication" in search_js,
+          "search.js: ranking/grouped types missing")
+    for prefix in ("", "uz/", "ru/", "kaa/"):
+        res = (ROOT / (prefix + "research/index.html")).read_text(
+            encoding="utf-8")
+        for anchor in ('id="downloads"', 'id="correspondence"',
+                       'id="boundaries"', 'id="publications"',
+                       'id="revisions"', 'id="corrections"',
+                       'id="cite"', 'id="url-parameters"',
+                       'id="cite-dataset"', 'id="cite-output"',
+                       "research.js", "region_boundaries.geojson",
+                       "data_dictionary.csv",
+                       "classification_correspondence.csv"):
+            check(anchor in res,
+                  f"{prefix}research: M4 element missing {anchor}")
+        check("10.5281" not in res and "zenodo.org/record" not in res,
+              f"{prefix}research: invented DOI/Zenodo deposit")
+    geo = json.loads((ROOT / "downloads/region_boundaries.geojson")
+                     .read_text(encoding="utf-8"))
+    check(geo["type"] == "FeatureCollection"
+          and len(geo["features"]) == 14
+          and all("ODbL" in f["properties"]["licence"]
+                  and "OpenStreetMap" in f["properties"]["attribution"]
+                  for f in geo["features"]),
+          "GeoJSON: 14 features with ODbL attribution required")
+    check(all(f["geometry"]["type"] == "MultiPolygon"
+              and f["geometry"]["coordinates"]
+              for f in geo["features"]),
+          "GeoJSON: empty geometry")
+    for rel in ("downloads/data_dictionary.csv",
+                "downloads/classification_correspondence.csv"):
+        check((ROOT / rel).exists() and
+              (ROOT / rel).stat().st_size > 500,
+              f"M4 export missing/small: {rel}")
+    corr = (ROOT / "downloads/classification_correspondence.csv") \
+        .read_text(encoding="utf-8")
+    check("unresolved" in corr and "mapping_status" in corr,
+          "correspondence CSV: unresolved must stay explicit")
+    try:
+        import openpyxl as _oxl
+        for name in ("published_aggregates", "historical_national",
+                     "districts_1939"):
+            wb = _oxl.load_workbook(
+                ROOT / f"downloads/{name}.xlsx", read_only=True)
+            check("README" in wb.sheetnames,
+                  f"{name}.xlsx: README sheet missing")
+            ws = wb[wb.sheetnames[0]]
+            check(ws.max_row > 50, f"{name}.xlsx: too few rows")
+    except ImportError:
+        pass  # XLSX is generated only where openpyxl is available
+    cff = ROOT.parent / "CITATION.cff"
+    zen = ROOT.parent / ".zenodo.json"
+    check(cff.exists() and "doi:" not in cff.read_text(encoding="utf-8"),
+          "CITATION.cff missing or carries a DOI")
+    check(zen.exists() and "no DOI" in zen.read_text(encoding="utf-8"),
+          ".zenodo.json missing or DOI status unstated")
+    css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
+    check("minmax(0,1fr)" in css and "@media print" in css
+          and "prefers-reduced-motion" in css,
+          "css: M4 overflow/print/reduced-motion rules missing")
+    # Karakalpak pending-review label on every KAA page
+    for page_path in pages:
+        rel = page_path.relative_to(ROOT).as_posix()
+        if rel.startswith("kaa/"):
+            raw = page_path.read_text(encoding="utf-8")
+            check("mashina" in raw and "tekseriliwi" in raw,
+                  f"{rel}: Karakalpak pending-review label missing")
 
     # JS execution smoke test (node) — catches the C1 class
     node = shutil.which("node")
