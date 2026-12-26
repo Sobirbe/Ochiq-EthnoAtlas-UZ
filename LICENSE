@@ -1,4 +1,14 @@
-MIT License (code)
+EthnoAtlas UZ — licensing by component
+
+This project is not under a single licence. Each component below keeps
+its own terms; nothing in this file relicenses third-party material.
+Where a page, table, figure or download mixes components, the licence
+of each component applies to that component, and the carve-outs below
+travel with the material they describe.
+
+======================================================================
+1. Code — MIT License
+======================================================================
 
 Copyright (c) 2026 Sobir Shukurov
 
@@ -6,5 +16,72 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
----
-Data and documentation: Creative Commons Attribution 4.0 International (CC BY 4.0) — TO BE CONFIRMED by the project owner. Original third-party source material remains under its own licence/terms and is not relicensed by this file.
+======================================================================
+2. Original documentation, site text and original compilations —
+   CC BY 4.0
+======================================================================
+
+The project's own original material — documentation, website text,
+and original compilations/arrangements created for EthnoAtlas UZ by
+Sobir Shukurov — is licensed under the Creative Commons Attribution
+4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution: Sobir Shukurov, EthnoAtlas UZ. Indicate if changes were
+made. This licence covers only the project's original material; it
+does not extend to the third-party components in section 3, which are
+not relicensed by this file.
+
+======================================================================
+3. Third-party components — NOT relicensed (carve-outs)
+======================================================================
+
+(a) 2026 census final results — National Statistics Committee of the
+    Republic of Uzbekistan (NSC), via stat.uz. CC BY 4.0 as stated by
+    NSC: attribution to the National Statistics Committee of the
+    Republic of Uzbekistan and a link to www.stat.uz are required.
+    Shares, map classes and indices recomputed by EthnoAtlas UZ from
+    NSC counts are indicated as changes where they appear.
+
+(b) 2021 administrative estimate — data.egov.uz dataset 2-001-1779
+    (dataset owner as documented in the portal metadata: the National
+    Statistics Committee of the Republic of Uzbekistan). CC BY-SA 4.0
+    as displayed by the portal, with attribution and a link to
+    data.egov.uz. Share-alike position of this project: egov-derived
+    views and downloads, and mixed artefacts that incorporate
+    egov-derived material in an adaptation (for example a combined
+    2021-vs-2026 comparison or a paired diversity figure), are
+    offered under CC BY-SA 4.0 for the egov-derived portion. Mere
+    side-by-side collection of independent datasets on one page or in
+    one bundle does not relicense the other datasets in that
+    collection; each keeps its own terms above/below.
+
+(c) Historical tables derived from the Demoscope Weekly historical
+    census archive (national series 1926-1989 and the 1939
+    district/city table) — NOT under CC BY 4.0 and not relicensed by
+    this project. The archive publishes no documented reuse terms;
+    a permission request was sent to the editors on 2026-12-26 and a
+    reply is pending — permission has not been granted and is not
+    claimed. These derived tables are published on the project
+    owner's decision with attribution to Demoscope Weekly (and, for
+    1939, to the original source RGAE fond 1562, opis 336, as cited
+    there); rights remain with the source. Attribution is required
+    for any citation, and the project will change or remove the
+    material if the rights holder asks.
+
+(d) Boundary geometry (website/data/region_boundaries.json and the
+    map outlines drawn from it) — a derivative database of
+    OpenStreetMap data, offered under the Open Database License
+    (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+    © OpenStreetMap contributors
+    (https://www.openstreetmap.org/copyright). The geometry also
+    incorporates HDX COD-AB material (CC BY-IGO, OCHA) and a
+    pdlpad/SOATO split (CC BY 4.0; "pdlpad" as credited in the
+    source boundary file — the credit is not expanded in this
+    repository). Candidate research boundaries, not official
+    administrative boundaries.
+
+(e) Aral Sea outlines — Natural Earth, public domain.
+
+Full source-by-source positions, access dates (2026-12-26) and
+indication-of-changes notes: see DATA_SOURCES.md.

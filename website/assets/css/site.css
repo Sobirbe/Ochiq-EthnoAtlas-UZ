@@ -136,7 +136,7 @@ svg.territorial-map{width:100%;height:auto;display:block}
 .map-marker:hover .dot,.map-marker:focus-visible .dot{
   stroke:#b45309;stroke-width:2.6}
 .aral-bed{fill:#e8dcc0;stroke:#c9b98a;stroke-width:.8;pointer-events:none}
-.aral-water{fill:#7fb3d9;stroke:#5b93bd;stroke-width:.8;pointer-events:none}
+.aral-water{fill:#bfe3f2;stroke:#5b93bd;stroke-width:.8;pointer-events:none}
 .map-label{font-size:15px;font-weight:600;fill:#1a2027;
   paint-order:stroke;stroke:#ffffff;stroke-width:3px;
   stroke-linejoin:round;pointer-events:none}
@@ -147,7 +147,7 @@ svg.territorial-map{width:100%;height:auto;display:block}
 .map-legend .swatch{display:inline-block;width:1.05rem;height:1.05rem;
   margin-right:.4rem;border:1px solid #8a97a8;border-radius:3px;
   vertical-align:-.18rem}
-.aral-water-swatch{background:#7fb3d9}
+.aral-water-swatch{background:#bfe3f2}
 .aral-bed-swatch{background:#e8dcc0}
 .map-tooltip{position:absolute;z-index:5;max-width:15rem;
   background:#1a2027;color:#ffffff;border-radius:6px;
@@ -203,3 +203,9 @@ tr.subtotal th,tr.subtotal td{border-top:2px solid var(--muted)}
   nav.main ul{gap:.2rem .55rem;font-size:.88rem;flex-wrap:nowrap}
   nav.main li{white-space:nowrap}
 }
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:40rem){.map-label{font-size:27px;stroke-width:4px}}
+.table-scroll th[scope="row"]{position:sticky;left:0;background:var(--surface)}
+@media print{nav.main,.lang,.filter,.map-controls,.stepper-controls,.skip{display:none}body{background:#fff;color:#000}a{color:#000;text-decoration:none}.table-scroll,.chart-scroll{overflow:visible}}
+@media (forced-colors:active){.map-label{fill:CanvasText;stroke:Canvas}.aral-water,.aral-bed{fill:Canvas;stroke:CanvasText}}

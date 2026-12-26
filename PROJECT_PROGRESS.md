@@ -1,6 +1,6 @@
 # Project progress — EthnoAtlas UZ
 
-Last updated: 2026-12-26 (tranche 10).
+Last updated: 2026-12-26 (critical-review fixes in progress locally; not yet pushed — parent batches the push). Tranche entries below are a dated log and record the state at the time of writing; the phase-status table is the current claim.
 
 ## Authorization
 Sobir Shukurov granted full autonomous execution authorization for Phases 0–12 on 2026-12-26 (routine research, development, commits to the authorized repo, deployment to free hosting). Exceptions: expenditure; restricted/confidential data; irreversible deletion; credential disclosure; formal journal submission/external publication; unresolvable legal/ethical/scientific issues; platform-mandated confirmations.
@@ -14,24 +14,24 @@ Not started / In progress / Completed and verified / Completed with limitations 
 | 0 Foundation | Completed with limitations | Repo https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ created by Sobir; initial push tranche 5 |
 | 1 Literature review | Completed with limitations | Synthesis + research_gap_assessment.md + historical_source_inventory.csv (37 rows) done tranche 3; gaps: eLIBRARY, Soviet catalogue work, full texts A/J/M, Karakalpak |
 | 2 Benchmarking | Completed with limitations | 11 platforms; design_requirements.md, methodology_best_practices.md, privacy_and_disclosure_requirements.md done tranche 3; live-interaction/accessibility second pass still open |
-| 3 Data discovery/feasibility | In progress | Census inventory 15 rows, availability matrix 17 rows; downloads pending approval (see below) |
-| 4 Data acquisition | Completed with limitations | Tranche 5 downloads acquired locally with SHA-256 (download_manifest.csv); raw held local pending redistribution terms; Geographical Society origin still unreachable |
-| 5 Classification harmonization | In progress | ethnicity_registry.csv (50 rows) + ethnicity_crosswalk.csv (33) seeded from verified sources only, tranche 3 |
-| 6 Geographical harmonization | In progress | geography_registry.csv (15 contemporary units) + boundary_change_log.csv (8 changes) seeded tranche 3; official SOATO list + Karakalpak names to verify |
-| 8 Analysis | In progress | Historical demographic report tranche 10 (1926–2026 national series, 2021 estimate marked, regional 2021 vs 2026); derived results/figures local pending Demoscope terms |
-| 7 Database | In progress | Processed CSV 2,638 obs local tranche 10 (egov 2021 estimate + NSC 2026 final ingested, prelim superseded); duckdb/pyarrow unavailable, CSV interchange |
-| 9 Website | In progress | 44 pages tranche 10, NSC CC BY + egov CC BY-SA aggregates only, Demoscope series removed pending permission, accessibility pass, checks 4,583/0; not deployed — Pages Actions route documented for Sobir |
-| 10 Multilingual | Completed with limitations | EN/UZ-Latn (Ö Ğ Ş Ç)/RU/KAA mirrors of all 44 pages (176 total), switcher+hreflang, localised JS, identical values checked; KAA machine-assisted pending native review (labelled); UZ-Cyrl deferred |
+| 3 Data discovery/feasibility | In progress | Census inventory 15 rows, availability matrix 17 rows; egov 2021 + NSC 2026 final + Demoscope historical acquired; 2026 full group list still not found; 2017 district table unrecovered (request sent 2026-12-26, reply pending) |
+| 4 Data acquisition | Completed with limitations | Downloads acquired locally with SHA-256 (download_manifest.csv); raw files held local (gitignored); Demoscope permission requested 2026-12-26, reply pending; Geographical Society origin still unreachable |
+| 5 Classification harmonization | In progress | Registry 827 rows, crosswalk 1,684 rows (1926/1939/1959–1989/2021/2026 lists); unresolved categories explicit, never guessed |
+| 6 Geographical harmonization | In progress | Modern 14 units + 1939 registry (357 rows, no modern mapping asserted); candidate research boundaries vendored (ODbL derivative, see DATA_SOURCES.md); Karakalpak names pending native review |
+| 8 Analysis | In progress | Historical demographic report (1926–2026, 2021 estimate marked); site publishes shares/F with k and non-comparability caveats (F = 1 − Σ sᵢ², METHODOLOGY.md); derived CSV/figures held local |
+| 7 Database | In progress | Processed CSV 2,638 obs local (egov 2021 + NSC 2026 final, prelim superseded); published aggregates extracted to website/data/*.json with exact-sum aborts; CSV interchange |
+| 9 Website | In progress | Live on GitHub Pages, 180 pages (45 routes × EN/UZ/RU/KAA): interactive map + mini-maps (fixed thresholds 0.5/2/10/50% and 1k/10k/100k/1M; mini-map titled share of each region's population), historical national + 1939 district tables published on owner's decision (Demoscope permission reply pending, not CC BY), checker incl. headless-JS smoke test per language; critical-review fixes done locally 2026-12-26, not yet pushed |
+| 10 Multilingual | Completed with limitations | EN/UZ-Latn (Ö Ğ Ş Ç)/RU/KAA mirrors of all 45 routes (180 total), switcher+hreflang, localised JS, identical values checked; KAA machine-assisted pending native review (labelled); UZ-Cyrl deferred |
 | 11–12 | Not started | Manuscript outline prep done tranche 4 (Phase 11) |
 
 ## Tranche 1 results (2026-12-26)
-- Phase 0 documents: README, ROADMAP, PROJECT_PROGRESS, AGENTS, DATA_SOURCES, METHODOLOGY, RESEARCH_ETHICS, CHANGELOG, LICENSE (MIT code / CC BY 4.0 data — owner confirmation pending). Directory structure per spec.
+- Phase 0 documents: README, ROADMAP, PROJECT_PROGRESS, AGENTS, DATA_SOURCES, METHODOLOGY, RESEARCH_ETHICS, CHANGELOG, LICENSE (MIT code / CC BY 4.0 data — owner confirmation pending at the time; confirmed and rewritten per-component 2026-12-26, see below). Directory structure per spec.
 - Literature: A, C, F, G, I bibliographically verified (A corrected: 252 pp., not 221; 2nd ed. of 1998 work). B and D identified via citing literature, full texts pending (Geographical Society PDF downloads failed — network/fetch, not paywall). E not found (DOI unresolved). H (Tursunov 1957, Prilutsky 1991) confirmed only as citations in Saipova 2025.
 - Feasibility: 2026 census final results published 13 Nov 2026 by NSC (39,047,321 at 15 Jan 2026; national + regional ethnic data reported; district release planned by 1 Jul 2027; full group list not yet located). No CISSTAT release found. Demoscope holds 1939 district-level ethnic table (Excel) and 1926 republic-level data. data.egov.uz ethnic dataset exists (title confirmed) but metadata unread. 2017 district dataset behind Fedorko zoning not yet recovered.
 
 ## Tranche 2 results (2026-12-26)
 - Literature: 58 new logged searches (Crossref ×24, web ×30 EN/RU/UZ-Latin/UZ-Cyrillic/Karakalpak, snowballing C/G/F/I; OpenAlex budget-exhausted, one Crossref 429 — neither retried). 25 new records; master 35 total, **31 verified** after B/D verification from partial captures; 4 identified-not-verified (P, R, X, Z). E verified (Fedorko 2021 Herald 11(25), Serbian counterpart of D). H1/H2 resolved (Tursunov 1957; Prilutsky 1991 diss. abstract). Key find: Ilkhamov (ed.) *Этнический атлас Узбекистана* (2002) — prior atlas, contested unofficial 2000 estimates; no "first" claim defensible. No Karakalpak-language scholarly literature found (not proof of absence); no Soviet-era ethnic-composition monograph found; eLIBRARY unsearched.
-- Geographical Society vols 54/58: origin unreachable (not paywall); truncated Wayback captures archived in sources/ with SHA-256 (5,242,880 B each; true sizes 8,677,692 / 30,049,651). B pp.42–54, D pp.73–81 verified. 2017 dataset: cited only as Goskomstat materials 1.01.2017 + data.gov.uz — **no identifier**; author email viktor-f-89@mail.ru published. Detail: reports/tranche2_geosoc.md.
+- Geographical Society vols 54/58: origin unreachable (not paywall); truncated Wayback captures archived in sources/ with SHA-256 (5,242,880 B each; true sizes 8,677,692 / 30,049,651). B pp.42–54, D pp.73–81 verified. 2017 dataset: cited only as Goskomstat materials 1.01.2017 + data.gov.uz — **no identifier**; author contact published in the article footnote (address not reproduced here). Detail: reports/tranche2_geosoc.md.
 - Phase 3: census_inventory.csv (15 rows), data_availability_matrix.csv (17 rows), source_access_log.csv (9). Demoscope 1939 Excel + NSC 2026 preliminary PDF (94 pp.; ethnicity by region/sex, language by region; 7 groups + Other only) verified live but **not downloaded — approval card timed out, retry with Sobir present**. Full 2026 group list Not found; aholi.stat.uz unchecked. egov 2-001-1779: 2021 inferred, geography/categories unresolved.
 - Phase 2 benchmarking first pass done: 11 platforms assessed; headline — no benchmark does historical district ethnodemography across boundary/classification change. Adopt Stats NZ dual profiles, Canada comparison cap, OWID download bundle, IHGIS join keys; reject PDF-only dissemination and small-group collapsing. reports/international_benchmarking.csv/.md.
 
@@ -40,7 +40,7 @@ Not started / In progress / Completed and verified / Completed with limitations 
 - Phase 1 completed with limitations: `literature/literature_review.md` expanded to full synthesis (Soviet tradition, post-independence, post-1989 estimate decades, pre/post-2026 census, Ilkhamov 2002 atlas + Fedorko zoning classifications, existing datasets, methodological limitations, unresolved questions, defensible originality — no "first atlas" claim); `literature/research_gap_assessment.md`; `literature/historical_source_inventory.csv` (37 rows from census inventory + literature data sources).
 - Phase 2 completed with limitations: `reports/design_requirements.md`, `reports/methodology_best_practices.md`, `reports/privacy_and_disclosure_requirements.md` from benchmarking findings.
 - Phase 5/6 foundations (verified sources only, per-row source + comparability): `data/metadata/ethnicity_registry.csv` (50 rows: 2026 published 7+Other, 2017 estimate 7+Other, 1989/2019 ten groups, 1926/1939 documented categories incl. Qurama/Kipchak as identified-not-verified), `ethnicity_crosswalk.csv` (33 rows; Tatar/Korean/Ukrainian named→residual flagged as publication truncation, not disappearance), `geography_registry.csv` (country + Karakalpakstan + 12 regions + Tashkent city; EN/UZ-Latin/UZ-Cyrillic/RU names, SOATO codes identified-not-verified, Karakalpak names blank except Karakalpakstan — never invented), `boundary_change_log.csv` (8 documented changes 1924–1938, each sourced).
-- `reports/data_request_2017_draft.md`: RU+EN draft request to Fedorko for 1.01.2017 district table — **draft only, not sent, Sobir approves**.
+- `reports/data_request_2017_draft.md`: RU+EN draft request to Fedorko for 1.01.2017 district table — **draft only, not sent at that point, Sobir approves** (sent later 2026-12-26, reply pending).
 - Phase 8 prep: `analysis/statistical_methodology.md` (indicator/diversity/LQ formulas, limitations, sensitivity plan; no results).
 - All CSVs parse with uniform row widths (validated 2026-12-26).
 
@@ -112,12 +112,12 @@ Not started / In progress / Completed and verified / Completed with limitations 
 - Ingestion (pipelines/parse_egov2021_nsc2026final.py sandboxed parse; ingest_egov2021_nsc2026final.py idempotent): egov 2021 administrative estimate 330 obs (21 named groups + other × national+14 regions, total 34,558,891, 1 Jan 2021 inferred, NOT census), 38 exact-sum checks; NSC 2026 final tables 2.1/2.3/2.4/2.10 = 1,575 obs (ethnicity by region/sex/urban-rural + mother tongue within ethnic group, 7 named + Other, 39,047,321 at 15 Jan 2026), 893 exact-sum checks. Preliminary vs final: zero differences across all 120 geography×group cells; final supersedes preliminary (preliminary retained local, excluded from processed). Processed dataset 2,638 obs local (853 − 120 prelim + 330 + 1,575), validators 0 issues, tests 32/32. Registry 827 rows, crosswalk 1,684 (egov→2026 truncation explicit; estimate↔census same label, different measurement). Detail: reports/tranche10_ingestion.md.
 - Phase 8: analysis/historical_demographic_report.md + analytical_results.csv (287 rows, local) + fig3/fig4 (local), via pipelines/build_analysis_v2.py. Uzbek share 65.9% (1926 incl. Tajik ASSR) → 65.1% → 62.2% (1959) → 71.4% (1989) → 84.5% (2021 estimate) → 89.4% (2026 census); Russians peak 13.5% (1959) → 1.6% (2026); Tatars/Koreans/Ukrainians not separately published 2026 (inside Other, never zero). Diversity F not comparable across category truncation (k stated; common-7+rest sensitivity included). Regional 2021 vs 2026: Uzbek share higher in census in all 14 regions (+0.8 to +10.5 pp) — measurement-plus-demography, no causal/trend reading, no interpolation.
 - Website populated from publishable aggregates only (NSC CC BY 4.0 + egov CC BY-SA conditions, attribution/link/licence on every view and download row): 44 pages (22 community profiles, 14 region profiles, trends 2021 estimate vs 2026 census labelled, languages from table 2.10), downloads 489 rows. Demoscope-derived 1926/1939 series REMOVED from public site pending permission, replaced by coverage notices (missing ≠ zero, absence of publication ≠ absence of population). Accessibility audit pass with fixes (heading order, skip link, contrast AA both schemes, focusable scroll regions, hatching not colour alone, forced-colors); check_site.py 4,583 checks 0 failures; local serve smoke 200s. Not deployed.
-- reports/demoscope_permission_request_draft.md (RU+EN, recipient demoscope@demoscope.ru verified, NOT SENT — Sobir decision) for republishing derived aggregate tables/CSV with attribution. docs/deployment_github_pages.md + .github/workflows/pages.yml.example (inert): branch deploy cannot serve website/ subfolder; recommended GitHub Actions route with exact paste/settings steps for Sobir (App cannot edit workflows), post-deploy checklist, rollback.
+- reports/demoscope_permission_request_draft.md (RU+EN, recipient editorial address verified, NOT SENT at that point — Sobir decision (sent later the same day, see below)) for republishing derived aggregate tables/CSV with attribution. docs/deployment_github_pages.md + .github/workflows/pages.yml.example (inert): branch deploy cannot serve website/ subfolder; recommended GitHub Actions route with exact paste/settings steps for Sobir (App cannot edit workflows), post-deploy checklist, rollback.
 - Decisions needed from Sobir: send-or-not Demoscope permission draft and Fedorko 2017 data-request draft; enable Pages via Actions workflow paste (deploy gate: site now contains no Demoscope numbers, so deployable as-is on licence grounds).
 
 - Tranche 10 pushed 2026-12-26: snapshot commit 554c6930a1f973a1fdc8052d923c88c4dc2e5f58 (131 files; .github/workflows/pages.yml.example excluded — GitHub App 403 on .github tree), stale website/regions/sirdarya-region/index.html deleted in 275588a68f92c827d2abc9c466789ae0608637af. Tests 32/32, check_site 4,583/0 verified before push.
 
-- 2026-12-26: Sobir approved sending both drafts. Sent from his Gmail: Demoscope permission request to demoscope@demoscope.ru; Fedorko 2017 district-table request to viktor-f-89@mail.ru. Replies pending; derived Demoscope data remains unpublished until permission.
+- 2026-12-26: Sobir approved sending both drafts. Sent from his Gmail: Demoscope permission request to the Demoscope Weekly editors; Fedorko 2017 district-table request to the author's published contact address (not reproduced here). Replies pending. (Superseded later on 2026-12-26: derived Demoscope historical tables were then published on Sobir's explicit decision with attribution, permission still pending and not claimed — see entries below.)
 
 - 2026-12-26: GitHub Pages deployed via workflow commit 3d49ac5 (Sobir authorised Muse in his signed-in browser); Actions run succeeded; live https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/ verified (2026 census headline, coverage notices, attribution).
 
@@ -201,3 +201,41 @@ Not started / In progress / Completed and verified / Completed with limitations 
   not CC BY, permission reply pending. check_site 33,566 checks
   0 failures; repo tests 32/32; screenshots
   ~/workspace/your_files/ethnoatlas-districts1939/.
+
+## Critical review and fixes (2026-12-26)
+- Adversarial critical review at Sobir's request:
+  `reports/critical_review_2026-12-26.md` (5 Critical, 26 Major,
+  14 Minor themes; arithmetic core verified clean). Sobir approved
+  fixing everything.
+- Docs/licence slice done locally (not yet pushed; parent batches
+  the push): `LICENSE` rewritten per component — code MIT; original
+  documentation/site text/original compilations CC BY 4.0 (Sobir
+  Shukurov, EthnoAtlas UZ); carve-outs not relicensed (NSC 2026
+  CC BY 4.0 + stat.uz link; egov 2021 CC BY-SA 4.0 with stated
+  share-alike position for egov-derived/mixed adaptations and
+  side-by-side collection distinguished, NSC attributed as dataset
+  owner per portal metadata; Demoscope-derived tables not CC BY,
+  permission requested 2026-12-26 reply pending, removal on
+  request; boundary geometry ODbL 1.0 derivative database offered
+  under ODbL, © OpenStreetMap contributors, HDX COD-AB CC BY-IGO
+  (OCHA), pdlpad/SOATO CC BY 4.0 as credited in source; Natural
+  Earth public domain). `RESEARCH_ETHICS.md` qualified: the
+  Demoscope publication is an owner-decision exception, not
+  "legally accessible" republication, until permission arrives.
+  `METHODOLOGY.md` expanded from stub: F = 1 − Σ sᵢ² definition,
+  plain meaning, k/truncation non-comparability; fixed choropleth
+  thresholds (share 0.5/2/10/50%, count 1k/10k/100k/1M) replacing
+  quantiles; mini-map retitle to within-region share; no
+  interpolation/invented geography. `DATA_SOURCES.md` consolidated
+  licence table, ODbL offer, indication-of-changes (recomputed
+  shares/classes/F), access dates 2026-12-26. READMEs/CHANGELOG
+  stale claims corrected (180 pages live, four data components,
+  no-JS limits, JS smoke test). Permission-request drafts replaced
+  by sent-status records (both sent 2026-12-26, replies pending;
+  third-party personal email addresses removed from public
+  reports). 1939 disclosure review reasoning patched (M25) with
+  decision unchanged.
+- Site-code slice (map key bug C1, fixed thresholds C4, claims
+  C5/M3–M6, i18n, checker JS smoke test) handled in parallel;
+  this section records docs/licence only. Nothing in this slice
+  was pushed or deployed by its author.

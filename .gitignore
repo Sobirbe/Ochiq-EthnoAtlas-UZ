@@ -12,3 +12,11 @@ data/interim/*.csv
 data/processed/*.csv
 analysis/analytical_results.csv
 analysis/figures/*.png
+
+# Unsent correspondence drafts stay local until sent; once sent, the
+# public record is a sent-status summary without third-party personal
+# email addresses (see reports/*_draft.md, which are sent-status
+# records and deliberately NOT ignored).
+reports/private/
+reports/*_unsent*.md
+*.local.md

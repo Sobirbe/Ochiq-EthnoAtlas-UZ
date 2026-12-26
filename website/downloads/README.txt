@@ -12,7 +12,7 @@ published_aggregates.csv : tidy counts and shares (%) exactly as
     consumed by the site build.
 historical_national.csv : derived national ethnic-composition
     tables for the 1926, 1939, 1959, 1970, 1979 and 1989 censuses
-    (full published category lists; attribution header at the top
+    (category lists as ingested, with stated exclusions; attribution header at the top
     of the file; source/attribution/licence-status columns on
     every row).
 ../data/historical_national.json : the same historical aggregates

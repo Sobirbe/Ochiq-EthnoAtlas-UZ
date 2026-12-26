@@ -34,7 +34,7 @@ Status vocabulary (spec §3.4): Verified and downloaded / Verified but not downl
 - Census inventory (15 rows) and availability matrix (17 rows): `data/metadata/census_inventory.csv`, `data/metadata/data_availability_matrix.csv`; access log `data/metadata/source_access_log.csv`; summary `reports/tranche2_data_feasibility.md`.
 - Demoscope 1939 district Excel verified live (3,726,336 bytes) but **not downloaded** — download approval timed out; retry needs Sobir present. Same for NSC 2026 preliminary-results PDF (94 pp., stat.uz): ethnic by 14 regions p.62, ethnicity×sex pp.63–70, language by region p.71; only 7 named groups + Other (300,019); full group list **Not found**; check aholi.stat.uz for Excel.
 - data.egov.uz 2-001-1779 partly resolved: reference year 2021 inferred from citing sources; geography/categories/download link unresolved (portal text = navigation only).
-- Geographical Society vol.54/58: origin unreachable from this egress; truncated Wayback captures (5 MiB each of 8.68 MB / 30.05 MB) archived in `sources/` with checksums; B = pp.42–54, D = pp.73–81, both verified. 2017 dataset: article cites Goskomstat materials as of 1.01.2017 + data.gov.uz, **no identifier/table number**. Author contact published: viktor-f-89@mail.ru. Full detail `reports/tranche2_geosoc.md`.
+- Geographical Society vol.54/58: origin unreachable from this egress; truncated Wayback captures (5 MiB each of 8.68 MB / 30.05 MB) archived in `sources/` with checksums; B = pp.42–54, D = pp.73–81, both verified. 2017 dataset: article cites Goskomstat materials as of 1.01.2017 + data.gov.uz, **no identifier/table number**. Author contact published in the article footnote (address not reproduced here). Full detail `reports/tranche2_geosoc.md`.
 
 ## Tranche 9 (2026-12-26): redistribution terms + renewed 2026 full-list search
 
@@ -56,10 +56,13 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   tables or the 1939 district workbook, with or without attribution, was found. Citing
   individual figures with attribution is ordinary scholarly practice, but bulk
   republication of Demoscope's compiled/transcribed tables is not documented as
-  permitted. Raw + derived Demoscope tables therefore stay local. Next step if
-  publication is wanted: written permission request to the editors
-  (demoscope@demoscope.ru), and/or republication from the underlying archival/official
-  sources (e.g. RGAE fond 1562 op. 336 for 1939) rather than Demoscope's compilation.
+  permitted. Update (2026-12-26): a written permission request was sent to the
+  editors on 2026-12-26 and a reply is pending; derived historical tables are
+  nevertheless published on the project owner's explicit decision with
+  attribution (see "Historical national tables published" below) — permission
+  has not been granted and is not claimed, the tables are not under the site's
+  CC BY 4.0 licence, rights remain with the source, and the project will change
+  or remove them if the rights holder asks. Raw downloads stay local.
 
 ### 2. NSC stat.uz / SIAT / census2026 portal — conclusion: PERMITTED WITH ATTRIBUTION (CC BY 4.0)
 - stat.uz footer (https://stat.uz/en, captured `data/raw/terms/stat_uz_en.html`):
@@ -81,8 +84,12 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   site-materials statement is the applicable documented term for it; aholi-hosted files
   are documented only as attribution/link-required.
 - Conclusion: **permitted with attribution** for stat.uz / SIAT / census2026-portal
-  aggregate tables: republish/derive under CC BY 4.0 with source credit + link to
-  www.stat.uz and licence notice. (Project still keeps raw files local by convention;
+  aggregate tables: republish/derive under CC BY 4.0 with source credit to the
+  National Statistics Committee of the Republic of Uzbekistan + link to
+  www.stat.uz and licence notice. **Indication of changes (M11):** EthnoAtlas UZ
+  recomputes shares, fixed-threshold map classes and fractionalization F from
+  NSC counts; those derived values are indicated as changes from the NSC
+  material wherever they appear, and counts are reproduced unaltered. (Project still keeps raw files local by convention;
   that is now a choice, not a terms requirement, for NSC material.)
 
 ### 3. data.egov.uz open-data portal — conclusion: PERMITTED WITH CONDITIONS (attribution/link + CC BY-SA 4.0 as displayed)
@@ -104,7 +111,19 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   data.egov.uz + link, and treat adaptations as CC BY-SA 4.0 (share-alike) per the
   portal's displayed licence; do not distort. The share-alike condition is the
   portal-footer licence, not a dataset-specific field, so it is recorded as displayed,
-  not overclaimed.
+  not overclaimed. Dataset owner as documented in the portal API metadata
+  (tranche 9 §5 below): the National Statistics Committee of the Republic of
+  Uzbekistan ("org NSC") — egov views/downloads attribute NSC as dataset owner
+  via data.egov.uz. **Share-alike position (stated 2026-12-26, critical review
+  M9):** egov-derived views/downloads and mixed artefacts incorporating
+  egov-derived material in an adaptation (e.g. combined 2021-vs-2026
+  comparisons, paired fractionalization figures) are offered under CC BY-SA 4.0
+  for the egov-derived portion; mere side-by-side collection of independent
+  datasets does not relicense the other datasets, which keep their own terms.
+  **Indication of changes (M11):** shares, choropleth classes (fixed thresholds,
+  see METHODOLOGY.md) and fractionalization F are recomputed by EthnoAtlas UZ
+  from source counts and are indicated as changes wherever egov/NSC material
+  appears; counts themselves are reproduced unaltered.
 
 ### 4. Renewed search: NSC 2026 full ethnic group list — still NOT FOUND (final portal checked exhaustively)
 - New find: aholi.stat.uz homepage banner links the final-results data portal
@@ -160,8 +179,10 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   `docs/BOUNDARIES.md`): a planar partition built from
   OpenStreetMap admin_level=6 relations (**ODbL 1.0**, ©
   OpenStreetMap contributors) with HDX COD-AB inserts/gap
-  assignment (**CC BY-IGO**, OCHA) and a pdlpad/SOATO split
-  (**CC BY 4.0**). **Candidate research boundaries, not official
+  assignment (**CC BY-IGO**, OCHA; attribution to OCHA) and a pdlpad/SOATO split
+  (**CC BY 4.0**; "pdlpad" as credited in the source boundary file — the credit
+  is not expanded anywhere in this repository, so it is reproduced as credited
+  rather than guessed). **Candidate research boundaries, not official
   administrative boundaries** — stated on-page next to the map.
 - Aggregation: district polygons grouped to the 14 territorial
   units by the first four digits of the SOATO code (region
@@ -170,10 +191,17 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   region registry exactly (14/14, verified in check_site). Rings
   simplified (Douglas–Peucker 0.015°) for display; internal
   district borders are not drawn, so the map never implies
-  district-level data. ODbL attribution is carried on-page;
-  the vendored geometry is a derivative database under ODbL.
+  district-level data. **ODbL offer (M10):** the vendored geometry
+  (`website/data/region_boundaries.json`) is a derivative database of
+  OpenStreetMap data and is offered under the Open Database License
+  (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), with
+  attribution © OpenStreetMap contributors
+  (https://www.openstreetmap.org/copyright); HDX COD-AB (CC BY-IGO,
+  OCHA) and pdlpad/SOATO (CC BY 4.0, as credited in source) components
+  keep their own terms inside it. Access/assembly date: 2026-12-26.
 - Aral Sea outlines: Natural Earth lakes/historic lakes
-  (**public domain**), generalised; exposed bed = historic
+  (**public domain**; attribution to Natural Earth given on-page),
+  generalised; access date 2026-12-26; exposed bed = historic
   (late-1950s) minus remaining-water polygons, drawn cross-border
   unclipped as basemap context only, never a data value. The bed
   is drawn under the region fills so it cannot mask a value.
@@ -214,8 +242,13 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   website About, #demoscope-reference (mirrored on Research and in
   the CSV header/README).
 - **Licence carve-out:** historical derived tables are NOT under
-  the site's CC BY claim; attribution required, rights remain with
-  the source. If rights holders ask for changes/removal, comply.
+  the site's CC BY 4.0 licence for its own original material (see
+  `LICENSE` §3c); attribution required, rights remain with the
+  source, permission requested 2026-12-26, reply pending. If the
+  rights holder asks for changes/removal, comply. Indication of
+  changes: counts reproduced as published; shares and
+  fractionalization F recomputed by EthnoAtlas UZ and indicated as
+  such.
 - Held: all regional historical tables (none openly acquired
   1959–1989). Raw downloads and the full processed dataset stay
   local (gitignored); published derived aggregates live in
@@ -251,7 +284,24 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
 - Source: Demoscope Weekly workbook `ussr_nac_39_ra.xls`, original
   RGAE fond 1562, opis 336. Same rights position as the historical
   national series: attribution required, not CC BY, permission
-  requested 2026-12-26, reply pending, not claimed. Published
+  requested 2026-12-26, reply pending, not claimed, removal on
+  request. Shares recomputed by EthnoAtlas UZ (indicated change);
+  counts unaltered, small counts flagged never suppressed. Published
   derived aggregates: `website/data/districts_1939.json` +
   `website/downloads/districts_1939.csv`, produced by
   `website/scripts/extract_districts1939.py` with exact-sum aborts.
+
+## Consolidated licence positions (2026-12-26, critical review C2/M9/M10/M11)
+
+Access date for every source position below: 2026-12-26. Full text:
+`LICENSE`.
+
+| Component | Terms | Attribution / changes |
+|---|---|---|
+| Project code | MIT | Copyright (c) 2026 Sobir Shukurov |
+| Original documentation, site text, original compilations | CC BY 4.0 | Sobir Shukurov, EthnoAtlas UZ; indicate changes |
+| NSC 2026 census final (stat.uz) | CC BY 4.0 (NSC's terms) | National Statistics Committee of the Republic of Uzbekistan + link www.stat.uz; shares/classes/F recomputed by EthnoAtlas UZ = indicated changes |
+| egov 2021 estimate, dataset 2-001-1779 (owner per portal metadata: NSC) | CC BY-SA 4.0 as displayed | NSC as dataset owner via data.egov.uz + link; egov-derived and mixed adaptations offered CC BY-SA 4.0 for the egov portion; side-by-side collection does not relicense other datasets; recomputed shares/classes/F indicated |
+| Demoscope-derived historical national + 1939 district tables | No documented terms; NOT CC BY; permission requested 2026-12-26, reply pending, not granted/claimed | Demoscope Weekly (+ RGAE fond 1562 op. 336 for 1939); rights remain with source; removal on request; shares/F recomputed and indicated |
+| Boundary geometry (`region_boundaries.json`) | Derivative database offered under ODbL 1.0 | © OpenStreetMap contributors + OSM copyright link; HDX COD-AB CC BY-IGO (OCHA); pdlpad/SOATO CC BY 4.0 (pdlpad as credited in source, not expanded in repo) |
+| Aral outlines | Natural Earth, public domain | Natural Earth attribution on-page |

@@ -24,10 +24,15 @@ on modern boundaries.
    with ethnicity as the only attribute and no age/sex/household
    cross-tabulation, are the test case.
 2. **Proportionality / spec compliance.** Sobir's specification:
-   aggregated legally accessible statistics only, disclosure controls
-   respected, extra suppression *where there is risk*, no
+   aggregated statistics only, disclosure controls respected, extra
+   suppression *where there is risk*, no
    identification of individuals, missing never shown as zero,
-   district publication only after this separate review.
+   district publication only after this separate review. (Rights
+   position is separate from disclosure: Demoscope reuse terms are
+   undocumented, permission requested 2026-12-26, reply pending;
+   publication rests on the owner's decision with attribution, not
+   on documented legal accessibility — see Source below and
+   `RESEARCH_ETHICS.md`.)
 3. **Data quality.** Exact reconciliation district → oblast →
    republic; residual definition understood; no double counting;
    names matched to the geography registry with unmatched names
@@ -127,13 +132,27 @@ Iranians, Koreans, Armenians, Germans, Karakalpaks, Uyghurs).
 Small cells (1–4) by group: Koreans 15, Turkmens 12, Karakalpaks 11,
 Arabs 8, Kyrgyz 8, Iranians 5, Uyghurs 4, Armenians 1. Leaf-unit
 totals: minimum 8,470 (г. Чимбай), median 39,957, maximum 584,955
-(Ташкент). No leaf unit is a small place; the smallest denominator
-is a town of eight and a half thousand.
+(Ташкент). Note (M25): the large denominators do **not** by
+themselves make a 1–4 cell non-identifying — identifiability of a
+small cell turns on the cell size and the attributes published with
+it, not on how large the surrounding district is. Denominator size
+is relevant only to geography granularity (whole district/city, not
+a village or mahalla); the identifiability argument below rests on
+age of the census and absence of cross-tabulated attributes, not on
+the minimum denominator.
 
 Subunits, for contrast: 2,094 selected + residual cells, 156 of
 size 1–4, including district centres and village groupings. They
-remain unpublished — finest approved geography is the leaf
-district/city, per tranche 8 and this review.
+remain unpublished **on this site** — finest approved geography is
+the leaf district/city, per tranche 8 and this review. Honest
+framing (critical review M25): the subunits are already in the
+publicly downloadable source workbook, so holding them here is a
+clarity/scope decision (avoiding a finer geography than the project
+has reviewed and can present responsibly), **not** an effective
+disclosure control — anyone can read them in the source. The same
+applies to the 52 held residual-overlapping cells: held to prevent
+double counting and misreading, not because holding them conceals
+them.
 
 ## Identifiability assessment
 
@@ -162,10 +181,44 @@ district/city, per tranche 8 and this review.
   `flag_small_count` in CSV) so readers treat them as the tiny,
   possibly enumeration-sensitive figures they are — flag, never
   alter, consistent with the project validators.
+- **Searchable-republication amplification, weighed (M25).** The
+  source workbook is public, but this site makes the Uzbek SSR
+  subset far more findable: indexed HTML in four languages,
+  district search, and a downloadable CSV. That amplification is a
+  real change in exposure even though no new numbers are created,
+  and "already public" alone does not settle proportionality. It is
+  accepted here because the data are 87-year-old whole-district
+  aggregates with a single attribute, the amplification serves the
+  project's stated scholarly purpose with caveats attached, and
+  the alternative (citing a public source while hiding its subset)
+  would reduce verifiability without reducing the source's
+  availability. Recorded as a judgement, not a proof.
+- **Sensitivity, not only identifiability (M25).** Some small cells
+  sit in historically sensitive contexts — most sharply Koreans
+  (15 of the 64 cells of size 1–4), enumerated in January 1939,
+  roughly fifteen months after the 1937 deportation of Koreans to
+  Central Asia; a count of 1–4 in a named district can read as a
+  trace of deported families even where no individual is
+  identifiable. Similar care applies to other groups subject to
+  later deportation or repression. Mitigation is presentational,
+  not numerical: neutral terminology, no ranking or highlighting
+  of small cells, historical context in the page text, and no
+  characterisation of any community. The numbers themselves are
+  published unaltered, as in the source.
+- **The † flag draws the eye (M25).** Flagging counts of 1–4
+  necessarily directs attention to exactly the smallest, most
+  sensitive cells. That cost is accepted because the alternative —
+  silent publication — invites readers to treat enumeration-noise
+  counts as precise, and suppression would be exactly derivable
+  (above) while breaking reconciliation. The flag is kept visually
+  quiet (a dagger and a footnote, no colour or sorting by cell
+  size) so it cautions without spotlighting.
 - Residual risk accepted and recorded: ethnic composition of a
-  named historical district is published. That is the project's
-  purpose, done with neutral terminology, no characterisation of
-  any community, and territory/classification caveats attached.
+  named historical district is published, in searchable form. That
+  is the project's purpose, done with neutral terminology, no
+  characterisation of any community, and territory/classification
+  caveats attached. **Decision unchanged** after the M25 addenda
+  above: publish leaf units with scope limits.
 
 ## Geography / mapping
 

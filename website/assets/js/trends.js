@@ -65,15 +65,17 @@
       var cell = stop.groups[gid];
       if (!cell) {
         return "<tr><th scope=\"row\">" + data.labels[gid] +
-          "</th><td class=\"num\"><span class=\"missing\">not " +
-          "separately published</span></td><td class=\"num\">" +
-          "<span class=\"missing\">not separately published" +
+          "</th><td class=\"num\"><span class=\"missing\">" + T.nsp +
+          "</span></td><td class=\"num\">" +
+          "<span class=\"missing\">" + T.nsp +
           "</span></td></tr>";
       }
       return "<tr><th scope=\"row\">" + data.labels[gid] +
         "</th><td class=\"num\">" + share(cell[1]) + "%</td>" +
         "<td class=\"num\">" + fmt(cell[0]) + "</td></tr>";
     }).join("");
+    var status = document.getElementById("stepper-status");
+    if (status) status.textContent = stop.label;
     readout.innerHTML =
       "<h3>" + (stop.kind === "estimate" ? "□ " : "● ") +
       stop.label + "</h3>" +
@@ -129,6 +131,9 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     play.disabled = true;
     play.title = T.reduced;
+    var note = document.createElement("p");
+    note.className = "map-note"; note.textContent = T.reduced;
+    play.parentNode.appendChild(note);
   } else {
     play.addEventListener("click", function () {
       if (timer) { stopPlay(); return; }

@@ -1,2375 +1,2375 @@
 {
-  "schema_version": 2,
-  "provenance": "Extracted by website/scripts/extract_published.py, run sandboxed over data/raw/egov/2-001-1779.csv and data/raw/nsc2026-final/table_2.1/2.3/2.4/2.10_en.csv. All published row/column sums validated exactly. Historical (1926-1989) series are deliberately absent: the republishing archive's terms are undocumented and the series are held pending source permission.",
-  "groups": [
-    {
-      "id": "eth_uzbek",
-      "label": "Uzbeks",
-      "source_labels": {
-        "egov2021": "o‘zbek",
-        "nsc2026": "Uzbeks"
-      },
-      "in_egov2021": true,
-      "in_nsc2026": true
-    },
-    {
-      "id": "eth_tajik",
-      "label": "Tajiks",
-      "source_labels": {
-        "egov2021": "tojik",
-        "nsc2026": "Tajiks"
-      },
-      "in_egov2021": true,
-      "in_nsc2026": true
-    },
-    {
-      "id": "eth_kazakh",
-      "label": "Kazakhs",
-      "source_labels": {
-        "egov2021": "qozoq",
-        "nsc2026": "Kazakhs"
-      },
-      "in_egov2021": true,
-      "in_nsc2026": true
-    },
-    {
-      "id": "eth_karakalpak",
-      "label": "Karakalpaks",
-      "source_labels": {
-        "egov2021": "qoraqalpoq",
-        "nsc2026": "Karakalpaks"
-      },
-      "in_egov2021": true,
-      "in_nsc2026": true
-    },
-    {
-      "id": "eth_russian",
-      "label": "Russians",
-      "source_labels": {
-        "egov2021": "rus",
-        "nsc2026": "Russians"
-      },
-      "in_egov2021": true,
-      "in_nsc2026": true
-    },
-    {
-      "id": "eth_other",
-      "label": "Other ethnic groups",
-      "source_labels": {
-        "egov2021": "boshqa millatlar",
-        "nsc2026": "other"
-      },
-      "in_egov2021": true,
-      "in_nsc2026": true
-    },
-    {
-      "id": "eth_kyrgyz",
-      "label": "Kyrgyz",
-      "source_labels": {
-        "egov2021": "qirg‘iz",
-        "nsc2026": "Kyrgyz"
-      },
-      "in_egov2021": true,
-      "in_nsc2026": true
-    },
-    {
-      "id": "eth_turkmen",
-      "label": "Turkmens",
-      "source_labels": {
-        "egov2021": "turkman",
-        "nsc2026": "Turkmens"
-      },
-      "in_egov2021": true,
-      "in_nsc2026": true
-    },
-    {
-      "id": "eth_tatar",
-      "label": "Tatars",
-      "source_labels": {
-        "egov2021": "tatar",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_korean",
-      "label": "Koreans",
-      "source_labels": {
-        "egov2021": "koreys",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_ukrainian",
-      "label": "Ukrainians",
-      "source_labels": {
-        "egov2021": "ukrain",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_azerbaijani",
-      "label": "Azerbaijanis",
-      "source_labels": {
-        "egov2021": "ozarbayjon",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_armenian",
-      "label": "Armenians",
-      "source_labels": {
-        "egov2021": "arman",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_lyuli",
-      "label": "Lyuli",
-      "source_labels": {
-        "egov2021": "lo‘li",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_belarusian",
-      "label": "Belarusians",
-      "source_labels": {
-        "egov2021": "belorus",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_jewish",
-      "label": "Jews",
-      "source_labels": {
-        "egov2021": "yahudiy",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_moldovan",
-      "label": "Moldovans",
-      "source_labels": {
-        "egov2021": "moldavan",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_german",
-      "label": "Germans",
-      "source_labels": {
-        "egov2021": "nemis",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_georgian",
-      "label": "Georgians",
-      "source_labels": {
-        "egov2021": "gruzin",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_lithuanian",
-      "label": "Lithuanians",
-      "source_labels": {
-        "egov2021": "litvalik",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_estonian",
-      "label": "Estonians",
-      "source_labels": {
-        "egov2021": "eston",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    },
-    {
-      "id": "eth_latvian",
-      "label": "Latvians",
-      "source_labels": {
-        "egov2021": "latish",
-        "nsc2026": null
-      },
-      "in_egov2021": true,
-      "in_nsc2026": false
-    }
-  ],
-  "regions": [
-    "Republic of Karakalpakstan",
-    "Andijan Region",
-    "Bukhara Region",
-    "Jizzakh Region",
-    "Kashkadarya Region",
-    "Navoi Region",
-    "Namangan Region",
-    "Samarkand Region",
-    "Surkhandarya Region",
-    "Syrdarya Region",
-    "Tashkent Region",
-    "Fergana Region",
-    "Khorezm Region",
-    "Tashkent city"
-  ],
-  "datasets": {
-    "egov2021": {
-      "kind": "administrative estimate",
-      "kind_label": "2021 administrative estimate (not a census)",
-      "reference_date": "1 January 2021 (inferred; see notes)",
-      "reference_note": "The dataset title refers to permanent population by ethnic composition; the reference date 1 January 2021 is inferred from the total and portal metadata in the project records and is not printed in the CSV itself.",
-      "territory": "Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file",
-      "source": "data.egov.uz open data portal, dataset 2-001-1779 (permanent population by ethnic composition)",
-      "source_url": "https://data.egov.uz/",
-      "licence": "CC BY-SA 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licence_note": "Reuse with attribution and a link to data.egov.uz. Share-alike: adaptations of this egov-derived view or download must be shared under CC BY-SA 4.0.",
-      "denominator": 34558891,
-      "national": {
-        "eth_uzbek": {
-          "count": 29194071,
-          "share_pct": 84.47629583947008
-        },
-        "eth_karakalpak": {
-          "count": 752646,
-          "share_pct": 2.177865024661816
-        },
-        "eth_russian": {
-          "count": 720324,
-          "share_pct": 2.0843377178972555
-        },
-        "eth_ukrainian": {
-          "count": 67869,
-          "share_pct": 0.19638651020369838
-        },
-        "eth_belarusian": {
-          "count": 18520,
-          "share_pct": 0.0535896826087388
-        },
-        "eth_kazakh": {
-          "count": 821172,
-          "share_pct": 2.3761526375368933
-        },
-        "eth_georgian": {
-          "count": 3388,
-          "share_pct": 0.009803555328207725
-        },
-        "eth_azerbaijani": {
-          "count": 41182,
-          "share_pct": 0.11916470352014479
-        },
-        "eth_lithuanian": {
-          "count": 1066,
-          "share_pct": 0.0030845897225116395
-        },
-        "eth_moldovan": {
-          "count": 4642,
-          "share_pct": 0.013432143988648247
-        },
-        "eth_latvian": {
-          "count": 208,
-          "share_pct": 0.0006018711653681248
-        },
-        "eth_kyrgyz": {
-          "count": 291628,
-          "share_pct": 0.8438580971825745
-        },
-        "eth_tajik": {
-          "count": 1657336,
-          "share_pct": 4.795686296762243
-        },
-        "eth_armenian": {
-          "count": 34079,
-          "share_pct": 0.09861138194509772
-        },
-        "eth_turkmen": {
-          "count": 206189,
-          "share_pct": 0.5966308351735014
-        },
-        "eth_estonian": {
-          "count": 532,
-          "share_pct": 0.0015394012498838577
-        },
-        "eth_tatar": {
-          "count": 187330,
-          "share_pct": 0.5420602183096674
-        },
-        "eth_jewish": {
-          "count": 9865,
-          "share_pct": 0.028545476184406497
-        },
-        "eth_german": {
-          "count": 3945,
-          "share_pct": 0.011415296862390636
-        },
-        "eth_korean": {
-          "count": 174210,
-          "share_pct": 0.5040960371095241
-        },
-        "eth_lyuli": {
-          "count": 23306,
-          "share_pct": 0.0674385066349496
-        },
-        "eth_other": {
-          "count": 345383,
-          "share_pct": 0.9994041764823993
-        }
-      },
-      "regional": {
-        "Republic of Karakalpakstan": {
-          "denominator": 1923734,
-          "groups": {
-            "eth_uzbek": {
-              "count": 777370,
-              "share_pct": 40.40943290496503
-            },
-            "eth_karakalpak": {
-              "count": 711452,
-              "share_pct": 36.982867693766394
-            },
-            "eth_russian": {
-              "count": 10168,
-              "share_pct": 0.5285554031898381
-            },
-            "eth_ukrainian": {
-              "count": 1048,
-              "share_pct": 0.054477386166694564
-            },
-            "eth_belarusian": {
-              "count": 491,
-              "share_pct": 0.025523279205960907
-            },
-            "eth_kazakh": {
-              "count": 297083,
-              "share_pct": 15.443039422290193
-            },
-            "eth_georgian": {
-              "count": 166,
-              "share_pct": 0.008629051625640552
-            },
-            "eth_azerbaijani": {
-              "count": 298,
-              "share_pct": 0.01549070713518605
-            },
-            "eth_lithuanian": {
-              "count": 2,
-              "share_pct": 0.00010396447741735604
-            },
-            "eth_moldovan": {
-              "count": 614,
-              "share_pct": 0.0319170945671283
-            },
-            "eth_latvian": {
-              "count": 12,
-              "share_pct": 0.0006237868645041362
-            },
-            "eth_kyrgyz": {
-              "count": 1461,
-              "share_pct": 0.07594605075337858
-            },
-            "eth_tajik": {
-              "count": 283,
-              "share_pct": 0.014710973554555879
-            },
-            "eth_armenian": {
-              "count": 305,
-              "share_pct": 0.015854582806146794
-            },
-            "eth_turkmen": {
-              "count": 103627,
-              "share_pct": 5.386763450664177
-            },
-            "eth_estonian": {
-              "count": 58,
-              "share_pct": 0.003014969845103325
-            },
-            "eth_tatar": {
-              "count": 4840,
-              "share_pct": 0.25159403535000163
-            },
-            "eth_jewish": {
-              "count": 56,
-              "share_pct": 0.0029110053676859693
-            },
-            "eth_german": {
-              "count": 4,
-              "share_pct": 0.00020792895483471208
-            },
-            "eth_korean": {
-              "count": 6241,
-              "share_pct": 0.3244211517808595
-            },
-            "eth_lyuli": {
-              "count": 0,
-              "share_pct": 0.0
-            },
-            "eth_other": {
-              "count": 8155,
-              "share_pct": 0.42391515666926927
-            }
-          }
-        },
-        "Andijan Region": {
-          "denominator": 3188104,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2970593,
-              "share_pct": 93.17741830253969
-            },
-            "eth_karakalpak": {
-              "count": 181,
-              "share_pct": 0.005677355569328981
-            },
-            "eth_russian": {
-              "count": 18581,
-              "share_pct": 0.5828228941088497
-            },
-            "eth_ukrainian": {
-              "count": 1431,
-              "share_pct": 0.0448856122635899
-            },
-            "eth_belarusian": {
-              "count": 454,
-              "share_pct": 0.014240438831355564
-            },
-            "eth_kazakh": {
-              "count": 925,
-              "share_pct": 0.029014109953753076
-            },
-            "eth_georgian": {
-              "count": 184,
-              "share_pct": 0.005771455385395207
-            },
-            "eth_azerbaijani": {
-              "count": 1502,
-              "share_pct": 0.047112641243823916
-            },
-            "eth_lithuanian": {
-              "count": 19,
-              "share_pct": 0.0005959655017527659
-            },
-            "eth_moldovan": {
-              "count": 145,
-              "share_pct": 0.004548157776534266
-            },
-            "eth_latvian": {
-              "count": 2,
-              "share_pct": 6.273321071081746e-05
-            },
-            "eth_kyrgyz": {
-              "count": 107650,
-              "share_pct": 3.37661506650975
-            },
-            "eth_tajik": {
-              "count": 39639,
-              "share_pct": 1.2433408696830468
-            },
-            "eth_armenian": {
-              "count": 993,
-              "share_pct": 0.031147039117920872
-            },
-            "eth_turkmen": {
-              "count": 164,
-              "share_pct": 0.005144123278287032
-            },
-            "eth_estonian": {
-              "count": 2,
-              "share_pct": 6.273321071081746e-05
-            },
-            "eth_tatar": {
-              "count": 8870,
-              "share_pct": 0.27822178950247545
-            },
-            "eth_jewish": {
-              "count": 330,
-              "share_pct": 0.010350979767284881
-            },
-            "eth_german": {
-              "count": 76,
-              "share_pct": 0.0023838620070110637
-            },
-            "eth_korean": {
-              "count": 2909,
-              "share_pct": 0.091245454978884
-            },
-            "eth_lyuli": {
-              "count": 61,
-              "share_pct": 0.0019133629266799327
-            },
-            "eth_other": {
-              "count": 33393,
-              "share_pct": 1.0474250526331639
-            }
-          }
-        },
-        "Bukhara Region": {
-          "denominator": 1947098,
-          "groups": {
-            "eth_uzbek": {
-              "count": 1801896,
-              "share_pct": 92.5426455165585
-            },
-            "eth_karakalpak": {
-              "count": 932,
-              "share_pct": 0.04786610637985351
-            },
-            "eth_russian": {
-              "count": 24978,
-              "share_pct": 1.28283219437337
-            },
-            "eth_ukrainian": {
-              "count": 2585,
-              "share_pct": 0.13276167917588125
-            },
-            "eth_belarusian": {
-              "count": 763,
-              "share_pct": 0.03918652271226204
-            },
-            "eth_kazakh": {
-              "count": 16510,
-              "share_pct": 0.8479285582954735
-            },
-            "eth_georgian": {
-              "count": 61,
-              "share_pct": 0.003132867477651356
-            },
-            "eth_azerbaijani": {
-              "count": 2144,
-              "share_pct": 0.11011258806695913
-            },
-            "eth_lithuanian": {
-              "count": 8,
-              "share_pct": 0.00041086786592148933
-            },
-            "eth_moldovan": {
-              "count": 29,
-              "share_pct": 0.0014893960139653988
-            },
-            "eth_latvian": {
-              "count": 11,
-              "share_pct": 0.0005649433156420478
-            },
-            "eth_kyrgyz": {
-              "count": 98,
-              "share_pct": 0.005033131357538244
-            },
-            "eth_tajik": {
-              "count": 60898,
-              "share_pct": 3.127628912360857
-            },
-            "eth_armenian": {
-              "count": 944,
-              "share_pct": 0.04848240817873574
-            },
-            "eth_turkmen": {
-              "count": 11633,
-              "share_pct": 0.5974532355330856
-            },
-            "eth_estonian": {
-              "count": 2,
-              "share_pct": 0.00010271696648037233
-            },
-            "eth_tatar": {
-              "count": 4905,
-              "share_pct": 0.2519133602931131
-            },
-            "eth_jewish": {
-              "count": 1044,
-              "share_pct": 0.053618256502754355
-            },
-            "eth_german": {
-              "count": 533,
-              "share_pct": 0.027374071567019227
-            },
-            "eth_korean": {
-              "count": 1778,
-              "share_pct": 0.091315383201051
-            },
-            "eth_lyuli": {
-              "count": 3391,
-              "share_pct": 0.1741566166674713
-            },
-            "eth_other": {
-              "count": 11955,
-              "share_pct": 0.6139906671364256
-            }
-          }
-        },
-        "Jizzakh Region": {
-          "denominator": 1410516,
-          "groups": {
-            "eth_uzbek": {
-              "count": 1263388,
-              "share_pct": 89.5692072971877
-            },
-            "eth_karakalpak": {
-              "count": 195,
-              "share_pct": 0.013824727971891137
-            },
-            "eth_russian": {
-              "count": 14851,
-              "share_pct": 1.0528771031310526
-            },
-            "eth_ukrainian": {
-              "count": 1749,
-              "share_pct": 0.12399717550173128
-            },
-            "eth_belarusian": {
-              "count": 489,
-              "share_pct": 0.034668163991050084
-            },
-            "eth_kazakh": {
-              "count": 28309,
-              "share_pct": 2.0069960213141855
-            },
-            "eth_georgian": {
-              "count": 77,
-              "share_pct": 0.005458995147874962
-            },
-            "eth_azerbaijani": {
-              "count": 1054,
-              "share_pct": 0.07472442708909363
-            },
-            "eth_lithuanian": {
-              "count": 15,
-              "share_pct": 0.0010634406132223953
-            },
-            "eth_moldovan": {
-              "count": 143,
-              "share_pct": 0.0101381338460535
-            },
-            "eth_latvian": {
-              "count": 7,
-              "share_pct": 0.0004962722861704511
-            },
-            "eth_kyrgyz": {
-              "count": 43720,
-              "share_pct": 3.0995749073388748
-            },
-            "eth_tajik": {
-              "count": 33051,
-              "share_pct": 2.3431850471742255
-            },
-            "eth_armenian": {
-              "count": 1377,
-              "share_pct": 0.09762384829381587
-            },
-            "eth_turkmen": {
-              "count": 448,
-              "share_pct": 0.03176142631490887
-            },
-            "eth_estonian": {
-              "count": 4,
-              "share_pct": 0.00028358416352597203
-            },
-            "eth_tatar": {
-              "count": 6334,
-              "share_pct": 0.44905552294337675
-            },
-            "eth_jewish": {
-              "count": 85,
-              "share_pct": 0.006026163474926906
-            },
-            "eth_german": {
-              "count": 465,
-              "share_pct": 0.032966659009894254
-            },
-            "eth_korean": {
-              "count": 2671,
-              "share_pct": 0.18936332519446783
-            },
-            "eth_lyuli": {
-              "count": 499,
-              "share_pct": 0.03537712439986501
-            },
-            "eth_other": {
-              "count": 11585,
-              "share_pct": 0.8213306336120966
-            }
-          }
-        },
-        "Kashkadarya Region": {
-          "denominator": 3335393,
-          "groups": {
-            "eth_uzbek": {
-              "count": 3098673,
-              "share_pct": 92.90278536892055
-            },
-            "eth_karakalpak": {
-              "count": 183,
-              "share_pct": 0.00548660982378988
-            },
-            "eth_russian": {
-              "count": 20345,
-              "share_pct": 0.6099730976229788
-            },
-            "eth_ukrainian": {
-              "count": 2380,
-              "share_pct": 0.07135590918371539
-            },
-            "eth_belarusian": {
-              "count": 1097,
-              "share_pct": 0.03288967746829234
-            },
-            "eth_kazakh": {
-              "count": 1955,
-              "share_pct": 0.05861378254376621
-            },
-            "eth_georgian": {
-              "count": 163,
-              "share_pct": 0.004886980334851096
-            },
-            "eth_azerbaijani": {
-              "count": 3000,
-              "share_pct": 0.0899444233408177
-            },
-            "eth_lithuanian": {
-              "count": 108,
-              "share_pct": 0.0032379992402694377
-            },
-            "eth_moldovan": {
-              "count": 121,
-              "share_pct": 0.003627758408079648
-            },
-            "eth_latvian": {
-              "count": 5,
-              "share_pct": 0.00014990737223469618
-            },
-            "eth_kyrgyz": {
-              "count": 214,
-              "share_pct": 0.006416035531644997
-            },
-            "eth_tajik": {
-              "count": 135262,
-              "share_pct": 4.055354196641895
-            },
-            "eth_armenian": {
-              "count": 953,
-              "share_pct": 0.028572345147933092
-            },
-            "eth_turkmen": {
-              "count": 36297,
-              "share_pct": 1.0882375780005535
-            },
-            "eth_estonian": {
-              "count": 14,
-              "share_pct": 0.0004197406422571493
-            },
-            "eth_tatar": {
-              "count": 7973,
-              "share_pct": 0.23904229576544653
-            },
-            "eth_jewish": {
-              "count": 816,
-              "share_pct": 0.024464883148702418
-            },
-            "eth_german": {
-              "count": 142,
-              "share_pct": 0.004257369371465372
-            },
-            "eth_korean": {
-              "count": 1414,
-              "share_pct": 0.04239380486797208
-            },
-            "eth_lyuli": {
-              "count": 8519,
-              "share_pct": 0.25541218081347533
-            },
-            "eth_other": {
-              "count": 15759,
-              "share_pct": 0.4724780558093154
-            }
-          }
-        },
-        "Navoi Region": {
-          "denominator": 1013631,
-          "groups": {
-            "eth_uzbek": {
-              "count": 896267,
-              "share_pct": 88.42142752145504
-            },
-            "eth_karakalpak": {
-              "count": 23692,
-              "share_pct": 2.337339722246064
-            },
-            "eth_russian": {
-              "count": 16583,
-              "share_pct": 1.6359996882494714
-            },
-            "eth_ukrainian": {
-              "count": 897,
-              "share_pct": 0.08849374180544992
-            },
-            "eth_belarusian": {
-              "count": 129,
-              "share_pct": 0.012726524741251993
-            },
-            "eth_kazakh": {
-              "count": 37303,
-              "share_pct": 3.680136065293978
-            },
-            "eth_georgian": {
-              "count": 185,
-              "share_pct": 0.018251217652183092
-            },
-            "eth_azerbaijani": {
-              "count": 4210,
-              "share_pct": 0.41533852062535576
-            },
-            "eth_lithuanian": {
-              "count": 38,
-              "share_pct": 0.0037488987609889594
-            },
-            "eth_moldovan": {
-              "count": 27,
-              "share_pct": 0.002663691224913208
-            },
-            "eth_latvian": {
-              "count": 9,
-              "share_pct": 0.0008878970749710694
-            },
-            "eth_kyrgyz": {
-              "count": 628,
-              "share_pct": 0.06195548478687017
-            },
-            "eth_tajik": {
-              "count": 14355,
-              "share_pct": 1.4161958345788557
-            },
-            "eth_armenian": {
-              "count": 575,
-              "share_pct": 0.0567267575675961
-            },
-            "eth_turkmen": {
-              "count": 776,
-              "share_pct": 0.07655645890861665
-            },
-            "eth_estonian": {
-              "count": 25,
-              "share_pct": 0.002466380763808526
-            },
-            "eth_tatar": {
-              "count": 6229,
-              "share_pct": 0.6145234311105323
-            },
-            "eth_jewish": {
-              "count": 259,
-              "share_pct": 0.02555170471305633
-            },
-            "eth_german": {
-              "count": 19,
-              "share_pct": 0.0018744493804944797
-            },
-            "eth_korean": {
-              "count": 982,
-              "share_pct": 0.0968794364023989
-            },
-            "eth_lyuli": {
-              "count": 128,
-              "share_pct": 0.012627869510699653
-            },
-            "eth_other": {
-              "count": 10315,
-              "share_pct": 1.0176287031473978
-            }
-          }
-        },
-        "Namangan Region": {
-          "denominator": 2867441,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2553221,
-              "share_pct": 89.04179719826843
-            },
-            "eth_karakalpak": {
-              "count": 170,
-              "share_pct": 0.0059286311383564645
-            },
-            "eth_russian": {
-              "count": 11587,
-              "share_pct": 0.40408852353021385
-            },
-            "eth_ukrainian": {
-              "count": 700,
-              "share_pct": 0.02441201056970309
-            },
-            "eth_belarusian": {
-              "count": 179,
-              "share_pct": 0.006242499845681219
-            },
-            "eth_kazakh": {
-              "count": 915,
-              "share_pct": 0.031909985244683324
-            },
-            "eth_georgian": {
-              "count": 49,
-              "share_pct": 0.0017088407398792164
-            },
-            "eth_azerbaijani": {
-              "count": 715,
-              "share_pct": 0.024935125081911015
-            },
-            "eth_lithuanian": {
-              "count": 4,
-              "share_pct": 0.00013949720325544623
-            },
-            "eth_moldovan": {
-              "count": 76,
-              "share_pct": 0.0026504468618534782
-            },
-            "eth_latvian": {
-              "count": 2,
-              "share_pct": 6.974860162772311e-05
-            },
-            "eth_kyrgyz": {
-              "count": 22932,
-              "share_pct": 0.7997374662634732
-            },
-            "eth_tajik": {
-              "count": 255699,
-              "share_pct": 8.917323843803587
-            },
-            "eth_armenian": {
-              "count": 326,
-              "share_pct": 0.011369022065318868
-            },
-            "eth_turkmen": {
-              "count": 432,
-              "share_pct": 0.015065697951588193
-            },
-            "eth_estonian": {
-              "count": 6,
-              "share_pct": 0.00020924580488316936
-            },
-            "eth_tatar": {
-              "count": 2226,
-              "share_pct": 0.07763019361165582
-            },
-            "eth_jewish": {
-              "count": 188,
-              "share_pct": 0.0065563685530059725
-            },
-            "eth_german": {
-              "count": 106,
-              "share_pct": 0.0036966758862693253
-            },
-            "eth_korean": {
-              "count": 2931,
-              "share_pct": 0.10221657568542823
-            },
-            "eth_lyuli": {
-              "count": 1651,
-              "share_pct": 0.05757747064368543
-            },
-            "eth_other": {
-              "count": 13326,
-              "share_pct": 0.4647349326455191
-            }
-          }
-        },
-        "Samarkand Region": {
-          "denominator": 3947722,
-          "groups": {
-            "eth_uzbek": {
-              "count": 3493990,
-              "share_pct": 88.50648551240437
-            },
-            "eth_karakalpak": {
-              "count": 1041,
-              "share_pct": 0.026369637983627014
-            },
-            "eth_russian": {
-              "count": 47109,
-              "share_pct": 1.1933211102504178
-            },
-            "eth_ukrainian": {
-              "count": 8114,
-              "share_pct": 0.20553625609908702
-            },
-            "eth_belarusian": {
-              "count": 3360,
-              "share_pct": 0.08511237620075578
-            },
-            "eth_kazakh": {
-              "count": 5021,
-              "share_pct": 0.12718727407856986
-            },
-            "eth_georgian": {
-              "count": 264,
-              "share_pct": 0.00668740098720224
-            },
-            "eth_azerbaijani": {
-              "count": 4939,
-              "share_pct": 0.1251101268022419
-            },
-            "eth_lithuanian": {
-              "count": 280,
-              "share_pct": 0.007092698016729648
-            },
-            "eth_moldovan": {
-              "count": 337,
-              "share_pct": 0.00853656868442104
-            },
-            "eth_latvian": {
-              "count": 32,
-              "share_pct": 0.0008105940590548169
-            },
-            "eth_kyrgyz": {
-              "count": 358,
-              "share_pct": 0.009068521035675764
-            },
-            "eth_tajik": {
-              "count": 280447,
-              "share_pct": 7.10402100249207
-            },
-            "eth_armenian": {
-              "count": 7435,
-              "share_pct": 0.18833646340851762
-            },
-            "eth_turkmen": {
-              "count": 1606,
-              "share_pct": 0.04068168933881362
-            },
-            "eth_estonian": {
-              "count": 130,
-              "share_pct": 0.003293038364910194
-            },
-            "eth_tatar": {
-              "count": 6415,
-              "share_pct": 0.16249877777614533
-            },
-            "eth_jewish": {
-              "count": 1440,
-              "share_pct": 0.03647673265746676
-            },
-            "eth_german": {
-              "count": 165,
-              "share_pct": 0.0041796256170014
-            },
-            "eth_korean": {
-              "count": 5884,
-              "share_pct": 0.14904798260870447
-            },
-            "eth_lyuli": {
-              "count": 4773,
-              "share_pct": 0.12090517012089504
-            },
-            "eth_other": {
-              "count": 74582,
-              "share_pct": 1.8892414410133236
-            }
-          }
-        },
-        "Surkhandarya Region": {
-          "denominator": 2680800,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2264979,
-              "share_pct": 84.488921217547
-            },
-            "eth_karakalpak": {
-              "count": 194,
-              "share_pct": 0.007236645777379887
-            },
-            "eth_russian": {
-              "count": 21324,
-              "share_pct": 0.7954341987466428
-            },
-            "eth_ukrainian": {
-              "count": 3545,
-              "share_pct": 0.1322366457773799
-            },
-            "eth_belarusian": {
-              "count": 1502,
-              "share_pct": 0.056028051327961806
-            },
-            "eth_kazakh": {
-              "count": 2719,
-              "share_pct": 0.10142494777678306
-            },
-            "eth_georgian": {
-              "count": 157,
-              "share_pct": 0.005856460757982691
-            },
-            "eth_azerbaijani": {
-              "count": 978,
-              "share_pct": 0.0364816472694718
-            },
-            "eth_lithuanian": {
-              "count": 42,
-              "share_pct": 0.001566696508504924
-            },
-            "eth_moldovan": {
-              "count": 210,
-              "share_pct": 0.00783348254252462
-            },
-            "eth_latvian": {
-              "count": 15,
-              "share_pct": 0.0005595344673231871
-            },
-            "eth_kyrgyz": {
-              "count": 159,
-              "share_pct": 0.005931065353625783
-            },
-            "eth_tajik": {
-              "count": 334120,
-              "share_pct": 12.463443748134885
-            },
-            "eth_armenian": {
-              "count": 306,
-              "share_pct": 0.011414503133393017
-            },
-            "eth_turkmen": {
-              "count": 32925,
-              "share_pct": 1.2281781557743956
-            },
-            "eth_estonian": {
-              "count": 43,
-              "share_pct": 0.0016039988063264697
-            },
-            "eth_tatar": {
-              "count": 6960,
-              "share_pct": 0.25962399283795884
-            },
-            "eth_jewish": {
-              "count": 220,
-              "share_pct": 0.008206505520740077
-            },
-            "eth_german": {
-              "count": 35,
-              "share_pct": 0.0013055804237541032
-            },
-            "eth_korean": {
-              "count": 734,
-              "share_pct": 0.027379886601014623
-            },
-            "eth_lyuli": {
-              "count": 3276,
-              "share_pct": 0.12220232766338407
-            },
-            "eth_other": {
-              "count": 6357,
-              "share_pct": 0.2371307072515667
-            }
-          }
-        },
-        "Syrdarya Region": {
-          "denominator": 860923,
-          "groups": {
-            "eth_uzbek": {
-              "count": 681765,
-              "share_pct": 79.19000886258121
-            },
-            "eth_karakalpak": {
-              "count": 124,
-              "share_pct": 0.014403146390559899
-            },
-            "eth_russian": {
-              "count": 22693,
-              "share_pct": 2.635891943878837
-            },
-            "eth_ukrainian": {
-              "count": 912,
-              "share_pct": 0.10593281861444055
-            },
-            "eth_belarusian": {
-              "count": 396,
-              "share_pct": 0.04599714492469129
-            },
-            "eth_kazakh": {
-              "count": 12915,
-              "share_pct": 1.5001341583393637
-            },
-            "eth_georgian": {
-              "count": 71,
-              "share_pct": 0.008246962852659297
-            },
-            "eth_azerbaijani": {
-              "count": 2873,
-              "share_pct": 0.3337116095167628
-            },
-            "eth_lithuanian": {
-              "count": 28,
-              "share_pct": 0.0032523233785135258
-            },
-            "eth_moldovan": {
-              "count": 133,
-              "share_pct": 0.015448536047939247
-            },
-            "eth_latvian": {
-              "count": 13,
-              "share_pct": 0.0015100072828812797
-            },
-            "eth_kyrgyz": {
-              "count": 18169,
-              "share_pct": 2.110409409436152
-            },
-            "eth_tajik": {
-              "count": 80018,
-              "share_pct": 9.294443289353403
-            },
-            "eth_armenian": {
-              "count": 882,
-              "share_pct": 0.10244818642317606
-            },
-            "eth_turkmen": {
-              "count": 722,
-              "share_pct": 0.08386348140309877
-            },
-            "eth_estonian": {
-              "count": 8,
-              "share_pct": 0.0009292352510038644
-            },
-            "eth_tatar": {
-              "count": 5891,
-              "share_pct": 0.6842656079579706
-            },
-            "eth_jewish": {
-              "count": 71,
-              "share_pct": 0.008246962852659297
-            },
-            "eth_german": {
-              "count": 205,
-              "share_pct": 0.023811653306974028
-            },
-            "eth_korean": {
-              "count": 7813,
-              "share_pct": 0.9075143770116492
-            },
-            "eth_lyuli": {
-              "count": 57,
-              "share_pct": 0.0066208011634025345
-            },
-            "eth_other": {
-              "count": 25164,
-              "share_pct": 2.9229094820326558
-            }
-          }
-        },
-        "Tashkent Region": {
-          "denominator": 2975868,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2093920,
-              "share_pct": 70.36333600818315
-            },
-            "eth_karakalpak": {
-              "count": 4194,
-              "share_pct": 0.14093367044506006
-            },
-            "eth_russian": {
-              "count": 136043,
-              "share_pct": 4.571540135516764
-            },
-            "eth_ukrainian": {
-              "count": 9751,
-              "share_pct": 0.32766910360271356
-            },
-            "eth_belarusian": {
-              "count": 2652,
-              "share_pct": 0.08911685598958018
-            },
-            "eth_kazakh": {
-              "count": 355051,
-              "share_pct": 11.931006348399862
-            },
-            "eth_georgian": {
-              "count": 309,
-              "share_pct": 0.010383525075709003
-            },
-            "eth_azerbaijani": {
-              "count": 5909,
-              "share_pct": 0.19856391479729613
-            },
-            "eth_lithuanian": {
-              "count": 94,
-              "share_pct": 0.0031587422560409267
-            },
-            "eth_moldovan": {
-              "count": 933,
-              "share_pct": 0.03135219707325728
-            },
-            "eth_latvian": {
-              "count": 34,
-              "share_pct": 0.0011425237947382074
-            },
-            "eth_kyrgyz": {
-              "count": 17438,
-              "share_pct": 0.5859802921366136
-            },
-            "eth_tajik": {
-              "count": 164519,
-              "share_pct": 5.528437417251034
-            },
-            "eth_armenian": {
-              "count": 2652,
-              "share_pct": 0.08911685598958018
-            },
-            "eth_turkmen": {
-              "count": 3530,
-              "share_pct": 0.1186208528066433
-            },
-            "eth_estonian": {
-              "count": 59,
-              "share_pct": 0.001982614820281007
-            },
-            "eth_tatar": {
-              "count": 36611,
-              "share_pct": 1.2302629014458974
-            },
-            "eth_jewish": {
-              "count": 313,
-              "share_pct": 0.01051793963979585
-            },
-            "eth_german": {
-              "count": 1353,
-              "share_pct": 0.045465726302376316
-            },
-            "eth_korean": {
-              "count": 68540,
-              "share_pct": 2.3031935556281393
-            },
-            "eth_lyuli": {
-              "count": 538,
-              "share_pct": 0.018078758869681046
-            },
-            "eth_other": {
-              "count": 71425,
-              "share_pct": 2.4001400599757785
-            }
-          }
-        },
-        "Fergana Region": {
-          "denominator": 3819963,
-          "groups": {
-            "eth_uzbek": {
-              "count": 3427301,
-              "share_pct": 89.72079048933196
-            },
-            "eth_karakalpak": {
-              "count": 984,
-              "share_pct": 0.025759411805821156
-            },
-            "eth_russian": {
-              "count": 41102,
-              "share_pct": 1.0759790081736393
-            },
-            "eth_ukrainian": {
-              "count": 4806,
-              "share_pct": 0.1258127369296509
-            },
-            "eth_belarusian": {
-              "count": 553,
-              "share_pct": 0.014476580008759248
-            },
-            "eth_kazakh": {
-              "count": 972,
-              "share_pct": 0.025445272637457484
-            },
-            "eth_georgian": {
-              "count": 367,
-              "share_pct": 0.009607422899122321
-            },
-            "eth_azerbaijani": {
-              "count": 1635,
-              "share_pct": 0.042801461689550395
-            },
-            "eth_lithuanian": {
-              "count": 46,
-              "share_pct": 0.0012042001453940784
-            },
-            "eth_moldovan": {
-              "count": 243,
-              "share_pct": 0.006361318159364371
-            },
-            "eth_latvian": {
-              "count": 59,
-              "share_pct": 0.001544517577788057
-            },
-            "eth_kyrgyz": {
-              "count": 75485,
-              "share_pct": 1.9760662603276524
-            },
-            "eth_tajik": {
-              "count": 223516,
-              "share_pct": 5.851260862997887
-            },
-            "eth_armenian": {
-              "count": 1786,
-              "share_pct": 0.04675437955812661
-            },
-            "eth_turkmen": {
-              "count": 105,
-              "share_pct": 0.0027487177231821356
-            },
-            "eth_estonian": {
-              "count": 32,
-              "share_pct": 0.0008377044489697937
-            },
-            "eth_tatar": {
-              "count": 1990,
-              "share_pct": 0.05209474542030904
-            },
-            "eth_jewish": {
-              "count": 1291,
-              "share_pct": 0.033796138863125116
-            },
-            "eth_german": {
-              "count": 128,
-              "share_pct": 0.003350817795879175
-            },
-            "eth_korean": {
-              "count": 5661,
-              "share_pct": 0.14819515267556257
-            },
-            "eth_lyuli": {
-              "count": 216,
-              "share_pct": 0.005654505030546107
-            },
-            "eth_other": {
-              "count": 31685,
-              "share_pct": 0.8294582958002473
-            }
-          }
-        },
-        "Khorezm Region": {
-          "denominator": 1893320,
-          "groups": {
-            "eth_uzbek": {
-              "count": 1852666,
-              "share_pct": 97.85276656877865
-            },
-            "eth_karakalpak": {
-              "count": 1750,
-              "share_pct": 0.09243022838189001
-            },
-            "eth_russian": {
-              "count": 5841,
-              "share_pct": 0.3085056937020683
-            },
-            "eth_ukrainian": {
-              "count": 1638,
-              "share_pct": 0.08651469376544905
-            },
-            "eth_belarusian": {
-              "count": 375,
-              "share_pct": 0.019806477510405002
-            },
-            "eth_kazakh": {
-              "count": 10680,
-              "share_pct": 0.5640884794963344
-            },
-            "eth_georgian": {
-              "count": 50,
-              "share_pct": 0.0026408636680540004
-            },
-            "eth_azerbaijani": {
-              "count": 338,
-              "share_pct": 0.017852238396045043
-            },
-            "eth_lithuanian": {
-              "count": 21,
-              "share_pct": 0.0011091627405826802
-            },
-            "eth_moldovan": {
-              "count": 508,
-              "share_pct": 0.026831174867428646
-            },
-            "eth_latvian": {
-              "count": 7,
-              "share_pct": 0.00036972091352756005
-            },
-            "eth_kyrgyz": {
-              "count": 80,
-              "share_pct": 0.004225381868886401
-            },
-            "eth_tajik": {
-              "count": 433,
-              "share_pct": 0.022869879365347644
-            },
-            "eth_armenian": {
-              "count": 139,
-              "share_pct": 0.0073416009971901215
-            },
-            "eth_turkmen": {
-              "count": 9949,
-              "share_pct": 0.525479052669385
-            },
-            "eth_estonian": {
-              "count": 15,
-              "share_pct": 0.0007922591004162001
-            },
-            "eth_tatar": {
-              "count": 3484,
-              "share_pct": 0.18401538039000276
-            },
-            "eth_jewish": {
-              "count": 27,
-              "share_pct": 0.0014260663807491602
-            },
-            "eth_german": {
-              "count": 23,
-              "share_pct": 0.0012147972873048402
-            },
-            "eth_korean": {
-              "count": 4201,
-              "share_pct": 0.22188536538989712
-            },
-            "eth_lyuli": {
-              "count": 4,
-              "share_pct": 0.00021126909344432003
-            },
-            "eth_other": {
-              "count": 1091,
-              "share_pct": 0.05762364523693829
-            }
-          }
-        },
-        "Tashkent city": {
-          "denominator": 2694378,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2018042,
-              "share_pct": 74.89825109914051
-            },
-            "eth_karakalpak": {
-              "count": 7554,
-              "share_pct": 0.2803615528333441
-            },
-            "eth_russian": {
-              "count": 329119,
-              "share_pct": 12.215026993242967
-            },
-            "eth_ukrainian": {
-              "count": 28313,
-              "share_pct": 1.050817665524288
-            },
-            "eth_belarusian": {
-              "count": 6080,
-              "share_pct": 0.22565504914306753
-            },
-            "eth_kazakh": {
-              "count": 50814,
-              "share_pct": 1.8859269189401042
-            },
-            "eth_georgian": {
-              "count": 1285,
-              "share_pct": 0.04769189772184897
-            },
-            "eth_azerbaijani": {
-              "count": 11587,
-              "share_pct": 0.43004359447709267
-            },
-            "eth_lithuanian": {
-              "count": 361,
-              "share_pct": 0.013398268542869634
-            },
-            "eth_moldovan": {
-              "count": 1123,
-              "share_pct": 0.04167937832033961
-            },
-            "eth_latvian": {
-              "count": 0,
-              "share_pct": 0.0
-            },
-            "eth_kyrgyz": {
-              "count": 3236,
-              "share_pct": 0.12010193076101423
-            },
-            "eth_tajik": {
-              "count": 35096,
-              "share_pct": 1.3025640797245226
-            },
-            "eth_armenian": {
-              "count": 15406,
-              "share_pct": 0.571783172220082
-            },
-            "eth_turkmen": {
-              "count": 3975,
-              "share_pct": 0.14752941124073904
-            },
-            "eth_estonian": {
-              "count": 134,
-              "share_pct": 0.0049733185172978695
-            },
-            "eth_tatar": {
-              "count": 84602,
-              "share_pct": 3.139945471645033
-            },
-            "eth_jewish": {
-              "count": 3725,
-              "share_pct": 0.13825083191742213
-            },
-            "eth_german": {
-              "count": 691,
-              "share_pct": 0.02564599324964797
-            },
-            "eth_korean": {
-              "count": 62451,
-              "share_pct": 2.3178262292818603
-            },
-            "eth_lyuli": {
-              "count": 193,
-              "share_pct": 0.007163063237600663
-            },
-            "eth_other": {
-              "count": 30591,
-              "share_pct": 1.1353640803183518
-            }
-          }
-        }
-      },
-      "diversity": {
-        "national_fractionalization": 0.2823337211565109,
-        "categories": 22,
-        "regional_fractionalization": {
-          "Republic of Karakalpakstan": 0.6731201712918875,
-          "Andijan Region": 0.13034922991786824,
-          "Bukhara Region": 0.14228364027704243,
-          "Jizzakh Region": 0.19561751468723476,
-          "Kashkadarya Region": 0.13507035844799165,
-          "Navoi Region": 0.21563453046738223,
-          "Namangan Region": 0.19909983182535584,
-          "Samarkand Region": 0.21109576710720268,
-          "Surkhandarya Region": 0.2703971674133917,
-          "Syrdarya Region": 0.36189250256342964,
-          "Tashkent Region": 0.4842066919158803,
-          "Fergana Region": 0.19101445572564102,
-          "Khorezm Region": 0.04240420934080791,
-          "Tashkent city": 0.4217465235018163
-        }
-      }
-    },
-    "nsc2026": {
-      "kind": "census",
-      "kind_label": "2026 census (final results)",
-      "reference_date": "15 January 2026",
-      "reference_note": "Final results; ethnic tables 2.1 (by region), 2.3 (by sex), 2.4 (urban/rural) and 2.10 (mother tongue) publish seven named groups + other only. No fuller group list has been located in the final release.",
-      "territory": "Republic of Uzbekistan, national + 14 territorial units",
-      "source": "National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results, tables 2.1, 2.3, 2.4 and 2.10",
-      "source_url": "https://www.stat.uz/",
-      "licence": "CC BY 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "licence_note": "Reuse with attribution to the National Statistics Committee of the Republic of Uzbekistan and a link to www.stat.uz.",
-      "denominator": 39047321,
-      "national": {
-        "eth_uzbek": {
-          "count": 34901261,
-          "share_pct": 89.38196041669542
-        },
-        "eth_karakalpak": {
-          "count": 841397,
-          "share_pct": 2.1548136426568165
-        },
-        "eth_kazakh": {
-          "count": 707329,
-          "share_pct": 1.8114661438617006
-        },
-        "eth_tajik": {
-          "count": 1276941,
-          "share_pct": 3.2702397175980398
-        },
-        "eth_kyrgyz": {
-          "count": 219091,
-          "share_pct": 0.561090990083545
-        },
-        "eth_russian": {
-          "count": 606526,
-          "share_pct": 1.5533101489856371
-        },
-        "eth_turkmen": {
-          "count": 194757,
-          "share_pct": 0.4987717339174178
-        },
-        "eth_other": {
-          "count": 300019,
-          "share_pct": 0.768347206201419
-        }
-      },
-      "regional": {
-        "Republic of Karakalpakstan": {
-          "denominator": 2149932,
-          "groups": {
-            "eth_uzbek": {
-              "count": 1024236,
-              "share_pct": 47.64039048676889
-            },
-            "eth_karakalpak": {
-              "count": 772340,
-              "share_pct": 35.923926896292535
-            },
-            "eth_kazakh": {
-              "count": 236563,
-              "share_pct": 11.003278243218855
-            },
-            "eth_tajik": {
-              "count": 533,
-              "share_pct": 0.024791481777098067
-            },
-            "eth_kyrgyz": {
-              "count": 1071,
-              "share_pct": 0.04981552904929086
-            },
-            "eth_russian": {
-              "count": 7507,
-              "share_pct": 0.3491738343352255
-            },
-            "eth_turkmen": {
-              "count": 102911,
-              "share_pct": 4.786709533138723
-            },
-            "eth_other": {
-              "count": 4771,
-              "share_pct": 0.22191399541939
-            }
-          }
-        },
-        "Andijan Region": {
-          "denominator": 3531777,
-          "groups": {
-            "eth_uzbek": {
-              "count": 3394043,
-              "share_pct": 96.10015015104294
-            },
-            "eth_karakalpak": {
-              "count": 3694,
-              "share_pct": 0.1045932401734311
-            },
-            "eth_kazakh": {
-              "count": 797,
-              "share_pct": 0.022566543697407848
-            },
-            "eth_tajik": {
-              "count": 33753,
-              "share_pct": 0.9556945413031457
-            },
-            "eth_kyrgyz": {
-              "count": 76409,
-              "share_pct": 2.163471816029155
-            },
-            "eth_russian": {
-              "count": 7695,
-              "share_pct": 0.21787898839592648
-            },
-            "eth_turkmen": {
-              "count": 431,
-              "share_pct": 0.012203488498849164
-            },
-            "eth_other": {
-              "count": 14955,
-              "share_pct": 0.42344123085913976
-            }
-          }
-        },
-        "Bukhara Region": {
-          "denominator": 2104874,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2051436,
-              "share_pct": 97.46122570757204
-            },
-            "eth_karakalpak": {
-              "count": 2511,
-              "share_pct": 0.11929455159786287
-            },
-            "eth_kazakh": {
-              "count": 7356,
-              "share_pct": 0.3494746003798802
-            },
-            "eth_tajik": {
-              "count": 14461,
-              "share_pct": 0.687024496478174
-            },
-            "eth_kyrgyz": {
-              "count": 246,
-              "share_pct": 0.01168716037159469
-            },
-            "eth_russian": {
-              "count": 11928,
-              "share_pct": 0.5666847516763474
-            },
-            "eth_turkmen": {
-              "count": 7167,
-              "share_pct": 0.3404954405821916
-            },
-            "eth_other": {
-              "count": 9769,
-              "share_pct": 0.46411329134190454
-            }
-          }
-        },
-        "Jizzakh Region": {
-          "denominator": 1524055,
-          "groups": {
-            "eth_uzbek": {
-              "count": 1437373,
-              "share_pct": 94.31240998520394
-            },
-            "eth_karakalpak": {
-              "count": 1710,
-              "share_pct": 0.11220067517248393
-            },
-            "eth_kazakh": {
-              "count": 4509,
-              "share_pct": 0.29585546453376027
-            },
-            "eth_tajik": {
-              "count": 27801,
-              "share_pct": 1.8241467663568571
-            },
-            "eth_kyrgyz": {
-              "count": 40720,
-              "share_pct": 2.671819586563477
-            },
-            "eth_russian": {
-              "count": 6534,
-              "share_pct": 0.4287246851327544
-            },
-            "eth_turkmen": {
-              "count": 214,
-              "share_pct": 0.01404148800404185
-            },
-            "eth_other": {
-              "count": 5194,
-              "share_pct": 0.3408013490326793
-            }
-          }
-        },
-        "Kashkadarya Region": {
-          "denominator": 3692323,
-          "groups": {
-            "eth_uzbek": {
-              "count": 3513498,
-              "share_pct": 95.15684299558842
-            },
-            "eth_karakalpak": {
-              "count": 4700,
-              "share_pct": 0.12729113893881983
-            },
-            "eth_kazakh": {
-              "count": 1896,
-              "share_pct": 0.05134978711234093
-            },
-            "eth_tajik": {
-              "count": 119545,
-              "share_pct": 3.2376636605194076
-            },
-            "eth_kyrgyz": {
-              "count": 444,
-              "share_pct": 0.012024950146560852
-            },
-            "eth_russian": {
-              "count": 7917,
-              "share_pct": 0.21441786105928437
-            },
-            "eth_turkmen": {
-              "count": 37910,
-              "share_pct": 1.0267249100363105
-            },
-            "eth_other": {
-              "count": 6413,
-              "share_pct": 0.17368469659886202
-            }
-          }
-        },
-        "Navoi Region": {
-          "denominator": 1184591,
-          "groups": {
-            "eth_uzbek": {
-              "count": 1067347,
-              "share_pct": 90.10257548807985
-            },
-            "eth_karakalpak": {
-              "count": 17776,
-              "share_pct": 1.5006023175931609
-            },
-            "eth_kazakh": {
-              "count": 59027,
-              "share_pct": 4.982901271409288
-            },
-            "eth_tajik": {
-              "count": 6787,
-              "share_pct": 0.5729403650711511
-            },
-            "eth_kyrgyz": {
-              "count": 343,
-              "share_pct": 0.02895514147921097
-            },
-            "eth_russian": {
-              "count": 27127,
-              "share_pct": 2.289988696520571
-            },
-            "eth_turkmen": {
-              "count": 438,
-              "share_pct": 0.036974787078409344
-            },
-            "eth_other": {
-              "count": 5746,
-              "share_pct": 0.48506193276835635
-            }
-          }
-        },
-        "Namangan Region": {
-          "denominator": 3149161,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2867556,
-              "share_pct": 91.05777697615333
-            },
-            "eth_karakalpak": {
-              "count": 2807,
-              "share_pct": 0.08913485210822819
-            },
-            "eth_kazakh": {
-              "count": 786,
-              "share_pct": 0.02495902876988506
-            },
-            "eth_tajik": {
-              "count": 254723,
-              "share_pct": 8.088598836324977
-            },
-            "eth_kyrgyz": {
-              "count": 9476,
-              "share_pct": 0.3009055427779018
-            },
-            "eth_russian": {
-              "count": 7159,
-              "share_pct": 0.22733039053894039
-            },
-            "eth_turkmen": {
-              "count": 231,
-              "share_pct": 0.007335287081225762
-            },
-            "eth_other": {
-              "count": 6423,
-              "share_pct": 0.2039590862455111
-            }
-          }
-        },
-        "Samarkand Region": {
-          "denominator": 4404575,
-          "groups": {
-            "eth_uzbek": {
-              "count": 4228314,
-              "share_pct": 95.9982291140462
-            },
-            "eth_karakalpak": {
-              "count": 4862,
-              "share_pct": 0.11038522445411873
-            },
-            "eth_kazakh": {
-              "count": 2945,
-              "share_pct": 0.06686229658934176
-            },
-            "eth_tajik": {
-              "count": 112916,
-              "share_pct": 2.5636071584659135
-            },
-            "eth_kyrgyz": {
-              "count": 489,
-              "share_pct": 0.011102092710420414
-            },
-            "eth_russian": {
-              "count": 28266,
-              "share_pct": 0.641741825261234
-            },
-            "eth_turkmen": {
-              "count": 767,
-              "share_pct": 0.01741371187912568
-            },
-            "eth_other": {
-              "count": 26016,
-              "share_pct": 0.5906585765936555
-            }
-          }
-        },
-        "Surkhandarya Region": {
-          "denominator": 2984084,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2667209,
-              "share_pct": 89.38116353293003
-            },
-            "eth_karakalpak": {
-              "count": 2771,
-              "share_pct": 0.0928593162927049
-            },
-            "eth_kazakh": {
-              "count": 2253,
-              "share_pct": 0.07550055561438619
-            },
-            "eth_tajik": {
-              "count": 273695,
-              "share_pct": 9.171826262263394
-            },
-            "eth_kyrgyz": {
-              "count": 393,
-              "share_pct": 0.013169870553241798
-            },
-            "eth_russian": {
-              "count": 8196,
-              "share_pct": 0.2746571477210427
-            },
-            "eth_turkmen": {
-              "count": 24562,
-              "share_pct": 0.8231001540171121
-            },
-            "eth_other": {
-              "count": 5005,
-              "share_pct": 0.1677231606080794
-            }
-          }
-        },
-        "Syrdarya Region": {
-          "denominator": 954361,
-          "groups": {
-            "eth_uzbek": {
-              "count": 845483,
-              "share_pct": 88.5915287820856
-            },
-            "eth_karakalpak": {
-              "count": 1134,
-              "share_pct": 0.1188229611226779
-            },
-            "eth_kazakh": {
-              "count": 3584,
-              "share_pct": 0.37553923515315485
-            },
-            "eth_tajik": {
-              "count": 60429,
-              "share_pct": 6.331880703423547
-            },
-            "eth_kyrgyz": {
-              "count": 13838,
-              "share_pct": 1.4499754285852
-            },
-            "eth_russian": {
-              "count": 15401,
-              "share_pct": 1.6137499332013776
-            },
-            "eth_turkmen": {
-              "count": 709,
-              "share_pct": 0.07429054623984006
-            },
-            "eth_other": {
-              "count": 13783,
-              "share_pct": 1.4442124101885974
-            }
-          }
-        },
-        "Tashkent Region": {
-          "denominator": 3763093,
-          "groups": {
-            "eth_uzbek": {
-              "count": 3041270,
-              "share_pct": 80.81835872778058
-            },
-            "eth_karakalpak": {
-              "count": 6555,
-              "share_pct": 0.17419181508402795
-            },
-            "eth_kazakh": {
-              "count": 335706,
-              "share_pct": 8.921012581937251
-            },
-            "eth_tajik": {
-              "count": 139898,
-              "share_pct": 3.7176333404462767
-            },
-            "eth_kyrgyz": {
-              "count": 14714,
-              "share_pct": 0.39100814144109647
-            },
-            "eth_russian": {
-              "count": 148673,
-              "share_pct": 3.950819179860822
-            },
-            "eth_turkmen": {
-              "count": 4132,
-              "share_pct": 0.10980329213229649
-            },
-            "eth_other": {
-              "count": 72145,
-              "share_pct": 1.91717292131765
-            }
-          }
-        },
-        "Fergana Region": {
-          "denominator": 4238911,
-          "groups": {
-            "eth_uzbek": {
-              "count": 3928844,
-              "share_pct": 92.68522033135397
-            },
-            "eth_karakalpak": {
-              "count": 3908,
-              "share_pct": 0.09219349026200362
-            },
-            "eth_kazakh": {
-              "count": 1242,
-              "share_pct": 0.029299978225539532
-            },
-            "eth_tajik": {
-              "count": 210203,
-              "share_pct": 4.9588915643664135
-            },
-            "eth_kyrgyz": {
-              "count": 57729,
-              "share_pct": 1.3618828043334714
-            },
-            "eth_russian": {
-              "count": 24913,
-              "share_pct": 0.5877217049378956
-            },
-            "eth_turkmen": {
-              "count": 330,
-              "share_pct": 0.007785018369104706
-            },
-            "eth_other": {
-              "count": 11742,
-              "share_pct": 0.27700510815159834
-            }
-          }
-        },
-        "Khorezm Region": {
-          "denominator": 2140746,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2112789,
-              "share_pct": 98.69405338139134
-            },
-            "eth_karakalpak": {
-              "count": 3130,
-              "share_pct": 0.146210713461569
-            },
-            "eth_kazakh": {
-              "count": 7573,
-              "share_pct": 0.35375518627618596
-            },
-            "eth_tajik": {
-              "count": 201,
-              "share_pct": 0.009389250289385103
-            },
-            "eth_kyrgyz": {
-              "count": 196,
-              "share_pct": 0.009155686849350647
-            },
-            "eth_russian": {
-              "count": 5485,
-              "share_pct": 0.25621909371779744
-            },
-            "eth_turkmen": {
-              "count": 7638,
-              "share_pct": 0.35679151099663386
-            },
-            "eth_other": {
-              "count": 3734,
-              "share_pct": 0.1744251770177312
-            }
-          }
-        },
-        "Tashkent city": {
-          "denominator": 3224838,
-          "groups": {
-            "eth_uzbek": {
-              "count": 2721863,
-              "share_pct": 84.40309249642928
-            },
-            "eth_karakalpak": {
-              "count": 13499,
-              "share_pct": 0.4185946704919751
-            },
-            "eth_kazakh": {
-              "count": 43092,
-              "share_pct": 1.3362531699266753
-            },
-            "eth_tajik": {
-              "count": 21996,
-              "share_pct": 0.6820807742900573
-            },
-            "eth_kyrgyz": {
-              "count": 3023,
-              "share_pct": 0.09374114296594123
-            },
-            "eth_russian": {
-              "count": 299725,
-              "share_pct": 9.294265324335672
-            },
-            "eth_turkmen": {
-              "count": 7317,
-              "share_pct": 0.2268951184524618
-            },
-            "eth_other": {
-              "count": 114323,
-              "share_pct": 3.5450773031079392
-            }
-          }
-        }
-      },
-      "sex_national": {
-        "eth_uzbek": {
-          "total": 34901261,
-          "men": 17699733,
-          "women": 17201528
-        },
-        "eth_karakalpak": {
-          "total": 841397,
-          "men": 423142,
-          "women": 418255
-        },
-        "eth_kazakh": {
-          "total": 707329,
-          "men": 361375,
-          "women": 345954
-        },
-        "eth_tajik": {
-          "total": 1276941,
-          "men": 651928,
-          "women": 625013
-        },
-        "eth_kyrgyz": {
-          "total": 219091,
-          "men": 111035,
-          "women": 108056
-        },
-        "eth_russian": {
-          "total": 606526,
-          "men": 282765,
-          "women": 323761
-        },
-        "eth_turkmen": {
-          "total": 194757,
-          "men": 97643,
-          "women": 97114
-        },
-        "eth_other": {
-          "total": 300019,
-          "men": 138545,
-          "women": 161474
-        }
-      },
-      "urban_rural_national": {
-        "eth_uzbek": {
-          "total": 34901261,
-          "urban": 18714489,
-          "rural": 16186772
-        },
-        "eth_karakalpak": {
-          "total": 841397,
-          "urban": 546138,
-          "rural": 295259
-        },
-        "eth_kazakh": {
-          "total": 707329,
-          "urban": 369330,
-          "rural": 337999
-        },
-        "eth_tajik": {
-          "total": 1276941,
-          "urban": 682708,
-          "rural": 594233
-        },
-        "eth_kyrgyz": {
-          "total": 219091,
-          "urban": 56430,
-          "rural": 162661
-        },
-        "eth_russian": {
-          "total": 606526,
-          "urban": 579249,
-          "rural": 27277
-        },
-        "eth_turkmen": {
-          "total": 194757,
-          "urban": 64617,
-          "rural": 130140
-        },
-        "eth_other": {
-          "total": 300019,
-          "urban": 263768,
-          "rural": 36251
-        }
-      },
-      "mother_tongue_own_national": {
-        "eth_uzbek": {
-          "total": 34901261,
-          "mother_tongue_own_language": 34639344
-        },
-        "eth_karakalpak": {
-          "total": 841397,
-          "mother_tongue_own_language": 773679
-        },
-        "eth_kazakh": {
-          "total": 707329,
-          "mother_tongue_own_language": 545000
-        },
-        "eth_tajik": {
-          "total": 1276941,
-          "mother_tongue_own_language": 752839
-        },
-        "eth_kyrgyz": {
-          "total": 219091,
-          "mother_tongue_own_language": 75426
-        },
-        "eth_russian": {
-          "total": 606526,
-          "mother_tongue_own_language": 569134
-        },
-        "eth_turkmen": {
-          "total": 194757,
-          "mother_tongue_own_language": 110067
-        }
-      },
-      "diversity": {
-        "national_fractionalization": 0.19886793266428715,
-        "categories": 8,
-        "regional_fractionalization": {
-          "Republic of Karakalpakstan": 0.6295705685973225,
-          "Andijan Region": 0.07589288069424804,
-          "Bukhara Region": 0.050004851074282874,
-          "Jizzakh Region": 0.10943029244285152,
-          "Kashkadarya Region": 0.09335434752663108,
-          "Navoi Region": 0.18486349785128553,
-          "Namangan Region": 0.16428633766837109,
-          "Samarkand Region": 0.0776990133221458,
-          "Surkhandarya Region": 0.192608965041152,
-          "Syrdarya Region": 0.21044952800358696,
-          "Tashkent Region": 0.3355507818286424,
-          "Fergana Region": 0.13825730344412068,
-          "Khorezm Region": 0.025911376231322225,
-          "Tashkent city": 0.2774680739023423
-        }
-      },
-      "table_titles": {
-        "2.1": "2.1. Ethnic composition of the population, by region"
-      }
-    }
+ "schema_version": 2,
+ "provenance": "Extracted by website/scripts/extract_published.py, run sandboxed over data/raw/egov/2-001-1779.csv and data/raw/nsc2026-final/table_2.1/2.3/2.4/2.10_en.csv. All published row/column sums validated exactly. This file contains only the 2021 administrative estimate (CC BY-SA 4.0) and 2026 census final results (CC BY 4.0); historical 1926-1989 tables are in historical_national.json (Demoscope Weekly attribution, not CC BY, permission request sent 2026-12-26, reply pending). Changes by EthnoAtlas UZ: shares recomputed on published denominators, fractionalization computed on as-published categories.",
+ "groups": [
+  {
+   "id": "eth_uzbek",
+   "label": "Uzbeks",
+   "source_labels": {
+    "egov2021": "o‘zbek",
+    "nsc2026": "Uzbeks"
+   },
+   "in_egov2021": true,
+   "in_nsc2026": true
+  },
+  {
+   "id": "eth_tajik",
+   "label": "Tajiks",
+   "source_labels": {
+    "egov2021": "tojik",
+    "nsc2026": "Tajiks"
+   },
+   "in_egov2021": true,
+   "in_nsc2026": true
+  },
+  {
+   "id": "eth_kazakh",
+   "label": "Kazakhs",
+   "source_labels": {
+    "egov2021": "qozoq",
+    "nsc2026": "Kazakhs"
+   },
+   "in_egov2021": true,
+   "in_nsc2026": true
+  },
+  {
+   "id": "eth_karakalpak",
+   "label": "Karakalpaks",
+   "source_labels": {
+    "egov2021": "qoraqalpoq",
+    "nsc2026": "Karakalpaks"
+   },
+   "in_egov2021": true,
+   "in_nsc2026": true
+  },
+  {
+   "id": "eth_russian",
+   "label": "Russians",
+   "source_labels": {
+    "egov2021": "rus",
+    "nsc2026": "Russians"
+   },
+   "in_egov2021": true,
+   "in_nsc2026": true
+  },
+  {
+   "id": "eth_other",
+   "label": "Other ethnic groups",
+   "source_labels": {
+    "egov2021": "boshqa millatlar",
+    "nsc2026": "other"
+   },
+   "in_egov2021": true,
+   "in_nsc2026": true
+  },
+  {
+   "id": "eth_kyrgyz",
+   "label": "Kyrgyz",
+   "source_labels": {
+    "egov2021": "qirg‘iz",
+    "nsc2026": "Kyrgyz"
+   },
+   "in_egov2021": true,
+   "in_nsc2026": true
+  },
+  {
+   "id": "eth_turkmen",
+   "label": "Turkmens",
+   "source_labels": {
+    "egov2021": "turkman",
+    "nsc2026": "Turkmens"
+   },
+   "in_egov2021": true,
+   "in_nsc2026": true
+  },
+  {
+   "id": "eth_tatar",
+   "label": "Tatars",
+   "source_labels": {
+    "egov2021": "tatar",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_korean",
+   "label": "Koreans",
+   "source_labels": {
+    "egov2021": "koreys",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_ukrainian",
+   "label": "Ukrainians",
+   "source_labels": {
+    "egov2021": "ukrain",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_azerbaijani",
+   "label": "Azerbaijanis",
+   "source_labels": {
+    "egov2021": "ozarbayjon",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_armenian",
+   "label": "Armenians",
+   "source_labels": {
+    "egov2021": "arman",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_lyuli",
+   "label": "Lyuli",
+   "source_labels": {
+    "egov2021": "lo‘li",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_belarusian",
+   "label": "Belarusians",
+   "source_labels": {
+    "egov2021": "belorus",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_jewish",
+   "label": "Jews",
+   "source_labels": {
+    "egov2021": "yahudiy",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_moldovan",
+   "label": "Moldovans",
+   "source_labels": {
+    "egov2021": "moldavan",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_german",
+   "label": "Germans",
+   "source_labels": {
+    "egov2021": "nemis",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_georgian",
+   "label": "Georgians",
+   "source_labels": {
+    "egov2021": "gruzin",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_lithuanian",
+   "label": "Lithuanians",
+   "source_labels": {
+    "egov2021": "litvalik",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_estonian",
+   "label": "Estonians",
+   "source_labels": {
+    "egov2021": "eston",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
+  },
+  {
+   "id": "eth_latvian",
+   "label": "Latvians",
+   "source_labels": {
+    "egov2021": "latish",
+    "nsc2026": null
+   },
+   "in_egov2021": true,
+   "in_nsc2026": false
   }
+ ],
+ "regions": [
+  "Republic of Karakalpakstan",
+  "Andijan Region",
+  "Bukhara Region",
+  "Jizzakh Region",
+  "Kashkadarya Region",
+  "Navoi Region",
+  "Namangan Region",
+  "Samarkand Region",
+  "Surkhandarya Region",
+  "Syrdarya Region",
+  "Tashkent Region",
+  "Fergana Region",
+  "Khorezm Region",
+  "Tashkent city"
+ ],
+ "datasets": {
+  "egov2021": {
+   "kind": "administrative estimate",
+   "kind_label": "2021 administrative estimate (not a census)",
+   "reference_date": "1 January 2021 (inferred; see notes)",
+   "reference_note": "The dataset title refers to permanent population by ethnic composition; the reference date 1 January 2021 is inferred from the total and portal metadata in the project records and is not printed in the CSV itself.",
+   "territory": "Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file",
+   "source": "data.egov.uz open data portal, dataset 2-001-1779 (permanent population by ethnic composition)",
+   "source_url": "https://data.egov.uz/",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licence_note": "Reuse with attribution and a link to data.egov.uz. Share-alike: adaptations of this egov-derived view or download must be shared under CC BY-SA 4.0.",
+   "denominator": 34558891,
+   "national": {
+    "eth_uzbek": {
+     "count": 29194071,
+     "share_pct": 84.47629583947008
+    },
+    "eth_karakalpak": {
+     "count": 752646,
+     "share_pct": 2.177865024661816
+    },
+    "eth_russian": {
+     "count": 720324,
+     "share_pct": 2.0843377178972555
+    },
+    "eth_ukrainian": {
+     "count": 67869,
+     "share_pct": 0.19638651020369838
+    },
+    "eth_belarusian": {
+     "count": 18520,
+     "share_pct": 0.0535896826087388
+    },
+    "eth_kazakh": {
+     "count": 821172,
+     "share_pct": 2.3761526375368933
+    },
+    "eth_georgian": {
+     "count": 3388,
+     "share_pct": 0.009803555328207725
+    },
+    "eth_azerbaijani": {
+     "count": 41182,
+     "share_pct": 0.11916470352014479
+    },
+    "eth_lithuanian": {
+     "count": 1066,
+     "share_pct": 0.0030845897225116395
+    },
+    "eth_moldovan": {
+     "count": 4642,
+     "share_pct": 0.013432143988648247
+    },
+    "eth_latvian": {
+     "count": 208,
+     "share_pct": 0.0006018711653681248
+    },
+    "eth_kyrgyz": {
+     "count": 291628,
+     "share_pct": 0.8438580971825745
+    },
+    "eth_tajik": {
+     "count": 1657336,
+     "share_pct": 4.795686296762243
+    },
+    "eth_armenian": {
+     "count": 34079,
+     "share_pct": 0.09861138194509772
+    },
+    "eth_turkmen": {
+     "count": 206189,
+     "share_pct": 0.5966308351735014
+    },
+    "eth_estonian": {
+     "count": 532,
+     "share_pct": 0.0015394012498838577
+    },
+    "eth_tatar": {
+     "count": 187330,
+     "share_pct": 0.5420602183096674
+    },
+    "eth_jewish": {
+     "count": 9865,
+     "share_pct": 0.028545476184406497
+    },
+    "eth_german": {
+     "count": 3945,
+     "share_pct": 0.011415296862390636
+    },
+    "eth_korean": {
+     "count": 174210,
+     "share_pct": 0.5040960371095241
+    },
+    "eth_lyuli": {
+     "count": 23306,
+     "share_pct": 0.0674385066349496
+    },
+    "eth_other": {
+     "count": 345383,
+     "share_pct": 0.9994041764823993
+    }
+   },
+   "regional": {
+    "Republic of Karakalpakstan": {
+     "denominator": 1923734,
+     "groups": {
+      "eth_uzbek": {
+       "count": 777370,
+       "share_pct": 40.40943290496503
+      },
+      "eth_karakalpak": {
+       "count": 711452,
+       "share_pct": 36.982867693766394
+      },
+      "eth_russian": {
+       "count": 10168,
+       "share_pct": 0.5285554031898381
+      },
+      "eth_ukrainian": {
+       "count": 1048,
+       "share_pct": 0.054477386166694564
+      },
+      "eth_belarusian": {
+       "count": 491,
+       "share_pct": 0.025523279205960907
+      },
+      "eth_kazakh": {
+       "count": 297083,
+       "share_pct": 15.443039422290193
+      },
+      "eth_georgian": {
+       "count": 166,
+       "share_pct": 0.008629051625640552
+      },
+      "eth_azerbaijani": {
+       "count": 298,
+       "share_pct": 0.01549070713518605
+      },
+      "eth_lithuanian": {
+       "count": 2,
+       "share_pct": 0.00010396447741735604
+      },
+      "eth_moldovan": {
+       "count": 614,
+       "share_pct": 0.0319170945671283
+      },
+      "eth_latvian": {
+       "count": 12,
+       "share_pct": 0.0006237868645041362
+      },
+      "eth_kyrgyz": {
+       "count": 1461,
+       "share_pct": 0.07594605075337858
+      },
+      "eth_tajik": {
+       "count": 283,
+       "share_pct": 0.014710973554555879
+      },
+      "eth_armenian": {
+       "count": 305,
+       "share_pct": 0.015854582806146794
+      },
+      "eth_turkmen": {
+       "count": 103627,
+       "share_pct": 5.386763450664177
+      },
+      "eth_estonian": {
+       "count": 58,
+       "share_pct": 0.003014969845103325
+      },
+      "eth_tatar": {
+       "count": 4840,
+       "share_pct": 0.25159403535000163
+      },
+      "eth_jewish": {
+       "count": 56,
+       "share_pct": 0.0029110053676859693
+      },
+      "eth_german": {
+       "count": 4,
+       "share_pct": 0.00020792895483471208
+      },
+      "eth_korean": {
+       "count": 6241,
+       "share_pct": 0.3244211517808595
+      },
+      "eth_lyuli": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "eth_other": {
+       "count": 8155,
+       "share_pct": 0.42391515666926927
+      }
+     }
+    },
+    "Andijan Region": {
+     "denominator": 3188104,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2970593,
+       "share_pct": 93.17741830253969
+      },
+      "eth_karakalpak": {
+       "count": 181,
+       "share_pct": 0.005677355569328981
+      },
+      "eth_russian": {
+       "count": 18581,
+       "share_pct": 0.5828228941088497
+      },
+      "eth_ukrainian": {
+       "count": 1431,
+       "share_pct": 0.0448856122635899
+      },
+      "eth_belarusian": {
+       "count": 454,
+       "share_pct": 0.014240438831355564
+      },
+      "eth_kazakh": {
+       "count": 925,
+       "share_pct": 0.029014109953753076
+      },
+      "eth_georgian": {
+       "count": 184,
+       "share_pct": 0.005771455385395207
+      },
+      "eth_azerbaijani": {
+       "count": 1502,
+       "share_pct": 0.047112641243823916
+      },
+      "eth_lithuanian": {
+       "count": 19,
+       "share_pct": 0.0005959655017527659
+      },
+      "eth_moldovan": {
+       "count": 145,
+       "share_pct": 0.004548157776534266
+      },
+      "eth_latvian": {
+       "count": 2,
+       "share_pct": 6.273321071081746e-05
+      },
+      "eth_kyrgyz": {
+       "count": 107650,
+       "share_pct": 3.37661506650975
+      },
+      "eth_tajik": {
+       "count": 39639,
+       "share_pct": 1.2433408696830468
+      },
+      "eth_armenian": {
+       "count": 993,
+       "share_pct": 0.031147039117920872
+      },
+      "eth_turkmen": {
+       "count": 164,
+       "share_pct": 0.005144123278287032
+      },
+      "eth_estonian": {
+       "count": 2,
+       "share_pct": 6.273321071081746e-05
+      },
+      "eth_tatar": {
+       "count": 8870,
+       "share_pct": 0.27822178950247545
+      },
+      "eth_jewish": {
+       "count": 330,
+       "share_pct": 0.010350979767284881
+      },
+      "eth_german": {
+       "count": 76,
+       "share_pct": 0.0023838620070110637
+      },
+      "eth_korean": {
+       "count": 2909,
+       "share_pct": 0.091245454978884
+      },
+      "eth_lyuli": {
+       "count": 61,
+       "share_pct": 0.0019133629266799327
+      },
+      "eth_other": {
+       "count": 33393,
+       "share_pct": 1.0474250526331639
+      }
+     }
+    },
+    "Bukhara Region": {
+     "denominator": 1947098,
+     "groups": {
+      "eth_uzbek": {
+       "count": 1801896,
+       "share_pct": 92.5426455165585
+      },
+      "eth_karakalpak": {
+       "count": 932,
+       "share_pct": 0.04786610637985351
+      },
+      "eth_russian": {
+       "count": 24978,
+       "share_pct": 1.28283219437337
+      },
+      "eth_ukrainian": {
+       "count": 2585,
+       "share_pct": 0.13276167917588125
+      },
+      "eth_belarusian": {
+       "count": 763,
+       "share_pct": 0.03918652271226204
+      },
+      "eth_kazakh": {
+       "count": 16510,
+       "share_pct": 0.8479285582954735
+      },
+      "eth_georgian": {
+       "count": 61,
+       "share_pct": 0.003132867477651356
+      },
+      "eth_azerbaijani": {
+       "count": 2144,
+       "share_pct": 0.11011258806695913
+      },
+      "eth_lithuanian": {
+       "count": 8,
+       "share_pct": 0.00041086786592148933
+      },
+      "eth_moldovan": {
+       "count": 29,
+       "share_pct": 0.0014893960139653988
+      },
+      "eth_latvian": {
+       "count": 11,
+       "share_pct": 0.0005649433156420478
+      },
+      "eth_kyrgyz": {
+       "count": 98,
+       "share_pct": 0.005033131357538244
+      },
+      "eth_tajik": {
+       "count": 60898,
+       "share_pct": 3.127628912360857
+      },
+      "eth_armenian": {
+       "count": 944,
+       "share_pct": 0.04848240817873574
+      },
+      "eth_turkmen": {
+       "count": 11633,
+       "share_pct": 0.5974532355330856
+      },
+      "eth_estonian": {
+       "count": 2,
+       "share_pct": 0.00010271696648037233
+      },
+      "eth_tatar": {
+       "count": 4905,
+       "share_pct": 0.2519133602931131
+      },
+      "eth_jewish": {
+       "count": 1044,
+       "share_pct": 0.053618256502754355
+      },
+      "eth_german": {
+       "count": 533,
+       "share_pct": 0.027374071567019227
+      },
+      "eth_korean": {
+       "count": 1778,
+       "share_pct": 0.091315383201051
+      },
+      "eth_lyuli": {
+       "count": 3391,
+       "share_pct": 0.1741566166674713
+      },
+      "eth_other": {
+       "count": 11955,
+       "share_pct": 0.6139906671364256
+      }
+     }
+    },
+    "Jizzakh Region": {
+     "denominator": 1410516,
+     "groups": {
+      "eth_uzbek": {
+       "count": 1263388,
+       "share_pct": 89.5692072971877
+      },
+      "eth_karakalpak": {
+       "count": 195,
+       "share_pct": 0.013824727971891137
+      },
+      "eth_russian": {
+       "count": 14851,
+       "share_pct": 1.0528771031310526
+      },
+      "eth_ukrainian": {
+       "count": 1749,
+       "share_pct": 0.12399717550173128
+      },
+      "eth_belarusian": {
+       "count": 489,
+       "share_pct": 0.034668163991050084
+      },
+      "eth_kazakh": {
+       "count": 28309,
+       "share_pct": 2.0069960213141855
+      },
+      "eth_georgian": {
+       "count": 77,
+       "share_pct": 0.005458995147874962
+      },
+      "eth_azerbaijani": {
+       "count": 1054,
+       "share_pct": 0.07472442708909363
+      },
+      "eth_lithuanian": {
+       "count": 15,
+       "share_pct": 0.0010634406132223953
+      },
+      "eth_moldovan": {
+       "count": 143,
+       "share_pct": 0.0101381338460535
+      },
+      "eth_latvian": {
+       "count": 7,
+       "share_pct": 0.0004962722861704511
+      },
+      "eth_kyrgyz": {
+       "count": 43720,
+       "share_pct": 3.0995749073388748
+      },
+      "eth_tajik": {
+       "count": 33051,
+       "share_pct": 2.3431850471742255
+      },
+      "eth_armenian": {
+       "count": 1377,
+       "share_pct": 0.09762384829381587
+      },
+      "eth_turkmen": {
+       "count": 448,
+       "share_pct": 0.03176142631490887
+      },
+      "eth_estonian": {
+       "count": 4,
+       "share_pct": 0.00028358416352597203
+      },
+      "eth_tatar": {
+       "count": 6334,
+       "share_pct": 0.44905552294337675
+      },
+      "eth_jewish": {
+       "count": 85,
+       "share_pct": 0.006026163474926906
+      },
+      "eth_german": {
+       "count": 465,
+       "share_pct": 0.032966659009894254
+      },
+      "eth_korean": {
+       "count": 2671,
+       "share_pct": 0.18936332519446783
+      },
+      "eth_lyuli": {
+       "count": 499,
+       "share_pct": 0.03537712439986501
+      },
+      "eth_other": {
+       "count": 11585,
+       "share_pct": 0.8213306336120966
+      }
+     }
+    },
+    "Kashkadarya Region": {
+     "denominator": 3335393,
+     "groups": {
+      "eth_uzbek": {
+       "count": 3098673,
+       "share_pct": 92.90278536892055
+      },
+      "eth_karakalpak": {
+       "count": 183,
+       "share_pct": 0.00548660982378988
+      },
+      "eth_russian": {
+       "count": 20345,
+       "share_pct": 0.6099730976229788
+      },
+      "eth_ukrainian": {
+       "count": 2380,
+       "share_pct": 0.07135590918371539
+      },
+      "eth_belarusian": {
+       "count": 1097,
+       "share_pct": 0.03288967746829234
+      },
+      "eth_kazakh": {
+       "count": 1955,
+       "share_pct": 0.05861378254376621
+      },
+      "eth_georgian": {
+       "count": 163,
+       "share_pct": 0.004886980334851096
+      },
+      "eth_azerbaijani": {
+       "count": 3000,
+       "share_pct": 0.0899444233408177
+      },
+      "eth_lithuanian": {
+       "count": 108,
+       "share_pct": 0.0032379992402694377
+      },
+      "eth_moldovan": {
+       "count": 121,
+       "share_pct": 0.003627758408079648
+      },
+      "eth_latvian": {
+       "count": 5,
+       "share_pct": 0.00014990737223469618
+      },
+      "eth_kyrgyz": {
+       "count": 214,
+       "share_pct": 0.006416035531644997
+      },
+      "eth_tajik": {
+       "count": 135262,
+       "share_pct": 4.055354196641895
+      },
+      "eth_armenian": {
+       "count": 953,
+       "share_pct": 0.028572345147933092
+      },
+      "eth_turkmen": {
+       "count": 36297,
+       "share_pct": 1.0882375780005535
+      },
+      "eth_estonian": {
+       "count": 14,
+       "share_pct": 0.0004197406422571493
+      },
+      "eth_tatar": {
+       "count": 7973,
+       "share_pct": 0.23904229576544653
+      },
+      "eth_jewish": {
+       "count": 816,
+       "share_pct": 0.024464883148702418
+      },
+      "eth_german": {
+       "count": 142,
+       "share_pct": 0.004257369371465372
+      },
+      "eth_korean": {
+       "count": 1414,
+       "share_pct": 0.04239380486797208
+      },
+      "eth_lyuli": {
+       "count": 8519,
+       "share_pct": 0.25541218081347533
+      },
+      "eth_other": {
+       "count": 15759,
+       "share_pct": 0.4724780558093154
+      }
+     }
+    },
+    "Navoi Region": {
+     "denominator": 1013631,
+     "groups": {
+      "eth_uzbek": {
+       "count": 896267,
+       "share_pct": 88.42142752145504
+      },
+      "eth_karakalpak": {
+       "count": 23692,
+       "share_pct": 2.337339722246064
+      },
+      "eth_russian": {
+       "count": 16583,
+       "share_pct": 1.6359996882494714
+      },
+      "eth_ukrainian": {
+       "count": 897,
+       "share_pct": 0.08849374180544992
+      },
+      "eth_belarusian": {
+       "count": 129,
+       "share_pct": 0.012726524741251993
+      },
+      "eth_kazakh": {
+       "count": 37303,
+       "share_pct": 3.680136065293978
+      },
+      "eth_georgian": {
+       "count": 185,
+       "share_pct": 0.018251217652183092
+      },
+      "eth_azerbaijani": {
+       "count": 4210,
+       "share_pct": 0.41533852062535576
+      },
+      "eth_lithuanian": {
+       "count": 38,
+       "share_pct": 0.0037488987609889594
+      },
+      "eth_moldovan": {
+       "count": 27,
+       "share_pct": 0.002663691224913208
+      },
+      "eth_latvian": {
+       "count": 9,
+       "share_pct": 0.0008878970749710694
+      },
+      "eth_kyrgyz": {
+       "count": 628,
+       "share_pct": 0.06195548478687017
+      },
+      "eth_tajik": {
+       "count": 14355,
+       "share_pct": 1.4161958345788557
+      },
+      "eth_armenian": {
+       "count": 575,
+       "share_pct": 0.0567267575675961
+      },
+      "eth_turkmen": {
+       "count": 776,
+       "share_pct": 0.07655645890861665
+      },
+      "eth_estonian": {
+       "count": 25,
+       "share_pct": 0.002466380763808526
+      },
+      "eth_tatar": {
+       "count": 6229,
+       "share_pct": 0.6145234311105323
+      },
+      "eth_jewish": {
+       "count": 259,
+       "share_pct": 0.02555170471305633
+      },
+      "eth_german": {
+       "count": 19,
+       "share_pct": 0.0018744493804944797
+      },
+      "eth_korean": {
+       "count": 982,
+       "share_pct": 0.0968794364023989
+      },
+      "eth_lyuli": {
+       "count": 128,
+       "share_pct": 0.012627869510699653
+      },
+      "eth_other": {
+       "count": 10315,
+       "share_pct": 1.0176287031473978
+      }
+     }
+    },
+    "Namangan Region": {
+     "denominator": 2867441,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2553221,
+       "share_pct": 89.04179719826843
+      },
+      "eth_karakalpak": {
+       "count": 170,
+       "share_pct": 0.0059286311383564645
+      },
+      "eth_russian": {
+       "count": 11587,
+       "share_pct": 0.40408852353021385
+      },
+      "eth_ukrainian": {
+       "count": 700,
+       "share_pct": 0.02441201056970309
+      },
+      "eth_belarusian": {
+       "count": 179,
+       "share_pct": 0.006242499845681219
+      },
+      "eth_kazakh": {
+       "count": 915,
+       "share_pct": 0.031909985244683324
+      },
+      "eth_georgian": {
+       "count": 49,
+       "share_pct": 0.0017088407398792164
+      },
+      "eth_azerbaijani": {
+       "count": 715,
+       "share_pct": 0.024935125081911015
+      },
+      "eth_lithuanian": {
+       "count": 4,
+       "share_pct": 0.00013949720325544623
+      },
+      "eth_moldovan": {
+       "count": 76,
+       "share_pct": 0.0026504468618534782
+      },
+      "eth_latvian": {
+       "count": 2,
+       "share_pct": 6.974860162772311e-05
+      },
+      "eth_kyrgyz": {
+       "count": 22932,
+       "share_pct": 0.7997374662634732
+      },
+      "eth_tajik": {
+       "count": 255699,
+       "share_pct": 8.917323843803587
+      },
+      "eth_armenian": {
+       "count": 326,
+       "share_pct": 0.011369022065318868
+      },
+      "eth_turkmen": {
+       "count": 432,
+       "share_pct": 0.015065697951588193
+      },
+      "eth_estonian": {
+       "count": 6,
+       "share_pct": 0.00020924580488316936
+      },
+      "eth_tatar": {
+       "count": 2226,
+       "share_pct": 0.07763019361165582
+      },
+      "eth_jewish": {
+       "count": 188,
+       "share_pct": 0.0065563685530059725
+      },
+      "eth_german": {
+       "count": 106,
+       "share_pct": 0.0036966758862693253
+      },
+      "eth_korean": {
+       "count": 2931,
+       "share_pct": 0.10221657568542823
+      },
+      "eth_lyuli": {
+       "count": 1651,
+       "share_pct": 0.05757747064368543
+      },
+      "eth_other": {
+       "count": 13326,
+       "share_pct": 0.4647349326455191
+      }
+     }
+    },
+    "Samarkand Region": {
+     "denominator": 3947722,
+     "groups": {
+      "eth_uzbek": {
+       "count": 3493990,
+       "share_pct": 88.50648551240437
+      },
+      "eth_karakalpak": {
+       "count": 1041,
+       "share_pct": 0.026369637983627014
+      },
+      "eth_russian": {
+       "count": 47109,
+       "share_pct": 1.1933211102504178
+      },
+      "eth_ukrainian": {
+       "count": 8114,
+       "share_pct": 0.20553625609908702
+      },
+      "eth_belarusian": {
+       "count": 3360,
+       "share_pct": 0.08511237620075578
+      },
+      "eth_kazakh": {
+       "count": 5021,
+       "share_pct": 0.12718727407856986
+      },
+      "eth_georgian": {
+       "count": 264,
+       "share_pct": 0.00668740098720224
+      },
+      "eth_azerbaijani": {
+       "count": 4939,
+       "share_pct": 0.1251101268022419
+      },
+      "eth_lithuanian": {
+       "count": 280,
+       "share_pct": 0.007092698016729648
+      },
+      "eth_moldovan": {
+       "count": 337,
+       "share_pct": 0.00853656868442104
+      },
+      "eth_latvian": {
+       "count": 32,
+       "share_pct": 0.0008105940590548169
+      },
+      "eth_kyrgyz": {
+       "count": 358,
+       "share_pct": 0.009068521035675764
+      },
+      "eth_tajik": {
+       "count": 280447,
+       "share_pct": 7.10402100249207
+      },
+      "eth_armenian": {
+       "count": 7435,
+       "share_pct": 0.18833646340851762
+      },
+      "eth_turkmen": {
+       "count": 1606,
+       "share_pct": 0.04068168933881362
+      },
+      "eth_estonian": {
+       "count": 130,
+       "share_pct": 0.003293038364910194
+      },
+      "eth_tatar": {
+       "count": 6415,
+       "share_pct": 0.16249877777614533
+      },
+      "eth_jewish": {
+       "count": 1440,
+       "share_pct": 0.03647673265746676
+      },
+      "eth_german": {
+       "count": 165,
+       "share_pct": 0.0041796256170014
+      },
+      "eth_korean": {
+       "count": 5884,
+       "share_pct": 0.14904798260870447
+      },
+      "eth_lyuli": {
+       "count": 4773,
+       "share_pct": 0.12090517012089504
+      },
+      "eth_other": {
+       "count": 74582,
+       "share_pct": 1.8892414410133236
+      }
+     }
+    },
+    "Surkhandarya Region": {
+     "denominator": 2680800,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2264979,
+       "share_pct": 84.488921217547
+      },
+      "eth_karakalpak": {
+       "count": 194,
+       "share_pct": 0.007236645777379887
+      },
+      "eth_russian": {
+       "count": 21324,
+       "share_pct": 0.7954341987466428
+      },
+      "eth_ukrainian": {
+       "count": 3545,
+       "share_pct": 0.1322366457773799
+      },
+      "eth_belarusian": {
+       "count": 1502,
+       "share_pct": 0.056028051327961806
+      },
+      "eth_kazakh": {
+       "count": 2719,
+       "share_pct": 0.10142494777678306
+      },
+      "eth_georgian": {
+       "count": 157,
+       "share_pct": 0.005856460757982691
+      },
+      "eth_azerbaijani": {
+       "count": 978,
+       "share_pct": 0.0364816472694718
+      },
+      "eth_lithuanian": {
+       "count": 42,
+       "share_pct": 0.001566696508504924
+      },
+      "eth_moldovan": {
+       "count": 210,
+       "share_pct": 0.00783348254252462
+      },
+      "eth_latvian": {
+       "count": 15,
+       "share_pct": 0.0005595344673231871
+      },
+      "eth_kyrgyz": {
+       "count": 159,
+       "share_pct": 0.005931065353625783
+      },
+      "eth_tajik": {
+       "count": 334120,
+       "share_pct": 12.463443748134885
+      },
+      "eth_armenian": {
+       "count": 306,
+       "share_pct": 0.011414503133393017
+      },
+      "eth_turkmen": {
+       "count": 32925,
+       "share_pct": 1.2281781557743956
+      },
+      "eth_estonian": {
+       "count": 43,
+       "share_pct": 0.0016039988063264697
+      },
+      "eth_tatar": {
+       "count": 6960,
+       "share_pct": 0.25962399283795884
+      },
+      "eth_jewish": {
+       "count": 220,
+       "share_pct": 0.008206505520740077
+      },
+      "eth_german": {
+       "count": 35,
+       "share_pct": 0.0013055804237541032
+      },
+      "eth_korean": {
+       "count": 734,
+       "share_pct": 0.027379886601014623
+      },
+      "eth_lyuli": {
+       "count": 3276,
+       "share_pct": 0.12220232766338407
+      },
+      "eth_other": {
+       "count": 6357,
+       "share_pct": 0.2371307072515667
+      }
+     }
+    },
+    "Syrdarya Region": {
+     "denominator": 860923,
+     "groups": {
+      "eth_uzbek": {
+       "count": 681765,
+       "share_pct": 79.19000886258121
+      },
+      "eth_karakalpak": {
+       "count": 124,
+       "share_pct": 0.014403146390559899
+      },
+      "eth_russian": {
+       "count": 22693,
+       "share_pct": 2.635891943878837
+      },
+      "eth_ukrainian": {
+       "count": 912,
+       "share_pct": 0.10593281861444055
+      },
+      "eth_belarusian": {
+       "count": 396,
+       "share_pct": 0.04599714492469129
+      },
+      "eth_kazakh": {
+       "count": 12915,
+       "share_pct": 1.5001341583393637
+      },
+      "eth_georgian": {
+       "count": 71,
+       "share_pct": 0.008246962852659297
+      },
+      "eth_azerbaijani": {
+       "count": 2873,
+       "share_pct": 0.3337116095167628
+      },
+      "eth_lithuanian": {
+       "count": 28,
+       "share_pct": 0.0032523233785135258
+      },
+      "eth_moldovan": {
+       "count": 133,
+       "share_pct": 0.015448536047939247
+      },
+      "eth_latvian": {
+       "count": 13,
+       "share_pct": 0.0015100072828812797
+      },
+      "eth_kyrgyz": {
+       "count": 18169,
+       "share_pct": 2.110409409436152
+      },
+      "eth_tajik": {
+       "count": 80018,
+       "share_pct": 9.294443289353403
+      },
+      "eth_armenian": {
+       "count": 882,
+       "share_pct": 0.10244818642317606
+      },
+      "eth_turkmen": {
+       "count": 722,
+       "share_pct": 0.08386348140309877
+      },
+      "eth_estonian": {
+       "count": 8,
+       "share_pct": 0.0009292352510038644
+      },
+      "eth_tatar": {
+       "count": 5891,
+       "share_pct": 0.6842656079579706
+      },
+      "eth_jewish": {
+       "count": 71,
+       "share_pct": 0.008246962852659297
+      },
+      "eth_german": {
+       "count": 205,
+       "share_pct": 0.023811653306974028
+      },
+      "eth_korean": {
+       "count": 7813,
+       "share_pct": 0.9075143770116492
+      },
+      "eth_lyuli": {
+       "count": 57,
+       "share_pct": 0.0066208011634025345
+      },
+      "eth_other": {
+       "count": 25164,
+       "share_pct": 2.9229094820326558
+      }
+     }
+    },
+    "Tashkent Region": {
+     "denominator": 2975868,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2093920,
+       "share_pct": 70.36333600818315
+      },
+      "eth_karakalpak": {
+       "count": 4194,
+       "share_pct": 0.14093367044506006
+      },
+      "eth_russian": {
+       "count": 136043,
+       "share_pct": 4.571540135516764
+      },
+      "eth_ukrainian": {
+       "count": 9751,
+       "share_pct": 0.32766910360271356
+      },
+      "eth_belarusian": {
+       "count": 2652,
+       "share_pct": 0.08911685598958018
+      },
+      "eth_kazakh": {
+       "count": 355051,
+       "share_pct": 11.931006348399862
+      },
+      "eth_georgian": {
+       "count": 309,
+       "share_pct": 0.010383525075709003
+      },
+      "eth_azerbaijani": {
+       "count": 5909,
+       "share_pct": 0.19856391479729613
+      },
+      "eth_lithuanian": {
+       "count": 94,
+       "share_pct": 0.0031587422560409267
+      },
+      "eth_moldovan": {
+       "count": 933,
+       "share_pct": 0.03135219707325728
+      },
+      "eth_latvian": {
+       "count": 34,
+       "share_pct": 0.0011425237947382074
+      },
+      "eth_kyrgyz": {
+       "count": 17438,
+       "share_pct": 0.5859802921366136
+      },
+      "eth_tajik": {
+       "count": 164519,
+       "share_pct": 5.528437417251034
+      },
+      "eth_armenian": {
+       "count": 2652,
+       "share_pct": 0.08911685598958018
+      },
+      "eth_turkmen": {
+       "count": 3530,
+       "share_pct": 0.1186208528066433
+      },
+      "eth_estonian": {
+       "count": 59,
+       "share_pct": 0.001982614820281007
+      },
+      "eth_tatar": {
+       "count": 36611,
+       "share_pct": 1.2302629014458974
+      },
+      "eth_jewish": {
+       "count": 313,
+       "share_pct": 0.01051793963979585
+      },
+      "eth_german": {
+       "count": 1353,
+       "share_pct": 0.045465726302376316
+      },
+      "eth_korean": {
+       "count": 68540,
+       "share_pct": 2.3031935556281393
+      },
+      "eth_lyuli": {
+       "count": 538,
+       "share_pct": 0.018078758869681046
+      },
+      "eth_other": {
+       "count": 71425,
+       "share_pct": 2.4001400599757785
+      }
+     }
+    },
+    "Fergana Region": {
+     "denominator": 3819963,
+     "groups": {
+      "eth_uzbek": {
+       "count": 3427301,
+       "share_pct": 89.72079048933196
+      },
+      "eth_karakalpak": {
+       "count": 984,
+       "share_pct": 0.025759411805821156
+      },
+      "eth_russian": {
+       "count": 41102,
+       "share_pct": 1.0759790081736393
+      },
+      "eth_ukrainian": {
+       "count": 4806,
+       "share_pct": 0.1258127369296509
+      },
+      "eth_belarusian": {
+       "count": 553,
+       "share_pct": 0.014476580008759248
+      },
+      "eth_kazakh": {
+       "count": 972,
+       "share_pct": 0.025445272637457484
+      },
+      "eth_georgian": {
+       "count": 367,
+       "share_pct": 0.009607422899122321
+      },
+      "eth_azerbaijani": {
+       "count": 1635,
+       "share_pct": 0.042801461689550395
+      },
+      "eth_lithuanian": {
+       "count": 46,
+       "share_pct": 0.0012042001453940784
+      },
+      "eth_moldovan": {
+       "count": 243,
+       "share_pct": 0.006361318159364371
+      },
+      "eth_latvian": {
+       "count": 59,
+       "share_pct": 0.001544517577788057
+      },
+      "eth_kyrgyz": {
+       "count": 75485,
+       "share_pct": 1.9760662603276524
+      },
+      "eth_tajik": {
+       "count": 223516,
+       "share_pct": 5.851260862997887
+      },
+      "eth_armenian": {
+       "count": 1786,
+       "share_pct": 0.04675437955812661
+      },
+      "eth_turkmen": {
+       "count": 105,
+       "share_pct": 0.0027487177231821356
+      },
+      "eth_estonian": {
+       "count": 32,
+       "share_pct": 0.0008377044489697937
+      },
+      "eth_tatar": {
+       "count": 1990,
+       "share_pct": 0.05209474542030904
+      },
+      "eth_jewish": {
+       "count": 1291,
+       "share_pct": 0.033796138863125116
+      },
+      "eth_german": {
+       "count": 128,
+       "share_pct": 0.003350817795879175
+      },
+      "eth_korean": {
+       "count": 5661,
+       "share_pct": 0.14819515267556257
+      },
+      "eth_lyuli": {
+       "count": 216,
+       "share_pct": 0.005654505030546107
+      },
+      "eth_other": {
+       "count": 31685,
+       "share_pct": 0.8294582958002473
+      }
+     }
+    },
+    "Khorezm Region": {
+     "denominator": 1893320,
+     "groups": {
+      "eth_uzbek": {
+       "count": 1852666,
+       "share_pct": 97.85276656877865
+      },
+      "eth_karakalpak": {
+       "count": 1750,
+       "share_pct": 0.09243022838189001
+      },
+      "eth_russian": {
+       "count": 5841,
+       "share_pct": 0.3085056937020683
+      },
+      "eth_ukrainian": {
+       "count": 1638,
+       "share_pct": 0.08651469376544905
+      },
+      "eth_belarusian": {
+       "count": 375,
+       "share_pct": 0.019806477510405002
+      },
+      "eth_kazakh": {
+       "count": 10680,
+       "share_pct": 0.5640884794963344
+      },
+      "eth_georgian": {
+       "count": 50,
+       "share_pct": 0.0026408636680540004
+      },
+      "eth_azerbaijani": {
+       "count": 338,
+       "share_pct": 0.017852238396045043
+      },
+      "eth_lithuanian": {
+       "count": 21,
+       "share_pct": 0.0011091627405826802
+      },
+      "eth_moldovan": {
+       "count": 508,
+       "share_pct": 0.026831174867428646
+      },
+      "eth_latvian": {
+       "count": 7,
+       "share_pct": 0.00036972091352756005
+      },
+      "eth_kyrgyz": {
+       "count": 80,
+       "share_pct": 0.004225381868886401
+      },
+      "eth_tajik": {
+       "count": 433,
+       "share_pct": 0.022869879365347644
+      },
+      "eth_armenian": {
+       "count": 139,
+       "share_pct": 0.0073416009971901215
+      },
+      "eth_turkmen": {
+       "count": 9949,
+       "share_pct": 0.525479052669385
+      },
+      "eth_estonian": {
+       "count": 15,
+       "share_pct": 0.0007922591004162001
+      },
+      "eth_tatar": {
+       "count": 3484,
+       "share_pct": 0.18401538039000276
+      },
+      "eth_jewish": {
+       "count": 27,
+       "share_pct": 0.0014260663807491602
+      },
+      "eth_german": {
+       "count": 23,
+       "share_pct": 0.0012147972873048402
+      },
+      "eth_korean": {
+       "count": 4201,
+       "share_pct": 0.22188536538989712
+      },
+      "eth_lyuli": {
+       "count": 4,
+       "share_pct": 0.00021126909344432003
+      },
+      "eth_other": {
+       "count": 1091,
+       "share_pct": 0.05762364523693829
+      }
+     }
+    },
+    "Tashkent city": {
+     "denominator": 2694378,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2018042,
+       "share_pct": 74.89825109914051
+      },
+      "eth_karakalpak": {
+       "count": 7554,
+       "share_pct": 0.2803615528333441
+      },
+      "eth_russian": {
+       "count": 329119,
+       "share_pct": 12.215026993242967
+      },
+      "eth_ukrainian": {
+       "count": 28313,
+       "share_pct": 1.050817665524288
+      },
+      "eth_belarusian": {
+       "count": 6080,
+       "share_pct": 0.22565504914306753
+      },
+      "eth_kazakh": {
+       "count": 50814,
+       "share_pct": 1.8859269189401042
+      },
+      "eth_georgian": {
+       "count": 1285,
+       "share_pct": 0.04769189772184897
+      },
+      "eth_azerbaijani": {
+       "count": 11587,
+       "share_pct": 0.43004359447709267
+      },
+      "eth_lithuanian": {
+       "count": 361,
+       "share_pct": 0.013398268542869634
+      },
+      "eth_moldovan": {
+       "count": 1123,
+       "share_pct": 0.04167937832033961
+      },
+      "eth_latvian": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "eth_kyrgyz": {
+       "count": 3236,
+       "share_pct": 0.12010193076101423
+      },
+      "eth_tajik": {
+       "count": 35096,
+       "share_pct": 1.3025640797245226
+      },
+      "eth_armenian": {
+       "count": 15406,
+       "share_pct": 0.571783172220082
+      },
+      "eth_turkmen": {
+       "count": 3975,
+       "share_pct": 0.14752941124073904
+      },
+      "eth_estonian": {
+       "count": 134,
+       "share_pct": 0.0049733185172978695
+      },
+      "eth_tatar": {
+       "count": 84602,
+       "share_pct": 3.139945471645033
+      },
+      "eth_jewish": {
+       "count": 3725,
+       "share_pct": 0.13825083191742213
+      },
+      "eth_german": {
+       "count": 691,
+       "share_pct": 0.02564599324964797
+      },
+      "eth_korean": {
+       "count": 62451,
+       "share_pct": 2.3178262292818603
+      },
+      "eth_lyuli": {
+       "count": 193,
+       "share_pct": 0.007163063237600663
+      },
+      "eth_other": {
+       "count": 30591,
+       "share_pct": 1.1353640803183518
+      }
+     }
+    }
+   },
+   "diversity": {
+    "national_fractionalization": 0.2823337211565109,
+    "categories": 22,
+    "regional_fractionalization": {
+     "Republic of Karakalpakstan": 0.6731201712918875,
+     "Andijan Region": 0.13034922991786824,
+     "Bukhara Region": 0.14228364027704243,
+     "Jizzakh Region": 0.19561751468723476,
+     "Kashkadarya Region": 0.13507035844799165,
+     "Navoi Region": 0.21563453046738223,
+     "Namangan Region": 0.19909983182535584,
+     "Samarkand Region": 0.21109576710720268,
+     "Surkhandarya Region": 0.2703971674133917,
+     "Syrdarya Region": 0.36189250256342964,
+     "Tashkent Region": 0.4842066919158803,
+     "Fergana Region": 0.19101445572564102,
+     "Khorezm Region": 0.04240420934080791,
+     "Tashkent city": 0.4217465235018163
+    }
+   }
+  },
+  "nsc2026": {
+   "kind": "census",
+   "kind_label": "2026 census (final results)",
+   "reference_date": "15 January 2026",
+   "reference_note": "Final results; ethnic tables 2.1 (by region), 2.3 (by sex), 2.4 (urban/rural) and 2.10 (mother tongue) publish seven named groups + other only. No fuller group list has been located in the final release.",
+   "territory": "Republic of Uzbekistan, national + 14 territorial units",
+   "source": "National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results, tables 2.1, 2.3, 2.4 and 2.10",
+   "source_url": "https://www.stat.uz/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence_note": "Reuse with attribution to the National Statistics Committee of the Republic of Uzbekistan and a link to www.stat.uz.",
+   "denominator": 39047321,
+   "national": {
+    "eth_uzbek": {
+     "count": 34901261,
+     "share_pct": 89.38196041669542
+    },
+    "eth_karakalpak": {
+     "count": 841397,
+     "share_pct": 2.1548136426568165
+    },
+    "eth_kazakh": {
+     "count": 707329,
+     "share_pct": 1.8114661438617006
+    },
+    "eth_tajik": {
+     "count": 1276941,
+     "share_pct": 3.2702397175980398
+    },
+    "eth_kyrgyz": {
+     "count": 219091,
+     "share_pct": 0.561090990083545
+    },
+    "eth_russian": {
+     "count": 606526,
+     "share_pct": 1.5533101489856371
+    },
+    "eth_turkmen": {
+     "count": 194757,
+     "share_pct": 0.4987717339174178
+    },
+    "eth_other": {
+     "count": 300019,
+     "share_pct": 0.768347206201419
+    }
+   },
+   "regional": {
+    "Republic of Karakalpakstan": {
+     "denominator": 2149932,
+     "groups": {
+      "eth_uzbek": {
+       "count": 1024236,
+       "share_pct": 47.64039048676889
+      },
+      "eth_karakalpak": {
+       "count": 772340,
+       "share_pct": 35.923926896292535
+      },
+      "eth_kazakh": {
+       "count": 236563,
+       "share_pct": 11.003278243218855
+      },
+      "eth_tajik": {
+       "count": 533,
+       "share_pct": 0.024791481777098067
+      },
+      "eth_kyrgyz": {
+       "count": 1071,
+       "share_pct": 0.04981552904929086
+      },
+      "eth_russian": {
+       "count": 7507,
+       "share_pct": 0.3491738343352255
+      },
+      "eth_turkmen": {
+       "count": 102911,
+       "share_pct": 4.786709533138723
+      },
+      "eth_other": {
+       "count": 4771,
+       "share_pct": 0.22191399541939
+      }
+     }
+    },
+    "Andijan Region": {
+     "denominator": 3531777,
+     "groups": {
+      "eth_uzbek": {
+       "count": 3394043,
+       "share_pct": 96.10015015104294
+      },
+      "eth_karakalpak": {
+       "count": 3694,
+       "share_pct": 0.1045932401734311
+      },
+      "eth_kazakh": {
+       "count": 797,
+       "share_pct": 0.022566543697407848
+      },
+      "eth_tajik": {
+       "count": 33753,
+       "share_pct": 0.9556945413031457
+      },
+      "eth_kyrgyz": {
+       "count": 76409,
+       "share_pct": 2.163471816029155
+      },
+      "eth_russian": {
+       "count": 7695,
+       "share_pct": 0.21787898839592648
+      },
+      "eth_turkmen": {
+       "count": 431,
+       "share_pct": 0.012203488498849164
+      },
+      "eth_other": {
+       "count": 14955,
+       "share_pct": 0.42344123085913976
+      }
+     }
+    },
+    "Bukhara Region": {
+     "denominator": 2104874,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2051436,
+       "share_pct": 97.46122570757204
+      },
+      "eth_karakalpak": {
+       "count": 2511,
+       "share_pct": 0.11929455159786287
+      },
+      "eth_kazakh": {
+       "count": 7356,
+       "share_pct": 0.3494746003798802
+      },
+      "eth_tajik": {
+       "count": 14461,
+       "share_pct": 0.687024496478174
+      },
+      "eth_kyrgyz": {
+       "count": 246,
+       "share_pct": 0.01168716037159469
+      },
+      "eth_russian": {
+       "count": 11928,
+       "share_pct": 0.5666847516763474
+      },
+      "eth_turkmen": {
+       "count": 7167,
+       "share_pct": 0.3404954405821916
+      },
+      "eth_other": {
+       "count": 9769,
+       "share_pct": 0.46411329134190454
+      }
+     }
+    },
+    "Jizzakh Region": {
+     "denominator": 1524055,
+     "groups": {
+      "eth_uzbek": {
+       "count": 1437373,
+       "share_pct": 94.31240998520394
+      },
+      "eth_karakalpak": {
+       "count": 1710,
+       "share_pct": 0.11220067517248393
+      },
+      "eth_kazakh": {
+       "count": 4509,
+       "share_pct": 0.29585546453376027
+      },
+      "eth_tajik": {
+       "count": 27801,
+       "share_pct": 1.8241467663568571
+      },
+      "eth_kyrgyz": {
+       "count": 40720,
+       "share_pct": 2.671819586563477
+      },
+      "eth_russian": {
+       "count": 6534,
+       "share_pct": 0.4287246851327544
+      },
+      "eth_turkmen": {
+       "count": 214,
+       "share_pct": 0.01404148800404185
+      },
+      "eth_other": {
+       "count": 5194,
+       "share_pct": 0.3408013490326793
+      }
+     }
+    },
+    "Kashkadarya Region": {
+     "denominator": 3692323,
+     "groups": {
+      "eth_uzbek": {
+       "count": 3513498,
+       "share_pct": 95.15684299558842
+      },
+      "eth_karakalpak": {
+       "count": 4700,
+       "share_pct": 0.12729113893881983
+      },
+      "eth_kazakh": {
+       "count": 1896,
+       "share_pct": 0.05134978711234093
+      },
+      "eth_tajik": {
+       "count": 119545,
+       "share_pct": 3.2376636605194076
+      },
+      "eth_kyrgyz": {
+       "count": 444,
+       "share_pct": 0.012024950146560852
+      },
+      "eth_russian": {
+       "count": 7917,
+       "share_pct": 0.21441786105928437
+      },
+      "eth_turkmen": {
+       "count": 37910,
+       "share_pct": 1.0267249100363105
+      },
+      "eth_other": {
+       "count": 6413,
+       "share_pct": 0.17368469659886202
+      }
+     }
+    },
+    "Navoi Region": {
+     "denominator": 1184591,
+     "groups": {
+      "eth_uzbek": {
+       "count": 1067347,
+       "share_pct": 90.10257548807985
+      },
+      "eth_karakalpak": {
+       "count": 17776,
+       "share_pct": 1.5006023175931609
+      },
+      "eth_kazakh": {
+       "count": 59027,
+       "share_pct": 4.982901271409288
+      },
+      "eth_tajik": {
+       "count": 6787,
+       "share_pct": 0.5729403650711511
+      },
+      "eth_kyrgyz": {
+       "count": 343,
+       "share_pct": 0.02895514147921097
+      },
+      "eth_russian": {
+       "count": 27127,
+       "share_pct": 2.289988696520571
+      },
+      "eth_turkmen": {
+       "count": 438,
+       "share_pct": 0.036974787078409344
+      },
+      "eth_other": {
+       "count": 5746,
+       "share_pct": 0.48506193276835635
+      }
+     }
+    },
+    "Namangan Region": {
+     "denominator": 3149161,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2867556,
+       "share_pct": 91.05777697615333
+      },
+      "eth_karakalpak": {
+       "count": 2807,
+       "share_pct": 0.08913485210822819
+      },
+      "eth_kazakh": {
+       "count": 786,
+       "share_pct": 0.02495902876988506
+      },
+      "eth_tajik": {
+       "count": 254723,
+       "share_pct": 8.088598836324977
+      },
+      "eth_kyrgyz": {
+       "count": 9476,
+       "share_pct": 0.3009055427779018
+      },
+      "eth_russian": {
+       "count": 7159,
+       "share_pct": 0.22733039053894039
+      },
+      "eth_turkmen": {
+       "count": 231,
+       "share_pct": 0.007335287081225762
+      },
+      "eth_other": {
+       "count": 6423,
+       "share_pct": 0.2039590862455111
+      }
+     }
+    },
+    "Samarkand Region": {
+     "denominator": 4404575,
+     "groups": {
+      "eth_uzbek": {
+       "count": 4228314,
+       "share_pct": 95.9982291140462
+      },
+      "eth_karakalpak": {
+       "count": 4862,
+       "share_pct": 0.11038522445411873
+      },
+      "eth_kazakh": {
+       "count": 2945,
+       "share_pct": 0.06686229658934176
+      },
+      "eth_tajik": {
+       "count": 112916,
+       "share_pct": 2.5636071584659135
+      },
+      "eth_kyrgyz": {
+       "count": 489,
+       "share_pct": 0.011102092710420414
+      },
+      "eth_russian": {
+       "count": 28266,
+       "share_pct": 0.641741825261234
+      },
+      "eth_turkmen": {
+       "count": 767,
+       "share_pct": 0.01741371187912568
+      },
+      "eth_other": {
+       "count": 26016,
+       "share_pct": 0.5906585765936555
+      }
+     }
+    },
+    "Surkhandarya Region": {
+     "denominator": 2984084,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2667209,
+       "share_pct": 89.38116353293003
+      },
+      "eth_karakalpak": {
+       "count": 2771,
+       "share_pct": 0.0928593162927049
+      },
+      "eth_kazakh": {
+       "count": 2253,
+       "share_pct": 0.07550055561438619
+      },
+      "eth_tajik": {
+       "count": 273695,
+       "share_pct": 9.171826262263394
+      },
+      "eth_kyrgyz": {
+       "count": 393,
+       "share_pct": 0.013169870553241798
+      },
+      "eth_russian": {
+       "count": 8196,
+       "share_pct": 0.2746571477210427
+      },
+      "eth_turkmen": {
+       "count": 24562,
+       "share_pct": 0.8231001540171121
+      },
+      "eth_other": {
+       "count": 5005,
+       "share_pct": 0.1677231606080794
+      }
+     }
+    },
+    "Syrdarya Region": {
+     "denominator": 954361,
+     "groups": {
+      "eth_uzbek": {
+       "count": 845483,
+       "share_pct": 88.5915287820856
+      },
+      "eth_karakalpak": {
+       "count": 1134,
+       "share_pct": 0.1188229611226779
+      },
+      "eth_kazakh": {
+       "count": 3584,
+       "share_pct": 0.37553923515315485
+      },
+      "eth_tajik": {
+       "count": 60429,
+       "share_pct": 6.331880703423547
+      },
+      "eth_kyrgyz": {
+       "count": 13838,
+       "share_pct": 1.4499754285852
+      },
+      "eth_russian": {
+       "count": 15401,
+       "share_pct": 1.6137499332013776
+      },
+      "eth_turkmen": {
+       "count": 709,
+       "share_pct": 0.07429054623984006
+      },
+      "eth_other": {
+       "count": 13783,
+       "share_pct": 1.4442124101885974
+      }
+     }
+    },
+    "Tashkent Region": {
+     "denominator": 3763093,
+     "groups": {
+      "eth_uzbek": {
+       "count": 3041270,
+       "share_pct": 80.81835872778058
+      },
+      "eth_karakalpak": {
+       "count": 6555,
+       "share_pct": 0.17419181508402795
+      },
+      "eth_kazakh": {
+       "count": 335706,
+       "share_pct": 8.921012581937251
+      },
+      "eth_tajik": {
+       "count": 139898,
+       "share_pct": 3.7176333404462767
+      },
+      "eth_kyrgyz": {
+       "count": 14714,
+       "share_pct": 0.39100814144109647
+      },
+      "eth_russian": {
+       "count": 148673,
+       "share_pct": 3.950819179860822
+      },
+      "eth_turkmen": {
+       "count": 4132,
+       "share_pct": 0.10980329213229649
+      },
+      "eth_other": {
+       "count": 72145,
+       "share_pct": 1.91717292131765
+      }
+     }
+    },
+    "Fergana Region": {
+     "denominator": 4238911,
+     "groups": {
+      "eth_uzbek": {
+       "count": 3928844,
+       "share_pct": 92.68522033135397
+      },
+      "eth_karakalpak": {
+       "count": 3908,
+       "share_pct": 0.09219349026200362
+      },
+      "eth_kazakh": {
+       "count": 1242,
+       "share_pct": 0.029299978225539532
+      },
+      "eth_tajik": {
+       "count": 210203,
+       "share_pct": 4.9588915643664135
+      },
+      "eth_kyrgyz": {
+       "count": 57729,
+       "share_pct": 1.3618828043334714
+      },
+      "eth_russian": {
+       "count": 24913,
+       "share_pct": 0.5877217049378956
+      },
+      "eth_turkmen": {
+       "count": 330,
+       "share_pct": 0.007785018369104706
+      },
+      "eth_other": {
+       "count": 11742,
+       "share_pct": 0.27700510815159834
+      }
+     }
+    },
+    "Khorezm Region": {
+     "denominator": 2140746,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2112789,
+       "share_pct": 98.69405338139134
+      },
+      "eth_karakalpak": {
+       "count": 3130,
+       "share_pct": 0.146210713461569
+      },
+      "eth_kazakh": {
+       "count": 7573,
+       "share_pct": 0.35375518627618596
+      },
+      "eth_tajik": {
+       "count": 201,
+       "share_pct": 0.009389250289385103
+      },
+      "eth_kyrgyz": {
+       "count": 196,
+       "share_pct": 0.009155686849350647
+      },
+      "eth_russian": {
+       "count": 5485,
+       "share_pct": 0.25621909371779744
+      },
+      "eth_turkmen": {
+       "count": 7638,
+       "share_pct": 0.35679151099663386
+      },
+      "eth_other": {
+       "count": 3734,
+       "share_pct": 0.1744251770177312
+      }
+     }
+    },
+    "Tashkent city": {
+     "denominator": 3224838,
+     "groups": {
+      "eth_uzbek": {
+       "count": 2721863,
+       "share_pct": 84.40309249642928
+      },
+      "eth_karakalpak": {
+       "count": 13499,
+       "share_pct": 0.4185946704919751
+      },
+      "eth_kazakh": {
+       "count": 43092,
+       "share_pct": 1.3362531699266753
+      },
+      "eth_tajik": {
+       "count": 21996,
+       "share_pct": 0.6820807742900573
+      },
+      "eth_kyrgyz": {
+       "count": 3023,
+       "share_pct": 0.09374114296594123
+      },
+      "eth_russian": {
+       "count": 299725,
+       "share_pct": 9.294265324335672
+      },
+      "eth_turkmen": {
+       "count": 7317,
+       "share_pct": 0.2268951184524618
+      },
+      "eth_other": {
+       "count": 114323,
+       "share_pct": 3.5450773031079392
+      }
+     }
+    }
+   },
+   "sex_national": {
+    "eth_uzbek": {
+     "total": 34901261,
+     "men": 17699733,
+     "women": 17201528
+    },
+    "eth_karakalpak": {
+     "total": 841397,
+     "men": 423142,
+     "women": 418255
+    },
+    "eth_kazakh": {
+     "total": 707329,
+     "men": 361375,
+     "women": 345954
+    },
+    "eth_tajik": {
+     "total": 1276941,
+     "men": 651928,
+     "women": 625013
+    },
+    "eth_kyrgyz": {
+     "total": 219091,
+     "men": 111035,
+     "women": 108056
+    },
+    "eth_russian": {
+     "total": 606526,
+     "men": 282765,
+     "women": 323761
+    },
+    "eth_turkmen": {
+     "total": 194757,
+     "men": 97643,
+     "women": 97114
+    },
+    "eth_other": {
+     "total": 300019,
+     "men": 138545,
+     "women": 161474
+    }
+   },
+   "urban_rural_national": {
+    "eth_uzbek": {
+     "total": 34901261,
+     "urban": 18714489,
+     "rural": 16186772
+    },
+    "eth_karakalpak": {
+     "total": 841397,
+     "urban": 546138,
+     "rural": 295259
+    },
+    "eth_kazakh": {
+     "total": 707329,
+     "urban": 369330,
+     "rural": 337999
+    },
+    "eth_tajik": {
+     "total": 1276941,
+     "urban": 682708,
+     "rural": 594233
+    },
+    "eth_kyrgyz": {
+     "total": 219091,
+     "urban": 56430,
+     "rural": 162661
+    },
+    "eth_russian": {
+     "total": 606526,
+     "urban": 579249,
+     "rural": 27277
+    },
+    "eth_turkmen": {
+     "total": 194757,
+     "urban": 64617,
+     "rural": 130140
+    },
+    "eth_other": {
+     "total": 300019,
+     "urban": 263768,
+     "rural": 36251
+    }
+   },
+   "mother_tongue_own_national": {
+    "eth_uzbek": {
+     "total": 34901261,
+     "mother_tongue_own_language": 34639344
+    },
+    "eth_karakalpak": {
+     "total": 841397,
+     "mother_tongue_own_language": 773679
+    },
+    "eth_kazakh": {
+     "total": 707329,
+     "mother_tongue_own_language": 545000
+    },
+    "eth_tajik": {
+     "total": 1276941,
+     "mother_tongue_own_language": 752839
+    },
+    "eth_kyrgyz": {
+     "total": 219091,
+     "mother_tongue_own_language": 75426
+    },
+    "eth_russian": {
+     "total": 606526,
+     "mother_tongue_own_language": 569134
+    },
+    "eth_turkmen": {
+     "total": 194757,
+     "mother_tongue_own_language": 110067
+    }
+   },
+   "diversity": {
+    "national_fractionalization": 0.19886793266428715,
+    "categories": 8,
+    "regional_fractionalization": {
+     "Republic of Karakalpakstan": 0.6295705685973225,
+     "Andijan Region": 0.07589288069424804,
+     "Bukhara Region": 0.050004851074282874,
+     "Jizzakh Region": 0.10943029244285152,
+     "Kashkadarya Region": 0.09335434752663108,
+     "Navoi Region": 0.18486349785128553,
+     "Namangan Region": 0.16428633766837109,
+     "Samarkand Region": 0.0776990133221458,
+     "Surkhandarya Region": 0.192608965041152,
+     "Syrdarya Region": 0.21044952800358696,
+     "Tashkent Region": 0.3355507818286424,
+     "Fergana Region": 0.13825730344412068,
+     "Khorezm Region": 0.025911376231322225,
+     "Tashkent city": 0.2774680739023423
+    }
+   },
+   "table_titles": {
+    "2.1": "2.1. Ethnic composition of the population, by region"
+   }
+  }
+ }
 }

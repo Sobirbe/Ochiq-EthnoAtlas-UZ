@@ -142,7 +142,7 @@ What it does, and deliberate choices:
   what was reviewed. (`website/scripts/build.py` can rebuild from the
   committed `data/published_aggregates.json`, but running it in CI would
   add a failure mode for no benefit.)
-- Runs `website/tests/check_site.py` first (1,253 checks at tranche 9c);
+- Runs `website/tests/check_site.py` first (current count printed by the checker; includes a node JS execution smoke test);
   if checks fail, nothing deploys.
 - `permissions` are the minimum Pages deployment needs; `concurrency`
   prevents two deploys racing.
@@ -227,3 +227,17 @@ Open the live site (not the repository files) and check:
   normal build/check pipeline with the agreed attribution wording; if it
   refuses, the pre-deploy gate decision is revisited before any further
   Demoscope-derived content is added.
+
+## Critical-review update (26 December 2026)
+
+The live workflow (`.github/workflows/pages.yml`, created by Sobir)
+still uploads the whole `website/` tree, including build scripts,
+tests and locale dictionaries. The updated
+`.github/workflows/pages.yml.example` stages a publishable allowlist
+(HTML + assets/data/downloads + sitemap/robots/404) into `_site/`
+and uploads that instead. Applying it requires Sobir to paste the
+two changed steps into the live workflow file (the Muse GitHub App
+cannot edit workflow files): replace the "Upload website/ as the
+Pages artifact" step with the "Stage publishable allowlist" step
+plus "Upload staged site as the Pages artifact" step from the
+example, keeping everything else unchanged.

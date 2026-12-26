@@ -14,7 +14,7 @@
   var STR = {
     en: {nsp: " (not separately published in 2026)",
       openProfile: ". Open region profile.",
-      where: function (l) { return "Where " + l + " live"; },
+      where: function (l) { return l + " as a share of each region’s population"; },
       shareM: "share of each territorial unit's population (%)",
       countM: "count of persons in each territorial unit",
       aralWater: "Aral Sea water", aralBed: "Exposed Aral bed",
@@ -25,7 +25,7 @@
       of: function (a, b) { return a + " of " + b; }},
     uz: {nsp: " (2026-yilda alohida eʼlon qilinmagan)",
       openProfile: ". Hudud profilini oçiş.",
-      where: function (l) { return l + " qayerda yaşaydi"; },
+      where: function (l) { return l + " har bir hudud aholisidagi uluşi"; },
       shareM: "har bir hududiy birlik aholisidagi uluş (%)",
       countM: "har bir hududiy birlikdagi aholi soni",
       aralWater: "Orol dengizi suvi", aralBed: "Oçilgan Orol tubi",
@@ -37,7 +37,7 @@
       of: function (a, b) { return b + " dan " + a; }},
     ru: {nsp: " (отдельно не опубликовано в 2026 году)",
       openProfile: ". Открыть профиль региона.",
-      where: function (l) { return "Где живут: " + l; },
+      where: function (l) { return l + ": доля в населении каждого региона"; },
       shareM: "доля в населении каждой территориальной единицы (%)",
       countM: "численность населения в каждой территориальной единице",
       aralWater: "Вода Аральского моря",
@@ -52,7 +52,7 @@
       of: function (a, b) { return a + " из " + b; }},
     kaa: {nsp: " (2026-jılı ayrım járiyalanbaǵan)",
       openProfile: ". Aymaq profilin ashıw.",
-      where: function (l) { return l + " qay jerde jasaydı"; },
+      where: function (l) { return l + " hár bir aymaq xalqındaǵı úlesi"; },
       shareM: "hár bir aymaqlıq birlik xalqındaǵı úles (%)",
       countM: "hár bir aymaqlıq birliktegı xalıq sanı",
       aralWater: "Aral teńizi suwı", aralBed: "Ashılǵan Aral túbi",
@@ -147,21 +147,16 @@
       var values = data.regions.map(function (r) {
         return measure === "share" ? cells[r][1] : cells[r][0];
       });
-      var sorted = values.slice().sort(function (a, b) { return a - b; });
-      var breaks = [];
-      [0.2, 0.4, 0.6, 0.8].forEach(function (q) {
-        var b = sorted[Math.min(sorted.length - 1,
-                                 Math.floor(q * sorted.length))];
-        if (!breaks.length || b > breaks[breaks.length - 1]) breaks.push(b);
-      });
+      var breaks = measure === "share" ? [0.5, 2, 10, 50]
+        : [1000, 10000, 100000, 1000000];
       function cls(v) {
-        return breaks.filter(function (b) { return v > b; }).length;
+        return breaks.filter(function (b) { return v >= b; }).length;
       }
       var label = data.labels[gid];
       data.regions.forEach(function (region) {
         var cell = cells[region];
         var value = measure === "share" ? cell[1] : cell[0];
-        var text = region + ": " + label + " " + share(cell[1]) + "% (" +
+        var text = (data.region_labels ? data.region_labels[region] : region) + ": " + label + " " + share(cell[1]) + "% (" +
           T.of(fmt(cell[0]), fmt(cell[2])) + ") — " + ds.kind_label +
           T.openProfile;
         current[region] = text;
@@ -177,13 +172,21 @@
       });
       caption.textContent = (isMini ? T.where(label) + " — " : label + ", ") +
         (measure === "share" ? T.shareM : T.countM) + ", " + ds.kind_label;
-      var edges = [sorted[0]].concat(breaks, [sorted[sorted.length - 1]]);
+      var status = document.getElementById(uid + "-status");
+      if (status) status.textContent = caption.textContent;
+      var classLabels = measure === "share"
+        ? ["<0.5%", "0.5–<2%", "2–<10%", "10–<50%", "≥50%"]
+        : ["<1,000", "1,000–<10,000", "10,000–<100,000",
+           "100,000–<1,000,000", "≥1,000,000"];
+      if (LANG !== "en") classLabels = classLabels.map(function (t) {
+        return t.replace(/,/g, " ").replace(".", ","); });
+      var classCounts = [0, 0, 0, 0, 0];
+      values.forEach(function (v) { classCounts[cls(v)] += 1; });
       var items = "";
-      for (var i = 0; i < edges.length - 1; i++) {
+      for (var i = 0; i < 5; i++) {
         items += "<li><span class=\"swatch\" style=\"background:" +
-          PALETTE[i] + "\"></span>" + (measure === "share"
-            ? share(edges[i]) + "–" + share(edges[i + 1]) + "%"
-            : fmt(edges[i]) + "–" + fmt(edges[i + 1])) + "</li>";
+          PALETTE[i] + "\"></span>" + classLabels[i] +
+          " (n=" + classCounts[i] + ")</li>";
       }
       items += "<li class=\"legend-aral\"><span class=\"swatch " +
         "aral-water-swatch\"></span>" + T.aralWater + "</li>" +
@@ -200,7 +203,7 @@
           ranked.slice(0, 5).map(function (region) {
             var cell = cells[region];
             return "<li><a href=\"" + prefix + "regions/" +
-              (data.region_slugs ? data.region_slugs[region] : slug(region)) + "/\">" + region + "</a> — " +
+              (data.region_slugs ? data.region_slugs[region] : slug(region)) + "/\">" + (data.region_labels ? data.region_labels[region] : region) + "</a> — " +
               (measure === "share"
                 ? share(cell[1]) + "% (" + fmt(cell[0]) + ")"
                 : fmt(cell[0]) + " (" + share(cell[1]) + "%)") +
@@ -212,7 +215,7 @@
       var rows = ranked.map(function (region) {
         var cell = cells[region];
         return "<tr><th scope=\"row\"><a href=\"" + prefix + "regions/" +
-          (data.region_slugs ? data.region_slugs[region] : slug(region)) + "/\">" + region + "</a></th>" +
+          (data.region_slugs ? data.region_slugs[region] : slug(region)) + "/\">" + (data.region_labels ? data.region_labels[region] : region) + "</a></th>" +
           "<td class=\"num\">" + share(cell[1]) + "</td>" +
           "<td class=\"num\">" + fmt(cell[0]) + "</td>" +
           "<td class=\"num\">" + fmt(cell[2]) + "</td></tr>";
