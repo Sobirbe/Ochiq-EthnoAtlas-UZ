@@ -15,3 +15,6 @@
 - Tranche 2: literature master 35 records (31 verified); benchmarking first pass; census inventory + availability matrix; partial Geographical Society captures archived.
 - Tranche 3 (no downloads): Phase 1 synthesis + gap assessment + historical source inventory; Phase 2 design/methodology/privacy requirements; Phase 5/6 registries seeded; 2017 data-request draft (unsent); Phase 8 statistical methodology prep.
 - Tranche 4 (no downloads/GitHub): Phase 7 foundations — stdlib pipelines/ethnoatlas package (schema §7.2, validators §7.3, registry joins), 11 unit tests on synthetic fixtures (tests/ only) all passing; docs/data_dictionary.md + data/metadata/codebook.xlsx; Phase 9 design prep docs/website_information_architecture.md + translation_dictionary.csv seed (48 rows, Karakalpak blank where unverified); publications/manuscript_outline.md (placeholders only).
+
+## 2026-12-26 — tranche 10 pushed
+- Remote main 275588a (snapshot 554c693 + stale-page deletion). Pages workflow example remains local only (App cannot write .github).
