@@ -20,7 +20,7 @@
     <p class="subtitle">Historical Ethnodemographic Atlas of Uzbekistan</p>
   </div>
   <p class="independent">Independent research project. Principal researcher: Sobir Shukurov. This site is not an official publication and does not imply institutional endorsement.</p>
-  <nav class="main" aria-label="Main navigation"><ul><li><a href=".././">Home</a></li><li><a href="../atlas/">Atlas</a></li><li><a href="../communities/">Ethnic communities</a></li><li><a href="../regions/">Regions</a></li><li><a href="../trends/">Trends and comparison</a></li><li><a href="../languages/">Languages</a></li><li><a href="../research/" aria-current="page">Research and data</a></li><li><a href="../about/">About</a></li></ul></nav>
+  <nav class="main" aria-label="Main navigation"><ul><li><a href=".././">Home</a></li><li><a href="../atlas/">Atlas</a></li><li><a href="../communities/">Ethnic communities</a></li><li><a href="../regions/">Regions</a></li><li><a href="../trends/">Trends and comparison</a></li><li><a href="../districts-1939/">Historical districts 1939</a></li><li><a href="../languages/">Languages</a></li><li><a href="../research/" aria-current="page">Research and data</a></li><li><a href="../about/">About</a></li></ul></nav>
   <p class="lang">Language: <strong aria-current="true" lang="en">English</strong> · <a href="../uz/research/" hreflang="uz" lang="uz">Özbek</a> · <a href="../ru/research/" hreflang="ru" lang="ru">Русский</a> · <a href="../kaa/research/" hreflang="kaa" lang="kaa">Qaraqalpaqsha</a></p>
 </header>
 <main id="main" tabindex="-1"><div class="wrap">
@@ -47,6 +47,14 @@ and classification notes, source and attribution on every row).
 <li><a href="../data/historical_national.json">historical_national.json</a>
 — the same historical aggregates with per-census provenance, as
 consumed by the site build.</li>
+<li><a href="../downloads/districts_1939.csv">districts_1939.csv</a>
+— derived 1939 district/city table (141 whole districts and
+cities, oblast-selected nationalities plus residual, counts,
+recomputed shares, small-count flags, source and attribution on
+every row). <strong>Not CC BY</strong> — see below.</li>
+<li><a href="../data/districts_1939.json">districts_1939.json</a>
+— the same 1939 district aggregates with provenance, as consumed
+by the site build.</li>
 <li><a href="../downloads/README.txt">README.txt</a> — contents,
 licences, caveats and citation for the download bundle. Read it
 before reusing the data.</li>
@@ -68,7 +76,7 @@ sent to the editors on 26 December 2026 and a reply is pending —
 permission has not been granted or claimed. Full reference:
 <a href="../about/#demoscope-reference">About</a>.</p>
 <h2>Sources and licences</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Sources and licences of every figure published on this site"><table><caption>Sources and licences of every figure published on this site</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Source</th><th scope="col">Licence</th><th scope="col" class=num>Denominator</th><th scope="col">Reference date</th><th scope="col">Territory</th></tr></thead><tbody><tr><th scope="row">2021 administrative estimate (not a census)</th><td>data.egov.uz open data portal, dataset 2-001-1779 (permanent population by ethnic composition) — <a href="https://data.egov.uz/">data.egov.uz</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; Reuse with attribution and a link to data.egov.uz. Share-alike: adaptations of this egov-derived view or download must be shared under CC BY-SA 4.0.</td><td class="num">34,558,891</td><td>1 January 2021 (inferred; see notes)</td><td>Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file</td></tr><tr><th scope="row">2026 census (final results)</th><td>National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results, tables 2.1, 2.3, 2.4 and 2.10 — <a href="https://www.stat.uz/">www.stat.uz</a></td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Reuse with attribution to the National Statistics Committee of the Republic of Uzbekistan and a link to www.stat.uz.</td><td class="num">39,047,321</td><td>15 January 2026</td><td>Republic of Uzbekistan, national + 14 territorial units</td></tr><tr><th scope="row">1926 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/ussr_nac_26.php?reg=6">ussr_nac_26.php?reg=6</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1926 All-Union census published tables, as transcribed in the Demoscope Weekly historical census archive.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">5,272,801</td><td>17 December 1926</td><td>Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR).</td></tr><tr><th scope="row">1939 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_39.php?reg=8">sng_nac_39.php?reg=8</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1939 census materials, Russian State Archive of the Economy (RGAE), fond 1562, opis 336, as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">6,271,269</td><td>17 January 1939</td><td>Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan.</td></tr><tr><th scope="row">1959 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_59.php?reg=13">sng_nac_59.php?reg=13 (+ sng_nac_59.xls)</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1959 census materials, RGAE fond 1562, opis 336, ed. 1566a–1566d, Tables 3–4, as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">8,105,704</td><td>15 January 1959</td><td>Uzbek SSR within its 1959 boundaries.</td></tr><tr><th scope="row">1970 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_70.php?reg=4">sng_nac_70.php?reg=4 (+ sng_nac_70.xls)</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1970 census materials, RGAE fond 1562, opis 336, ed. 3998–4185, Table 7s, as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">11,959,582</td><td>15 January 1970</td><td>Uzbek SSR within its 1970 boundaries.</td></tr><tr><th scope="row">1979 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_79.php?reg=4">sng_nac_79.php?reg=4 (+ sng_nac_79.xls)</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1979 census materials, RGAE fond 1562, opis 336, ed. 6174–6238, Table 9s, as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">15,389,307</td><td>17 January 1979</td><td>Uzbek SSR within its 1979 boundaries.</td></tr><tr><th scope="row">1989 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_89.php?reg=4">sng_nac_89.php?reg=4 (+ sng_nac_89.xls)</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1989 census materials, Goskomstat working archive, Table 9s (nationality by mother tongue), as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">19,810,077</td><td>12 January 1989</td><td>Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Sources and licences of every figure published on this site"><table><caption>Sources and licences of every figure published on this site</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Source</th><th scope="col">Licence</th><th scope="col" class=num>Denominator</th><th scope="col">Reference date</th><th scope="col">Territory</th></tr></thead><tbody><tr><th scope="row">2021 administrative estimate (not a census)</th><td>data.egov.uz open data portal, dataset 2-001-1779 (permanent population by ethnic composition) — <a href="https://data.egov.uz/">data.egov.uz</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; Reuse with attribution and a link to data.egov.uz. Share-alike: adaptations of this egov-derived view or download must be shared under CC BY-SA 4.0.</td><td class="num">34,558,891</td><td>1 January 2021 (inferred; see notes)</td><td>Republic of Uzbekistan, national + 14 territorial units; no district level and no urban/rural split in the file</td></tr><tr><th scope="row">2026 census (final results)</th><td>National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results, tables 2.1, 2.3, 2.4 and 2.10 — <a href="https://www.stat.uz/">www.stat.uz</a></td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Reuse with attribution to the National Statistics Committee of the Republic of Uzbekistan and a link to www.stat.uz.</td><td class="num">39,047,321</td><td>15 January 2026</td><td>Republic of Uzbekistan, national + 14 territorial units</td></tr><tr><th scope="row">1926 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/ussr_nac_26.php?reg=6">ussr_nac_26.php?reg=6</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1926 All-Union census published tables, as transcribed in the Demoscope Weekly historical census archive.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">5,272,801</td><td>17 December 1926</td><td>Uzbek SSR including the Tajik ASSR, excluding Karakalpakstan — not modern Uzbekistan. A total of 4,565,432 excluding the Tajik ASSR appears in 1939 comparisons; shares here use the published denominator 5,272,801 (incl. Tajik ASSR).</td></tr><tr><th scope="row">1939 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_39.php?reg=8">sng_nac_39.php?reg=8</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1939 census materials, Russian State Archive of the Economy (RGAE), fond 1562, opis 336, as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">6,271,269</td><td>17 January 1939</td><td>Uzbek SSR including the Karakalpak ASSR, excluding Tajikistan (separate SSR since 1929) — closer to, but not identical with, modern Uzbekistan.</td></tr><tr><th scope="row">1959 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_59.php?reg=13">sng_nac_59.php?reg=13 (+ sng_nac_59.xls)</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1959 census materials, RGAE fond 1562, opis 336, ed. 1566a–1566d, Tables 3–4, as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">8,105,704</td><td>15 January 1959</td><td>Uzbek SSR within its 1959 boundaries.</td></tr><tr><th scope="row">1970 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_70.php?reg=4">sng_nac_70.php?reg=4 (+ sng_nac_70.xls)</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1970 census materials, RGAE fond 1562, opis 336, ed. 3998–4185, Table 7s, as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">11,959,582</td><td>15 January 1970</td><td>Uzbek SSR within its 1970 boundaries.</td></tr><tr><th scope="row">1979 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_79.php?reg=4">sng_nac_79.php?reg=4 (+ sng_nac_79.xls)</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1979 census materials, RGAE fond 1562, opis 336, ed. 6174–6238, Table 9s, as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">15,389,307</td><td>17 January 1979</td><td>Uzbek SSR within its 1979 boundaries.</td></tr><tr><th scope="row">1989 census (national table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/sng_nac_89.php?reg=4">sng_nac_89.php?reg=4 (+ sng_nac_89.xls)</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1989 census materials, Goskomstat working archive, Table 9s (nationality by mother tongue), as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">19,810,077</td><td>12 January 1989</td><td>Uzbek SSR within its 1989 boundaries (last Soviet census; independence 1991).</td></tr><tr><th scope="row">1939 census (district/city table, derived)</th><td>Demoscope Weekly historical census archive, table <a href="https://www.demoscope.ru/weekly/ssp/ussr_nac_39_ra.xls">ussr_nac_39_ra.xls</a> — <a href="https://www.demoscope.ru/">demoscope.ru</a>; original: 1939 census materials, Russian State Archive of the Economy (RGAE), fond 1562, opis 336, as cited by Demoscope Weekly.</td><td>Not CC BY — attribution required, rights remain with the source; permission request sent 26 December 2026, reply pending (see About)</td><td class="num">6,271,269</td><td>17 January 1939</td><td>Uzbek SSR including the Karakalpak ASSR, in its 1939 oblasts and districts — not modern regions or districts.</td></tr></tbody></table></div>
 <p>The dataset title refers to permanent population by ethnic composition; the reference date 1 January 2021 is inferred from the total and portal metadata in the project records and is not printed in the CSV itself.</p>
 <p>Final results; ethnic tables 2.1 (by region), 2.3 (by sex), 2.4 (urban/rural) and 2.10 (mother tongue) publish seven named groups + other only. No fuller group list has been located in the final release.</p>
 <h2>Methodology in brief</h2>
@@ -84,8 +92,10 @@ are different categories and are never compared as if they were one.</li>
 <li>No interpolation of missing ethnicity data, no inferred district
 counts, no synthetic ethnic maps, no identification of individuals
 or households. District-level publication requires separate
-disclosure and quality review; there are no mahalla-level ethnicity
-maps.</li>
+disclosure and quality review — completed for the 1939
+district/city table on 26 December 2026 (leaf units only, small
+counts flagged, subunits held, table only); there are no
+mahalla-level ethnicity maps.</li>
 <li>A missing value means “not separately published in the source table used here”. It never means zero. A group inside a residual
 “other” category is a publication truncation, not a disappearance.
 A reported 0 in a source cell is shown as 0.</li>
@@ -111,33 +121,39 @@ original labels exactly; labels that are not the same category
 (e.g. historical «цыгане» vs Lyuli) are not equated.</li>
 </ul>
 <h2>Data coverage</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Data coverage of this website"><table><caption>Data coverage of this website</caption><thead><tr><th scope="col">Source</th><th scope="col">National</th><th scope="col">Regional</th><th scope="col">District</th><th scope="col">Map</th></tr></thead><tbody><tr><th scope="row">1926–1989 censuses (historical series)</th><td>Published here (national tables, full category lists, with Demoscope Weekly attribution)</td><td>Not published here — no open regional historical table acquired for 1959–1989</td><td>Held pending disclosure and data-quality review (1939 district/city table)</td><td>Not mapped: no verified historical boundary geometry; historical counts are not drawn on modern boundaries</td></tr><tr><th scope="row">2021 administrative estimate (data.egov.uz 2-001-1779)</th><td>Published here (21 named groups + other)</td><td>Published here (14 territorial units)</td><td>Not in the source file</td><td>Regional map on the home and atlas pages (candidate research boundaries)</td></tr><tr><th scope="row">2026 census, final results (NSC tables 2.1/2.3/2.4/2.10)</th><td>Published here (7 named groups + other)</td><td>Published here (14 territorial units)</td><td>Not released in the sources used — pending release</td><td>Regional map on the home and atlas pages (candidate research boundaries)</td></tr><tr><th scope="row">Languages (mother tongue)</th><td>Published here in part: share of each named 2026 group naming its own group&#x27;s language as mother tongue (table 2.10)</td><td>Not published here</td><td>Not published here</td><td>—</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table: Data coverage of this website"><table><caption>Data coverage of this website</caption><thead><tr><th scope="col">Source</th><th scope="col">National</th><th scope="col">Regional</th><th scope="col">District</th><th scope="col">Map</th></tr></thead><tbody><tr><th scope="row">1926–1989 censuses (historical series)</th><td>Published here (national tables, full category lists, with Demoscope Weekly attribution)</td><td>Not published here — no open regional historical table acquired for 1959–1989</td><td>1939 district/city table published here, table only (141 districts and cities; other years not acquired)</td><td>Not mapped: no verified historical boundary geometry; historical counts are not drawn on modern boundaries</td></tr><tr><th scope="row">2021 administrative estimate (data.egov.uz 2-001-1779)</th><td>Published here (21 named groups + other)</td><td>Published here (14 territorial units)</td><td>Not in the source file</td><td>Regional map on the home and atlas pages (candidate research boundaries)</td></tr><tr><th scope="row">2026 census, final results (NSC tables 2.1/2.3/2.4/2.10)</th><td>Published here (7 named groups + other)</td><td>Published here (14 territorial units)</td><td>Not released in the sources used — pending release</td><td>Regional map on the home and atlas pages (candidate research boundaries)</td></tr><tr><th scope="row">Languages (mother tongue)</th><td>Published here in part: share of each named 2026 group naming its own group&#x27;s language as mother tongue (table 2.10)</td><td>Not published here</td><td>Not published here</td><td>—</td></tr></tbody></table></div>
 <p class="source"><strong>Coverage statement:</strong> project status
 as documented in PROJECT_PROGRESS.md (26 December 2026).</p>
 <div class="notice" id="historical-coverage">
-<strong>Historical national tables published; regional and district
-historical tables held.</strong> National ethnic-composition tables
-for the 1926, 1939, 1959, 1970, 1979 and 1989 censuses are published
-on the <a href="../trends/">Trends</a> page and in the community
-profiles, derived from the Demoscope Weekly historical census
-archive with full attribution (see
-<a href="../about/#demoscope-reference">About</a> for the reference and permission
-status). Regional (oblast) historical tables were not openly
-available in that archive for 1959–1989 and are not published here.
-The 1939 district/city table is held pending separate disclosure
-and data-quality review. Historical counts are never drawn on
-modern boundaries and district counts are never inferred from
-regional or national shares.
+<strong>Historical national tables and the 1939 district/city
+table published; regional historical tables held.</strong> National
+ethnic-composition tables for the 1926, 1939, 1959, 1970, 1979 and
+1989 censuses are published on the <a href="../trends/">Trends</a>
+page and in the community profiles, and the 1939 district/city
+table (141 districts and cities) is published table-only on the
+<a href="../districts-1939/">1939 districts</a> page, both derived from
+the Demoscope Weekly historical census archive with full
+attribution (see <a href="../about/#demoscope-reference">About</a> for the reference and
+permission status). Regional (oblast) historical tables were not
+openly available in that archive for 1959–1989 and are not
+published here. Historical counts are never drawn on modern
+boundaries and district counts are never inferred from regional or
+national shares.
 </div>
 <div class="notice" id="district-coverage">
-<strong>District data pending release and review.</strong>
-No district-level ethnic table is published here. The 2021 estimate
-and the 2026 census final tables used on this site stop at the 14
-territorial units; district-level 2026 results have not been released
-in the sources used, and the 1939 historical district table is held pending
-separate disclosure and data-quality review.
-District counts are never inferred from regional shares, and there
-are no mahalla-level ethnicity maps.
+<strong>District data: 1939 published as a table; modern district
+data pending release.</strong>
+The 1939 census district/city table (141 whole districts and
+cities in the six 1939 oblasts) is published on the
+<a href="../districts-1939/">1939 districts</a> page after disclosure and
+data-quality review — table only, because 1939 boundary geometry
+is not yet verified and historical counts are never drawn on
+modern boundaries. The 2021 estimate and the 2026 census final
+tables used on this site stop at the 14 territorial units;
+district-level 2026 results have not been released in the sources
+used (<strong>2021 administrative estimate (not a census)</strong>).
+District counts are never inferred from regional shares, and
+there are no mahalla-level ethnicity maps.
 </div>
 <h2>Reproducibility</h2>
 <p>The site is static HTML/CSS with a small progressive-enhancement
@@ -148,12 +164,14 @@ script. Raw third-party downloads are parsed only inside a sandbox by
 renders the site from that JSON, and
 <code>website/data/historical_national.json</code> is produced by
 <code>website/scripts/extract_historical.py</code> from the
-validated processed dataset (national rows only; the 1939 district
-table is held for disclosure review), and
+validated processed dataset (national rows only);
+<code>website/data/districts_1939.json</code> is produced by
+<code>website/scripts/extract_districts1939.py</code> from the
+1939 district workbook after disclosure review, and
 <code>website/tests/check_site.py</code> checks links, accessibility
-basics, attribution/licence labelling, historical values against
-the extracted data, absence of held district data, and data
-integrity. Interface strings live in
+basics, attribution/licence labelling, historical and 1939
+district values against the extracted data, absence of held
+subunit data, and data integrity. Interface strings live in
 <code>website/locales/</code>: the site is published in English,
 Uzbek (Latin, latest orthography Ö Ğ Ş Ç), Russian and Karakalpak.
 The Karakalpak version is a machine-assisted translation pending
@@ -161,6 +179,11 @@ native-speaker review and is labelled as such; Uzbek (Cyrillic) is
 deferred until a reviewed transliteration can be checked.</p>
 <h2>Changelog</h2>
 <ul class="tight">
+<li>0.5.0 (26 December 2026) — 1939 district/city table published
+table-only after disclosure review (141 districts and cities,
+oblast-selected nationalities plus residual, small counts flagged,
+subunits held, no modern-boundary map), in all four languages,
+with downloadable derived CSV.</li>
 <li>0.4.0 (26 December 2026) — full Uzbek (Latin, latest
 orthography Ö Ğ Ş Ç), Russian and Karakalpak versions of all 44
 pages with a language switcher; the Karakalpak version is
@@ -172,8 +195,8 @@ candidate research boundaries with attribution); historical national
 tables 1926–1989 published on Trends and in community profiles with
 full Demoscope Weekly attribution on the project owner's decision
 (permission request sent 26 December 2026, reply pending; not CC
-BY), downloadable derived CSV; regional/district historical tables
-still held.</li>
+BY), downloadable derived CSV; regional historical tables and the
+1939 district table still held at that version.</li>
 <li>0.2.0 (26 December 2026) — 2026 census final results replace the
 earlier table; 2021 administrative estimate (data.egov.uz,
 CC BY-SA 4.0) added with 21 named groups; community profiles for all
@@ -186,7 +209,7 @@ yet deployed as a public release.</li>
 <li>0.1.0 (26 December 2026) — first static skeleton. Superseded by
 0.2.0; its historical shares are no longer published.</li>
 </ul>
-<h2>How to cite</h2><p>EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov), “Research and data”, accessed [date]. Figures must also be cited to their original source under its licence: 2026 census final results to the National Statistics Committee of the Republic of Uzbekistan (CC BY 4.0, <a href="https://www.stat.uz/">www.stat.uz</a>); the 2021 administrative estimate to <a href="https://data.egov.uz/">data.egov.uz</a> (CC BY-SA 4.0, share-alike for adaptations); historical 1926–1989 figures to the Demoscope Weekly historical census archive (demoscope.ru) and the original census materials cited per census — attribution required, not CC BY.</p>
+<h2>How to cite</h2><p>EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov), “Research and data”, accessed [date]. Figures must also be cited to their original source under its licence: 2026 census final results to the National Statistics Committee of the Republic of Uzbekistan (CC BY 4.0, <a href="https://www.stat.uz/">www.stat.uz</a>); the 2021 administrative estimate to <a href="https://data.egov.uz/">data.egov.uz</a> (CC BY-SA 4.0, share-alike for adaptations); historical 1926–1989 figures (including the 1939 district/city table) to the Demoscope Weekly historical census archive (demoscope.ru) and the original census materials cited per census — attribution required, not CC BY.</p>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Independent research project. Principal researcher: Sobir Shukurov. This site is not an official publication and does not imply institutional endorsement.</p>
@@ -198,7 +221,8 @@ via <a href="https://www.stat.uz/">www.stat.uz</a>; 2021 administrative
 estimate via <a href="https://data.egov.uz/">data.egov.uz</a>, <a
 href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
 (share-alike for egov-derived views and downloads). Historical
-1926–1989 national tables: derived from the Demoscope Weekly
+1926–1989 national tables and the 1939 district/city table:
+derived from the Demoscope Weekly
 historical census archive (<a
 href="https://www.demoscope.ru/">demoscope.ru</a>) with attribution;
 not under the CC BY claim above — rights remain with the source;
