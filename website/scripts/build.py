@@ -1203,15 +1203,8 @@ not comparable with each other. It is profiled here only so the
 truncation is explicit.</div>"""
     body = f"""
 <h1>{esc(label)}</h1>
-<div class="notice"><strong>Notes on use.</strong> Source label in the
-2021 administrative estimate: <span lang="uz">{esc(src_label)}</span>.
-2021 is an administrative estimate, not a census; 2026 is the census
-final result. Differences between them mix any real change with
-method, coverage and classification differences (21 named groups in
-2021, seven in 2026) and are not a measured rate of change.
-{esc(LOCALE['missing_not_zero'])} The historical census series for
-this group (1926–1989, national tables) is shown below with its
-original published labels.</div>
+<p class="source">Source label in the 2021 administrative estimate:
+<span lang="uz">{esc(src_label)}</span></p>
 {other_note}
 <h2>National count and share</h2>
 <figure class="chart"><figcaption>{esc(label)} share of the national
@@ -1326,19 +1319,6 @@ def region_page(region):
     f26 = NSC["diversity"]["regional_fractionalization"][region]
     body = f"""
 <h1>{esc(region)}</h1>
-<div class="notice"><strong>Notes on use.</strong> 2021 is an
-administrative estimate, not a census; 2026 is the census final
-result, seven named groups + other, so every other group — including
-Tatars, Koreans and Ukrainians — is inside “other ethnic groups” in
-2026. {esc(LOCALE['missing_not_zero'])} Differences between the two
-columns mix any real change with method, coverage and classification
-differences and are not a measured rate of change. Historical
-composition of this unit is not published here (no open regional
-historical table acquired; national historical tables are on the
-<a href="../../trends/">Trends</a> page and the 1939 district/city
-table, on 1939 boundaries that do not correspond to this unit, is
-on the <a href="../../districts-1939/">1939 districts</a>
-page).</div>
 <h2>Composition, 2026 census (final results)</h2>
 <figure class="chart"><figcaption>Ethnic composition of
 {esc(region)}, 2026 census (final results)</figcaption>{chart}
@@ -2194,6 +2174,22 @@ review; region and group names follow the forms used on the
 project owner's other sites where attested. Uzbek (Cyrillic) is
 deferred until a reviewed transliteration can be checked.</li>
 </ul>
+<h2 id="notes-on-use">Notes on use</h2>
+<p>2021 is an administrative estimate, not a census; 2026 is the
+census final result, seven named groups + other, so every other
+group — including Tatars, Koreans and Ukrainians — is inside
+“other ethnic groups” in 2026. A missing value means “not
+separately published in the source table used here”. It never
+means zero. Differences between 2021 and 2026 mix any real change
+with method, coverage and classification differences (21 named
+groups in 2021, seven in 2026) and are not a measured rate of
+change. Historical composition of a modern region is not published
+here: no open regional historical table has been acquired; national
+historical tables are on the <a href="../trends/">Trends</a> page,
+community-profile historical series use original published labels,
+and the 1939 district/city table, on 1939 boundaries that do not
+correspond to modern units, is on the
+<a href="../districts-1939/">1939 districts</a> page.</p>
 {sources_section()}
 <h2 id="demoscope-reference">Historical census tables: source
 reference and permission status</h2>

@@ -156,7 +156,7 @@ def main():
                    cite="How to cite",
                    census="2026 census", final="final",
                    estimate="2021 administrative estimate",
-                   sharealike="share-alike", notcensus="not a census"),
+                   sharealike="share-alike", notcensus="not a census", notes="Notes on use"),
         "uz": dict(lang='<html lang="uz-Latn">',
                    indep=("Mustaqil tadqiqot loyihasi",
                           "institutsional"),
@@ -165,7 +165,7 @@ def main():
                    cite="Qanday iqtibos keltiriş",
                    census="2026-yilgi aholi röyxati", final="yakuniy",
                    estimate="maʼmuriy baho", sharealike="CC BY-SA 4.0",
-                   notcensus="emas"),
+                   notcensus="emas", notes="Foydalaniş böyiça izohlar"),
         "ru": dict(lang='<html lang="ru">',
                    indep=("Независимый исследовательский проект",
                           "институциональной поддержки"),
@@ -174,7 +174,7 @@ def main():
                    cite="Как цитировать",
                    census="переписи 2026", final="окончательн",
                    estimate="административная оценка", sharealike="CC BY-SA 4.0",
-                   notcensus="не перепис"),
+                   notcensus="не перепис", notes="Примечания по использованию"),
         "kaa": dict(lang='<html lang="kaa">',
                     indep=("Ǵárezsiz izertlew joybarı",
                            "institucional"),
@@ -183,7 +183,7 @@ def main():
                    cite="Qalay silteme beriw kerek",
                     census="2026-jılǵı xalıq sanaw", final="juwmaqlawshı",
                     estimate="administrativ bahalaw", sharealike="CC BY-SA 4.0",
-                    notcensus="emes"),
+                    notcensus="emes", notes="Paydalanıw boyınsha eskertpeler"),
     }
     for path in pages:
         rel = path.relative_to(ROOT)
@@ -237,6 +237,14 @@ def main():
                        "Tap a region to open its profile"):
             check(filler not in text,
                   f"{rel}: decluttered filler back: {filler!r}")
+        # Notes on use: once in About, never repeated on profiles
+        # (Sobir, 2026-12-26)
+        if rel.name == "index.html" and "about" in rel.parts:
+            check('id="notes-on-use"' in raw and N["notes"] in text,
+                  f"{rel}: Notes on use section missing in About")
+        else:
+            check(N["notes"] not in text,
+                  f"{rel}: repeated Notes on use block back")
         check(not re.search(r"lorem ipsum|\bTODO\b|\bFIXME\b", raw),
               f"{rel}: placeholder text present")
         for svg in page.svgs:
