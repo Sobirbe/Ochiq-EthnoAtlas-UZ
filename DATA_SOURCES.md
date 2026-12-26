@@ -35,3 +35,116 @@ Status vocabulary (spec §3.4): Verified and downloaded / Verified but not downl
 - Demoscope 1939 district Excel verified live (3,726,336 bytes) but **not downloaded** — download approval timed out; retry needs Sobir present. Same for NSC 2026 preliminary-results PDF (94 pp., stat.uz): ethnic by 14 regions p.62, ethnicity×sex pp.63–70, language by region p.71; only 7 named groups + Other (300,019); full group list **Not found**; check aholi.stat.uz for Excel.
 - data.egov.uz 2-001-1779 partly resolved: reference year 2021 inferred from citing sources; geography/categories/download link unresolved (portal text = navigation only).
 - Geographical Society vol.54/58: origin unreachable from this egress; truncated Wayback captures (5 MiB each of 8.68 MB / 30.05 MB) archived in `sources/` with checksums; B = pp.42–54, D = pp.73–81, both verified. 2017 dataset: article cites Goskomstat materials as of 1.01.2017 + data.gov.uz, **no identifier/table number**. Author contact published: viktor-f-89@mail.ru. Full detail `reports/tranche2_geosoc.md`.
+
+## Tranche 9 (2026-12-26): redistribution terms + renewed 2026 full-list search
+
+Access date for all URLs below: 2026-12-26. Terms-page captures archived in
+`data/raw/terms/` (local only, .gitignore); hashes in
+`data/metadata/download_manifest.csv`. This is a documentation check, not legal advice.
+
+### 1. Demoscope Weekly (demoscope.ru) — conclusion: NOT DOCUMENTED
+- Searched (RU/EN): «Демоскоп Weekly авторские права / перепечатка», "Demoscope Weekly
+  copyright terms of use reproduction", site-restricted «при перепечатке / ссылка на
+  Демоскоп», «использование материалов / разрешается». No reuse/copyright terms page found.
+- Checked directly: current issue https://www.demoscope.ru/weekly/2026/01143/index.php
+  (15–28 Dec 2026, ISSN 1726-2891, editor-in-chief Nikita Mkrtchyan), "О проекте"
+  https://www.demoscope.ru/weekly/proekt.php (team/history/publisher — HSE Vishnevsky
+  Institute of Demography; no reuse terms), and the appendix (ssp) table pages already
+  archived (footer: demoscope@demoscope.ru, ISSN 1726-2887; no licence, no attribution
+  formula, no © notice found).
+- Conclusion: **not documented** — no explicit permission to republish aggregate census
+  tables or the 1939 district workbook, with or without attribution, was found. Citing
+  individual figures with attribution is ordinary scholarly practice, but bulk
+  republication of Demoscope's compiled/transcribed tables is not documented as
+  permitted. Raw + derived Demoscope tables therefore stay local. Next step if
+  publication is wanted: written permission request to the editors
+  (demoscope@demoscope.ru), and/or republication from the underlying archival/official
+  sources (e.g. RGAE fond 1562 op. 336 for 1939) rather than Demoscope's compilation.
+
+### 2. NSC stat.uz / SIAT / census2026 portal — conclusion: PERMITTED WITH ATTRIBUTION (CC BY 4.0)
+- stat.uz footer (https://stat.uz/en, captured `data/raw/terms/stat_uz_en.html`):
+  "When referencing information, a link to www.stat.uz should be provided. All site
+  materials are available under license: Creative Commons Attribution 4.0 International"
+  (licence link http://creativecommons.org/licenses/by/4.0/).
+- Final-results portal https://stat.uz/census2026/index.html footer (Uzbek):
+  «Ma'lumotlardan foydalanganda manbani ko'rsatish va www.stat.uz ga havola berish shart
+  (CC BY 4.0)» — when using the data, indicating the source and linking to www.stat.uz
+  is mandatory (CC BY 4.0).
+- SIAT dataset page https://siat.stat.uz/data/246/ : JSON-LD `"license":
+  "https://creativecommons.org/licenses/by/4.0/"` and footer «Manba: O'zbekiston
+  Respublikasi Statistika agentligi · Litsenziya: CC BY 4.0». No SIAT ethnic-composition
+  dataset was located in search.
+- aholi.stat.uz footer is narrower: «© 2026 O'zbekiston Respublikasi Milliy statistika
+  qo'mitasi; materiallardan foydalanganda, www.aholi.stat.uz havolani keltirish
+  majburiy» (link mandatory when using materials) — no CC licence stated on that
+  subdomain. The 2026 preliminary PDF is hosted on stat.uz, so the stat.uz CC BY 4.0
+  site-materials statement is the applicable documented term for it; aholi-hosted files
+  are documented only as attribution/link-required.
+- Conclusion: **permitted with attribution** for stat.uz / SIAT / census2026-portal
+  aggregate tables: republish/derive under CC BY 4.0 with source credit + link to
+  www.stat.uz and licence notice. (Project still keeps raw files local by convention;
+  that is now a choice, not a terms requirement, for NSC material.)
+
+### 3. data.egov.uz open-data portal — conclusion: PERMITTED WITH CONDITIONS (attribution/link + CC BY-SA 4.0 as displayed)
+- Terms of Use https://data.egov.uz/eng/copyrights (body loaded via portal API
+  https://data.egov.uz/apiClient/Main/GetNewsId?slug=portal-haqida-1 , archived
+  `data/raw/terms/egov_terms_api.json`): "The User has the right to use (including
+  repeatedly) open data freely, indefinitely, free of charge and without limitation of
+  the territory of use, including the right to copy, publish, distribute, modify open
+  data and combine it with other information, use open data for commercial purposes…"
+  The current terms text itself states no attribution condition.
+- Portal footer (dataset and terms pages, captured): `rel="license"` link to
+  http://creativecommons.org/licenses/by-sa/4.0/ with CC BY-SA badge, plus "When using
+  the site materials in whole or in part, a link to the site is required" and
+  "© 2015–2026 All rights reserved". The predecessor portal's terms
+  (https://olddata.gov.uz/uz/pages/copyright, search-indexed copy; direct fetch failed
+  2026-12-26) additionally required lawful use, no distortion, and a source link.
+- No dataset-level licence field exists in the API metadata (`accessRights: null`).
+- Conclusion: **permitted with conditions** — republish with attribution to NSC via
+  data.egov.uz + link, and treat adaptations as CC BY-SA 4.0 (share-alike) per the
+  portal's displayed licence; do not distort. The share-alike condition is the
+  portal-footer licence, not a dataset-specific field, so it is recorded as displayed,
+  not overclaimed.
+
+### 4. Renewed search: NSC 2026 full ethnic group list — still NOT FOUND (final portal checked exhaustively)
+- New find: aholi.stat.uz homepage banner links the final-results data portal
+  https://stat.uz/census2026/index.html ("yakuniy natijalar", 13 Nov 2026; press
+  release + 407 tables, XLSX/CSV, republic/region/district/city). Homepage itself is
+  unchanged (206,095 B, same as tranche-5 capture); its Publications menu still lists
+  only the preliminary results.
+- Downloaded lawfully (CC BY 4.0, see §2) to `data/raw/nsc2026-final/` with SHA-256 in
+  the manifest: portal index HTML, full table bundle
+  `data/census-data.fcca4a077088.json` (3,125,556 B, 407 tables), ethnic tables
+  2.1 / 2.3 / 2.4 / 2.10 (English CSV via
+  `api/download.php?lang=en&fmt=csv&t=<id>`), English press release PDF (11 pp.).
+- Ethnic tables in the final portal: 2.1 (by region), 2.3 (× sex), 2.4 (× urban/rural),
+  2.10 (mother tongue of selected nationalities) — **all still 7 named groups + Other**
+  (Uzbeks 34,901,261; Tajiks 1,276,941; Karakalpaks 841,397; Kazakhs 707,329; Russians
+  606,526; Kyrgyz 219,091; Turkmens 194,757; other 300,019; total 39,047,321 — identical
+  to preliminary). Full-text search of all 407 tables for Tatar/Korean/Ukrainian/
+  Armenian/Azerbaijani/Lyuli/Jewish (Cyrillic forms): zero hits. Table IDs 2.2, 2.8, 2.9
+  are absent from the catalogue; reason not documented on the portal.
+- Web searches (EN/RU/UZ, 2026-12-26): final-results reporting (Kun.uz 26 Nov, Gazeta,
+  UzDaily, Daryo, Tashkent Times) likewise gives only 7 + Other; staged publication may
+  continue to 1 Jul 2027. No full group list, no district ethnic table found.
+- Status: full 2026 ethnic group list **Not found** as of 2026-12-26; the authoritative
+  final portal has been checked table-by-table, so this is now a documented absence
+  from the published final release, not an unsearched gap. Re-check the portal
+  (table bundle filename is content-hashed) when later tranches run.
+
+### 5. data.egov.uz dataset 2-001-1779 — RESOLVED via portal API, downloaded
+- Metadata: https://data.egov.uz/apiClient/Main/GetById?id=6117a05996188a0f14ac917b
+  ("Permanent population by national and / or ethnic group, urban / rural place of
+  residence", org NSC, created 2021-08-14, updated 2025-07-02, nextUpdate 2027-06-29,
+  periodType 4 unexplained, most meta fields null incl. referencePeriod).
+- Data: https://data.egov.uz/apiData/MainData/GetByFile?id=6117a05996188a0f14ac917b&fileType=4&tableType=2
+  (CSV; fileType 1 = JSON, also archived). Archived to `data/raw/egov/` with SHA-256.
+- Content: 21 named groups + "boshqa millatlar" (other) × national + 14 regions; **no
+  urban/rural split in the file despite the title, no district level**. Groups: Uzbek,
+  Karakalpak, Russian, Ukrainian, Belarusian, Kazakh, Georgian, Azerbaijani,
+  Lithuanian, Moldovan, Latvian, Kyrgyz, Tajik, Armenian, Turkmen, Estonian, Tatar,
+  Jewish, German, Korean, Lyuli, other. National total 34,558,891 = permanent
+  population at 1 Jan 2021 (reference date inferred from the total, not stated in
+  metadata). All 15 columns sum exactly (group sum = total, every region).
+- Use: a pre-census administrative-estimate table (2021), not census data; label as
+  such. Licence: §3 above (attribution/link + CC BY-SA 4.0 as displayed).

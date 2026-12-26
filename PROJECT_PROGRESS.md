@@ -1,6 +1,6 @@
 # Project progress — EthnoAtlas UZ
 
-Last updated: 2026-12-26 (tranche 7).
+Last updated: 2026-12-26 (tranche 9).
 
 ## Authorization
 Sobir Shukurov granted full autonomous execution authorization for Phases 0–12 on 2026-12-26 (routine research, development, commits to the authorized repo, deployment to free hosting). Exceptions: expenditure; restricted/confidential data; irreversible deletion; credential disclosure; formal journal submission/external publication; unresolvable legal/ethical/scientific issues; platform-mandated confirmations.
@@ -20,7 +20,7 @@ Not started / In progress / Completed and verified / Completed with limitations 
 | 6 Geographical harmonization | In progress | geography_registry.csv (15 contemporary units) + boundary_change_log.csv (8 changes) seeded tranche 3; official SOATO list + Karakalpak names to verify |
 | 8 Analysis | In progress | First descriptive analysis done tranche 7 (1926/1939/2026 national, 2026 regional); 1989 excluded, full table not acquired |
 | 7 Database | In progress | Processed CSV built tranche 7 (387 obs, local); duckdb/pyarrow unavailable, CSV interchange; codebook regenerated |
-| 9 Website | In progress (design prep only) | IA + data contracts + i18n seed tranche 4; no coding until data acquired/validated |
+| 9 Website | In progress | Static skeleton built tranche 9 (32 pages, EN, published aggregates only, checks 1,253/0 failures); not deployed; atlas map + languages gated on geometry/data |
 | 10–12 | Not started | Manuscript outline prep done tranche 4 (Phase 11) |
 
 ## Tranche 1 results (2026-12-26)
@@ -92,3 +92,17 @@ Not started / In progress / Completed and verified / Completed with limitations 
 - Historical geography: `historical_geography_registry_1939.csv` 357 workbook rows (labels/structure, no totals): 6 oblast totals + 141 leaf units (25 cities + 116 districts) + 210 subunits; partition sums exact. geography_registry unit levels/parents corrected. `geography_crosswalk.csv`: 1926 territory unresolved vs modern; 1939 provisional; Karakalpakstan label continuity provisional; Khorezm candidate unverified; 4 oblasts many-to-many unresolved. No district-modern mapping asserted.
 - Disclosure review (`data/metadata/disclosure_review_1939_district.csv`, report tranche8): workbook distributes only 6–10 selected nationalities per oblast + partial residual; selected+residual exact for every leaf unit; all-102-column sum double-counts (52 extra named leaf cells, 64/357 rows exceed total); blank = not distributed, never zero. Leaf small cells: 64 of 1,385 cells are 1–4 (flag, never alter). Decision: district build = leaf + selected/residual only, subunit publication not approved, extra detail internal, raw/derived local pending redistribution terms.
 - Tests 25/25 (11 validate + 7 indicators + 7 harmonisation); validators zero issues on 387 observations. Next: 1939 district observation build (local), 1959–1989 tables, final 2026 list, boundary work.
+
+## Tranche 9 results (2026-12-26, terms + 2026 search; no push)
+- Redistribution terms (detail DATA_SOURCES.md tranche 9, captures data/raw/terms/): Demoscope Weekly **not documented** (no reuse terms on About/issue/appendix pages or RU/EN search; raw+derived stay local, editor permission is next step). NSC stat.uz/SIAT/census2026 portal **permitted with attribution, CC BY 4.0** (footer: all site materials CC BY 4.0 + link to www.stat.uz; aholi.stat.uz link-mandatory only, no CC stated). data.egov.uz **permitted with conditions** (terms grant free copy/publish/distribute/modify incl. commercial; footer CC BY-SA 4.0 + link required; no dataset-level licence field).
+- 2026 full ethnic group list: **still Not found**, now exhaustively: NSC final-results portal stat.uz/census2026 (found via aholi banner; 407 tables) ethnic tables 2.1/2.3/2.4/2.10 all 7 named + Other, identical to preliminary; full-bundle search zero hits for Tatar/Korean/Ukrainian/etc.; IDs 2.2/2.8/2.9 absent, reason undocumented. Final ethnic CSVs + press release + table bundle downloaded to data/raw/nsc2026-final/ (CC BY 4.0, SHA-256 in manifest).
+- egov 2-001-1779 resolved via portal API and downloaded (data/raw/egov/): 21 named groups + other × national+14 regions, total 34,558,891 (1 Jan 2021 inferred, administrative estimate not census), no urban/rural split in file despite title, no district level, all column sums exact.
+
+## Tranche 9b results (2026-12-26, Soviet republic tables)
+- Demoscope Uzbek SSR republic tables acquired for 1959 (sng_nac_59 reg=13), 1970/1979/1989 (reg=4) + Excel files + USSR-total base pages (12 files, SHA-256 manifest, raw local). Exact sums: 1959 84 groups + 35 «из них» subcomponents = 8,105,704; 1970 122 = 11,959,582; 1979 125 = 15,389,307; 1989 129 (full category list) = 19,810,077. HTML vs Excel agree exactly; HTML omits zero-count categories listed in Excel (registered as reported 0). 1959 aggregates = subcomponent sums exact; observations aggregate-only. Ethnic-table totals differ from present-population totals (1970/1989 gaps unresolved, flagged).
+- No oblast-level ethnic table openly on Demoscope for these censuses (Excel republic-level only; rus_nac_* = Russia regions).
+- Ingested via pipelines/ingest_soviet_tables.py + sandbox parsers: registry 303→797, geography +4 republic vintages, 466 new observations (processed 853 local), validators zero issues. Crosswalk extended in build_harmonisation.py to 1,524 rows (sequential pairs, 1939→1989 direct superseding ten-group rows, →2026; candidate renames/aggregate splits/residuals explicitly unresolved). Inventory/matrix statuses updated. Tests 28/28. Detail: reports/tranche_soviet_republic_tables_1959_1989.md.
+
+## Tranche 9c results (2026-12-26, Phase 9 website skeleton)
+- Zero-dependency static site in website/ (32 pages: home, atlas coverage notice, communities + 10 profiles, regions + 14 profiles, trends, languages coverage notice, research, about; generator scripts/build.py; locales EN published, UZ/RU unreviewed stubs, Karakalpak blank). Only published aggregates (1926/1939 national shares, 2026 preliminary national/regional shares) with source/denominator/reference date per view; missing = not separately published, never zero; no map (no verified geometry), no language figures, no group colours; independent-research labelling. Checks: build OK, website/tests/check_site.py 1,253 checks 0 failures, local serve 200s. Not deployed. Note: NSC figures CC BY 4.0 (tranche 9 terms); Demoscope-derived 1926/1939 shares shown as cited published aggregates only — bulk derived tables remain local pending Demoscope permission/Sobir decision.
+- Tests overall 28/28. Next: Demoscope permission request draft; ingest egov 2021 estimate + NSC 2026 final tables (CC BY) through validators; 1939 district build; boundary geometry; UZ/RU translation review; deploy decision.

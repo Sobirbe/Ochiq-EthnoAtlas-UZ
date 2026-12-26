@@ -1,8 +1,8 @@
-"""Tranche 7 harmonisation builder.
+"""Harmonisation builder (tranches 7-9).
 
 Builds, from registry/inventory labels only (no counts are published):
-- data/metadata/ethnicity_crosswalk.csv  (1926/1939 -> 2026 published list,
-  plus 1926 -> 1939 label continuity / aggregates / unresolved)
+- data/metadata/ethnicity_crosswalk.csv  (1926-1989 -> 2026 published list,
+  sequential census pairs 1926->1939->1959->1970->1979->1989, 1939->1989)
 - data/metadata/geography_crosswalk.csv  (historical -> modern geography)
 - data/metadata/historical_geography_registry_1939.csv (357 workbook rows,
   labels/structure only, no population totals)
@@ -63,7 +63,24 @@ SPECIAL_MODERN = {
 }
 RESIDUAL_LABELS = {"прочие народности", "прочие", "другие",
                    "не указавшие национальность", "прочие народы дагестана",
-                   "прочие народы севера"}
+                   "прочие народы севера", "прочие национальности",
+                   "национальность не указана",
+                   "лица других национальностей и не указавшие национальности",
+                   "лица других национальностей",
+                   "лица, не указавшие национальности"}
+# Candidate renames between Soviet lists (tranche 9): plausible from the
+# lists themselves but coding rules unverified, so candidate status only.
+VARIANTS_SEQ = {
+    (1939, 1959): {"авары": "аварцы", "ассирийцы": "айсоры", "лаки": "лакцы",
+                   "мордовцы": "мордва", "удэ": "удэгейцы", "ойроты": "алтайцы"},
+    (1959, 1970): {"айсоры": "ассирийцы", "иранцы": "персы",
+                   "индийцы": "народы индии и пакистана"},
+    (1939, 1989): {"авары": "аварцы", "лаки": "лакцы", "мордовцы": "мордва",
+                   "удэ": "удэгейцы", "иранцы": "персы"},
+}
+# 1959 aggregates whose subcomponents are named separately in 1970.
+AGGREGATE_SPLITS = {"коми и коми-пермяки", "народности дагестана",
+                    "народности севера", "татары и татары крымские"}
 # Documented spelling/name variants 1926 -> 1939 (same category, renamed).
 VARIANTS_26_39 = {
     "белоруссы": "белорусы", "мордва": "мордовцы", "лезги": "лезгины",
@@ -81,6 +98,11 @@ AGGREGATE_CANDIDATES = {
 }
 SRC26 = "Demoscope ussr_nac_26 reg=6 table labels (retrieved 2026-12-26)"
 SRC39 = "Demoscope sng_nac_39 reg=8 table labels (retrieved 2026-12-26)"
+SRC = {1926: SRC26, 1939: SRC39,
+       1959: "Demoscope sng_nac_59 reg=13 table labels (retrieved 2026-12-26)",
+       1970: "Demoscope sng_nac_70 reg=4 table labels (retrieved 2026-12-26)",
+       1979: "Demoscope sng_nac_79 reg=4 table labels (retrieved 2026-12-26)",
+       1989: "Demoscope sng_nac_89 reg=4 full category list (retrieved 2026-12-26)"}
 SRC2026 = "NSC 2026 preliminary p.62 published-7 table"
 
 
@@ -90,13 +112,14 @@ def rows(path):
 
 
 def norm(label):
-    return re.sub(r"^[а-я]\)\s*", "", label.strip().lower())
+    label = re.sub(r"^из них\s+", "", label.strip().lower())
+    return re.sub(r"^[а-я]\)\s*", "", label)
 
 
 def build_crosswalk():
     reg = rows(META / "ethnicity_registry.csv")
     cats = {}
-    for year in (1926, 1939):
+    for year in (1926, 1939, 1959, 1970, 1979, 1989):
         seen = {}
         for r in reg:
             if r["classification_version"] == f"census{year}":
@@ -114,7 +137,8 @@ def build_crosswalk():
     for r in rows(META / "ethnicity_crosswalk.csv"):
         if (r["group_id"], r["from_classification"], r["to_classification"]) in superseded:
             continue
-        if r["from_classification"] in ("census1926", "census1939"):
+        if r["from_classification"] in ("census1926", "census1939", "census1959",
+                                        "census1970", "census1979", "census1989"):
             continue  # regenerated below (idempotent reruns)
         target = r.get("target_group_id") or (
             "eth_other" if "residual" in r["relation"] or "Other" in r["relation"]
@@ -122,7 +146,7 @@ def build_crosswalk():
         out.append({**r, "target_group_id": target,
                     "mapping_status": r.get("mapping_status") or "provisional",
                     "evidence_level": r.get("evidence_level") or "label_continuity"})
-    for year in (1926, 1939):
+    for year in (1926, 1939, 1959, 1970, 1979, 1989):
         for gid, r in sorted(cats[year].items()):
             label = norm(r["original_label"])
             if gid in SPECIAL_MODERN and (year == 1926 or gid == "eth1939_turki"):
@@ -152,7 +176,7 @@ def build_crosswalk():
                 "group_id": gid, "from_classification": f"census{year}",
                 "to_classification": "census2026_published7", "relation": relation,
                 "notes": note,
-                "source_reference": f"{SRC26 if year==1926 else SRC39}; {SRC2026}",
+                "source_reference": f"{SRC[year]}; {SRC2026}",
                 "target_group_id": target, "mapping_status": status,
                 "evidence_level": evidence})
     # 1926 -> 1939
@@ -191,19 +215,52 @@ def build_crosswalk():
             "target_group_id": target, "mapping_status": status,
             "evidence_level": "label_continuity" if target and "candidate" not in status
                               else ("candidate" if target else "unresolved")})
-    named1989 = {r["group_id"] for r in reg if r["classification_version"] == "census1989"}
-    for gid, r in sorted(cats[1939].items()):
-        if gid in named1989:
-            target, status = gid, "resolved_label_continuity_provisional"
-            relation, note = "same published label", "Among ten groups in Fedorko 2020 1989 table; contents may differ."
-        else:
-            target, status = "", "unresolved_absent_1989_table"
-            relation, note = "not among ten named 1989 groups acquired", "Full 1989 list not acquired; may be named, residual or renamed. Unresolved, not zero."
-        out.append({"group_id": gid, "from_classification": "census1939",
-                    "to_classification": "census1989", "relation": relation, "notes": note,
-                    "source_reference": f"{SRC39}; Fedorko 2020 vol.58 Table 1/2 (1989 column)",
-                    "target_group_id": target, "mapping_status": status,
-                    "evidence_level": "label_continuity" if target else "unresolved"})
+    # Sequential Soviet pairs + 1939 -> 1989 direct (full lists acquired
+    # tranche 9; supersedes the ten-group Fedorko-only 1939->1989 rows).
+    for y_from, y_to in [(1939, 1959), (1959, 1970), (1970, 1979),
+                         (1979, 1989), (1939, 1989)]:
+        by_label = {norm(r["original_label"]): gid
+                    for gid, r in cats[y_to].items()}
+        variants = VARIANTS_SEQ.get((y_from, y_to), {})
+        for gid, r in sorted(cats[y_from].items()):
+            label = norm(r["original_label"])
+            if label in RESIDUAL_LABELS:
+                target, status, relation = "", "unresolved_residual", "residual category"
+                note = "Residual contents differ between lists; not comparable."
+            elif y_from == 1959 and label in AGGREGATE_SPLITS:
+                target, status = "", "unresolved_aggregate_split"
+                relation = "aggregate split into named categories"
+                note = ("1959 aggregate with 'из них' subcomponents; subcomponents "
+                        "are named separately in 1970. No 1:1 target; use "
+                        "subcomponent rows for continuity, not the aggregate.")
+            elif label in by_label:
+                target = by_label[label]
+                status, relation = ("resolved_label_continuity_provisional",
+                                    "same published label")
+                note = ("Label continuity only; category contents/coding rules "
+                        "may differ (e.g. 1959 'евреи' aggregate incl. Mountain/"
+                        "Georgian/Central Asian Jews and Krymchaks vs narrower "
+                        "later 'Евреи' with those groups named separately).")
+            elif label in variants and variants[label] in by_label:
+                target = by_label[variants[label]]
+                status, relation = ("candidate_name_variant_unverified",
+                                    "candidate renamed category")
+                note = ("Candidate rename inferred from the two lists only; "
+                        "coding rule unverified. Do not splice without verification.")
+            else:
+                target, status = "", f"unresolved_absent_{y_to}"
+                relation = f"absent from {y_to} list"
+                note = (f"No same-label or candidate-variant category in the "
+                        f"acquired {y_to} Uzbek SSR list; may be merged, residual, "
+                        "renamed or zero. Unresolved, not zero.")
+            out.append({
+                "group_id": gid, "from_classification": f"census{y_from}",
+                "to_classification": f"census{y_to}", "relation": relation,
+                "notes": note,
+                "source_reference": f"{SRC[y_from]}; {SRC[y_to]}",
+                "target_group_id": target, "mapping_status": status,
+                "evidence_level": "label_continuity" if status.startswith("resolved")
+                                  else ("candidate" if target else "unresolved")})
     fields = ["group_id", "from_classification", "to_classification", "relation",
               "notes", "source_reference", "target_group_id", "mapping_status",
               "evidence_level"]
@@ -270,7 +327,10 @@ def build_geography():
         ("uzb_ssr_1939", "uzb", "provisional_territory_approximately_modern",
          "1939 Uzbek SSR incl. Karakalpak ASSR; approximately modern territory, "
          "boundary differences to verify before series splicing."),
-    ]
+    ] + [(f"uzb_ssr_{y}", "uzb", "provisional_territory_approximately_modern",
+          f"{y} Uzbek SSR; approximately modern territory, boundary "
+          "differences to verify before series splicing.")
+         for y in (1959, 1970, 1979, 1989)]
     for gid, ru, en, cand in OBLASTS:
         if gid == "uzssr1939_oblast_02":
             geo.append((gid, "uzb_qr", "resolved_label_continuity_provisional",

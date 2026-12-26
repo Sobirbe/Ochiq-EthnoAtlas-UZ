@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-26
+- Tranche 9: redistribution terms (NSC CC BY 4.0; egov permitted w/ conditions; Demoscope not documented); NSC 2026 final portal tables + egov 2021 estimate (21 groups) acquired; 2026 full group list still not found; Phase 9 static website skeleton (32 pages, published aggregates only, 1,253 checks pass, not deployed).
+- Soviet republic tables: Demoscope 1959/1970/1979/1989 Uzbek SSR tables + Excel acquired locally (exact sums, HTML=Excel), 1989 full category list; registry 797, crosswalk 1,524, 466 observations ingested (processed 853 local), tests 28/28; no oblast ethnic table openly available.
 - Tranche 8: harmonisation crosswalk for all 1926/1939 categories (562 rows, unresolved explicit), 1939 historical geography registry (357 rows, labels only), geography crosswalk, district disclosure review (selected-columns construction); tests 25/25.
 - Tranche 7: processed dataset + first analysis (local), registry expansion, validation report; tests 18/18.
 - Tranche 7: Phase 4 validation/digitization logs finalised; crosswalk +361 and 1939 geography +363 rows from ingested lists; processed CSV (local), indicators + tests 18/18; first descriptive analysis 1926/1939/2026 + 2026 regions (derived CSV/figures local pending terms).
