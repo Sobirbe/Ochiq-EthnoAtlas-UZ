@@ -147,7 +147,7 @@ ethnogeographic okrugs** (Tashkent, Fergana, Mirzachul-Nurata, Zarafshan,
 Southern, North-Western) and **32 ethnogeographic districts**, from the
 1.01.2017 Goskomstat district/city table, on an administrative-statistical
 principle (first- and second-order units only, because official ethnic data
-exist only at those levels). Fedorko, Yanchuk & Kurbanov (2020, C) present a
+exist only at those levels). Fedorko, Yanchuk & Kurbanov (2020, C; full text verified 2026-12-26 from PDF uploaded by Sobir) present a
 revised multi-level zoning — **4 provinces, 6 districts, 32 areas, 33
 ethnic-environment types** — also from current statistical accounting. The
 2020 article claims the first multi-level ethnogeographical zoning of

@@ -19,7 +19,7 @@ Nothing here implies institutional endorsement.
 | Route | Content |
 |---|---|
 | `/` | Map-first home: compact header with site search, one-line lede, interactive territorial map in the first viewport (14 units; dataset/group/measure controls, ranked table, shareable URL state) + 2026 census final headline figures below, composition chart/table, coverage |
-| `/atlas/` | Coverage-and-method page: data-coverage statement first, then the territorial map; historical/district data not mapped |
+| `/atlas/` | Coverage-and-method page: data-coverage statement and notices only (map is on the home page); historical/district data not mapped |
 | `/communities/` + `/communities/{group}/` | Index + 22 profiles: 2021 estimate + 2026 census counts/shares, historical national series 1926–1989 by exact original-label matching, regional distribution with a per-group mini-map ("{group} as a share of each region's population" — within-region share, not the distribution of the group across regions; dataset toggle where published in both, 2021-only for groups truncated in 2026; simplified geometry, shared map.js), 2026 sex/urban-rural/mother-tongue where published |
 | `/regions/` + `/regions/{unit}/` | Index (compare-two-regions tool, ranked fractionalization) + 14 profiles with region-vs-Uzbekistan national comparator (pp difference, same dataset only), 2021 estimate vs 2026 census composition |
 | `/trends/` | Historical censuses 1926–1989 + 2026 (small-multiple share chart, seven groups, 2021 estimate as unconnected marker; discrete census-year stepper snapping between the eight published stops only, no interpolation; full per-census category tables; fractionalization with k), 2021-vs-2026 comparison, held regional historical notice |
