@@ -22,10 +22,11 @@ Status vocabulary (spec §3.4): Verified and downloaded / Verified but not downl
 - District-level release planned; publication may continue until 1 July 2027. Full category list (all groups, not only seven) not yet located — priority acquisition target.
 - Caution: preliminary (30 June 2026) vs final (13 Nov 2026) figures and recalculated 2010–2026 series must not be mixed.
 
-### 4. 2017 district-level dataset (Fedorko et al.) — Identified but not verified
-- The 2018/2020 ethnogeographical studies used current statistical accounting of ethnic composition by rural districts and cities of regional/republican subordination (33 ethnic-environment types). The underlying official table (reported as of 1 Jan 2017) has not been located yet; original dataset identifier unknown.
-- Leads: article footnotes/references in Geographical Society vol. 54 (2018) and vol. 58 (2020) — PDFs could not be downloaded in this tranche (fetch failed); CyberLeninka full text of the 2020 article; author contact (V. N. Fedorko) as a lawful request route; archived open-data portal versions.
-- Do not reconstruct district counts from the zoning map.
+### 4. 2017 district-level dataset (Fedorko et al.) — CLOSED 2026-12-26: not open, do not pursue
+- The 2018/2020 ethnogeographical studies used current statistical accounting of ethnic composition by rural districts and cities of regional/republican subordination (33 ethnic-environment types), obtained by the authors by official letter from Goskomstat (now the National Statistics Committee); the underlying table (as of 1 Jan 2017) was never in open access and has no public identifier.
+- Author reply received 2026-12-26 (verbatim record `reports/correspondence/fedorko_reply_2026-12-26.md`, correspondence — paraphrase only in public): V. N. Fedorko cannot share the data, which are not considered open; after 2021 Goskomstat stopped providing such data, stating ethnic composition would be shown only by the census and that current-accounting data are classified. He recommends using only the 2026 census (14 regions, seven named groups + other).
+- Status: **closed**. No further pursuit of the 2017 (or any pre-census current-accounting) district table; modern district ethnicity awaits the NSC 2026 census district release (publication may run to 1 July 2027). Do not reconstruct district counts from the zoning map.
+- The reply attached Geographical Society vol. 58 (2020) as `58-жилд.pdf` (30,049,651 bytes) via a cloud.mail.ru stock link valid to 24.06.2027; download from project egress failed 2026-12-26 (stock page/folder API confirm the file; download-token endpoint 403, dispatcher URLs 404), so the truncated Wayback capture in `sources/` remains the local copy — retry via a normal browser before expiry.
 
 ## Source archive
 `sources/` is currently empty: Geographical Society vol. 54/58 PDF downloads failed in this tranche (network/fetch error, not a paywall). Retry next tranche and record SHA-256 in `sources/source_checksums.csv`.

@@ -245,3 +245,21 @@ Not started / In progress / Completed and verified / Completed with limitations 
 - 2026-12-26: Sobir confirmed licence defaults (code MIT; original content CC BY 4.0 with dataset carve-outs; egov share-alike and ODbL positions as stated).
 
 - 2026-12-26 benchmarking top adds built locally (not pushed): header site search (4 languages, lazy 56 KB index, 141 districts), region-vs-national comparator + compare-two-regions tool, compact one-line source lines linking About, per-chart CSVs (downloads/charts/), map-first homepage + Atlas as coverage/method, shareable map URL state. check_site 37,175/0, JS smoke 348/0, repo tests 32/32. Parent to batch push with Sobir present.
+
+- 2026-12-26 Fedorko reply received (same day as request; verbatim
+  reports/correspondence/fedorko_reply_2026-12-26.md): 2017 district
+  table was Goskomstat data obtained by official letter, not open,
+  author cannot share; after 2021 provision stopped (census only,
+  current-accounting classified per author). 2017 dataset CLOSED,
+  do not pursue; modern districts await NSC 2026 district release.
+  Author attached vol.58 PDF (30,049,651 B, cloud.mail.ru link to
+  24.06.2027); download from project egress failed (403/404),
+  truncated Wayback capture remains local copy, retry via browser.
+  Analytical note reports/fedorko_observation_tajik_2026.md:
+  attributed observation that 2026 census differs substantially
+  from earlier administrative data, esp. Tajiks; cross-checked
+  (2021 estimate 1,657,336/4.80% -> 2026 census 1,276,941/3.27%;
+  Samarkand -59.7%, Bukhara -76.3% count), no causal claim,
+  flagged for manuscript. Site coverage notice gains one neutral
+  paraphrased line in 4 languages (built locally, not pushed).
+- 2026-12-26: Geographical Society vol.58 full PDF obtained via author Fedorko (uploaded by Sobir; 30,049,651 B, SHA-256 3f1c20e2…, archived gitignored sources/uzgzh_58-zhild_2020_full.pdf). Fedorko 2020 (pp.73–81) full-text verified: 1989 census vs Goskomstat 1 Jan 2019 current-accounting data, ten largest groups, 14 regions. Tajiks 1,596.1k (4.80%) in 2019 administrative data — consistent with 2021 estimate 1,657k and far above 2026 census 1,277k, corroborating the census-vs-accounting break. No other ethnodemography article in vol.58 TOC.
