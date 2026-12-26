@@ -1,0 +1,34 @@
+group_id,from_classification,to_classification,relation,notes,source_reference
+eth_uzbek,census1989,census2026_published7,same published category (provisional),Label continuity only; questionnaire wording and coding rules not yet compared,Fedorko 2020; NSC 2026 preliminary PDF
+eth_uzbek,estimate2017_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification - do not splice as one series,Fedorko & Kurbanov 2018; NSC 2026
+eth_uzbek,estimate2019_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification,Fedorko 2020; NSC 2026
+eth_tajik,census1989,census2026_published7,same published category (provisional),Label continuity only; questionnaire wording and coding rules not yet compared,Fedorko 2020; NSC 2026 preliminary PDF
+eth_tajik,estimate2017_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification - do not splice as one series,Fedorko & Kurbanov 2018; NSC 2026
+eth_tajik,estimate2019_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification,Fedorko 2020; NSC 2026
+eth_karakalpak,census1989,census2026_published7,same published category (provisional),Label continuity only; questionnaire wording and coding rules not yet compared,Fedorko 2020; NSC 2026 preliminary PDF
+eth_karakalpak,estimate2017_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification - do not splice as one series,Fedorko & Kurbanov 2018; NSC 2026
+eth_karakalpak,estimate2019_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification,Fedorko 2020; NSC 2026
+eth_kazakh,census1989,census2026_published7,same published category (provisional),Label continuity only; questionnaire wording and coding rules not yet compared,Fedorko 2020; NSC 2026 preliminary PDF
+eth_kazakh,estimate2017_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification - do not splice as one series,Fedorko & Kurbanov 2018; NSC 2026
+eth_kazakh,estimate2019_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification,Fedorko 2020; NSC 2026
+eth_russian,census1989,census2026_published7,same published category (provisional),Label continuity only; questionnaire wording and coding rules not yet compared,Fedorko 2020; NSC 2026 preliminary PDF
+eth_russian,estimate2017_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification - do not splice as one series,Fedorko & Kurbanov 2018; NSC 2026
+eth_russian,estimate2019_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification,Fedorko 2020; NSC 2026
+eth_kyrgyz,census1989,census2026_published7,same published category (provisional),Label continuity only; questionnaire wording and coding rules not yet compared,Fedorko 2020; NSC 2026 preliminary PDF
+eth_kyrgyz,estimate2017_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification - do not splice as one series,Fedorko & Kurbanov 2018; NSC 2026
+eth_kyrgyz,estimate2019_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification,Fedorko 2020; NSC 2026
+eth_turkmen,census1989,census2026_published7,same published category (provisional),Label continuity only; questionnaire wording and coding rules not yet compared,Fedorko 2020; NSC 2026 preliminary PDF
+eth_turkmen,estimate2017_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification - do not splice as one series,Fedorko & Kurbanov 2018; NSC 2026
+eth_turkmen,estimate2019_goskomstat,census2026_published7,"same label, different measurement",Administrative estimate vs census self-identification,Fedorko 2020; NSC 2026
+eth_tatar,census1989,census2026_published7,"named 1989, inside residual Other in published 2026 table",Not evidence of disappearance; full 2026 list unpublished as of 2026-12-26,Fedorko 2020; NSC 2026
+eth_tatar,estimate2019_goskomstat,census2026_published7,"named 2019, inside residual Other in published 2026 table","Publication truncation, not demographic disappearance",Fedorko 2020; NSC 2026
+eth_korean,census1989,census2026_published7,"named 1989, inside residual Other in published 2026 table",Not evidence of disappearance; full 2026 list unpublished as of 2026-12-26,Fedorko 2020; NSC 2026
+eth_korean,estimate2019_goskomstat,census2026_published7,"named 2019, inside residual Other in published 2026 table","Publication truncation, not demographic disappearance",Fedorko 2020; NSC 2026
+eth_ukrainian,census1989,census2026_published7,"named 1989, inside residual Other in published 2026 table",Not evidence of disappearance; full 2026 list unpublished as of 2026-12-26,Fedorko 2020; NSC 2026
+eth_ukrainian,estimate2019_goskomstat,census2026_published7,"named 2019, inside residual Other in published 2026 table","Publication truncation, not demographic disappearance",Fedorko 2020; NSC 2026
+eth_other,estimate2017_goskomstat,census2026_published7,"residual-to-residual, contents differ",Residual contents depend on named list and measurement type; never compare as a group,Fedorko & Kurbanov 2018; NSC 2026
+eth_qurama,census1926,census1939,documented both years in secondary literature,Consolidation/merger status to verify from original tables; do not assume continuity of coding,Khudayarov 2026 abstract
+eth_qurama,census1939,census1989,not among ten named groups in Fedorko 2020 tables,"May be merged, residual, or renamed - unresolved until full lists acquired",Fedorko 2020
+eth_kipchak,census1926,census1939,documented both years in secondary literature,Consolidation/merger status to verify from original tables; do not assume continuity of coding,Khudayarov 2026 abstract
+eth_kipchak,census1939,census1989,not among ten named groups in Fedorko 2020 tables,"May be merged, residual, or renamed - unresolved until full lists acquired",Fedorko 2020
+eth_uzbek,census1926,census1939,"same label, category contents may differ",1939 consolidation merged some groups into Uzbeks (census inventory note) - share change is partly classification,census_inventory.csv; Khudayarov 2026

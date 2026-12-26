@@ -1,0 +1,11 @@
+# Changelog
+
+## 2026-12-26
+- Tranche 5 (approval batch early): Demoscope 1939 district Excel + 1926/1939 republic pages + NSC 2026 preliminary PDF downloaded locally with SHA-256 manifest; aholi.stat.uz xlsx inspected (agriculture only, no ethnic list); Geographical Society origin retry failed (empty reply); raw files held local pending redistribution terms; initial GitHub push.
+- Phase 0: project structure and foundation documents created locally (no GitHub repository yet).
+- Phase 1 tranche 1: mandatory starting literature A–I verification begun; literature master/search log/review skeleton created.
+- Initial Phase 3 feasibility spot-checks: data.egov.uz ethnic dataset, Demoscope 1926/1939 archive, 2026 census release status.
+- Full autonomous execution authorization for Phases 0–12 recorded (see AGENTS.md).
+- Tranche 2: literature master 35 records (31 verified); benchmarking first pass; census inventory + availability matrix; partial Geographical Society captures archived.
+- Tranche 3 (no downloads): Phase 1 synthesis + gap assessment + historical source inventory; Phase 2 design/methodology/privacy requirements; Phase 5/6 registries seeded; 2017 data-request draft (unsent); Phase 8 statistical methodology prep.
+- Tranche 4 (no downloads/GitHub): Phase 7 foundations — stdlib pipelines/ethnoatlas package (schema §7.2, validators §7.3, registry joins), 11 unit tests on synthetic fixtures (tests/ only) all passing; docs/data_dictionary.md + data/metadata/codebook.xlsx; Phase 9 design prep docs/website_information_architecture.md + translation_dictionary.csv seed (48 rows, Karakalpak blank where unverified); publications/manuscript_outline.md (placeholders only).

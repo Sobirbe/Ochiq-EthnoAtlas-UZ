@@ -1,0 +1,8 @@
+# Raw third-party downloads stay local until redistribution terms are verified.
+# Provenance + SHA-256 are published in data/metadata/download_manifest.csv.
+data/raw/**
+!data/raw/README.md
+sources/*.pdf
+data/metadata/codebook.xlsx
+__pycache__/
+*.pyc

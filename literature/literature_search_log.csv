@@ -1,0 +1,75 @@
+date,method,query_or_target,language,result
+2026-12-26,web search,Ата-Мирзаев Геншке Муртазаева Узбекистан многонациональный 2011,Russian,"A verified: 252 pp., ISBN, 2nd ed.; 1998 1st ed."
+2026-12-26,web search,Fedorko Yanchuk Kurbanov Modern Ethnic Geography Uzbekistan 2020 DOI,English,"C verified: Geographical Bulletin 4(55), 63-80, DOI confirmed"
+2026-12-26,web search,data.egov.uz 2-001-1779 ethnic dataset,English,Dataset page title confirmed; metadata not readable; 2026 census reporting found instead
+2026-12-26,web search,CISSTAT перепись Узбекистана 13 ноября 2026,Russian,No CISSTAT release found; NSC final results 13 Nov 2026 verified via reporting
+2026-12-26,page fetch,data.egov.uz dataset page,English,Title only; reference date/geography/formats not in fetched text
+2026-12-26,page fetch,Demoscope census archive ct=6,Russian,Fetch failed; verified via indexed 1939 district page instead
+2026-12-26,web search,10.7251/HER2125093F Fedorko,English,E not resolved
+2026-12-26,web search,Rakhmatillaev Fergana Valley rural population DOI,English,F verified; related 2020/2023 articles and 2013 monograph lead found
+2026-12-26,web search,Федорко трансформация этнического состава 1989-2019,Russian,D located via citing article; C full text on CyberLeninka
+2026-12-26,download attempt,uz.uzbgeo.uz vol.54 and vol.58 PDFs,Russian,Download failed (network/fetch); retry next tranche
+2026-12-26,web search,Historical Ethnology 10(1) 2025 Uzbek SSR 1926,English,"G identified as Saipova 2025, 56-66, DOI verified"
+2026-12-26,web search,Bedrina 2016 migration flows Uzbekistan Russia,English,"I verified: Ural Federal University Bulletin 15(4), 589-611"
+2026-12-26,web search,Турсунов 1957 Прилуцкий 1991 национальный состав,Russian,H leads confirmed as citations in Saipova 2025; full records not yet found
+2026-12-26,web search,Демоскоп перепись 1926 1939 районы города национальный состав,Russian,1939 district-level table + Excel confirmed; 1926 republic-level confirmed
+2026-12-26,web search,этногеографическое районирование Узбекистана 2018 Федорко 2017,Russian,"B identified as Fedorko & Kurbanov 2018, vol.54; pages pending PDF"
+2026-12-26,web search,Change in the Ethnic Structure Fedorko 2021 Herald,English,E still not verified
+2026-12-26,Crossref API (DOI lookup),10.7251/HER2125093F,Serbian/English,"E RESOLVED: Fedorko 2021 Herald vol.11 issue 25, Serbian title, abstract 1989-2019; pages absent"
+2026-12-26,OpenAlex API,ethnic geography Uzbekistan,English,FAILED: rate limit / daily budget exhausted on shared IP; no results; not retried
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",ethnic geography Uzbekistan,mixed,C top hit; no new core work
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",historical demography Uzbekistan ethnic,mixed,no relevant hits
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",ethnic composition Uzbekistan census,mixed,no relevant hits
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",ethnic settlement Uzbekistan,mixed,Karataev et al. 2024 Kyrgyz settlement (AB)
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Soviet census ethnicity Uzbekistan,mixed,Abramson 2001 (K); Hojaqizi 2008 noted
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Этническая география Узбекистана,mixed,C top hit
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Этнодемография Узбекистана,mixed,no relevant hits
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Национальный состав населения Узбекистана,mixed,no relevant hits
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Национальный состав населения Узбекской ССР,mixed,no relevant hits
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Расселение народов Узбекистана,mixed,Togaev 2025 Kazakhs settlement (AC)
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Переписи населения Узбекской ССР,mixed,no relevant hits
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Национальные меньшинства Узбекистана,mixed,"HTTP 429 rate limit; query not completed, not retried"
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Историческая демография Узбекистана,mixed,no relevant hits
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",O'zbekiston aholisining milliy tarkibi,mixed,recent low-venue Uzbek articles only; none added
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",O'zbekiston etnik tarkibi,mixed,recent low-venue Uzbek articles only; none added
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Millatlarning hududiy joylashuvi O'zbekiston,mixed,"Qarshiyev 2026 Kashkadarya 1926 noted, not added (venue/quality)"
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",etnodemografik jarayonlar O'zbekiston,mixed,Raxmanov 2022 southern regions (AD)
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Ўзбекистон аҳолисининг миллий таркиби,mixed,Turapova 2019 southern cities (AE)
+2026-12-26,"Crossref API (query.bibliographic, rows=8)",Ўзбекистон этногеографияси,mixed,no relevant hits
+2026-12-26,Crossref API (DOI lookup),10.1017/cbo9780511606045.008,English,bibliographic record confirmed (K/L/AB/Q)
+2026-12-26,Crossref API (DOI lookup),10.1080/00905990802080737,English,bibliographic record confirmed (K/L/AB/Q)
+2026-12-26,Crossref API (DOI lookup),10.62183/2024-2-2-4-13,English,bibliographic record confirmed (K/L/AB/Q)
+2026-12-26,Crossref API (DOI lookup),10.31618/ESU.2413-9335.2020.5.79.1066,English,bibliographic record confirmed (K/L/AB/Q)
+2026-12-26,web search,ethnic geography of Uzbekistan historical demography ethnic composition settlement,English,"mostly non-scholarly; 2026 Arabian Journal article on 2020-2025 composition noted, excluded (author/venue unverified); Rakhmatillaev 2023 duplicate"
+2026-12-26,web search,Soviet census ethnicity Uzbekistan ethnic composition 1926 1939 1959 1970 1979 1989,English,Khudayarov 2026 (N); Dickens 1990 noted not added; Toshtemirova census article lead
+2026-12-26,web search,Этническая география Узбекистана этнодемография национальный состав населения,Russian,2026 census news dominates; no new scholarly record
+2026-12-26,web search,Национальный состав населения Узбекской ССР переписи населения расселение народов,Russian,Khudayarov 2026 (N) again; no Soviet-era monograph found
+2026-12-26,web search,"""Национальный состав населения районов"" Узбекистана",Russian,no district-level scholarly work found; 2026 census news
+2026-12-26,web search,"""Национальные меньшинства Узбекистана"" историческая демография",Russian,Saipova 2017 historiographic review (O)
+2026-12-26,web search,O'zbekiston aholisining milliy tarkibi etnik tarkibi etnogeografiyasi,Uzbek Latin,2026 census news; Ethnic Atlas 2000-estimates lead
+2026-12-26,web search,Millatlarning hududiy joylashuvi O'zbekistonda etnodemografik jarayonlar,Uzbek Latin,Rakhmatillaev 2020/2022/2023 duplicates (Q)
+2026-12-26,web search,Ўзбекистон аҳолисининг миллий таркиби этник таркиби этногеографияси,Uzbek Cyrillic,2026 census news only; no scholarly hits
+2026-12-26,web search,Миллатларнинг ҳудудий жойлашуви Ўзбекистон этнодемографик жараёнлар,Uzbek Cyrillic,2026 census news only; no scholarly hits
+2026-12-26,web search,Qaraqalpaqstan xalqınıń milliy quramı etnikalıq quramı xalıq sanı,Karakalpak Latin,Wikipedia/statistical yearbook only; NO Karakalpak-language scholarly literature found
+2026-12-26,web search,Қарақалпақстан халқының миллий қурамы этникалық демография,Karakalpak Cyrillic,2026 census news/Wikipedia only; NO Karakalpak-language scholarly literature found
+2026-12-26,web search,site:cyberleninka.ru Узбекистан национальный состав населения этнический,Russian,Altayev & Utegenova 2018 (T); Rakhmatillaev 2020 (Q); Kazakh diaspora article noted not added
+2026-12-26,web search,site:demoscope.ru Узбекская ССР национальный состав перепись 1926 1939 1959 1989,Russian,only general CIS population table; census archive not re-verified this tranche
+2026-12-26,web search,диссертация этнодемография Узбекистана национальный состав населения автореферат,Russian,Khudayarov 2020 PhD (M); Isakov 2000 (Z); Kayumov 2011 (AA)
+2026-12-26,web search,"""Ethnic Atlas of Uzbekistan"" 2000 census",English,Ilkhamov ed. 2002 Ethnic Atlas (J); 2000 estimates source identified
+2026-12-26,web search,"""Современная этническая география Узбекистана"" Федорко список литературы",Russian,national bibliography guides; no new record
+2026-12-26,web search,Саипова 2025 национально-государственное строительство Турсунов 1957 Прилуцкий 1991,Russian,Saipova 2026 monograph listings (P); Saipova & Butaev 2019 noted not added
+2026-12-26,web search,"""Турсунов"" 1957 национальные меньшинства Узбекской ССР 1926",Russian,H1 identified: Tursunov Kh.T. Formation of Uzbek SSR 1957; Khudayarov 2026
+2026-12-26,web search,"""Образование Узбекской советской социалистической республики"" Турсунов 1957",Russian,"H1 confirmed via National Library catalogue (AN UzSSR, Tashkent, 1957)"
+2026-12-26,web search,"""Прилуцкий"" 1991 Узбекистан национальный состав перепись",Russian,no direct hit; Toshtemirova 2022 (S) found instead
+2026-12-26,web search,Abramson Identity counts Soviet legacy census Uzbekistan 2001 pages,English,K confirmed; Ferrando 2008 (L) via citations
+2026-12-26,web search,"""Этнический атлас Узбекистана"" Ильхамов 2002 452 ISBN",Russian,"J confirmed: 452 pp., ISBN 5-862800-10-7; 2004 critique identified"
+2026-12-26,web search,Rakhmatillaev Fergana Valley rural population references Ata-Mirzaev census bibliography,English,F snowball: Rakhmatillaev 2013 monograph (R); Ata-Mirzaev et al. 2002 (X); Kim 1993 Koreans noted
+2026-12-26,web search,Bedrina Tukhtarova 2016 migration Uzbekistan references national composition census,English,I snowball: Maksakova & Mamadalieva Demoscope 2014 lead (U); no ethnic-composition source traced
+2026-12-26,web search,"""Ўзбекистонда этнодемографик жараёнлар"" конференция 2005 2015",Uzbek Cyrillic,Y confirmed via Knizhnaya letopis 2005 entries 491-492; Yunusova 2005/2009 noted
+2026-12-26,web search,Мулладжанов население Узбекистана демография национальный состав монография,Russian,no Mulladzhanov monograph record found; search dominated by 2026 census news
+2026-12-26,web search,"""Features of the ethnic composition"" Central Asia authors journal 2019",English,T authors/journal confirmed via citing bibliography
+2026-12-26,web search,Максакова Мамадалиева Узбекистан современные демографические тенденции Демоскоп 2014,Russian,U confirmed via Demoscope issue 617-618 contents
+2026-12-26,web search,Асанов население Узбекистана расселение национальный состав география,Russian,no Asanov record found (1926 total 4.6m attributed in secondary lit. only)
+2026-12-26,web search,Худаяров национальный социальный состав населения Узбекистана 1925 1991 диссертация 2020,Russian,"M and N confirmed; Nurullayev 2025 noted, excluded as duplicative/low venue"
+2026-12-26,page fetch (snowball C),CyberLeninka full text Fedorko et al. 2020 bibliography refs 1-31,Russian,"Uzbekistan-specific: Pantyushov & Fedorko 2019 (V), Saliev & Fedorko 2014 (W); rest Russian theory/regional (Bruk 1978, Ekkel 1976 noted in review, not added)"
+2026-12-26,page fetch (snowball G),Saipova 2025 PDF bibliography,Russian,"H1/H2 full records resolved; Vareikis & Zelensky 1924 (AF), 1926 census vol.XV (AG), Iskhakov et al. 1980 (AH), Buranov 2015/Ozerova 2005 in Y volumes"
