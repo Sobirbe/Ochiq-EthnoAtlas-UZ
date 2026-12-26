@@ -20,15 +20,27 @@
 </head>
 <body>
 <a class="skip" href="#main">Tiykarǵı mazmunǵa ótiw</a>
-<header class="site">
+<header class="site"><div class="wrap">
   <div class="masthead">
-    <a class="title" href="../">EthnoAtlas UZ</a>
-    <p class="subtitle">Ózbekstannıń tariyxıy etnodemografiyalıq atlası</p>
+    <div class="masthead-text">
+      <a class="title" href="../">EthnoAtlas UZ</a>
+      <span class="subtitle">Ózbekstannıń tariyxıy etnodemografiyalıq atlası</span>
+    </div>
+    <div class="site-search" data-site-search>
+      <label class="visually-hidden" for="site-search-input">Atlastan izlew</label>
+      <input id="site-search-input" type="search" autocomplete="off"
+       placeholder="Aymaq, topar, rayon yamasa jıl izleń"
+       role="combobox" aria-expanded="false" aria-controls="site-search-results"
+       aria-autocomplete="list">
+      <div class="search-results" id="site-search-results" role="listbox"
+       aria-label="Izlew nátiyjeleri" hidden></div>
+      <noscript><p class="search-noscript">Izlew ushın JavaScript kerek; tómendegi navigaciyadan paydalanıń.</p></noscript>
+    </div>
   </div>
   <p class="independent">Ǵárezsiz izertlew joybarı. Tiykarǵı izertlewshi: Sobir Shukurov. Bul sayt rásmiy járiyalaw emes hám institucionallıq qollap-quwatlawdı ańlatpaydı.</p>
   <nav class="main" aria-label="Tiykarǵı navigaciya"><ul><li><a href="../">Bas bet</a></li><li><a href="../atlas/">Atlas</a></li><li><a href="../communities/">Etnikalıq jámiyetler</a></li><li><a href="../regions/">Aymaqlar</a></li><li><a href="../trends/">Tendenciyalar hám salıstırıw</a></li><li><a href="../districts-1939/">Tariyxıy rayonlar 1939</a></li><li><a href="../languages/">Tiller</a></li><li><a href="./" aria-current="page">Izertlew hám maǵlıwmatlar</a></li><li><a href="../about/">Joybar haqqında</a></li></ul></nav>
   <p class="lang">Til: <a href="../../research/" hreflang="en" lang="en">English</a> · <a href="../../uz/research/" hreflang="uz-Latn" lang="uz">Özbek</a> · <a href="../../ru/research/" hreflang="ru" lang="ru">Русский</a> · <strong aria-current="true" lang="kaa">Qaraqalpaqsha</strong></p>
-</header>
+</div></header>
 <main id="main" tabindex="-1"><div class="wrap">
 
 <h1>Izertlew hám maǵlıwmatlar</h1>
@@ -110,6 +122,6 @@ betinde hám jámiyet profillerinde, al 1939-jıl rayon/qala kestesi (141 rayon 
 <p><a href="../about/#sources">Derekler hám licenziyalar — Joybar haqqında</a></p>
 <p>Bul qaraqalpaqsha nusqa mashina járdeminde awdarılǵan hám ana tilinde sóylesiwshi tárepinen tekseriliwi kútilmekte — tekserilgen awdarma retinde usınılmaydı.</p>
 </div></footer>
-<script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/site.js" defer></script><script src="../../assets/js/search.js" defer></script>
 </body>
 </html>
