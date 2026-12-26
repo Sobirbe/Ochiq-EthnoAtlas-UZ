@@ -11,12 +11,12 @@ only to refresh the vendored geometry. Provenance/licences are
 recorded in the output file and in DATA_SOURCES.md.
 """
 import json, re, math
-src=json.load(open('/home/hatch/workspace/ochiq-tuman/data/boundary_source.geojson'))
-names=json.load(open('/home/hatch/workspace/ochiq-tuman/data/district_names.json'))
+import os,sys; SRC=os.environ.get('BOUNDARY_SRC','boundary_source.geojson'); src=json.load(open(SRC))
+names=json.load(open(os.environ.get('DISTRICT_NAMES','district_names.json')))
 reg={r['code']:r for r in names['regions']}
 print({k:v['name_en'] for k,v in reg.items()})
 # Aral from ochiq-tuman language.js
-s=open('/home/hatch/workspace/ochiq-tuman/language.js',encoding='utf-8').read()
+s=open(os.environ.get('OCHIQ_LANGUAGE_JS','language.js'),encoding='utf-8').read()
 m=re.search(r'window\.OT_ARAL=(\{.*?\});',s,re.S)
 aral=json.loads(m.group(1))
 print('aral dry rings',len(aral['dry']),'water',len(aral['water']))
@@ -56,5 +56,5 @@ for code,rings in sorted(regions.items()):
 out={'provenance':"Region polygons aggregated from district candidate boundaries in Sobir Shukurov's Ochiq Tuman project (data/boundary_source.geojson, docs/BOUNDARIES.md): planar partition from OpenStreetMap admin_level=6 (ODbL 1.0, © OpenStreetMap contributors) with HDX COD-AB inserts (CC BY-IGO, OCHA) and pdlpad/SOATO (CC BY 4.0). Candidate research boundaries, not official administrative boundaries. Districts grouped to the 14 territorial units by the first four digits of the SOATO code (SIAT classifier region rows, via Ochiq Tuman data/district_names.json). Rings simplified (Douglas-Peucker 0.015 deg) for web display; internal district borders are not drawn. Aral Sea outlines: Natural Earth lakes/historic lakes (public domain), generalised, cross-border unclipped; basemap context only.",
  'regions':{code:{'name_en':reg[code]['name_en'],'rings':rings} for code,rings in regions.items()},
  'aral':aral}
-json.dump(out,open('/home/hatch/workspace/ethnoatlas-uz/website/data/region_boundaries.json','w'),separators=(',',':'))
-import os; print('bytes',os.path.getsize('/home/hatch/workspace/ethnoatlas-uz/website/data/region_boundaries.json'))
+OUT=os.environ.get('BOUNDARIES_OUT','website/data/region_boundaries.json'); json.dump(out,open(OUT,'w'),separators=(',',':'))
+print('bytes',os.path.getsize(OUT))

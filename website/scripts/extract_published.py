@@ -290,7 +290,7 @@ def main():
             "sandboxed over data/raw/egov/2-001-1779.csv and "
             "data/raw/nsc2026-final/table_2.1/2.3/2.4/2.10_en.csv. "
             "All published row/column sums validated exactly. "
-            "Historical (1926-1989) series are deliberately absent: "
+            "Historical tables are in historical_national.json (see build.py)."
             "the republishing archive's terms are undocumented and "
             "the series are held pending source permission."),
         "groups": groups,

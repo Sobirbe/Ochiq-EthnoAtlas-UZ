@@ -206,7 +206,7 @@ PROFILE_LABELS = {
     "eth_german": ["немцы"],
     "eth_georgian": ["грузины"],
     "eth_lithuanian": ["литовцы"],
-    "eth_estonian": ["эстонцы"],
+    "eth_estonian": ["эстонцы", "эсты"],
     "eth_latvian": ["латыши"],
     "eth_other": [],
 }

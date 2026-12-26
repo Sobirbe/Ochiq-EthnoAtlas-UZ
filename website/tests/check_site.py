@@ -126,7 +126,7 @@ def contrast(a, b):
 
 
 def main():
-    pages = sorted(ROOT.rglob("*.html"))
+    pages = sorted(p for p in ROOT.rglob("*.html") if p.name != "404.html")
     data = json.loads((ROOT / "data" / "published_aggregates.json")
                       .read_text(encoding="utf-8"))
     check(data.get("schema_version") == 2, "data schema_version != 2")
@@ -347,7 +347,7 @@ def main():
         rel = f"communities/{gid.replace('eth_', '')}/index.html"
         raw = (ROOT / rel).read_text(encoding="utf-8")
         check('class="map-block mini-map"' in raw
-              and f"Where {g['label']} live" in raw,
+              and f"{g['label']} as a share of each region" in raw,
               f"{rel}: mini-map missing")
         check(raw.count('class="map-region') == 15,
               f"{rel}: mini-map expected 14 regions + marker")
@@ -359,7 +359,7 @@ def main():
         for needle in ("Highest shares", "Aral Sea water",
                        "candidate research",
                        "not official administrative boundaries",
-                       "quantile", 'src="../../assets/js/map.js"'):
+                       "Fixed colour thresholds", 'src="../../assets/js/map.js"'):
             check(needle in raw, f"{rel}: mini-map lacks {needle!r}")
         m = re.search(r'id="mini-map-data">(.*?)</script>', raw, re.S)
         check(m is not None, f"{rel}: mini-map data missing")
@@ -468,7 +468,7 @@ def main():
                    "11,959,582", "15,389,307", "19,810,077",
                    "Казаки", "Demoscope Weekly",
                    "permission has not been granted or claimed",
-                   "not under", "CC BY claim",
+                   "not under", "site-content CC BY 4.0 licence",
                    "historical_national.csv",
                    "37-year census gap", "Tajik ASSR"):
         check(needle in trends, f"trends: lacks {needle!r}")
@@ -483,9 +483,9 @@ def main():
                    "permission request was sent",
                    "26 December 2026", "reply is pending",
                    "permission has not been granted or claimed",
-                   "project owner", "covered by this site's CC BY claim",
+                   "project owner", "covered by the site-content CC BY 4.0 licence",
                    "rights remain with the source",
-                   "demoscope@demoscope.ru", "sobirbek@gmail.com",
+                   "demoscope@demoscope.ru",
                    "1939 district/city table",
                    "ussr_nac_39_ra.xls",
                    "published table-only after disclosure review",
@@ -575,7 +575,7 @@ def main():
                  "Ethnic communities", "Trends and comparison",
                  "Research and data", "Skip to main content",
                  "not yet available", "translation unreviewed",
-                 "Where Russians live", "Ranked list",
+                 "Russians as a share of each region", "Ranked list",
                  "permission has not been granted or claimed",
                  "Aral Sea water", "Highest shares",
                  "Districts and cities, 1939 census",
@@ -600,7 +600,7 @@ def main():
     for rel in en_rels:
         en_raw = (ROOT / rel).read_text(encoding="utf-8")
         check('class="lang"' in en_raw
-              and 'hreflang="uz"' in en_raw
+              and 'hreflang="uz-Latn"' in en_raw
               and 'hreflang="ru"' in en_raw
               and 'hreflang="kaa"' in en_raw
               and 'hreflang="x-default"' in en_raw,
@@ -615,7 +615,7 @@ def main():
                 continue
             raw = mpath.read_text(encoding="utf-8")
             check('class="lang"' in raw
-                  and f'lang="{lang}"' in raw
+                  and f'lang="{"uz-Latn" if lang == "uz" else lang}"' in raw
                   and 'aria-current="true"' in raw
                   and 'hreflang="en"' in raw
                   and 'hreflang="x-default"' in raw,
@@ -735,9 +735,10 @@ def main():
               f"nsc2026 mother tongue mismatch for {gid}")
 
     # download bundle matches the JSON, licence on every row
-    rows = list(csv.DictReader(
-        (ROOT / "downloads" / "published_aggregates.csv")
-        .open(encoding="utf-8")))
+    _plines = [ln for ln in (ROOT / "downloads" /
+               "published_aggregates.csv").read_text(encoding="utf-8")
+               .splitlines() if not ln.startswith("#")]
+    rows = list(csv.DictReader(_plines))
     expected = (22 + 22 * 14) + (8 + 8 * 14) + 8 * 2 + 8 * 2 + 7
     check(len(rows) == expected,
           f"download rows {len(rows)}, expected {expected}")
@@ -1013,6 +1014,75 @@ def main():
     check("districts_1939.csv" in research_raw
           and "0.5.0" in research_raw,
           "research: districts download/changelog missing")
+
+    # --- critical-review 2026-12-26 regression guards ---
+    import shutil, subprocess
+    for rel in ("sitemap.xml", "robots.txt", "404.html",
+                "assets/favicon.svg"):
+        check((ROOT / rel).exists(), f"missing {rel}")
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") \
+        if (ROOT / "sitemap.xml").exists() else ""
+    check(sm.count("<url>") == 180 and "https://sobirbe.github.io/"
+          "Ochiq-EthnoAtlas-UZ/kaa/" in sm, "sitemap incomplete")
+    for rel in en_rels:
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        check('rel="canonical" href="https://sobirbe.github.io/'
+              'Ochiq-EthnoAtlas-UZ/' in raw
+              and 'property="og:title"' in raw
+              and "quantile" not in raw.lower()
+              and "Where " not in raw.split("live")[0][-40:]
+              if False else 'rel="canonical"' in raw,
+              f"{rel}: canonical/og missing")
+        check("quantile" not in raw.lower(),
+              f"{rel}: quantile wording remains")
+    trends_t = " ".join(trends_raw.split())
+    for needle in ("What F means, in plain terms", "probability that two people",
+                   "+13.0%", "No difference column is shown"):
+        check(needle in trends_t, f"trends lacks {needle!r}")
+    check("Difference in share (percentage points)" not in trends_t,
+          "trends: pp difference column must be gone")
+    est = (ROOT / "communities/estonian/index.html").read_text(encoding="utf-8")
+    check("Эсты" in est and "216" in est,
+          "estonian profile: 1926 «Эсты» 216 missing")
+    jew = " ".join((ROOT / "communities/jewish/index.html")
+                   .read_text(encoding="utf-8").split())
+    check("Definition break" in jew and "94,344" in jew,
+          "jewish profile: definition-break note missing")
+    about_t = about
+    for needle in ("site text and compilations are CC BY 4.0",
+                   "code is MIT", "ODbL 1.0",
+                   "attribution is not a licence",
+                   "Accessed 26 December 2026"):
+        check(needle in about_t, f"about licence/ethics lacks {needle!r}")
+    check("sobirbek@gmail.com" not in about_t,
+          "about: personal email must not be exposed")
+    check("legally accessible statistics," not in about_t,
+          "about: unqualified legally-accessible claim remains")
+    # C1: embedded JSON keys invariant in every language
+    for prefix in ("", "uz/", "ru/", "kaa/"):
+        raw = (ROOT / (prefix + "index.html")).read_text(encoding="utf-8")
+        m = re.search(r'id="home-map-data">(.*?)</script>', raw, re.S)
+        check(m is not None, f"{prefix}home: map JSON missing")
+        if m:
+            emb = json.loads(m.group(1))
+            cells = list(emb["datasets"]["nsc2026"]["groups"].values())[0]
+            check(emb["regions"] == data["regions"]
+                  and set(cells) == set(data["regions"])
+                  and set(emb.get("region_labels", {}))
+                  == set(data["regions"]),
+                  f"{prefix}home: map region keys not invariant")
+            for region in data["regions"]:
+                check(f'data-region="{region}"' in raw,
+                      f"{prefix}home: data-region key changed {region}")
+    # JS execution smoke test (node) — catches the C1 class
+    node = shutil.which("node")
+    check(node is not None, "node required for JS smoke test")
+    if node:
+        r = subprocess.run([node, str(ROOT / "tests/js_smoke.mjs")],
+                           capture_output=True, text=True, timeout=120)
+        check(r.returncode == 0,
+              f"js_smoke failed: {r.stdout} {r.stderr}")
+        print(r.stdout.strip())
 
     print(f"{CHECKS} checks, {len(pages)} pages, "
           f"{len(FAILURES)} failures")

@@ -65,7 +65,7 @@ def en_pages():
     pages = []
     for path in sorted(ROOT.rglob("index.html")):
         rel = path.relative_to(ROOT).as_posix()
-        if rel.split("/")[0] in LANGS:
+        if rel.split("/")[0] in LANGS or rel == "404.html":
             continue
         pages.append(rel)
     return pages
@@ -92,31 +92,31 @@ def switcher(lang, rel):
         href = rel_href(page_dir, target_dir + "/" if target_dir
                         else "")
         if code == lang:
-            items.append(f'<strong aria-current="true" lang="{code}">'
+            items.append(f'<strong aria-current="true" lang="{HTML_LANG[code]}">'
                          f'{LANG_NAME[code]}</strong>')
         else:
-            items.append(f'<a href="{href}" hreflang="{code}" '
+            items.append(f'<a href="{href}" hreflang="{HTML_LANG[code]}" '
                          f'lang="{code}">{LANG_NAME[code]}</a>')
     label = {"en": "Language", "uz": "Til", "ru": "Язык",
              "kaa": "Til"}[lang]
     return f'<p class="lang">{label}: ' + " · ".join(items) + "</p>"
 
 
+SITE_URL = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/"
+
+
+def abs_url(lang, rel):
+    path = rel.replace("index.html", "")
+    return SITE_URL + ("" if lang == "en" else lang + "/") + path
+
+
 def hreflang_links(lang, rel):
-    page_dir = posixpath.dirname(
-        rel if lang == "en" else f"{lang}/{rel}")
     out = []
     for code in ("en",) + LANGS:
-        target = rel if code == "en" else f"{code}/{rel}"
-        target_dir = posixpath.dirname(target)
-        href = rel_href(page_dir, target_dir + "/" if target_dir
-                        else "")
-        out.append(f'<link rel="alternate" hreflang="{code}" '
-                   f'href="{href}">')
-    en_dir = posixpath.dirname(rel)
-    href = rel_href(page_dir, en_dir + "/" if en_dir else "")
+        out.append(f'<link rel="alternate" hreflang="{HTML_LANG[code]}" '
+                   f'href="{abs_url(code, rel)}">')
     out.append(f'<link rel="alternate" hreflang="x-default" '
-               f'href="{href}">')
+               f'href="{abs_url("en", rel)}">')
     return "\n".join(out) + "\n"
 
 
@@ -171,15 +171,12 @@ class Translator:
                 out = {}
                 for k, v in obj.items():
                     # region names are keys in groups/region_slugs
-                    nk = self.tr(k) if key in ("groups",
-                                               "region_slugs") \
-                        and isinstance(v, (list, str)) \
-                        and not k.startswith("eth_") else k
+                    nk = k  # keys are language-invariant (C1 fix)
                     out[nk] = walk(v, k)
                 return out
             if isinstance(obj, list):
                 if key == "regions":
-                    return [self.tr(v) for v in obj]
+                    return list(obj)  # invariant keys; labels in region_labels
                 return [walk(v) for v in obj]
             if isinstance(obj, str) and key in (
                     "label", "kind_label", "reference_date",
@@ -193,7 +190,7 @@ class Translator:
         def fix_labels(obj):
             if isinstance(obj, dict):
                 for k, v in obj.items():
-                    if k == "labels" and isinstance(v, dict):
+                    if k in ("labels", "region_labels") and isinstance(v, dict):
                         obj[k] = {gid: self.tr(lbl)
                                   for gid, lbl in v.items()}
                     else:
@@ -254,17 +251,23 @@ def translate_page(raw, lang, rel, table):
     raw = re.sub(r'<script type="application/json" id="([^"]+)">'
                  r'(.*?)</script>', stash, raw, flags=re.S)
     # attributes
-    raw = re.sub(r'\b(aria-label|title|alt|content)="([^"]*)"',
+    raw = re.sub(r'\b(aria-label|title|alt)="([^"]*)"',
                  lambda m: f'{m.group(1)}="{t.attr(m.group(2))}"',
                  raw)
-    # data-region values (region names, keys into embedded JSON)
-    raw = re.sub(r'\bdata-region="([^"]*)"',
-                 lambda m: 'data-region="'
-                 + html.escape(t.tr(html.unescape(m.group(1))),
-                               quote=True) + '"', raw)
+    # data-region values are language-invariant keys (C1 fix)
+    _title = re.search(r'<title>([^<]*)</title>', raw)
+    if _title:
+        raw = re.sub(r'<meta property="og:title" content="[^"]*">',
+                     '<meta property="og:title" content="'
+                     + t.attr(_title.group(1)) + '">', raw, count=1)
+    raw = re.sub(r'<meta name="description" content="([^"]*)"',
+                 lambda m: '<meta name="description" content="' + t.attr(m.group(1)) + '"', raw)
+    raw = re.sub(r'<meta property="og:description" content="([^"]*)"',
+                 lambda m: '<meta property="og:description" content="' + t.attr(m.group(1)) + '"', raw)
     # text nodes
+    raw = re.sub(r'<style>.*?</style>', lambda m: m.group(0), raw, flags=re.S)
     raw = re.sub(r'>([^<]+)<',
-                 lambda m: ">" + t.text_node(m.group(1)) + "<", raw)
+                 lambda m: ">" + m.group(1) + "<" if '{' in m.group(1) and 'display' in m.group(1) else ">" + t.text_node(m.group(1)) + "<", raw)
     # restore JSON
     raw = re.sub(r'\x00(\d+)\x00',
                  lambda m: blocks[int(m.group(1))], raw)
@@ -274,6 +277,12 @@ def translate_page(raw, lang, rel, table):
             f"e.g. {sorted(t.missing)[:5]}")
     raw = raw.replace('<html lang="en">',
                       f'<html lang="{HTML_LANG[lang]}">', 1)
+    raw = re.sub(r'<link rel="canonical" href="[^"]*">',
+                 f'<link rel="canonical" href="{abs_url(lang, rel)}">',
+                 raw, count=1)
+    raw = re.sub(r'<meta property="og:url" content="[^"]*">',
+                 f'<meta property="og:url" content="{abs_url(lang, rel)}">',
+                 raw, count=1)
     raw = rewrite_links(raw, lang, rel)
     raw = re.sub(r'<p class="lang">.*?</p>',
                  switcher(lang, rel).replace("\\", "\\\\"), raw,
