@@ -89,6 +89,98 @@ component: `LICENSE`.
   national share; it is not a measure of segregation by itself.
 - Sex ratio (women per 100 men) and urban share by group come
   directly from NSC 2026 tables 2.3/2.4 national cuts as ingested.
+- Phase 2.7 workspace (Analysis page). All indices are computed
+  from unrounded published counts, each dataset separately, on
+  as-published categories with k stated: HHI = Σ sᵢ² = 1 − F;
+  CR1/CR3/CR5 = combined share of the 1/3/5 largest published
+  categories (nationally and per region); interactive regional
+  rankings (F/H/exp(H)/HHI/CR1/CR3/CR5) recompute in the browser
+  from embedded unrounded counts. Mandatory validation, 2026
+  census eight published categories, denominator 39,047,321:
+  F = 0.198868, H = 0.525154, exp(H) = 1.690719,
+  HHI = 0.801132 (checker-asserted in Python and in the JS smoke
+  test, all four languages).
+- Region × community matrices show exact values as cell text:
+  within-region shares (sequential shading) and location
+  quotients (diverging shading centred near 1), 2026 main and
+  2021 in a collapsed section; no colour is assigned to any
+  group. The static 2026 fractionalisation choropleth uses the
+  fixed F breaks 0.10/0.20/0.30/0.45 on candidate research
+  boundaries and links to the interactive map mode.
+- Group concentration: CR1/CR3/CR5 across the 14 territorial
+  units (share of the group in its 1/3/5 largest regions), peak
+  location quotient, and the dissimilarity index
+  D = ½ Σ |g_r/G − (P_r − g_r)/(P − G)| comparing the group's
+  distribution with everyone else's. D is a distributional
+  measure across 14 large regions — the share of the group that
+  would have to move between regions for the two distributions
+  to match — **not** neighbourhood segregation, which these
+  aggregates cannot measure. Concentration curves (2026 seven
+  named groups) rank regions by location quotient descending and
+  plot cumulative group share against cumulative national
+  population share; the diagonal is proportional distribution;
+  the residual is excluded because it is an aggregate, not a
+  community. Urban/rural 100% stacked bars and women-per-100-men
+  charts are national only (tables 2.4/2.3); no regional split
+  exists in the sources.
+- Historical-observation indices: F and H at each published
+  national observation (1926–1989 censuses on as-published lists
+  of 88–173 categories, 2021 estimate k = 22 marked as an
+  estimate, 2026 census k = 8) with k printed under every point,
+  dashed guide lines only, no interpolation. Rows are not
+  comparable with each other; the 2026 value is a truncation
+  lower bound. Every visual carries a plain interpretation,
+  formula, one source line with denominator and year,
+  limitations ("How to read this"), and a CSV download.
+
+## Community profiles and historical explorer (2.8/2.9)
+
+- Each of the 22 profiles leads with the **latest separately
+  published** population with its dataset, year and source:
+  groups named in the 2026 census show 2026; groups published
+  only in the 2021 estimate (e.g. Koreans 174,210) show 2021 and
+  state they sit inside the 2026 residual — never zero, never a
+  fabricated 2026 figure. Names and labels are documented only
+  as published (display name, 2021/2026 source labels, historical
+  original labels by census); unmatched categories are never
+  silently merged (e.g. Lyuli vs «цыгане»; Azerbaijani 1926
+  «тюрки» not merged). Concentration (CR/LQ/D), leading regions
+  by count and by within-region share, sex/urban/mother-tongue
+  where published (mother tongue is not ethnicity; absent cuts
+  are stated as not published, never estimated), classification
+  notes, references and a per-community CSV complete each
+  profile. The residual profile states throughout that it is an
+  aggregate, not a community.
+- Historical explorer (`/explorer/`): observations 1897
+  (documented gap — no verified local data; the 1897 census had
+  no nationality question, mother tongue was the proxy and is
+  kept separate), 1926, 1939, 1959, 1970, 1979, 1989, 2021
+  (administrative estimate) and 2026. Modes: **Original
+  observations** (category list exactly as published, original
+  labels preserved); **Harmonised classification** (only the 22
+  profile groups aligned by exact original-label matching, with
+  documented special cases — Kazakh 1926 «Казаки», Estonian
+  «Эсты», Belarusian «Белоруссы», Tatar/Jewish 1959 aggregates);
+  **Harmonised geography** disabled with the reason (no verified
+  historical boundary geometry; 1939 table-only; historical
+  counts are never drawn on modern boundaries). Comparability
+  status per observation: **direct** (exact category, broadly
+  continuing territory, in practice 1939–1989), **partial**
+  (territory/definition/measurement break: all 1926, 1959
+  aggregates, 2021 estimate, 2026 against the historical
+  series), **incompatible** (residual across classifications;
+  Lyuli vs «цыгане»), **insufficient** (not separately
+  published, inside a residual, or the 1897 gap). A
+  comparable-only filter keeps direct observations only.
+- Boundary research register (`reports/boundary_research_register.md`,
+  summarised on the explorer page): unit, names, hierarchy,
+  year, source, scale, georeferencing, confidence, licence and
+  verification for the modern 14 units, 1939 oblasts/districts/
+  cities, 1926 and 1897 territories, 1924–1938 boundary changes
+  and Aral outlines. No unverified geometry is published;
+  not-recorded fields are stated honestly. Karakalpak names in
+  the geography registry remain blank where unverified (1 of 384
+  rows) and are never invented.
 
 ## Maps and choropleth classes
 
@@ -98,21 +190,46 @@ component: `LICENSE`.
   only the two published regional datasets (2021 estimate, 2026
   census). Historical figures are never mapped on modern
   boundaries. No colour is assigned to any ethnic group: a
-  single-hue sequential scale encodes value only, and the 2021
-  estimate is additionally hatched so dataset identity never depends
-  on colour alone.
-- Two classification modes (external review, 2026-12-26).
-  **Adaptive** (default, for exploring one group): Fisher–Jenks
-  optimal 5-class breaks for that selection (log scale for
-  counts); the map states that colours are
-  not comparable across groups or datasets in this mode.
-  **Fixed** (for comparison): round thresholds shared by every
-  selection — share classes break at **0.5% / 2% / 10% / 50%** and
-  count classes at **1,000 / 10,000 / 100,000 / 1,000,000** — so
-  the same shade means the same range for every group and dataset.
-  Neither mode uses per-selection quantiles. Legend intervals are
-  non-overlapping with class counts; a selection may leave some
-  fixed classes empty — that is information, not a defect.
+  single-hue sequential teal-to-navy scale encodes value only
+  (diverging scale only for the location quotient, centred near
+  1); dataset identity is carried by the selector, caption and
+  source line, never by colour alone. Internal district rings of
+  the candidate geometry are not drawn: only each region's outer
+  boundary is stroked.
+- Map modes (Phase 2.4, M01-M12). Implemented where the published
+  data support them: **M01** share of region, **M02** count as
+  proportional circles at each region's label point (area encodes
+  count; not dot density, no settlement locations), **M03/M04**
+  largest / second-largest published group (shading is that
+  group's share; the residual is labelled "Other ethnic groups
+  (aggregated)", never a community), **M05** fractionalisation,
+  **M06** Shannon H, **M07** effective number exp(H) — all on
+  as-published categories with k stated, 2026 a truncation lower
+  bound not comparable with 2021 — and **M08** location quotient
+  (regional share / national share). **Deferred, listed disabled
+  with the reason on the map:** M09 urban share and M10 sex ratio
+  (NSC tables 2.3/2.4 publish national cuts only; no regional
+  split exists in the sources used), M11 historical distribution
+  (1939 districts are table-only, no verified geometry; national
+  historical series have no map), M12 change (no comparable pair:
+  the 2021 administrative estimate and 2026 census are different
+  measurements with different category truncation).
+- Five classifications, exact legend intervals with class counts
+  (continuous shows a gradient with exact min/max). **Adaptive**
+  (default): Fisher-Jenks optimal 5-class breaks for that
+  selection (log scale for counts and location quotients),
+  labelled not comparable across selections. **Fixed**: round
+  thresholds per indicator shared by every selection (share
+  0.5/2/10/50%, count 1k/10k/100k/1M, F 0.1/0.2/0.3/0.45,
+  H 0.25/0.5/0.75/1, effective 1.25/1.5/2/2.5, LQ 0.5/0.8/1.25/2).
+  **Continuous** gradient, **quantile** and **equal-interval**
+  breaks are computed for the current selection and labelled not
+  comparable across selections.
+- Region panel (2.5) and comparison workspace (2.6) compute only
+  from the same published aggregates; comparison is governed by a
+  single dataset selector so incompatible comparisons cannot be
+  constructed, duplicates are removed with an explanation, and
+  urban/sex appear only as national context.
 - Regional shares use each region's own population as denominator;
   map captions state this and give the national total as context,
   never as the denominator.

@@ -4,8 +4,14 @@
 
 Principal researcher and project owner: **Sobir Shukurov**. This is an independent personal academic initiative and does not imply institutional endorsement.
 
-Live site: https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/ — 180 pages
-(45 routes × English, Uzbek Latin, Russian, Karakalpak).
+Live site: https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/ — 192 pages
+(48 routes × English, Uzbek Latin, Russian, Karakalpak) in the local
+build. Phase 2 Milestones 1–4 (baseline audit, design system,
+homepage reconstruction, advanced cartography, region panel,
+comparison workspace, analytical dashboard, community profiles,
+historical explorer, multilingual refinement, search, research
+centre, mobile/performance/accessibility QA) are built locally and await the owner's
+batched push; the live site may lag the local build.
 
 ## Principles
 - No fabricated data or references; census observations, administrative estimates, reconstructions and projections are always distinguished.
@@ -15,7 +21,7 @@ Live site: https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/ — 180 pages
 
 ## Status
 Phases 0–2 and 10 completed with limitations; website (Phase 9) live
-at 180 pages including the 1939 district/city table; data,
+at 192 pages (local build) including the 1939 district/city table; data,
 classification, geography, database and analysis phases in progress
 with limitations recorded. Critical-review fixes of 2026-12-26 are
 being applied (see `reports/critical_review_2026-12-26.md` and

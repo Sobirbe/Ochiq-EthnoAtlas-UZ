@@ -1,14 +1,16 @@
-// EthnoAtlas UZ — interactive territorial map (progressive enhancement).
-// The server-rendered default view (2026 census, Uzbeks, share) is
-// complete without JavaScript; this file re-shades the regions,
-// updates legend/caption/source line and re-ranks the table when the
-// visitor changes dataset, group or measure. Data are embedded in the
-// page as JSON (published aggregates only). Shading is a single-hue
-// sequential palette; it encodes value only, never group identity.
+// EthnoAtlas UZ — advanced cartography + region panel (Phase
+// 2.4/2.5, progressive enhancement, zero dependencies). The
+// server-rendered default view (2026 census, Uzbeks, share) is
+// complete without JavaScript. Modes M01-M08 only where data
+// support them; M09/M10 national-only, M11 table-only and M12
+// no comparable pair are disabled with reasons in the markup.
+// Sequential teal-navy shading encodes value only, never group
+// identity; diverging scale only for location quotient near 1;
+// counts are proportional circles, never dot density.
 (function () {
   "use strict";
-  var PALETTE = ["#eff3ff", "#bdd7e7", "#6baed6", "#3182bd", "#08519c"];
-  var STROKE = ["#b9c9dd", "#8fb0cf", "#4a86b8", "#1f639e", "#063a63"];
+  var PALETTE = ["#E6F2F2", "#BFE0DE", "#7FBFBF", "#2E8B8B", "#006D77"];
+  var STROKE = ["#9FC6C4", "#6FA8A6", "#3E7F7F", "#1F5F63", "#0B3D42"];
 
   var LANG = (document.documentElement.lang || "en").split("-")[0];
   var STR = {
@@ -93,27 +95,251 @@
     return name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
   }
+  // Phase 2.4/2.5 strings: modes M01-M08, panel, downloads.
+  // M09 urban / M10 sex are national-only, M11 historical is
+  // table-only and M12 change has no comparable pair; those
+  // options are disabled in the markup with the reason stated.
+  var STR2 = {
+    en: {mode: {share: "Share of region (%)", count: "Count (persons)",
+        largest: "Largest published group, share (%)",
+        second: "Second-largest published group, share (%)",
+        fractionalisation: "Fractionalisation F",
+        shannon: "Shannon diversity H",
+        effective: "Effective number of groups",
+        lq: "Location quotient"},
+      note: {share: "Share of each region's own population.",
+        count: "Proportional circles at each region's label point; circle area encodes the count. Not a dot-density map: no settlement locations are shown.",
+        largest: "Shading is the largest published group's share. “Other ethnic groups (aggregated)” is a residual of unpublished groups, never a single community.",
+        second: "Shading is the second-largest published group's share. “Other ethnic groups (aggregated)” is a residual, never a single community.",
+        fractionalisation: "F = 1 − Σs² on as-published categories; 2026 (k=8) is a truncation lower bound and is not comparable with 2021 (k=22).",
+        shannon: "H = −Σs ln s on as-published categories; 2026 (k=8) is a truncation lower bound and is not comparable with 2021 (k=22).",
+        effective: "exp(H): equally sized groups with the same diversity, on as-published categories (2026 k=8 truncation lower bound; not comparable with 2021 k=22).",
+        lq: "Regional share divided by national share. Diverging scale centred near 1: above 1 = more concentrated than nationally."},
+      classNote: {adaptive: "Adaptive Jenks breaks for this selection — colours are not comparable across selections; choose Fixed to compare.",
+        fixed: "Fixed breaks — colours are comparable across groups and datasets for this indicator.",
+        continuous: "Continuous gradient between the minimum and maximum of this selection — colours are not comparable across selections.",
+        quantile: "Quantile breaks (equal numbers of regions per class) for this selection — colours are not comparable across selections.",
+        equal: "Equal-interval breaks between the minimum and maximum of this selection — colours are not comparable across selections."},
+      aggregated: "Other ethnic groups (aggregated)",
+      population: "Population", referenceDate: "Reference date",
+      selectedGroup: "Selected group", ofNational: "of the group's national total lives here",
+      lqLabel: "Location quotient", diversity: "Diversity",
+      leading: "Leading published communities",
+      urbanSex: "Urban share and sex ratio (national, 2026)",
+      urban: "urban", womenPer100: "women per 100 men",
+      urbanSexNA: "Not published by region; national 2026 values are on the Analysis page. The 2021 estimate has no urban/sex split.",
+      historical: "Historical observations",
+      historicalText: "National censuses 1926, 1939, 1959, 1970, 1979, 1989 (Trends page); 1939 districts and cities are a table only, on 1939 territories — no regional historical series is published here.",
+      value: "Value", groupH: "Group",
+      continuousLegend: "low to high"},
+    uz: {mode: {share: "Hududdagi uluş (%)", count: "Son (kişi)",
+        largest: "Eng katta eʼlon qilingan guruh uluşi (%)",
+        second: "Ikkinçi eng katta eʼlon qilingan guruh uluşi (%)",
+        fractionalisation: "Fraksionallaşuv F",
+        shannon: "Şennon xilma-xilligi H",
+        effective: "Guruhlarning effektiv soni",
+        lq: "Joylaşuv kvotsienti"},
+      note: {share: "Har bir hududning öz aholisidagi uluş.",
+        count: "Har bir hudud yorliği nuqtasidagi mutanosib doiralar; doira maydoni sonni bildiradi. Bu nuqta-zichlik xaritasi emas: yaşaş joylari körsatilmaydi.",
+        largest: "Soyalanış — eng katta eʼlon qilingan guruh uluşi. “Boşqa etnik guruhlar (jami)” eʼlon qilinmagan guruhlar qoldiği, heç qaçan bitta jamoa emas.",
+        second: "Soyalanış — ikkinçi eng katta eʼlon qilingan guruh uluşi. “Boşqa etnik guruhlar (jami)” qoldiq, heç qaçan bitta jamoa emas.",
+        fractionalisation: "F = 1 − Σs² eʼlon qilingan kategoriyalar böyiça; 2026 (k=8) qisqartirişning quyi chegarasi va 2021 (k=22) bilan taqqoslanmaydi.",
+        shannon: "H = −Σs ln s eʼlon qilingan kategoriyalar böyiça; 2026 (k=8) qisqartirişning quyi chegarasi va 2021 (k=22) bilan taqqoslanmaydi.",
+        effective: "exp(H): bir xil xilma-xillikka ega teng ölçamli guruhlar, eʼlon qilingan kategoriyalar böyiça (2026 k=8 quyi chegara; 2021 k=22 bilan taqqoslanmaydi).",
+        lq: "Hududiy uluşning milliy uluşga nisbati. 1 atrofida markazlaşgan divergensiya şkalasi: 1 dan yuqori = mamlakatga nisbatan köproq jamlangan."},
+      classNote: {adaptive: "Uşbu tanlov uçun moslaşuvçan Jenks chegaralari — ranglar tanlovlar orasida taqqoslanmaydi; taqqoslaş uçun Belgilangan rejimini tanlang.",
+        fixed: "Belgilangan chegaralar — ranglar uşbu körsatkiç böyiça guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.",
+        continuous: "Uşbu tanlovning minimum va maksimumi orasidagi uzluksiz gradient — ranglar tanlovlar orasida taqqoslanmaydi.",
+        quantile: "Uşbu tanlov uçun kvantil chegaralar (har sinfda teng hududlar) — ranglar tanlovlar orasida taqqoslanmaydi.",
+        equal: "Uşbu tanlovning minimum va maksimumi orasidagi teng interval chegaralari — ranglar tanlovlar orasida taqqoslanmaydi."},
+      aggregated: "Boşqa etnik guruhlar (jami)",
+      population: "Aholi", referenceDate: "Hisob sanasi",
+      selectedGroup: "Tanlangan guruh", ofNational: "guruhning mamlakat böyiça jami sonidan şu yerda yaşaydi",
+      lqLabel: "Joylaşuv kvotsienti", diversity: "Xilma-xillik",
+      leading: "Yetakçi eʼlon qilingan jamoalar",
+      urbanSex: "Şahar uluşi va jins nisbati (milliy, 2026)",
+      urban: "şahar", womenPer100: "100 erkakka ayollar",
+      urbanSexNA: "Hududlar böyiça eʼlon qilinmagan; milliy 2026 qiymatlari Tahlil sahifasida. 2021 bahosida şahar/jins bölinmasi yöq.",
+      historical: "Tarixiy kuzatuvlar",
+      historicalText: "Milliy aholi röyxatlari 1926, 1939, 1959, 1970, 1979, 1989 (Tendensiyalar sahifasi); 1939 tuman va şaharlari faqat jadval, 1939 hududlarida — hududiy tarixiy qator bu yerda eʼlon qilinmaydi.",
+      value: "Qiymat", groupH: "Guruh",
+      continuousLegend: "pastdan yuqoriga"},
+    ru: {mode: {share: "Доля в регионе (%)", count: "Численность (человек)",
+        largest: "Крупнейшая опубликованная группа, доля (%)",
+        second: "Вторая по величине опубликованная группа, доля (%)",
+        fractionalisation: "Фракционализация F",
+        shannon: "Разнообразие Шеннона H",
+        effective: "Эффективное число групп",
+        lq: "Коэффициент локализации"},
+      note: {share: "Доля в собственном населении каждого региона.",
+        count: "Пропорциональные круги в точке подписи каждого региона; площадь круга кодирует численность. Это не карта точечной плотности: места поселений не показаны.",
+        largest: "Заливка — доля крупнейшей опубликованной группы. «Другие этнические группы (агрегировано)» — остаток неопубликованных групп, никогда не одна община.",
+        second: "Заливка — доля второй по величине опубликованной группы. «Другие этнические группы (агрегировано)» — остаток, никогда не одна община.",
+        fractionalisation: "F = 1 − Σs² по опубликованным категориям; 2026 (k=8) — нижняя граница из-за усечения, несопоставима с 2021 (k=22).",
+        shannon: "H = −Σs ln s по опубликованным категориям; 2026 (k=8) — нижняя граница из-за усечения, несопоставима с 2021 (k=22).",
+        effective: "exp(H): равные по размеру группы с тем же разнообразием, по опубликованным категориям (2026 k=8 — нижняя граница; несопоставимо с 2021 k=22).",
+        lq: "Региональная доля, делённая на национальную. Расходящаяся шкала с центром около 1: выше 1 = концентрация выше, чем по стране."},
+      classNote: {adaptive: "Адаптивные границы Дженкса для этой выборки — цвета несопоставимы между выборками; для сравнения выберите «Фиксированная».",
+        fixed: "Фиксированные границы — цвета сопоставимы между группами и наборами данных для этого показателя.",
+        continuous: "Непрерывный градиент между минимумом и максимумом этой выборки — цвета несопоставимы между выборками.",
+        quantile: "Квантильные границы (равное число регионов в классе) для этой выборки — цвета несопоставимы между выборками.",
+        equal: "Равноинтервальные границы между минимумом и максимумом этой выборки — цвета несопоставимы между выборками."},
+      aggregated: "Другие этнические группы (агрегировано)",
+      population: "Население", referenceDate: "Дата учёта",
+      selectedGroup: "Выбранная группа", ofNational: "от общей численности группы по стране живёт здесь",
+      lqLabel: "Коэффициент локализации", diversity: "Разнообразие",
+      leading: "Ведущие опубликованные общины",
+      urbanSex: "Доля городского населения и соотношение полов (по стране, 2026)",
+      urban: "городское", womenPer100: "женщин на 100 мужчин",
+      urbanSexNA: "По регионам не опубликовано; национальные значения 2026 года — на странице «Анализ». В оценке 2021 года нет деления по городу/полу.",
+      historical: "Исторические наблюдения",
+      historicalText: "Национальные переписи 1926, 1939, 1959, 1970, 1979, 1989 (страница «Тенденции»); районы и города 1939 года — только таблица, на территориях 1939 года — региональный исторический ряд здесь не опубликован.",
+      value: "Значение", groupH: "Группа",
+      continuousLegend: "от низкого к высокому"},
+    kaa: {mode: {share: "Aymaqtaǵı úles (%)", count: "San (adam)",
+        largest: "Eń úlken járiyalanǵan topar úlesi (%)",
+        second: "Ekinshi eń úlken járiyalanǵan topar úlesi (%)",
+        fractionalisation: "Frakcionallasıw F",
+        shannon: "Shennon hár túrliligi H",
+        effective: "Toparlardıń effektiv sanı",
+        lq: "Jaylasıw kvocienti"},
+      note: {share: "Hár bir aymaqtıń óz xalqındaǵı úles.",
+        count: "Hár bir aymaq belgisi noqatındaǵı proporcional sheńberler; sheńber maydanı sandı bildiredi. Bul noqat-tıǵızlıq kartası emes: jasaw orınları kórsetilmeydi.",
+        largest: "Reńlew — eń úlken járiyalanǵan topar úlesi. “Basqa etnikalıq toparlar (jámi)” járiyalanbaǵan toparlar qaldıǵı, hesh qashan bir jámáát emes.",
+        second: "Reńlew — ekinshi eń úlken járiyalanǵan topar úlesi. “Basqa etnikalıq toparlar (jámi)” qaldıq, hesh qashan bir jámáát emes.",
+        fractionalisation: "F = 1 − Σs² járiyalanǵan kategoriyalar boyınsha; 2026 (k=8) qısqartıwdıń tómengi shegarası hám 2021 (k=22) menen salıstırılmaydı.",
+        shannon: "H = −Σs ln s járiyalanǵan kategoriyalar boyınsha; 2026 (k=8) qısqartıwdıń tómengi shegarası hám 2021 (k=22) menen salıstırılmaydı.",
+        effective: "exp(H): birdey hár túrlilikke iye teń ólshemli toparlar, járiyalanǵan kategoriyalar boyınsha (2026 k=8 tómengi shegara; 2021 k=22 menen salıstırılmaydı).",
+        lq: "Aymaqlıq úlestiń milliy úleske qatnası. 1 átirapında oraylasqan divergenciya shkalası: 1 den joqarı = mámleketke qaraǵanda kóbirek jıynalǵan."},
+      classNote: {adaptive: "Bul tańlaw ushın beyimlesiwshi Jenks shegaraları — reńler tańlawlar arasında salıstırılmaydı; salıstırıw ushın Belgilengen rejimin tańlań.",
+        fixed: "Belgilengen shegaralar — reńler bul kórsetkish boyınsha toparlar hám maǵlıwmatlar toplamları arasında salıstırıladı.",
+        continuous: "Bul tańlawdıń minimumı hám maksimumı arasındaǵı úzliksiz gradient — reńler tańlawlar arasında salıstırılmaydı.",
+        quantile: "Bul tańlaw ushın kvantil shegaralar (hár klassta teń aymaqlar) — reńler tańlawlar arasında salıstırılmaydı.",
+        equal: "Bul tańlawdıń minimumı hám maksimumı arasındaǵı teń interval shegaraları — reńler tańlawlar arasında salıstırılmaydı."},
+      aggregated: "Basqa etnikalıq toparlar (jámi)",
+      population: "Xalıq", referenceDate: "Esap sánesi",
+      selectedGroup: "Tańlanǵan topar", ofNational: "topardıń mámleket boyınsha jámi sanınan usı jerde jasaydı",
+      lqLabel: "Jaylasıw kvocienti", diversity: "Hár túrlilik",
+      leading: "Jetekshi járiyalanǵan jámáátler",
+      urbanSex: "Qala úlesi hám jınıs qatnası (milliy, 2026)",
+      urban: "qala", womenPer100: "100 erkekke hayallar",
+      urbanSexNA: "Aymaqlar boyınsha járiyalanbaǵan; milliy 2026 mánisleri Analiz betinde. 2021 bahalawında qala/jınıs bólinmesi joq.",
+      historical: "Tariyxıy baqlawlar",
+      historicalText: "Milliy xalıq sanawları 1926, 1939, 1959, 1970, 1979, 1989 (Tendenciyalar beti); 1939 rayonları hám qalaları tek keste, 1939 aymaqlarında — aymaqlıq tariyxıy qatar bul jerde járiyalanbaydı.",
+      value: "Mánis", groupH: "Topar",
+      continuousLegend: "tómennen joqarıǵa"}
+  };
+  var T2 = STR2[LANG] || STR2.en;
+  var DIVERGING = ["#C98A3D", "#E8DCC0", "#E6F2F2", "#2E8B8B", "#102A43"];
+  var FIXED_BREAKS = {share: [0.5, 2, 10, 50], count: [1000, 10000, 100000, 1000000],
+    largest: [0.5, 2, 10, 50], second: [0.5, 2, 10, 50],
+    fractionalisation: [0.1, 0.2, 0.3, 0.45], shannon: [0.25, 0.5, 0.75, 1],
+    effective: [1.25, 1.5, 2, 2.5], lq: [0.5, 0.8, 1.25, 2]};
+  var GROUP_MODES = {share: 1, count: 1, lq: 1};
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function dec(v, d) { var t = v.toFixed(d); return LANG === "en" ? t : t.replace(".", ","); }
+  function groupLabel(data, gid) {
+    return gid === "eth_other" ? T2.aggregated : data.labels[gid];
+  }
+  function diversityOf(ds, region) {
+    var shares = Object.keys(ds.groups).map(function (gid) {
+      return ds.groups[gid][region][0] / ds.groups[gid][region][2];
+    });
+    var f = 1 - shares.reduce(function (a, x) { return a + x * x; }, 0);
+    var h = -shares.reduce(function (a, x) {
+      return x > 0 ? a + x * Math.log(x) : a; }, 0);
+    return {f: f, h: h, eff: Math.exp(h), k: shares.length};
+  }
+  function rankedGroups(ds, region) {
+    return Object.keys(ds.groups).map(function (gid) {
+      return {gid: gid, count: ds.groups[gid][region][0],
+              share: ds.groups[gid][region][1]};
+    }).sort(function (a, b) { return b.count - a.count; });
+  }
+  function jenksBreaks(values, logScale) {
+    var vals = values.map(function (v) {
+      return logScale ? Math.log(Math.max(v, 1e-9)) : v;
+    }).sort(function (a, b) { return a - b; });
+    var n = vals.length;
+    var uniq = vals.filter(function (v, i) {
+      return i === 0 || v !== vals[i - 1]; }).length;
+    var k = Math.min(5, uniq);
+    if (k < 2) return [values[0], values[0], values[0], values[0]];
+    function cost(i, j) {
+      var m = 0, c = 0, t;
+      for (t = i; t <= j; t++) m += vals[t];
+      m /= (j - i + 1);
+      for (t = i; t <= j; t++) c += (vals[t] - m) * (vals[t] - m);
+      return c;
+    }
+    var dp = [], cut = [], a, j, kk, i;
+    for (a = 0; a <= k; a++) {
+      dp.push(new Array(n).fill(Infinity));
+      cut.push(new Array(n).fill(0));
+    }
+    for (j = 0; j < n; j++) dp[1][j] = cost(0, j);
+    for (kk = 2; kk <= k; kk++)
+      for (j = kk - 1; j < n; j++)
+        for (i = kk - 2; i < j; i++) {
+          var v = dp[kk - 1][i] + cost(i + 1, j);
+          if (v < dp[kk][j]) { dp[kk][j] = v; cut[kk][j] = i; }
+        }
+    var breaks = [], jj = n - 1;
+    for (kk = k; kk > 1; kk--) {
+      var ii = cut[kk][jj];
+      breaks.push((vals[ii] + vals[ii + 1]) / 2);
+      jj = ii;
+    }
+    breaks.sort(function (x, y) { return x - y; });
+    while (breaks.length < 4) breaks.push(breaks[breaks.length - 1]);
+    if (logScale) breaks = breaks.map(function (b) { return Math.exp(b); });
+    return breaks;
+  }
+  function hexRgb(h) {
+    return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16),
+            parseInt(h.slice(5, 7), 16)];
+  }
+  function interpColour(stops, t) {
+    t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+    var i = Math.min(stops.length - 2, Math.floor(t)), f = t - i;
+    var a = hexRgb(stops[i]), b = hexRgb(stops[i + 1]);
+    return "rgb(" + a.map(function (v, j) {
+      return Math.round(v + (b[j] - v) * f); }).join(",") + ")";
+  }
 
   document.querySelectorAll(".map-block").forEach(function (block) {
     var uid = block.id.replace(/-block$/, "");
     var dataEl = document.getElementById(uid + "-data");
     if (!dataEl) return;
     var data = JSON.parse(dataEl.textContent);
-    var dsSel = document.getElementById(uid + "-dataset");
-    var grpSel = document.getElementById(uid + "-group");
-    var measSel = document.getElementById(uid + "-measure");
-    var classSel = document.getElementById(uid + "-classification");
-    var classNote = document.getElementById(uid + "-class-note");
-    var caption = document.getElementById(uid + "-caption");
-    var legend = document.getElementById(uid + "-legend");
-    var tableBox = document.getElementById(uid + "-table");
-    var sourceBox = document.getElementById(uid + "-source");
-    var tooltip = document.getElementById(uid + "-tooltip");
+    function el(suffix) { return document.getElementById(uid + "-" + suffix); }
+    var dsSel = el("dataset"), grpSel = el("group"),
+        measSel = el("measure"), classSel = el("classification"),
+        classNote = el("class-note"), modeNote = el("mode-note"),
+        caption = el("caption"), legend = el("legend"),
+        tableBox = el("table"), sourceBox = el("source"),
+        tooltip = el("tooltip"), panel = el("panel"),
+        panelTitle = el("panel-title"), panelBody = el("panel-body"),
+        panelProfile = el("panel-profile"),
+        panelCompare = el("panel-compare"),
+        searchInput = el("region-search"),
+        svg = el("svg"), figure = el("figure");
     var prefix = block.getAttribute("data-prefix") ||
       (location.pathname.indexOf("/atlas/") !== -1 ? "../" : "");
     var isMini = block.classList.contains("mini-map");
-    var current = {}; // region -> tooltip text
-
+    var current = {}, currentValues = {}, selectedRegion = null;
+    var view = null, homeView = null;
+    if (svg && svg.getAttribute("viewBox")) {
+      var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number);
+      homeView = {x: vb[0], y: vb[1], w: vb[2], h: vb[3]};
+      view = {x: vb[0], y: vb[1], w: vb[2], h: vb[3]};
+    }
+    function regionLabel(r) {
+      return data.region_labels ? data.region_labels[r] : r;
+    }
+    function regionSlug(r) {
+      return data.region_slugs ? data.region_slugs[r] : slug(r);
+    }
     function syncGroupOptions() {
       if (!grpSel) return;
       var available = data.datasets[dsSel.value].groups;
@@ -121,97 +347,120 @@
       Array.prototype.forEach.call(grpSel.options, function (opt) {
         var ok = Object.prototype.hasOwnProperty.call(available, opt.value);
         opt.disabled = !ok;
-        opt.textContent = data.labels[opt.value] +
-          (ok ? "" : T.nsp);
+        opt.textContent = data.labels[opt.value] + (ok ? "" : T.nsp);
         if (ok && !firstAvailable) firstAvailable = opt.value;
       });
       if (!available[grpSel.value]) grpSel.value = firstAvailable;
     }
-
-
-    function sourceHtml(dsKey, measure, prefix) {
+    function sourceHtml(dsKey, mode) {
       var base = (SOURCES_I18N[LANG] || SOURCES)[dsKey];
-      if (measure === "count") {
-        base = base.replace(T.shareRegion, T.countRegion);
-      }
+      if (mode === "count") base = base.replace(T.shareRegion, T.countRegion);
       return "<p class=\"source\">" + base +
         " · <a href=\"" + prefix + "about/#sources\">" +
         (ABOUT[LANG] || ABOUT.en) + "</a></p>";
     }
+    function compute(dsKey, gid, mode) {
+      var ds = data.datasets[dsKey], values = {}, extra = {};
+      data.regions.forEach(function (r) {
+        var cell = ds.groups[gid] && ds.groups[gid][r];
+        if (mode === "share") values[r] = cell[1];
+        else if (mode === "count") values[r] = cell[0];
+        else if (mode === "lq") {
+          var natShare = 100 * ds.national[gid] / ds.denominator;
+          values[r] = cell[1] / natShare;
+        } else if (mode === "largest" || mode === "second") {
+          var ranked = rankedGroups(ds, r);
+          var pick = ranked[mode === "largest" ? 0 : 1];
+          values[r] = pick.share; extra[r] = pick;
+        } else {
+          var d = diversityOf(ds, r);
+          values[r] = mode === "fractionalisation" ? d.f
+            : mode === "shannon" ? d.h : d.eff;
+          extra[r] = d;
+        }
+      });
+      return {ds: ds, values: values, extra: extra};
+    }
+    function fmtValue(mode, v) {
+      if (mode === "share" || mode === "largest" || mode === "second")
+        return share(v) + "%";
+      if (mode === "count") return fmt(Math.round(v));
+      if (mode === "lq" || mode === "effective") return dec(v, 2);
+      return dec(v, 3);
+    }
+    function breaksFor(mode, classMode, values) {
+      var vals = data.regions.map(function (r) { return values[r]; });
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      if (classMode === "fixed") return FIXED_BREAKS[mode].slice();
+      if (classMode === "equal")
+        return [1, 2, 3, 4].map(function (i) {
+          return lo + (hi - lo) * i / 5; });
+      if (classMode === "quantile") {
+        var sorted = vals.slice().sort(function (a, b) { return a - b; });
+        return [1, 2, 3, 4].map(function (i) {
+          var pos = i * (sorted.length - 1) / 5;
+          var loI = Math.floor(pos), f = pos - loI;
+          return sorted[loI] + f *
+            ((sorted[loI + 1] || sorted[loI]) - sorted[loI]);
+        });
+      }
+      return jenksBreaks(vals, mode === "count" || mode === "lq");
+    }
     function render() {
       var dsKey = dsSel ? dsSel.value : data.default_dataset;
       var gid = grpSel ? grpSel.value : data.fixed_group;
-      var measure = measSel.value;
-      var ds = data.datasets[dsKey];
-      var cells = ds.groups[gid];
-      var values = data.regions.map(function (r) {
-        return measure === "share" ? cells[r][1] : cells[r][0];
-      });
-      var mode = classSel ? classSel.value : "adaptive";
-      var breaks;
-      if (mode === "fixed") {
-        breaks = measure === "share" ? [0.5, 2, 10, 50]
-          : [1000, 10000, 100000, 1000000];
-      } else {
-        // Adaptive: Fisher-Jenks optimal 5-class breaks for
-        // this selection (log scale for counts). Colours are
-        // not comparable across selections in this mode.
-        var vals = values.map(function (v) {
-          return measure === "count" ? Math.log(Math.max(v, 1)) : v;
-        }).sort(function (a, b) { return a - b; });
-        var n = vals.length;
-        var uniq = vals.filter(function (v, i) {
-          return i === 0 || v !== vals[i - 1]; }).length;
-        var k = Math.min(5, uniq);
-        if (k < 2) {
-          breaks = [values[0], values[0], values[0], values[0]];
-        } else {
-          var cost = function (i, j) {
-            var m = 0, c = 0;
-            for (var t = i; t <= j; t++) m += vals[t];
-            m /= (j - i + 1);
-            for (var t2 = i; t2 <= j; t2++)
-              c += (vals[t2] - m) * (vals[t2] - m);
-            return c;
-          };
-          var dp = [], cut = [];
-          for (var a = 0; a <= k; a++) {
-            dp.push(new Array(n).fill(Infinity));
-            cut.push(new Array(n).fill(0));
-          }
-          for (var j = 0; j < n; j++) dp[1][j] = cost(0, j);
-          for (var kk = 2; kk <= k; kk++)
-            for (var j2 = kk - 1; j2 < n; j2++)
-              for (var i = kk - 2; i < j2; i++) {
-                var v = dp[kk - 1][i] + cost(i + 1, j2);
-                if (v < dp[kk][j2]) { dp[kk][j2] = v; cut[kk][j2] = i; }
-              }
-          breaks = [];
-          var jj = n - 1;
-          for (var kk2 = k; kk2 > 1; kk2--) {
-            var ii = cut[kk2][jj];
-            breaks.push((vals[ii] + vals[ii + 1]) / 2);
-            jj = ii;
-          }
-          breaks.sort(function (a, b) { return a - b; });
-          while (breaks.length < 4) breaks.push(breaks[breaks.length - 1]);
-          if (measure === "count")
-            breaks = breaks.map(function (b) {
-              return Math.round(Math.exp(b)); });
-        }
-      }
-      if (classNote) classNote.textContent =
-        mode === "fixed" ? T.fixedNote : T.adaptiveNote;
+      var mode = measSel.value;
+      if (!T2.mode[mode]) mode = "share";
+      var classMode = classSel ? classSel.value : "adaptive";
+      if (grpSel) grpSel.disabled = !GROUP_MODES[mode];
+      var got = compute(dsKey, gid, mode), ds = got.ds,
+          values = got.values, extra = got.extra;
+      currentValues = values;
+      var vals = data.regions.map(function (r) { return values[r]; });
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      var breaks = breaksFor(mode, classMode, values);
+      var palette = mode === "lq" ? DIVERGING : PALETTE;
+      var strokes = mode === "lq"
+        ? ["#8A5A24", "#A68B4B", "#6FA8A6", "#1F5F63", "#0B3D42"] : STROKE;
       function cls(v) {
         return breaks.filter(function (b) { return v >= b; }).length;
       }
-      var label = data.labels[gid];
+      function fillFor(v) {
+        if (mode === "count") return "#EEF3F7";
+        if (classMode === "continuous") {
+          var t;
+          if (mode === "lq") {
+            t = (Math.log(Math.max(v, 1e-9)) - Math.log(Math.max(lo, 1e-9))) /
+                Math.max(1e-9, Math.log(hi) - Math.log(Math.max(lo, 1e-9)));
+          } else t = hi > lo ? (v - lo) / (hi - lo) : 0.5;
+          return interpColour(palette, t);
+        }
+        return palette[cls(v)];
+      }
+      var label = groupLabel(data, gid);
       data.regions.forEach(function (region) {
-        var cell = cells[region];
-        var value = measure === "share" ? cell[1] : cell[0];
-        var text = (data.region_labels ? data.region_labels[region] : region) + ": " + label + " " + share(cell[1]) + "% (" +
-          T.of(fmt(cell[0]), fmt(cell[2])) + ") — " + ds.kind_label +
-          T.openProfile;
+        var cell = ds.groups[gid] && ds.groups[gid][region];
+        var denom = cell ? cell[2]
+          : ds.groups[Object.keys(ds.groups)[0]][region][2];
+        var text;
+        if (mode === "largest" || mode === "second") {
+          text = regionLabel(region) + ": " +
+            groupLabel(data, extra[region].gid) + " " +
+            share(extra[region].share) + "% (" +
+            T.of(fmt(extra[region].count), fmt(denom)) + ") — " +
+            ds.kind_label + T.openProfile;
+        } else if (GROUP_MODES[mode]) {
+          text = regionLabel(region) + ": " + label + " " +
+            share(cell[1]) + "% (" + T.of(fmt(cell[0]), fmt(denom)) +
+            ")" + (mode === "lq"
+              ? " · " + T2.lqLabel + " " + dec(values[region], 2) : "") +
+            " — " + ds.kind_label + T.openProfile;
+        } else {
+          text = regionLabel(region) + ": " + T2.mode[mode] + " " +
+            fmtValue(mode, values[region]) + " (" + T.of(
+              fmt(denom), fmt(ds.denominator)) + ") — " +
+            ds.kind_label + T.openProfile;
+        }
         current[region] = text;
         block.querySelectorAll(
           '.map-region[data-region="' + region + '"]'
@@ -220,38 +469,96 @@
           var t = link.querySelector("title");
           if (t) t.textContent = text;
           var shape = link.querySelector("path, .dot");
-          if (shape) { shape.setAttribute("fill", PALETTE[cls(value)]); shape.setAttribute("stroke", STROKE[cls(value)]); }
+          if (shape) {
+            shape.setAttribute("fill", fillFor(values[region]));
+            shape.setAttribute("stroke", fillFor(values[region]));
+          }
+          if (link.classList && link.classList.toggle)
+            link.classList.toggle("is-selected",
+                                  region === selectedRegion);
+        });
+        block.querySelectorAll(
+          '.map-value[data-region="' + region + '"]'
+        ).forEach(function (t) {
+          t.textContent = (mode === "largest" || mode === "second")
+            ? groupLabel(data, extra[region].gid) + " " +
+              fmtValue(mode, values[region])
+            : fmtValue(mode, values[region]);
+        });
+        block.querySelectorAll(
+          '.prop-circle[data-region="' + region + '"]'
+        ).forEach(function (c) {
+          if (mode === "count") {
+            c.removeAttribute("hidden");
+            c.setAttribute("r",
+              (4 + 26 * Math.sqrt(values[region] / hi)).toFixed(1));
+          } else { c.setAttribute("hidden", ""); c.setAttribute("r", "0"); }
+        });
+        block.querySelectorAll(
+          '[data-callout="' + region + '"]'
+        ).forEach(function (n) {
+          n.textContent = (mode === "largest" || mode === "second")
+            ? groupLabel(data, extra[region].gid) + " " +
+              fmtValue(mode, values[region])
+            : fmtValue(mode, values[region]);
         });
       });
-      caption.textContent = (isMini ? T.where(label) + " — " : label + ", ") +
-        (measure === "share" ? T.shareM : T.countM) + ", " + ds.kind_label;
-      var status = document.getElementById(uid + "-status");
+      caption.textContent = (isMini
+        ? T.where(label) + " — "
+        : (GROUP_MODES[mode] ? label + ", " : "") + T2.mode[mode] + ", ") +
+        ds.kind_label;
+      var status = el("status");
       if (status) status.textContent = caption.textContent;
-      var classLabels;
-      if (mode === "fixed") {
-        classLabels = measure === "share"
-          ? ["<0.5%", "0.5–<2%", "2–<10%", "10–<50%", "≥50%"]
-          : ["<1,000", "1,000–<10,000", "10,000–<100,000",
-             "100,000–<1,000,000", "≥1,000,000"];
-      } else {
-        var edges = [Math.min.apply(null, values)].concat(breaks,
-          [Math.max.apply(null, values)]);
-        var bl = function (v) {
-          return measure === "share"
-            ? share(v) + "%" : fmt(Math.round(v)); };
-        classLabels = [0, 1, 2, 3, 4].map(function (i) {
-          return bl(edges[i]) + "–" + (i === 4 ? "≤" : "<") +
-            bl(edges[i + 1]); });
-      }
-      if (LANG !== "en") classLabels = classLabels.map(function (t) {
-        return t.replace(/,/g, " ").replace(".", ","); });
-      var classCounts = [0, 0, 0, 0, 0];
-      values.forEach(function (v) { classCounts[cls(v)] += 1; });
+      if (classNote) classNote.textContent = mode === "count"
+        ? T2.note.count
+        : (T2.classNote[classMode] || T.adaptiveNote);
+      if (modeNote) modeNote.textContent =
+        (isMini || mode === "count") ? "" : T2.note[mode];
+      // legend with exact intervals and class counts
       var items = "";
-      for (var i = 0; i < 5; i++) {
-        items += "<li><span class=\"swatch\" style=\"background:" +
-          PALETTE[i] + "\"></span>" + classLabels[i] +
-          " (n=" + classCounts[i] + ")</li>";
+      if (mode === "count") {
+        [hi, hi / 4, hi / 16].forEach(function (v) {
+          var r = 4 + 26 * Math.sqrt(v / hi);
+          items += "<li><span class=\"swatch circle-swatch\" style=\"width:" +
+            (2 * r / 3).toFixed(0) + "px;height:" + (2 * r / 3).toFixed(0) +
+            "px\"></span>" + fmt(Math.round(v)) + "</li>";
+        });
+      } else if (classMode === "continuous") {
+        items += "<li class=\"legend-gradient\"><span>" +
+          fmtValue(mode, lo) + "</span><span class=\"gradient-bar\" " +
+          "style=\"background:linear-gradient(90deg," +
+          palette.join(",") + ")\" aria-label=\"" +
+          T2.continuousLegend + "\"></span><span>" +
+          fmtValue(mode, hi) + "</span></li>";
+      } else {
+        var edges, labels;
+        if (classMode === "fixed" && mode === "share") {
+          labels = ["<0.5%", "0.5–<2%", "2–<10%", "10–<50%", "≥50%"];
+        } else if (classMode === "fixed" && mode === "count") {
+          labels = ["<1,000", "1,000–<10,000", "10,000–<100,000",
+            "100,000–<1,000,000", "≥1,000,000"];
+        } else {
+          edges = [lo].concat(breaks, [hi]);
+          labels = [0, 1, 2, 3, 4].map(function (i) {
+            return fmtValue(mode, edges[i]) + "–" +
+              (i === 4 ? "≤" : "<") + fmtValue(mode, edges[i + 1]);
+          });
+          if (classMode === "fixed")
+            labels = ["<" + fmtValue(mode, breaks[0])].concat(
+              [0, 1, 2].map(function (i) {
+                return fmtValue(mode, breaks[i]) + "–<" +
+                  fmtValue(mode, breaks[i + 1]); }),
+              ["≥" + fmtValue(mode, breaks[3])]);
+        }
+        if (LANG !== "en") labels = labels.map(function (t) {
+          return t.replace(/(\d),(\d{3})/g, "$1 $2"); });
+        var counts = [0, 0, 0, 0, 0];
+        vals.forEach(function (v) { counts[cls(v)] += 1; });
+        for (var i = 0; i < 5; i++) {
+          items += "<li><span class=\"swatch\" style=\"background:" +
+            palette[i] + "\"></span>" + labels[i] +
+            " (n=" + counts[i] + ")</li>";
+        }
       }
       items += "<li class=\"legend-aral\"><span class=\"swatch " +
         "aral-water-swatch\"></span>" + T.aralWater + "</li>" +
@@ -259,103 +566,425 @@
         "aral-bed-swatch\"></span>" + T.aralBed + "</li>";
       legend.innerHTML = items;
       var ranked = data.regions.slice().sort(function (a, b) {
-        var va = measure === "share" ? cells[a][1] : cells[a][0];
-        var vb = measure === "share" ? cells[b][1] : cells[b][0];
-        return vb - va;
-      });
+        return values[b] - values[a]; });
       if (isMini) {
         tableBox.innerHTML = "<ol class=\"top-list\">" +
           ranked.slice(0, 5).map(function (region) {
-            var cell = cells[region];
+            var cell = ds.groups[gid][region];
             return "<li><a href=\"" + prefix + "regions/" +
-              (data.region_slugs ? data.region_slugs[region] : slug(region)) + "/\">" + (data.region_labels ? data.region_labels[region] : region) + "</a> — " +
-              (measure === "share"
+              regionSlug(region) + "/\">" + esc(regionLabel(region)) +
+              "</a> — " + (mode === "share"
                 ? share(cell[1]) + "% (" + fmt(cell[0]) + ")"
                 : fmt(cell[0]) + " (" + share(cell[1]) + "%)") +
               "</li>";
           }).join("") + "</ol>";
-        sourceBox.innerHTML = sourceHtml(dsKey, measure, prefix);
+        sourceBox.innerHTML = sourceHtml(dsKey, mode);
         return;
       }
+      var showGroup = mode === "largest" || mode === "second";
       var rows = ranked.map(function (region) {
-        var cell = cells[region];
-        return "<tr><th scope=\"row\"><a href=\"" + prefix + "regions/" +
-          (data.region_slugs ? data.region_slugs[region] : slug(region)) + "/\">" + (data.region_labels ? data.region_labels[region] : region) + "</a></th>" +
-          "<td class=\"num\">" + share(cell[1]) + "</td>" +
-          "<td class=\"num\">" + fmt(cell[0]) + "</td>" +
-          "<td class=\"num\">" + fmt(cell[2]) + "</td></tr>";
+        var cell = ds.groups[gid] && ds.groups[gid][region];
+        var denom = cell ? cell[2]
+          : ds.groups[Object.keys(ds.groups)[0]][region][2];
+        return "<tr data-region=\"" + esc(region) +
+          "\" data-value=\"" + values[region] + "\"><th scope=\"row\">" +
+          "<a href=\"" + prefix + "regions/" + regionSlug(region) +
+          "/\">" + esc(regionLabel(region)) + "</a></th>" +
+          (showGroup ? "<td>" +
+            esc(groupLabel(data, extra[region].gid)) + "</td>" : "") +
+          "<td class=\"num\">" + fmtValue(mode, values[region]) + "</td>" +
+          "<td class=\"num\">" + fmt(denom) + "</td></tr>";
       }).join("");
       tableBox.innerHTML =
         "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" " +
-        "aria-label=\"" + T.scrollTable + label + T.byUnit +
-        ds.kind_label + "\"><table><caption>" + label + T.byUnit +
-        ds.kind_label + T.rankedBy +
-        (measure === "share" ? T.rankShare : T.rankCount) +
-        "</caption><thead><tr><th scope=\"col\">" + T.unit + "</th>" +
-        "<th scope=\"col\" class=\"num\">" + T.shareH + "</th>" +
-        "<th scope=\"col\" class=\"num\">" + T.countH + "</th>" +
+        "aria-label=\"" + T.scrollTable + esc(caption.textContent) +
+        "\"><table><caption>" + esc(caption.textContent) + T.rankedBy +
+        T2.mode[mode] + "</caption><thead><tr><th scope=\"col\">" +
+        T.unit + "</th>" +
+        (showGroup ? "<th scope=\"col\">" + T2.groupH + "</th>" : "") +
+        "<th scope=\"col\" class=\"num\">" + T2.value + "</th>" +
         "<th scope=\"col\" class=\"num\">" + T.denomH + "</th>" +
         "</tr></thead><tbody>" + rows + "</tbody></table></div>";
-      sourceBox.innerHTML = sourceHtml(dsKey, measure, prefix);
+      sourceBox.innerHTML = sourceHtml(dsKey, mode);
+      if (selectedRegion && panel && !panel.hidden)
+        fillPanel(selectedRegion);
     }
-
+    function stateParams() {
+      var params = new URLSearchParams();
+      if (dsSel) params.set("dataset", dsSel.value);
+      if (grpSel) params.set("group", grpSel.value);
+      params.set("mode", measSel.value);
+      if (classSel) params.set("classification", classSel.value);
+      if (selectedRegion) params.set("region", regionSlug(selectedRegion));
+      ["legend", "labels", "values"].forEach(function (k) {
+        var t = el("toggle-" + k);
+        if (t) params.set(k, t.checked ? "1" : "0");
+      });
+      return params;
+    }
+    function writeUrl() {
+      try {
+        history.replaceState(null, "",
+          location.pathname + "?" + stateParams().toString() +
+          location.hash);
+      } catch (e) { /* file:// or stub: sharing is optional */ }
+    }
+    function fillPanel(region) {
+      if (!panel) return;
+      var dsKey = dsSel ? dsSel.value : data.default_dataset;
+      var gid = grpSel ? grpSel.value : data.fixed_group;
+      var ds = data.datasets[dsKey];
+      var cell = ds.groups[gid] && ds.groups[gid][region];
+      var denom = cell ? cell[2]
+        : ds.groups[Object.keys(ds.groups)[0]][region][2];
+      var d = diversityOf(ds, region);
+      var leading = rankedGroups(ds, region).slice(0, 3);
+      panelTitle.textContent = regionLabel(region);
+      var html = "<dl class=\"panel-facts\">" +
+        "<div><dt>" + T2.population + "</dt><dd>" + fmt(denom) +
+        "</dd></div>" +
+        "<div><dt>" + T2.referenceDate + "</dt><dd>" +
+        esc(ds.reference_date) + " · " + esc(ds.kind_label) +
+        "</dd></div>";
+      if (cell) {
+        var natTotal = ds.national[gid];
+        var lq = (cell[1]) / (100 * natTotal / ds.denominator);
+        html += "<div><dt>" + T2.selectedGroup + ": " +
+          esc(groupLabel(data, gid)) + "</dt><dd>" + fmt(cell[0]) +
+          " (" + share(cell[1]) + "%)</dd></div>" +
+          "<div><dt>" + share(100 * cell[0] / natTotal) + "%</dt><dd>" +
+          T2.ofNational + "</dd></div>" +
+          "<div><dt>" + T2.lqLabel + "</dt><dd>" + dec(lq, 2) +
+          "</dd></div>";
+      } else {
+        html += "<div><dt>" + T2.selectedGroup + ": " +
+          esc(data.labels[gid]) + "</dt><dd><span class=\"missing\">" +
+          T.nsp.replace(/^ \(|\)$/g, "") + "</span></dd></div>";
+      }
+      html += "<div><dt>" + T2.diversity + "</dt><dd>F " + dec(d.f, 3) +
+        " · H " + dec(d.h, 3) + " · " + dec(d.eff, 2) +
+        " (k=" + d.k + ")</dd></div></dl>" +
+        "<h4>" + T2.leading + "</h4><ol class=\"top-list\">" +
+        leading.map(function (g) {
+          return "<li>" + esc(groupLabel(data, g.gid)) + " — " +
+            share(g.share) + "% (" + fmt(g.count) + ")</li>";
+        }).join("") + "</ol>";
+      var su = data.datasets.nsc2026.sex_urban &&
+        data.datasets.nsc2026.sex_urban[gid];
+      if (dsKey === "nsc2026" && su) {
+        html += "<h4>" + T2.urbanSex + "</h4><p>" +
+          esc(groupLabel(data, gid)) + ": " +
+          share(100 * su[2] / su[3]) + "% " + T2.urban + " · " +
+          dec(100 * su[1] / su[0], 1) + " " + T2.womenPer100 + "</p>";
+      } else {
+        html += "<h4>" + T2.urbanSex + "</h4><p>" + T2.urbanSexNA +
+          "</p>";
+      }
+      html += "<h4>" + T2.historical + "</h4><p>" +
+        T2.historicalText + " <a href=\"" + prefix +
+        "districts-1939/\">1939</a> · <a href=\"" + prefix +
+        "trends/\">1926–1989</a></p>" +
+        sourceHtml(dsKey, measSel.value);
+      panelBody.innerHTML = html;
+      panel.setAttribute("data-region", region);
+      var back = prefix + (location.pathname.indexOf("/atlas/") !== -1
+        ? "atlas/" : "") + "?" + stateParams().toString() +
+        "#" + uid + "-block";
+      if (panelProfile) panelProfile.setAttribute("href",
+        prefix + "regions/" + regionSlug(region) + "/?return=" +
+        encodeURIComponent(back));
+      if (panelCompare) panelCompare.setAttribute("href",
+        prefix + "compare/?dataset=" + dsKey + "&regions=" +
+        regionSlug(region));
+    }
+    function openPanel(region) {
+      if (!panel) return;
+      selectedRegion = region;
+      panel.hidden = false;
+      if (block.classList && block.classList.toggle)
+        block.classList.toggle("panel-open", true);
+      fillPanel(region);
+      renderSelection();
+      writeUrl();
+    }
+    function closePanel() {
+      selectedRegion = null;
+      if (panel) panel.hidden = true;
+      if (block.classList && block.classList.toggle)
+        block.classList.toggle("panel-open", false);
+      renderSelection();
+      writeUrl();
+    }
+    function renderSelection() {
+      block.querySelectorAll(".map-region").forEach(function (link) {
+        if (link.classList && link.classList.toggle)
+          link.classList.toggle("is-selected",
+            link.getAttribute("data-region") === selectedRegion);
+      });
+    }
     function showTooltip(link, x, y) {
       var region = link.getAttribute("data-region");
-      if (!current[region]) return;
+      if (!current[region] || !tooltip) return;
       tooltip.textContent = current[region].replace(T.openProfile, "");
       tooltip.hidden = false;
-      var wrap = block.querySelector(".map-wrap").getBoundingClientRect();
-      tooltip.style.left = Math.min(x - wrap.left + 14,
-                                    wrap.width - 250) + "px";
-      tooltip.style.top = (y - wrap.top + 14) + "px";
+      var wrap = block.querySelector(".map-wrap");
+      if (!wrap || !wrap.getBoundingClientRect) return;
+      var rect = wrap.getBoundingClientRect();
+      tooltip.style.left = Math.min(x - rect.left + 14,
+                                    rect.width - 250) + "px";
+      tooltip.style.top = (y - rect.top + 14) + "px";
     }
+    var dragMoved = false;
     block.querySelectorAll(".map-region").forEach(function (link) {
       link.addEventListener("pointermove", function (e) {
         showTooltip(link, e.clientX, e.clientY);
       });
       link.addEventListener("pointerleave", function () {
-        tooltip.hidden = true;
+        if (tooltip) tooltip.hidden = true;
       });
       link.addEventListener("focus", function () {
         var r = link.getBoundingClientRect();
         showTooltip(link, r.left + r.width / 2, r.top);
       });
-      link.addEventListener("blur", function () { tooltip.hidden = true; });
+      link.addEventListener("blur", function () {
+        if (tooltip) tooltip.hidden = true;
+      });
+      if (panel) link.addEventListener("click", function (e) {
+        if (dragMoved) { dragMoved = false; return; }
+        e.preventDefault();
+        openPanel(link.getAttribute("data-region"));
+      });
     });
-
-    function writeUrl() {
-      try {
-        var params = new URLSearchParams(location.search);
-        if (dsSel) params.set("dataset", dsSel.value);
-        if (grpSel) params.set("group", grpSel.value);
-        if (measSel) params.set("measure", measSel.value);
-        if (classSel) params.set("classification", classSel.value);
-        history.replaceState(null, "",
-          location.pathname + "?" + params.toString() +
-          location.hash);
-      } catch (e) { /* file:// or stub: sharing is optional */ }
+    var closeBtn = el("panel-close");
+    if (closeBtn) closeBtn.addEventListener("click", closePanel);
+    // zoom / pan / fullscreen (viewBox manipulation, zero deps)
+    function applyView() {
+      if (svg && view) svg.setAttribute("viewBox",
+        [view.x, view.y, view.w, view.h].map(function (v) {
+          return v.toFixed(1); }).join(" "));
     }
+    function zoomBy(factor, cx, cy) {
+      if (!view) return;
+      var nw = Math.max(homeView.w / 6,
+                        Math.min(homeView.w, view.w * factor));
+      var scale = nw / view.w;
+      var px = cx === undefined ? view.x + view.w / 2 : cx;
+      var py = cy === undefined ? view.y + view.h / 2 : cy;
+      view.x = px - (px - view.x) * scale;
+      view.y = py - (py - view.y) * scale;
+      view.w = nw; view.h = view.h * scale;
+      view.x = Math.max(homeView.x - view.w * 0.2,
+        Math.min(homeView.x + homeView.w - view.w * 0.8, view.x));
+      view.y = Math.max(homeView.y - view.h * 0.2,
+        Math.min(homeView.y + homeView.h - view.h * 0.8, view.y));
+      applyView();
+    }
+    function on(id, fn) {
+      var n = el(id);
+      if (n) n.addEventListener("click", fn);
+    }
+    on("zoom-in", function () { zoomBy(0.7); });
+    on("zoom-out", function () { zoomBy(1.4); });
+    on("zoom-reset", function () {
+      view = {x: homeView.x, y: homeView.y, w: homeView.w, h: homeView.h};
+      applyView();
+    });
+    on("fullscreen", function () {
+      var target = figure || block;
+      if (target.requestFullscreen) target.requestFullscreen();
+    });
+    if (svg && svg.addEventListener) {
+      var pointers = {}, lastPinch = 0, panStart = null;
+      function svgPoint(e) {
+        var rect = svg.getBoundingClientRect();
+        return {x: view.x + (e.clientX - rect.left) / rect.width * view.w,
+                y: view.y + (e.clientY - rect.top) / rect.height * view.h,
+                px: e.clientX, py: e.clientY};
+      }
+      svg.addEventListener("wheel", function (e) {
+        if (!e.ctrlKey && !e.metaKey) return; // keep page scroll
+        e.preventDefault();
+        var pt = svgPoint(e);
+        zoomBy(e.deltaY < 0 ? 0.85 : 1.18, pt.x, pt.y);
+      }, {passive: false});
+      svg.addEventListener("pointerdown", function (e) {
+        pointers[e.pointerId] = svgPoint(e);
+        panStart = svgPoint(e);
+        dragMoved = false;
+      });
+      svg.addEventListener("pointermove", function (e) {
+        if (!pointers[e.pointerId]) return;
+        var pt = svgPoint(e);
+        pointers[e.pointerId] = pt;
+        var ids = Object.keys(pointers);
+        if (ids.length === 2) {
+          var a = pointers[ids[0]], b = pointers[ids[1]];
+          var dist = Math.hypot(a.px - b.px, a.py - b.py);
+          if (lastPinch) zoomBy(lastPinch / dist,
+                                (a.x + b.x) / 2, (a.y + b.y) / 2);
+          lastPinch = dist;
+          dragMoved = true;
+        } else if (panStart && view.w < homeView.w) {
+          var rect = svg.getBoundingClientRect();
+          var dx = (e.clientX - panStart.px) / rect.width * view.w;
+          var dy = (e.clientY - panStart.py) / rect.height * view.h;
+          if (Math.abs(e.clientX - panStart.px) +
+              Math.abs(e.clientY - panStart.py) > 4) dragMoved = true;
+          view.x -= dx; view.y -= dy;
+          panStart = pt;
+          applyView();
+        }
+      });
+      ["pointerup", "pointercancel"].forEach(function (t) {
+        svg.addEventListener(t, function (e) {
+          delete pointers[e.pointerId];
+          lastPinch = 0; panStart = null;
+        });
+      });
+    }
+    // toggles
+    function applyToggles() {
+      var lg = el("toggle-legend"), lb = el("toggle-labels"),
+          vl = el("toggle-values");
+      if (lg && legend) legend.hidden = !lg.checked;
+      if (classNote) classNote.hidden = lg ? !lg.checked : false;
+      block.querySelectorAll(".map-label").forEach(function (n) {
+        if (lb) { if (lb.checked) n.removeAttribute("hidden");
+                  else n.setAttribute("hidden", ""); }
+      });
+      block.querySelectorAll(".map-value").forEach(function (n) {
+        if (vl && vl.checked && (!lb || lb.checked))
+          n.removeAttribute("hidden");
+        else n.setAttribute("hidden", "");
+      });
+      var callout = el("callout");
+      if (callout && lb) callout.hidden = !lb.checked;
+    }
+    ["legend", "labels", "values"].forEach(function (k) {
+      var t = el("toggle-" + k);
+      if (t) t.addEventListener("change", function () {
+        applyToggles(); writeUrl();
+      });
+    });
+    // region search (datalist of localized region labels)
+    if (searchInput) {
+      var list = el("regions");
+      if (list) list.innerHTML = data.regions.map(function (r) {
+        return "<option value=\"" + esc(regionLabel(r)) + "\"></option>";
+      }).join("");
+      searchInput.addEventListener("change", function () {
+        var q = searchInput.value.trim().toLowerCase();
+        var hit = data.regions.filter(function (r) {
+          return regionLabel(r).toLowerCase() === q ||
+                 r.toLowerCase() === q ||
+                 regionLabel(r).toLowerCase().indexOf(q) !== -1;
+        })[0];
+        if (hit) openPanel(hit);
+      });
+    }
+    // downloads: CSV of current view, SVG/PNG export client-side
+    function download(name, blob) {
+      if (typeof URL === "undefined" || !URL.createObjectURL) return;
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    }
+    function currentCsv() {
+      var dsKey = dsSel.value, gid = grpSel.value, mode = measSel.value;
+      var ds = data.datasets[dsKey];
+      var lines = ["# EthnoAtlas UZ — map view export",
+        "# Dataset: " + ds.kind_label + " · " + ds.reference_date,
+        "# Indicator: " + T2.mode[mode] +
+          (GROUP_MODES[mode] ? " · " + data.labels[gid] : ""),
+        "# Classification: " + classSel.value,
+        "# Boundaries: candidate research boundaries, not official",
+        "# Full source and licence: About (#sources) on the site",
+        "region,value,denominator"];
+      data.regions.forEach(function (r) {
+        var cell = ds.groups[gid] && ds.groups[gid][r];
+        var denom = cell ? cell[2]
+          : ds.groups[Object.keys(ds.groups)[0]][r][2];
+        lines.push("\"" + r + "\"," + currentValues[r] + "," + denom);
+      });
+      return lines.join("\n") + "\n";
+    }
+    on("download-csv", function () {
+      download("ethnoatlas-map-" + measSel.value + ".csv",
+        new Blob([currentCsv()], {type: "text/csv"}));
+    });
+    function svgString() {
+      var clone = svg.cloneNode(true);
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("viewBox",
+        "0 0 " + homeView.w + " " + homeView.h);
+      clone.setAttribute("width", homeView.w);
+      clone.setAttribute("height", homeView.h);
+      var bg = document.createElementNS(
+        "http://www.w3.org/2000/svg", "rect");
+      bg.setAttribute("width", homeView.w);
+      bg.setAttribute("height", homeView.h);
+      bg.setAttribute("fill", "#FFFFFF");
+      clone.insertBefore(bg, clone.firstChild);
+      return new XMLSerializer().serializeToString(clone);
+    }
+    on("download-svg", function () {
+      download("ethnoatlas-map-" + measSel.value + ".svg",
+        new Blob([svgString()], {type: "image/svg+xml"}));
+    });
+    on("download-png", function () {
+      var img = new Image();
+      img.onload = function () {
+        var canvas = document.createElement("canvas");
+        canvas.width = homeView.w * 2;
+        canvas.height = homeView.h * 2;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(function (blob) {
+          download("ethnoatlas-map-" + measSel.value + ".png", blob);
+        });
+      };
+      img.src = "data:image/svg+xml;charset=utf-8," +
+        encodeURIComponent(svgString());
+    });
+    // restore URL state (mode, legacy measure, region, toggles)
+    var initialRegion = null;
     try {
       var q = new URLSearchParams(location.search);
       if (dsSel && data.datasets[q.get("dataset")])
         dsSel.value = q.get("dataset");
       if (grpSel && data.labels[q.get("group")])
         grpSel.value = q.get("group");
-      if (measSel && (q.get("measure") === "share" ||
-                      q.get("measure") === "count"))
-        measSel.value = q.get("measure");
-      if (classSel && (q.get("classification") === "adaptive" ||
-                       q.get("classification") === "fixed"))
+      var modeParam = q.get("mode") || q.get("measure");
+      if (measSel && T2.mode[modeParam]) measSel.value = modeParam;
+      if (classSel && T2.classNote[q.get("classification")])
         classSel.value = q.get("classification");
-    } catch (e) { /* no query string available */ }
-    [dsSel, grpSel, measSel, classSel].filter(Boolean).forEach(function (sel) {
-      sel.addEventListener("change", function () {
-        syncGroupOptions();
-        render();
-        writeUrl();
+      ["legend", "labels", "values"].forEach(function (k) {
+        var t = el("toggle-" + k);
+        if (t && q.get(k) !== null) t.checked = q.get(k) === "1";
       });
-    });
+      if (q.get("region")) {
+        initialRegion = data.regions.filter(function (r) {
+          return regionSlug(r) === q.get("region"); })[0] || null;
+      }
+    } catch (e) { /* no query string available */ }
+    [dsSel, grpSel, measSel, classSel].filter(Boolean)
+      .forEach(function (sel) {
+        sel.addEventListener("change", function () {
+          syncGroupOptions();
+          render();
+          applyToggles();
+          writeUrl();
+        });
+      });
     syncGroupOptions();
     render();
+    applyToggles();
+    if (initialRegion && panel) openPanel(initialRegion);
   });
 })();

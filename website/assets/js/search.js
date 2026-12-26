@@ -1,9 +1,13 @@
 // EthnoAtlas UZ — static site search (progressive enhancement).
 // Index (assets/search-index.json) is lazy-loaded on first focus or
-// input. Queries match regions, communities, 1939 districts, pages
-// and census years across old/new Uzbek spellings, Russian labels
-// and transliterations (normalisation folds diacritics and common
-// digraphs). Keyboard: arrows move, Enter opens, Escape closes.
+// input. Queries match regions, communities (including documented
+// historical/alternative published labels), indicators, 1939
+// districts, census years, publications and pages across old/new
+// Uzbek spellings, Russian labels and transliterations
+// (normalisation folds diacritics and common digraphs). Ranking is
+// exact title/alias first, then title prefix, word prefix, title
+// substring, alias substring; results are grouped by type.
+// Keyboard: arrows move, Enter opens, Escape closes.
 (function () {
   "use strict";
   var box = document.querySelector("[data-site-search]");
@@ -13,18 +17,22 @@
   var LANG = (document.documentElement.lang || "en").split("-")[0];
   var STR = {
     en: {page: "Pages", region: "Regions", community: "Communities",
+      indicator: "Indicators", publication: "Publications",
       district1939: "1939 districts and cities", census: "Census years",
       none: "No matches. Try a region, group, district or year."},
     uz: {page: "Sahifalar", region: "Hududlar", community: "Jamoalar",
+      indicator: "Körsatkiçlar", publication: "Naşrlar",
       district1939: "1939-yil tuman va şaharlari",
       census: "Aholi röyxati yillari",
       none: "Heç narsa topilmadi. Hudud, guruh, tuman yoki yil yozing."},
     ru: {page: "Страницы", region: "Регионы",
-      community: "Сообщества",
+      community: "Сообщества", indicator: "Показатели",
+      publication: "Публикации",
       district1939: "Районы и города 1939 года",
       census: "Годы переписей",
       none: "Ничего не найдено. Попробуйте регион, группу, район или год."},
     kaa: {page: "Betler", region: "Aymaqlar", community: "Jámiyetler",
+      indicator: "Kórsetkishler", publication: "Basıp shıǵarılǵanlar",
       district1939: "1939-jıl rayonları hám qalaları",
       census: "Xalıq sanawı jılları",
       none: "Hesh nárse tabılmadı. Aymaq, topar, rayon yamasa jıl jazıń."}
@@ -53,17 +61,41 @@
       .replace(/ya/g, "a").replace(/[^a-z0-9]+/g, " ").trim();
     return s;
   }
+  function prepare(e) {
+    e._titles = [e.t.en, e.t.uz, e.t.ru, e.t.kaa].map(norm);
+    e._aliases = (e.a || []).map(norm);
+    e._hay = e._titles.concat(e._aliases).join(" ");
+    return e;
+  }
+  // Lower is better: 0 exact title/alias, 1 title prefix,
+  // 2 word prefix in title, 3 title substring, 4 alias substring,
+  // 5 multi-term match spread across fields.
+  function score(e, q, terms) {
+    var i, t;
+    for (i = 0; i < e._titles.length; i++)
+      if (e._titles[i] === q) return 0;
+    for (i = 0; i < e._aliases.length; i++)
+      if (e._aliases[i] === q) return 0;
+    for (i = 0; i < e._titles.length; i++)
+      if (e._titles[i].indexOf(q) === 0) return 1;
+    for (i = 0; i < e._titles.length; i++) {
+      t = e._titles[i].split(" ");
+      for (var j = 0; j < t.length; j++)
+        if (t[j].indexOf(q) === 0) return 2;
+    }
+    for (i = 0; i < e._titles.length; i++)
+      if (e._titles[i].indexOf(q) !== -1) return 3;
+    for (i = 0; i < e._aliases.length; i++)
+      if (e._aliases[i].indexOf(q) !== -1) return 4;
+    return terms.length > 1 ? 5 : 9;
+  }
   function load() {
     if (entries || loading) return;
     loading = true;
     fetch(root + "assets/search-index.json")
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        entries = data.entries.map(function (e) {
-          e._hay = norm([e.t.en, e.t.uz, e.t.ru, e.t.kaa]
-            .concat(e.a || []).join(" "));
-          return e;
-        });
+        entries = data.entries.map(prepare);
         if (input.value.trim()) run();
       })
       .catch(function () { loading = false; });
@@ -77,13 +109,18 @@
       return terms.every(function (t) {
         return e._hay.indexOf(t) !== -1;
       });
-    }).slice(0, 30);
+    }).map(function (e) { return {e: e, s: score(e, q, terms)}; })
+      .sort(function (a, b) {
+        return a.s - b.s ||
+          (a.e.t[LANG] || a.e.t.en)
+            .localeCompare(b.e.t[LANG] || b.e.t.en);
+      }).slice(0, 30).map(function (x) { return x.e; });
     if (!hits.length) {
       results.innerHTML = "<p class=\"search-none\">" + T.none + "</p>";
       open(); return;
     }
-    var order = ["region", "community", "district1939", "census",
-                 "page"];
+    var order = ["region", "community", "indicator",
+                 "district1939", "census", "publication", "page"];
     var html = "";
     order.forEach(function (type) {
       var group = hits.filter(function (e) { return e.type === type; });
@@ -135,13 +172,7 @@
     if (!box.contains(e.target)) close();
   });
   // Exposed for the JS smoke test.
-  window.__ethnoSearch = {norm: norm,
-    setEntries: function (list) {
-      entries = list.map(function (e) {
-        e._hay = norm([e.t.en, e.t.uz, e.t.ru, e.t.kaa]
-          .concat(e.a || []).join(" "));
-        return e;
-      });
-    },
+  window.__ethnoSearch = {norm: norm, score: score,
+    setEntries: function (list) { entries = list.map(prepare); },
     run: run, results: function () { return flat; }};
 })();

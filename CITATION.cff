@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use EthnoAtlas UZ, please cite it as below. Figures must also be cited to their original source under its licence (see the Research and About pages). No DOI has been registered for this project."
+title: "EthnoAtlas UZ: Historical Ethnodemographic Atlas of Uzbekistan"
+type: dataset
+authors:
+  - family-names: Shukurov
+    given-names: Sobir
+    orcid: "https://orcid.org/0000-0002-2561-3589"
+version: "0.7.0"
+date-released: "2026-12-26"
+url: "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/"
+repository-code: "https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ"
+abstract: "Independent research platform on the ethnic composition and geographical distribution of Uzbekistan's population, principally 1926-2026: published census and administrative-estimate aggregates with preserved original classifications, provenance, licences and stated limitations. Independent personal academic initiative; no institutional endorsement is implied."
+keywords:
+  - Uzbekistan
+  - ethnodemography
+  - population geography
+  - census
+  - ethnic composition
+  - historical demography
+license: CC-BY-4.0
+# Licence note: CC BY 4.0 covers original site text, documentation and
+# compilations only. Code is MIT. Source datasets keep their own terms:
+# NSC 2026 CC BY 4.0; data.egov.uz 2021 CC BY-SA 4.0; Demoscope-derived
+# historical tables are not CC BY (permission requested 2026-12-26,
+# reply pending); boundary geometry is an ODbL 1.0 derivative database.
+# See LICENSE and DATA_SOURCES.md.

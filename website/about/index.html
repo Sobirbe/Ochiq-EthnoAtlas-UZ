@@ -22,10 +22,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site"><div class="wrap">
   <div class="masthead">
-    <div class="masthead-text">
-      <a class="title" href=".././">EthnoAtlas UZ</a>
-      <span class="subtitle">Historical Ethnodemographic Atlas of Uzbekistan</span>
-    </div>
+    <a class="brand" href=".././"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 38a18 18 0 0 1 36 0" fill="none" stroke="#102A43" stroke-width="4"/><path d="M13 38a11 11 0 0 1 22 0" fill="none" stroke="#006D77" stroke-width="4"/><path d="M20 38a4 4 0 0 1 8 0" fill="none" stroke="#159E9C" stroke-width="4"/><path d="M4 43h40" stroke="#B88942" stroke-width="3"/></svg><span class="brand-text"><span class="title">EthnoAtlas UZ</span><span class="subtitle">Historical Ethnodemographic Atlas of Uzbekistan</span></span></a>
     <div class="site-search" data-site-search>
       <label class="visually-hidden" for="site-search-input">Search the atlas</label>
       <input id="site-search-input" type="search" autocomplete="off"
@@ -36,9 +33,11 @@
        aria-label="Search results" hidden></div>
       <noscript><p class="search-noscript">Search needs JavaScript; use the navigation below.</p></noscript>
     </div>
+    <p class="lang">Language: <strong aria-current="true" lang="en">English</strong> · <a href="../uz/about/" hreflang="uz-Latn" lang="uz">Özbek</a> · <a href="../ru/about/" hreflang="ru" lang="ru">Русский</a> · <a href="../kaa/about/" hreflang="kaa" lang="kaa">Qaraqalpaqsha</a></p>
   </div>
-  <nav class="main" aria-label="Main navigation"><ul><li><a href=".././">Home</a></li><li><a href="../atlas/">Atlas</a></li><li><a href="../communities/">Ethnic communities</a></li><li><a href="../regions/">Regions</a></li><li><a href="../trends/">Trends and comparison</a></li><li><a href="../analysis/">Analysis</a></li><li><a href="../districts-1939/">Historical districts 1939</a></li><li><a href="../languages/">Languages</a></li><li><a href="../research/">Research and data</a></li><li><a href="../about/" aria-current="page">About</a></li></ul></nav>
-  <p class="lang">Language: <strong aria-current="true" lang="en">English</strong> · <a href="../uz/about/" hreflang="uz-Latn" lang="uz">Özbek</a> · <a href="../ru/about/" hreflang="ru" lang="ru">Русский</a> · <a href="../kaa/about/" hreflang="kaa" lang="kaa">Qaraqalpaqsha</a></p>
+  <input class="nav-toggle" type="checkbox" id="nav-toggle">
+  <label class="nav-toggle-label" for="nav-toggle">Menu</label>
+  <nav class="main" aria-label="Main navigation"><ul><li><a href=".././">Home</a></li><li class="has-sub"><a href="../atlas/">Explore Atlas</a><ul class="sub"><li><a href="../regions/">Regions</a></li><li><a href="../compare/">Compare regions</a></li><li><a href="../trends/">Trends and comparison</a></li><li><a href="../explorer/">Historical explorer</a></li><li><a href="../districts-1939/">Historical districts 1939</a></li><li><a href="../languages/">Languages</a></li></ul></li><li><a href="../communities/">Communities</a></li><li><a href="../analysis/">Analysis</a></li><li><a href="../research/">Research &amp; Data</a></li><li><a href="../about/" aria-current="page">About</a></li></ul></nav>
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap">
 
@@ -220,7 +219,14 @@ through the repository.</p>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Independent research project. Principal researcher: Sobir Shukurov. This site is not an official publication and does not imply institutional endorsement.</p>
-<p><a href="../about/#sources">Sources &amp; licences — About</a> · Sobir Shukurov · <a href="https://orcid.org/0000-0002-2561-3589">ORCID 0000-0002-2561-3589</a></p>
+<nav class="footer-links" aria-label="Footer">
+<a href="../research/#methodology">Methodology</a>
+<a href="../about/#sources">How to cite</a>
+<a href="../about/#sources">Sources &amp; licences — About</a>
+<a href="../research/#corrections">Corrections</a>
+<a href="https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ">GitHub</a>
+</nav>
+<p class="footer-meta">Sobir Shukurov · <a href="https://orcid.org/0000-0002-2561-3589">ORCID 0000-0002-2561-3589</a> · Data last verified: 26 December 2026</p>
 </div></footer>
 <script src="../assets/js/site.js" defer></script><script src="../assets/js/search.js" defer></script>
 </body>
