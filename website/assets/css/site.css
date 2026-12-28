@@ -596,3 +596,10 @@ table.matrix th[scope="col"]{writing-mode:horizontal-tb}
    inline exception. */
 td a,th a{display:inline-block;padding:.3rem .15rem;min-height:1.5rem}
 input[type="checkbox"],input[type="radio"]{width:1.5rem;height:1.5rem;accent-color:#006D77}
+
+@media screen and (max-width: 48rem){
+  .map-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .map-controls>div:nth-child(-n+2){grid-column:1/-1}
+  .map-controls label{white-space:normal;font-size:.875rem}
+  .map-controls select{font-size:1rem}
+}

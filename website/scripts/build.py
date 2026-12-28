@@ -807,21 +807,13 @@ def hist_source_line(census=None, depth=1):
     status live once in About (#sources / #demoscope-reference);
     Sobir instruction 2026-12-26: do not repeat reference blocks
     under every figure."""
-    if census is not None:
-        return (f'<p class="source"><span>Source: Demoscope '
-                f'Weekly, {census["year"]} census (derived)</span> · '
-                f'<span>{LOCALE["denominator"]}</span>: '
-                f'<span>{fmt(census["denominator"])}</span> · '
-                f'<span>{esc(census["reference_date"])}</span> · '
-                f'<span>{esc(census["territory"])}</span> · '
-                f'<a href="__ABOUT_SOURCES__">About</a></p>')
-    return ('<p class="source"><span>Source: Demoscope Weekly, '
-            'censuses 1926–1989 (derived); denominators and '
-            'reference dates per census in the tables below</span> · '
-            '<a href="__ABOUT_SOURCES__">About</a></p>')
-
-def hist_about_href(depth):
-    return "../" * depth + "about/#demoscope-reference"
+    if census is None:
+        return ""
+    return (f'<p class="source"><span>{census["year"]} census</span> · '
+            f'<span>{LOCALE["denominator"]}</span>: '
+            f'<span>{fmt(census["denominator"])}</span> · '
+            f'<span>{esc(census["reference_date"])}</span> · '
+            f'<span>{esc(census["territory"])}</span></p>')
 
 
 def hist_profile_rows(gid):
@@ -950,35 +942,27 @@ def historical_chart():
 
 
 # ------------------------------------------------------- source lines ----
-SOURCE_SHORT = {"nsc2026": "NSC Census 2026 (final)",
-                "egov2021": "data.egov.uz 2021 administrative estimate "
-                            "(not a census)"}
+DATASET_LABEL = {"nsc2026": "2026 census (final results)",
+                 "egov2021": "2021 administrative estimate (not a census)"}
 
 
 def source_line(key, denominator=None, regional=False):
-    """One compact line per visual: source, denominator, reference
-    date, link to the full references in About (#sources). Not the
-    old citation blocks (Sobir, 2026-12-26). __ABOUT_SOURCES__ is
-    resolved to a depth-correct relative href in write()."""
+    """Show the population base and date. References live in About."""
     ds = DS[key]
     denom = denominator if denominator is not None else ds["denominator"]
     if regional:
         # Regional shares use each region's own denominator; the
         # national total is context, not the denominator (external
         # review 2026-12-26, point 2.3).
-        return (f'<p class="source"><span>Source: '
-                f'{esc(SOURCE_SHORT[key])}</span> · '
+        return (f'<p class="source"><span>{esc(DATASET_LABEL[key])}</span> · '
                 f"<span>Share of each region's population</span> · "
                 f'<span>National total</span>: '
                 f'<span>{fmt(denom)}</span> · '
-                f'<span>{esc(ds["reference_date"])}</span> · '
-                f'<a href="__ABOUT_SOURCES__">About</a></p>')
-    return (f'<p class="source"><span>Source: '
-            f'{esc(SOURCE_SHORT[key])}</span> · '
+                f'<span>{esc(ds["reference_date"])}</span></p>')
+    return (f'<p class="source"><span>{esc(DATASET_LABEL[key])}</span> · '
             f'<span>{LOCALE["denominator"]}</span>: '
             f'<span>{fmt(denom)}</span> · '
-            f'<span>{esc(ds["reference_date"])}</span> · '
-            f'<a href="__ABOUT_SOURCES__">About</a></p>')
+            f'<span>{esc(ds["reference_date"])}</span></p>')
 
 
 def csv_link(rel, depth):
@@ -1064,7 +1048,7 @@ def status_chips(depth=1):
     chips = [("1926 · historical boundaries", "notes-on-use"),
              ("1939 · historical classification", "notes-on-use"),
              ("2021 · administrative estimate", "notes-on-use"),
-             ("2026 · census, final", "sources")]
+             ("2026 · census, final", "notes-on-use")]
     items = "".join(
         f'<li><a class="chip" href="{p}about/#{anchor}">{esc(label)}</a></li>'
         for label, anchor in chips)
@@ -1203,7 +1187,6 @@ def page(depth, current, title, description, body, extra_js=None):
 <p>{esc(LOCALE['independent_notice'])}</p>
 <nav class="footer-links" aria-label="Footer">
 <a href="{p}research/#methodology">Methodology</a>
-<a href="{p}about/#sources">How to cite</a>
 <a href="{p}about/#sources">Sources &amp; licences — About</a>
 <a href="{p}research/#corrections">Corrections</a>
 <a href="https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ">GitHub</a>
@@ -1221,8 +1204,6 @@ SITE_URL = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/"
 
 def write(rel, content):
     depth = rel.count("/")
-    content = content.replace("__ABOUT_SOURCES__",
-                              "../" * depth + "about/#sources")
     if "__CANONICAL__" in content:
         url = SITE_URL + rel.replace("index.html", "")
         content = content.replace("__CANONICAL__", url)
@@ -2073,10 +2054,8 @@ matrix are in <a href="../../analysis/#concentration">Analysis</a>.</p>
 def references_section(group):
     gid = group["id"]
     return f"""
-<h2>References and downloads</h2>
+<h2>Downloads</h2>
 <ul class="tight">
-<li>Full source references, licences and the Demoscope Weekly
-attribution and licence status: <a href="../../about/#sources">About — Sources and licences</a>.</li>
 <li>Every published observation for this group, with comparability
 status: <a href="../../explorer/">Historical explorer</a>.</li>
 <li>Methods, formulas and classification notes:
@@ -3061,7 +3040,7 @@ stated break; incompatible and insufficient observations are
 never filled, split, interpolated or shown as zero.</p>
 <details><summary>Harmonised matrix, all groups and years</summary>
 {matrix_tbl}
-<p class="source"><span>Source: Demoscope Weekly, censuses 1926–1989 (derived); data.egov.uz 2021 administrative estimate (not a census); NSC Census 2026 (final)</span> · <span>Denominators per observation in the explorer above</span> · <a href="__ABOUT_SOURCES__">About</a></p>
+<p class="source"><span>Denominators per observation in the explorer above</span></p>
 </details>
 <details><summary>Harmonised classification mapping</summary>
 {mapping_tbl}
@@ -3167,7 +3146,7 @@ altered. District and city names are the original Russian labels;
 1939 districts do not correspond to modern districts.</div>
 <h2>1939 oblasts</h2>
 {summary}
-<p class="source"><span>Source: Demoscope Weekly, 1939 census district/city table (derived)</span> · <span>Denominator</span>: <span>{fmt(DIST['denominator'])}</span> · <span>{esc(DIST['reference_date'])}</span> · <span>{esc(DIST['territory'])}</span> · <a href="__ABOUT_SOURCES__">About</a></p>
+<p class="source"><span>1939 census</span> · <span>Denominator</span>: <span>{fmt(DIST['denominator'])}</span> · <span>{esc(DIST['reference_date'])}</span> · <span>{esc(DIST['territory'])}</span></p>
 <h2>District and city tables</h2>
 <noscript><style>.filter{{display:none}}</style><p class="map-note">Filtering and search need JavaScript; all district tables are shown below.</p></noscript>
 <div class="filter">
@@ -3854,7 +3833,7 @@ at each census 1926–2026, with the 2021 administrative estimate as
 a separate marker; published category count k under each
 point</figcaption>
 {historical_indices_chart()}
-<p class="source"><span>Source: Demoscope Weekly, censuses 1926–1989 (derived); data.egov.uz 2021 administrative estimate (not a census); NSC Census 2026 (final)</span> · <span>Denominators and k per observation in the table below</span> · <a href="__ABOUT_SOURCES__">About</a></p></figure>
+<p class="source"><span>Denominators and k per observation in the table below</span></p></figure>
 {method_note(
     "Each point is one published observation on its own category list and territory. The 2026 point sits low partly because only eight categories are published: it is a truncation lower bound, not evidence that diversity fell. The 2021 square is an administrative estimate and is never joined to the census points.",
     "F = 1 − Σs_i² and H = −Σs_i ln s_i over the full published category list of each observation, including the residual as published.",
@@ -4252,9 +4231,7 @@ also be cited to their original source under its licence.</p>
 <textarea id="cite-output" rows="7" readonly></textarea>
 <p><button type="button" id="cite-copy">Copy citation</button>
 <button type="button" id="cite-download">Download citation</button></p>
-<noscript><p>The generator needs JavaScript; ready-made plain,
-APA and BibTeX citations are in About, under Sources and
-licences.</p></noscript>"""
+"""
 
 
 def publications_section():
@@ -4430,7 +4407,7 @@ the project repository.</p>
 <h2 id="revisions">Revision register</h2>
 {revision_register()}
 {corrections_section()}
-{citation_generator()}
+<p id="cite"><a href="../about/#cite">Citation generator</a></p>
 <h2 id="url-parameters">Shareable links</h2>
 <p>Map, comparison, explorer and analysis selections are stored in the URL with stable ids, identical in every language, so a link opens the same view for every reader and the language switcher carries the selection across.</p>
 {url_parameters()}
@@ -4498,7 +4475,7 @@ transliteration of the Uzbek (Latin) text.</p>
                  page(1, "research/", "Research and data",
                       "Sources, licences, methodology, coverage and "
                       "downloads for EthnoAtlas UZ published "
-                      "aggregates.", body, extra_js="research.js"))
+                      "aggregates.", body))
 
 
 
@@ -4653,6 +4630,7 @@ and the 1939 district/city table, on 1939 boundaries that do not
 correspond to modern units, is on the
 <a href="../districts-1939/">1939 districts</a> page.</p>
 {sources_section()}
+{citation_generator()}
 <h2 id="demoscope-reference">Historical census tables: source
 reference and licence status</h2>
 <p>The historical national ethnic-composition tables for 1926, 1939,
@@ -4740,7 +4718,7 @@ through the repository.</p>
                  page(1, "about/", "About",
                       "About EthnoAtlas UZ: independent research, "
                       "principal researcher Sobir Shukurov, scope, "
-                      "ethics, licences and limitations.", body))
+                      "ethics, licences and limitations.", body, extra_js="research.js"))
 
 
 # ------------------------------------------------------------ downloads ----

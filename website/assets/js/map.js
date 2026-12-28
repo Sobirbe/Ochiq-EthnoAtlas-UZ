@@ -82,25 +82,24 @@
   // date); full source/licence/attribution in About (#sources),
   // linked from every page footer.
   var SOURCES = {
-    nsc2026: "Source: NSC Census 2026 (final) · Share of each region's population · National total: " +
+    nsc2026: "2026 census (final results) · Share of each region's population · National total: " +
       "39,047,321 · 15 January 2026",
-    egov2021: "Source: data.egov.uz 2021 administrative estimate " +
-      "(not a census) · Share of each region's population · National total: 34,558,891 · " +
+    egov2021: "2021 administrative estimate (not a census) · Share of each region's population · National total: 34,558,891 · " +
       "1 January 2021 (inferred; see notes)"
   };
   var SOURCES_I18N = {
     uz: {
-      nsc2026: "Manba: Davlat statistika qömitasi, 2026-yilgi aholi röyxati (yakuniy) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 39 047 321 · 2026-yil 15-yanvar",
-      egov2021: "Manba: data.egov.uz, 2021-yilgi maʼmuriy baho (aholi röyxati emas) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 34 558 891 · 2021-yil 1-yanvar (taxmin qilingan; izohlarni qarang)"},
+      nsc2026: "2026-yilgi aholi röyxati (yakuniy natijalar) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 39 047 321 · 2026-yil 15-yanvar",
+      egov2021: "2021-yilgi maʼmuriy baho (aholi röyxati emas) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 34 558 891 · 2021-yil 1-yanvar (taxmin qilingan; izohlarni qarang)"},
     "uz-cyrl": {
-      nsc2026: "Манба: Давлат статистика қўмитаси, 2026-йилги аҳоли рўйхати (якуний) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 39 047 321 · 2026-йил 15-январ",
-      egov2021: "Манба: data.egov.uz, 2021-йилги маъмурий баҳо (аҳоли рўйхати эмас) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 34 558 891 · 2021-йил 1-январ (тахмин қилинган; изоҳларни қаранг)"},
+      nsc2026: "2026-йилги аҳоли рўйхати (якуний натижалар) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 39 047 321 · 2026-йил 15-январ",
+      egov2021: "2021-йилги маъмурий баҳо (аҳоли рўйхати эмас) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 34 558 891 · 2021-йил 1-январ (тахмин қилинган; изоҳларни қаранг)"},
     ru: {
-      nsc2026: "Источник: Госкомстат, перепись населения 2026 года (окончательные итоги) · Доля в населении каждого региона · Итого по стране: 39 047 321 · 15 января 2026 года",
-      egov2021: "Источник: data.egov.uz, административная оценка 2021 года (не перепись) · Доля в населении каждого региона · Итого по стране: 34 558 891 · 1 января 2021 года (выведено; см. примечания)"},
+      nsc2026: "Перепись населения 2026 года (окончательные итоги) · Доля в населении каждого региона · Итого по стране: 39 047 321 · 15 января 2026 года",
+      egov2021: "Административная оценка 2021 года (не перепись) · Доля в населении каждого региона · Итого по стране: 34 558 891 · 1 января 2021 года (выведено; см. примечания)"},
     kaa: {
-      nsc2026: "Derek: Mámleketlik statistika komiteti, 2026-jılǵı xalıq sanawı (juwmaqlawshı) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 39 047 321 · 2026-jıl 15-yanvar",
-      egov2021: "Derek: data.egov.uz, 2021-jılǵı administrativ bahalaw (xalıq sanawı emes) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 34 558 891 · 2021-jıl 1-yanvar (boljanǵan; eskertpelerdi qarań)"}
+      nsc2026: "2026-jılǵı xalıq sanawı (juwmaqlawshı nátiyjeler) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 39 047 321 · 2026-jıl 15-yanvar",
+      egov2021: "2021-jılǵı administrativ bahalaw (xalıq sanawı emes) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 34 558 891 · 2021-jıl 1-yanvar (boljanǵan; eskertpelerdi qarań)"}
   };
   var ABOUT = {en: "About", uz: "Loyiha haqida",
                "uz-cyrl": "Лойиҳа ҳақида", ru: "О проекте",
@@ -403,9 +402,7 @@
     function sourceHtml(dsKey, mode) {
       var base = (SOURCES_I18N[LANG] || SOURCES)[dsKey];
       if (mode === "count") base = base.replace(T.shareRegion, T.countRegion);
-      return "<p class=\"source\">" + base +
-        " · <a href=\"" + prefix + "about/#sources\">" +
-        (ABOUT[LANG] || ABOUT.en) + "</a></p>";
+      return "<p class=\"source\">" + base + "</p>";
     }
     function compute(dsKey, gid, mode) {
       var ds = data.datasets[dsKey], values = {}, extra = {};

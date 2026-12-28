@@ -27,8 +27,8 @@
   var STR = {
     en: {group: "Ethnic group (as published)", count: "count",
       nsp: "not separately published", scroll: "Scrollable table: ",
-      source: {nsc2026: "Source: NSC Census 2026 (final)",
-        egov2021: "Source: data.egov.uz 2021 administrative estimate (not a census)"},
+      source: {nsc2026: "2026 census (final results)",
+        egov2021: "2021 administrative estimate (not a census)"},
       denom: "Denominator", about: "About",
       population: "Population", largest: "Largest published group",
       categories: "categories", indicator: "Indicator",
@@ -45,8 +45,8 @@
       suNA: "The 2021 administrative estimate file has no urban/rural or sex split; national 2026 values are shown when the 2026 census is selected."},
     uz: {group: "Etnik guruh (eʼlon qilinganidek)", count: "son",
       nsp: "alohida eʼlon qilinmagan", scroll: "Aylantiriladigan jadval: ",
-      source: {nsc2026: "Manba: Davlat statistika qömitasi, 2026-yilgi aholi röyxati (yakuniy)",
-        egov2021: "Manba: data.egov.uz, 2021-yilgi maʼmuriy baho (aholi röyxati emas)"},
+      source: {nsc2026: "2026-yilgi aholi röyxati (yakuniy natijalar)",
+        egov2021: "2021-yilgi maʼmuriy baho (aholi röyxati emas)"},
       denom: "Maxraj", about: "Loyiha haqida",
       population: "Aholi", largest: "Eng katta eʼlon qilingan guruh",
       categories: "kategoriya", indicator: "Körsatkiç",
@@ -63,8 +63,8 @@
       suNA: "2021-yilgi maʼmuriy baho faylida şahar/qişloq yoki jins bölinmasi yöq; 2026-yilgi aholi röyxati tanlanganda milliy 2026 qiymatlari körsatiladi."},
     "uz-cyrl": {group: "Этник гуруҳ (эълон қилинганидек)", count: "сон",
       nsp: "алоҳида эълон қилинмаган", scroll: "Айлантириладиган жадвал: ",
-      source: {nsc2026: "Манба: Давлат статистика қўмитаси, 2026-йилги аҳоли рўйхати (якуний)",
-        egov2021: "Манба: data.egov.uz, 2021-йилги маъмурий баҳо (аҳоли рўйхати эмас)"},
+      source: {nsc2026: "2026-йилги аҳоли рўйхати (якуний натижалар)",
+        egov2021: "2021-йилги маъмурий баҳо (аҳоли рўйхати эмас)"},
       denom: "Махраж", about: "Лойиҳа ҳақида",
       population: "Аҳоли", largest: "Энг катта эълон қилинган гуруҳ",
       categories: "категория", indicator: "Кўрсаткич",
@@ -82,8 +82,8 @@
     ru: {group: "Этническая группа (как опубликовано)",
       count: "численность", nsp: "отдельно не опубликовано",
       scroll: "Прокручиваемая таблица: ",
-      source: {nsc2026: "Источник: Госкомстат, перепись населения 2026 года (окончательные итоги)",
-        egov2021: "Источник: data.egov.uz, административная оценка 2021 года (не перепись)"},
+      source: {nsc2026: "Перепись населения 2026 года (окончательные итоги)",
+        egov2021: "Административная оценка 2021 года (не перепись)"},
       denom: "Знаменатель", about: "О проекте",
       population: "Население", largest: "Крупнейшая опубликованная группа",
       categories: "категорий", indicator: "Показатель",
@@ -102,8 +102,8 @@
       suNA: "В файле административной оценки 2021 года нет деления по городу/полу; национальные значения 2026 года показаны при выборе переписи 2026 года."},
     kaa: {group: "Etnikalıq topar (járiyalanǵanınday)", count: "san",
       nsp: "ayrım járiyalanbaǵan", scroll: "Aylantırılatuǵın keste: ",
-      source: {nsc2026: "Derek: Mámleketlik statistika komiteti, 2026-jılǵı xalıq sanawı (juwmaqlawshı)",
-        egov2021: "Derek: data.egov.uz, 2021-jılǵı administrativ bahalaw (xalıq sanawı emes)"},
+      source: {nsc2026: "2026-jılǵı xalıq sanawı (juwmaqlawshı nátiyjeler)",
+        egov2021: "2021-jılǵı administrativ bahalaw (xalıq sanawı emes)"},
       denom: "Bóliwshi", about: "Joybar haqqında",
       population: "Xalıq", largest: "Eń úlken járiyalanǵan topar",
       categories: "kategoriya", indicator: "Kórsetkish",
@@ -306,8 +306,7 @@
       suBox.innerHTML = "<p class=\"map-note\">" + T.suNA + "</p>";
     }
     sourceBox.innerHTML = "<p class=\"source\">" + T.source[key] +
-      " · " + T.denom + ": " + DENOM[key] + " · " + REFDATE[key] +
-      " · <a href=\"../about/#sources\">" + T.about + "</a></p>";
+      " · " + T.denom + ": " + DENOM[key] + " · " + REFDATE[key] + "</p>";
     try {
       var params = new URLSearchParams();
       params.set("dataset", key);

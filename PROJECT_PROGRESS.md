@@ -1,5 +1,6 @@
 # Project progress — EthnoAtlas UZ
 
+2026-12-28 · Citation cleanup and phone layout · Verified locally across 240 pages. One sources link per page, citation generator in About, Research anchor retained. Chart dates, dataset types, population bases and download attribution preserved. Static and JS checks passed. Chromium checked seven routes in all five editions at 390 and 1440 px.
 Last updated: 2026-12-28 (Uzbek Cyrillic mirror /uz-cyrl/ added on owner instruction — transliteration of the Latin text via scripts/make_uz_cyrl.py, 2,629 strings, 240 pages, switcher "Til:" label removed; check_site 94,309/0, JS smoke 1,145/0; built locally, not yet pushed. Earlier same day: Demoscope Weekly open licence confirmed by editor Kirill Vladimirovich Reshetnikov — republication welcome with source links; no specific licence name stated, recorded as "open licence (editor's confirmation)"; pending-permission wording replaced site-wide, in downloads and docs; record reports/demoscope_permission_granted_2026-12-28.md; built and checked locally, not yet pushed). Tranche entries below are a dated log and record the state at the time of writing; the phase-status table is the current claim.
 
 ## Authorization

@@ -336,16 +336,16 @@ def main():
         _parts = rel.parts[1:] if lang != "en" else rel.parts
         if (page.svgs or page.tables) and _parts[0] not in (
                 "about", "research", "atlas"):
-            for needle in N["labels"]:
+            for needle in N["labels"][:1]:
                 check(needle in text,
                       f"{rel}: data page lacks '{needle}' labelling")
         check(N["footer"] in text and "#sources" in raw,
               f"{rel}: footer Sources & licences link missing")
         parts = rel.parts[1:] if lang != "en" else rel.parts
         if parts[0] not in ("about", "research"):
-            # one footer "How to cite" link (Phase 2.3) is allowed;
-            # a repeated citation/licence block is not
-            check("CC BY" not in text and text.count(N["cite"]) <= 1,
+            check(raw.count('about/#sources"') == 1 and
+                  '<span>' + N["labels"][1] not in raw and
+                  "CC BY" not in text and N["cite"] not in text,
                   f"{rel}: repeated licence/citation block on "
                   "data page (references belong in About)")
         if N["census"] in text:
@@ -1729,7 +1729,7 @@ def main():
                        "<h2>Names and labels</h2>",
                        "Leading regions by count",
                        "Leading regions by share",
-                       "<h2>References and downloads</h2>",
+                       "<h2>Downloads</h2>",
                        "Dissimilarity D compares",
                        f"community-{gid.replace('eth_', '')}.csv"):
             check(needle in raw,
@@ -1866,12 +1866,15 @@ def main():
                        'id="boundaries"', 'id="publications"',
                        'id="revisions"', 'id="corrections"',
                        'id="cite"', 'id="url-parameters"',
-                       'id="cite-dataset"', 'id="cite-output"',
-                       "research.js", "region_boundaries.geojson",
+                       '../about/#cite', "region_boundaries.geojson",
                        "data_dictionary.csv",
                        "classification_correspondence.csv"):
             check(anchor in res,
                   f"{prefix}research: M4 element missing {anchor}")
+        info = (ROOT / (prefix + "about/index.html")).read_text(encoding="utf-8")
+        for anchor in ('id="cite"', 'id="cite-dataset"', 'id="cite-output"', 'research.js'):
+            check(anchor in info and 'id="cite-output"' not in res,
+                  f"{prefix}citation generator should be in About: {anchor}")
         check("10.5281" not in res and "zenodo.org/record" not in res,
               f"{prefix}research: invented DOI/Zenodo deposit")
     geo = json.loads((ROOT / "downloads/region_boundaries.geojson")
