@@ -1,0 +1,95 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Similarity = 1 - 0.5*sum(|p_i-q_i|) and Jensen-Shannon divergence in nats (0..ln2) over the eight published categories, residual included as one category; each region's own population is its denominator. Similarity is an upper bound and JSD a lower bound under truncation (k=8).
+dataset,territorial_unit_a,territorial_unit_b,composition_similarity,jensen_shannon_divergence,categories_k,reference_date
+nsc2026,Bukhara Region,Khorezm Region,0.987197,0.002834,8,15 January 2026
+nsc2026,Kashkadarya Region,Samarkand Region,0.982988,0.004548,8,15 January 2026
+nsc2026,Andijan Region,Jizzakh Region,0.981296,0.00176,8,15 January 2026
+nsc2026,Namangan Region,Surkhandarya Region,0.979994,0.003779,8,15 January 2026
+nsc2026,Bukhara Region,Samarkand Region,0.979218,0.00438,8,15 January 2026
+nsc2026,Andijan Region,Samarkand Region,0.977457,0.00977,8,15 January 2026
+nsc2026,Andijan Region,Bukhara Region,0.975795,0.009539,8,15 January 2026
+nsc2026,Jizzakh Region,Samarkand Region,0.971085,0.009956,8,15 January 2026
+nsc2026,Namangan Region,Fergana Region,0.968703,0.004204,8,15 January 2026
+nsc2026,Bukhara Region,Kashkadarya Region,0.967548,0.006848,8,15 January 2026
+nsc2026,Jizzakh Region,Kashkadarya Region,0.967143,0.013959,8,15 January 2026
+nsc2026,Jizzakh Region,Fergana Region,0.967063,0.005605,8,15 January 2026
+nsc2026,Andijan Region,Kashkadarya Region,0.96652,0.014031,8,15 January 2026
+nsc2026,Andijan Region,Khorezm Region,0.966504,0.012581,8,15 January 2026
+nsc2026,Samarkand Region,Khorezm Region,0.966421,0.01122,8,15 January 2026
+nsc2026,Kashkadarya Region,Fergana Region,0.964523,0.009305,8,15 January 2026
+nsc2026,Samarkand Region,Fergana Region,0.962539,0.006869,8,15 January 2026
+nsc2026,Bukhara Region,Jizzakh Region,0.962027,0.011429,8,15 January 2026
+nsc2026,Kashkadarya Region,Khorezm Region,0.960989,0.012587,8,15 January 2026
+nsc2026,Syrdarya Region,Fergana Region,0.959063,0.005109,8,15 January 2026
+nsc2026,Namangan Region,Syrdarya Region,0.95777,0.00933,8,15 January 2026
+nsc2026,Surkhandarya Region,Syrdarya Region,0.956216,0.013918,8,15 January 2026
+nsc2026,Andijan Region,Fergana Region,0.956202,0.008557,8,15 January 2026
+nsc2026,Jizzakh Region,Khorezm Region,0.951837,0.016552,8,15 January 2026
+nsc2026,Surkhandarya Region,Fergana Region,0.949249,0.010803,8,15 January 2026
+nsc2026,Kashkadarya Region,Namangan Region,0.94817,0.009834,8,15 January 2026
+nsc2026,Bukhara Region,Fergana Region,0.943569,0.015785,8,15 January 2026
+nsc2026,Namangan Region,Samarkand Region,0.941852,0.009765,8,15 January 2026
+nsc2026,Kashkadarya Region,Surkhandarya Region,0.939803,0.007945,8,15 January 2026
+nsc2026,Jizzakh Region,Namangan Region,0.937355,0.017195,8,15 January 2026
+nsc2026,Fergana Region,Khorezm Region,0.932637,0.024136,8,15 January 2026
+nsc2026,Jizzakh Region,Syrdarya Region,0.930573,0.011762,8,15 January 2026
+nsc2026,Andijan Region,Namangan Region,0.928553,0.0206,8,15 January 2026
+nsc2026,Samarkand Region,Syrdarya Region,0.925933,0.012296,8,15 January 2026
+nsc2026,Samarkand Region,Surkhandarya Region,0.925754,0.013958,8,15 January 2026
+nsc2026,Kashkadarya Region,Syrdarya Region,0.924738,0.016884,8,15 January 2026
+nsc2026,Bukhara Region,Namangan Region,0.923092,0.022257,8,15 January 2026
+nsc2026,Bukhara Region,Navoi Region,0.922237,0.019771,8,15 January 2026
+nsc2026,Navoi Region,Samarkand Region,0.920081,0.025698,8,15 January 2026
+nsc2026,Jizzakh Region,Navoi Region,0.918961,0.030252,8,15 January 2026
+nsc2026,Jizzakh Region,Surkhandarya Region,0.918433,0.025761,8,15 January 2026
+nsc2026,Navoi Region,Syrdarya Region,0.918236,0.035333,8,15 January 2026
+nsc2026,Andijan Region,Syrdarya Region,0.917779,0.01777,8,15 January 2026
+nsc2026,Navoi Region,Fergana Region,0.916985,0.037289,8,15 January 2026
+nsc2026,Namangan Region,Khorezm Region,0.915995,0.031318,8,15 January 2026
+nsc2026,Andijan Region,Navoi Region,0.914852,0.032841,8,15 January 2026
+nsc2026,Kashkadarya Region,Navoi Region,0.912913,0.033214,8,15 January 2026
+nsc2026,Navoi Region,Namangan Region,0.912572,0.045755,8,15 January 2026
+nsc2026,Navoi Region,Khorezm Region,0.910887,0.023809,8,15 January 2026
+nsc2026,Bukhara Region,Surkhandarya Region,0.910311,0.024203,8,15 January 2026
+nsc2026,Bukhara Region,Syrdarya Region,0.908636,0.02196,8,15 January 2026
+nsc2026,Andijan Region,Surkhandarya Region,0.908633,0.02998,8,15 January 2026
+nsc2026,Navoi Region,Surkhandarya Region,0.90615,0.049364,8,15 January 2026
+nsc2026,Surkhandarya Region,Khorezm Region,0.903488,0.0336,8,15 January 2026
+nsc2026,Syrdarya Region,Khorezm Region,0.895876,0.033868,8,15 January 2026
+nsc2026,Navoi Region,Tashkent city,0.895719,0.026089,8,15 January 2026
+nsc2026,Navoi Region,Tashkent Region,0.893894,0.01796,8,15 January 2026
+nsc2026,Tashkent Region,Tashkent city,0.890824,0.029291,8,15 January 2026
+nsc2026,Syrdarya Region,Tashkent city,0.888055,0.036261,8,15 January 2026
+nsc2026,Syrdarya Region,Tashkent Region,0.885536,0.031329,8,15 January 2026
+nsc2026,Bukhara Region,Tashkent city,0.868233,0.034608,8,15 January 2026
+nsc2026,Samarkand Region,Tashkent city,0.865233,0.037882,8,15 January 2026
+nsc2026,Jizzakh Region,Tashkent city,0.863705,0.045698,8,15 January 2026
+nsc2026,Fergana Region,Tashkent city,0.861729,0.05004,8,15 January 2026
+nsc2026,Andijan Region,Tashkent city,0.859596,0.047903,8,15 January 2026
+nsc2026,Surkhandarya Region,Tashkent city,0.85936,0.063546,8,15 January 2026
+nsc2026,Tashkent Region,Fergana Region,0.85921,0.04469,8,15 January 2026
+nsc2026,Kashkadarya Region,Tashkent city,0.858908,0.049027,8,15 January 2026
+nsc2026,Namangan Region,Tashkent city,0.857316,0.061317,8,15 January 2026
+nsc2026,Khorezm Region,Tashkent city,0.855791,0.04365,8,15 January 2026
+nsc2026,Namangan Region,Tashkent Region,0.853896,0.050244,8,15 January 2026
+nsc2026,Surkhandarya Region,Tashkent Region,0.852697,0.05262,8,15 January 2026
+nsc2026,Samarkand Region,Tashkent Region,0.848201,0.042811,8,15 January 2026
+nsc2026,Kashkadarya Region,Tashkent Region,0.847446,0.050265,8,15 January 2026
+nsc2026,Jizzakh Region,Tashkent Region,0.842251,0.04586,8,15 January 2026
+nsc2026,Bukhara Region,Tashkent Region,0.831264,0.045281,8,15 January 2026
+nsc2026,Andijan Region,Tashkent Region,0.829457,0.054278,8,15 January 2026
+nsc2026,Tashkent Region,Khorezm Region,0.818773,0.057199,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Tashkent Region,0.574911,0.181818,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Navoi Region,0.547857,0.158738,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Tashkent city,0.502678,0.211521,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Kashkadarya Region,0.492707,0.215017,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Surkhandarya Region,0.491122,0.22889,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Bukhara Region,0.490572,0.209955,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Khorezm Region,0.489463,0.208707,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Syrdarya Region,0.488547,0.228329,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Jizzakh Region,0.487082,0.222672,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Samarkand Region,0.48442,0.224036,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Fergana Region,0.484154,0.232431,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Andijan Region,0.482942,0.226086,8,15 January 2026
+nsc2026,Republic of Karakalpakstan,Namangan Region,0.482677,0.237767,8,15 January 2026

@@ -1,0 +1,12 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: Demoscope Weekly historical census archive (demoscope.ru/weekly/ssp/); original materials incl. RGAE fond 1562, opis 336. Attribution and source links required; NOT CC BY. Open licence (editor's confirmation, 28 December 2026); republication welcome with links to the source pages.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Change in percentage points (pp) = 2026 share - 1989 share, groups named in both censuses, each share on its own census denominator. Territory/classification breaks sit inside the difference. No 2021-2026 pp change: estimate and census are not comparable as change.
+group_id,group_label,share_1989_pct,share_2026_pct,change_pp
+eth_uzbek,Uzbeks,71.390308,89.38196,17.991652
+eth_tajik,Tajiks,4.712551,3.27024,-1.442311
+eth_kazakh,Kazakhs,4.079878,1.811466,-2.268412
+eth_karakalpak,Karakalpaks,2.079134,2.154814,0.07568
+eth_russian,Russians,8.346651,1.55331,-6.793341
+eth_kyrgyz,Kyrgyz,0.882919,0.561091,-0.321828
+eth_turkmen,Turkmens,0.613718,0.498772,-0.114946

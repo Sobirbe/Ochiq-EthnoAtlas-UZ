@@ -3,12 +3,12 @@
 # Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
 # Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
 # F/H/effective/HHI on as-published categories (k stated). Values across rows are not comparable; 2026 k=8 is a truncation lower bound; never compare 2021 with 2026 diversity directly. Nothing interpolated.
-year,kind,dataset,categories_k,fractionalization_F,shannon_H,effective_number_groups,hhi,denominator
-1926,census,1926 census,173,0.527722,1.277329,3.587046,0.472278,5272801
-1939,census,1939 census,94,0.556044,1.433029,4.191374,0.443956,6271269
-1959,census,1959 census,88,0.588119,1.513777,4.54386,0.411881,8105704
-1970,census,1970 census,123,0.56027,1.468226,4.341527,0.43973,11959582
-1979,census,1979 census,125,0.511517,1.341333,3.824137,0.488483,15389307
-1989,census,1989 census,130,0.478079,1.275354,3.579969,0.521921,19810077
-2021,administrative estimate,2021 administrative estimate (not a census),22,0.282334,0.754972,2.127552,0.717666,34558891
-2026,census,2026 census (final results),8,0.198868,0.525154,1.690719,0.801132,39047321
+year,kind,dataset,categories_k,fractionalization_F,simpson_diversity_equals_F,shannon_H,effective_number_groups,hhi,denominator
+1926,census,1926 census,173,0.527722,0.527722,1.277329,3.587046,0.472278,5272801
+1939,census,1939 census,94,0.556044,0.556044,1.433029,4.191374,0.443956,6271269
+1959,census,1959 census,88,0.588119,0.588119,1.513777,4.54386,0.411881,8105704
+1970,census,1970 census,123,0.56027,0.56027,1.468226,4.341527,0.43973,11959582
+1979,census,1979 census,125,0.511517,0.511517,1.341333,3.824137,0.488483,15389307
+1989,census,1989 census,130,0.478079,0.478079,1.275354,3.579969,0.521921,19810077
+2021,administrative estimate,2021 administrative estimate (not a census),22,0.282334,0.282334,0.754972,2.127552,0.717666,34558891
+2026,census,2026 census (final results),8,0.198868,0.198868,0.525154,1.690719,0.801132,39047321

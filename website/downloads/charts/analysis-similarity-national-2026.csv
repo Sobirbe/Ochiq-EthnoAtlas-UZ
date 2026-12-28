@@ -1,0 +1,18 @@
+# EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
+# Source: National Statistics Committee of the Republic of Uzbekistan, Population Census 2026 final results (www.stat.uz). Licence CC BY 4.0; attribute the Committee and link www.stat.uz.
+# Region against national composition, eight published categories. Largest-share difference in percentage points (pp).
+dataset,territorial_unit,composition_similarity,jensen_shannon_divergence,largest_share_minus_national_pp,reference_date
+nsc2026,Republic of Karakalpakstan,0.527511,0.166033,-41.74157,15 January 2026
+nsc2026,Andijan Region,0.916794,0.022507,6.71819,15 January 2026
+nsc2026,Bukhara Region,0.919207,0.016864,8.079265,15 January 2026
+nsc2026,Jizzakh Region,0.929588,0.017341,4.93045,15 January 2026
+nsc2026,Kashkadarya Region,0.936972,0.017222,5.774883,15 January 2026
+nsc2026,Navoi Region,0.953713,0.012546,0.720615,15 January 2026
+nsc2026,Namangan Region,0.935058,0.022326,1.675817,15 January 2026
+nsc2026,Samarkand Region,0.933837,0.015668,6.616269,15 January 2026
+nsc2026,Surkhandarya Region,0.937741,0.023487,-0.000797,15 January 2026
+nsc2026,Syrdarya Region,0.953132,0.013031,-0.790432,15 January 2026
+nsc2026,Tashkent Region,0.888967,0.023679,-8.563602,15 January 2026
+nsc2026,Fergana Region,0.942073,0.016658,3.30326,15 January 2026
+nsc2026,Khorezm Region,0.906879,0.025526,9.312093,15 January 2026
+nsc2026,Tashkent city,0.894823,0.029698,-4.978868,15 January 2026

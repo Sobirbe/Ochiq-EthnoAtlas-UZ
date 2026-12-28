@@ -23,6 +23,11 @@ districts_1939.csv : derived 1939 census district/city table
     source/attribution/licence-status columns on every row).
 ../data/districts_1939.json : the same 1939 district aggregates
     with provenance, as consumed by the site build.
+source_registry.csv : one row per published dataset with version
+    (0.7.0), provenance, licence, denominator and validation
+    status. manifest.csv : every download file with byte size and
+    SHA-256 checksum; verify a download with sha256sum and compare
+    (docs/data_integrity.md in the repository).
 The CSV files open directly in spreadsheet software (Excel,
 LibreOffice Calc, Google Sheets); no separate spreadsheet-format
 copies are published, so the CSV rows, licence columns and

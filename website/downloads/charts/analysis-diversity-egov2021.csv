@@ -1,19 +1,19 @@
 # EthnoAtlas UZ (independent research project; principal researcher Sobir Shukurov) - chart data, values exactly as shown on the website. Missing group = not separately published, never zero.
 # Source: data.egov.uz dataset 2-001-1779, 2021 administrative estimate (not a census). Licence CC BY-SA 4.0; attribute data.egov.uz, adaptations of egov-derived material under CC BY-SA 4.0.
-# F=1-sum(s_i^2); H=-sum(s_i ln s_i); effective=exp(H); HHI=sum(s_i^2)=1-F; CRn=sum of n largest shares; k=published categories. 2026 k=8 is a truncation lower bound; never compare across k.
-dataset,geography,categories_k,fractionalization_F,shannon_H,effective_number_groups,hhi,cr1,cr3,cr5,reference_date
-egov2021,Republic of Uzbekistan,22,0.282334,0.754972,2.127552,0.717666,0.844763,0.916481,0.959103,1 January 2021 (inferred; see notes)
-egov2021,Republic of Karakalpakstan,22,0.67312,1.284202,3.611784,0.32688,0.404094,0.928353,0.987507,1 January 2021 (inferred; see notes)
-egov2021,Andijan Region,22,0.130349,0.352089,1.422036,0.869651,0.931774,0.977974,0.994276,1 January 2021 (inferred; see notes)
-egov2021,Bukhara Region,22,0.142284,0.404943,1.499217,0.857716,0.925426,0.969531,0.98415,1 January 2021 (inferred; see notes)
-egov2021,Jizzakh Region,22,0.195618,0.530996,1.700625,0.804382,0.895692,0.95012,0.980718,1 January 2021 (inferred; see notes)
-egov2021,Kashkadarya Region,22,0.13507,0.362636,1.437112,0.86493,0.929028,0.980464,0.991288,1 January 2021 (inferred; see notes)
-egov2021,Navoi Region,22,0.215635,0.580905,1.787655,0.784365,0.884214,0.944389,0.974911,1 January 2021 (inferred; see notes)
-egov2021,Namangan Region,22,0.1991,0.433375,1.542455,0.8009,0.890418,0.987589,0.996277,1 January 2021 (inferred; see notes)
-egov2021,Samarkand Region,22,0.211096,0.511467,1.667736,0.788904,0.885065,0.974997,0.988986,1 January 2021 (inferred; see notes)
-egov2021,Surkhandarya Region,22,0.270397,0.562452,1.75497,0.729603,0.844889,0.981805,0.992356,1 January 2021 (inferred; see notes)
-egov2021,Syrdarya Region,22,0.361893,0.87611,2.401539,0.638107,0.7919,0.914074,0.961537,1 January 2021 (inferred; see notes)
-egov2021,Tashkent Region,22,0.484207,1.133718,3.107186,0.515793,0.703633,0.878228,0.947945,1 January 2021 (inferred; see notes)
-egov2021,Fergana Region,22,0.191014,0.469671,1.599468,0.808986,0.897208,0.975481,0.994536,1 January 2021 (inferred; see notes)
-egov2021,Khorezm Region,22,0.042404,0.147214,1.158602,0.957596,0.978528,0.989423,0.994727,1 January 2021 (inferred; see notes)
-egov2021,Tashkent city,22,0.421747,1.020745,2.775263,0.578253,0.748983,0.902532,0.94457,1 January 2021 (inferred; see notes)
+# F=Simpson diversity=1-sum(s_i^2) (identity, not independent); H=-sum(s_i ln s_i); effective=exp(H); HHI=sum(s_i^2)=1-F; CRn=sum of n largest shares; k=published categories. 2026 k=8 is a truncation lower bound; never compare across k.
+dataset,geography,categories_k,fractionalization_F,simpson_diversity_equals_F,shannon_H,effective_number_groups,hhi,cr1,cr3,cr5,reference_date
+egov2021,Republic of Uzbekistan,22,0.282334,0.282334,0.754972,2.127552,0.717666,0.844763,0.916481,0.959103,1 January 2021 (inferred; see notes)
+egov2021,Republic of Karakalpakstan,22,0.67312,0.67312,1.284202,3.611784,0.32688,0.404094,0.928353,0.987507,1 January 2021 (inferred; see notes)
+egov2021,Andijan Region,22,0.130349,0.130349,0.352089,1.422036,0.869651,0.931774,0.977974,0.994276,1 January 2021 (inferred; see notes)
+egov2021,Bukhara Region,22,0.142284,0.142284,0.404943,1.499217,0.857716,0.925426,0.969531,0.98415,1 January 2021 (inferred; see notes)
+egov2021,Jizzakh Region,22,0.195618,0.195618,0.530996,1.700625,0.804382,0.895692,0.95012,0.980718,1 January 2021 (inferred; see notes)
+egov2021,Kashkadarya Region,22,0.13507,0.13507,0.362636,1.437112,0.86493,0.929028,0.980464,0.991288,1 January 2021 (inferred; see notes)
+egov2021,Navoi Region,22,0.215635,0.215635,0.580905,1.787655,0.784365,0.884214,0.944389,0.974911,1 January 2021 (inferred; see notes)
+egov2021,Namangan Region,22,0.1991,0.1991,0.433375,1.542455,0.8009,0.890418,0.987589,0.996277,1 January 2021 (inferred; see notes)
+egov2021,Samarkand Region,22,0.211096,0.211096,0.511467,1.667736,0.788904,0.885065,0.974997,0.988986,1 January 2021 (inferred; see notes)
+egov2021,Surkhandarya Region,22,0.270397,0.270397,0.562452,1.75497,0.729603,0.844889,0.981805,0.992356,1 January 2021 (inferred; see notes)
+egov2021,Syrdarya Region,22,0.361893,0.361893,0.87611,2.401539,0.638107,0.7919,0.914074,0.961537,1 January 2021 (inferred; see notes)
+egov2021,Tashkent Region,22,0.484207,0.484207,1.133718,3.107186,0.515793,0.703633,0.878228,0.947945,1 January 2021 (inferred; see notes)
+egov2021,Fergana Region,22,0.191014,0.191014,0.469671,1.599468,0.808986,0.897208,0.975481,0.994536,1 January 2021 (inferred; see notes)
+egov2021,Khorezm Region,22,0.042404,0.042404,0.147214,1.158602,0.957596,0.978528,0.989423,0.994727,1 January 2021 (inferred; see notes)
+egov2021,Tashkent city,22,0.421747,0.421747,1.020745,2.775263,0.578253,0.748983,0.902532,0.94457,1 January 2021 (inferred; see notes)
