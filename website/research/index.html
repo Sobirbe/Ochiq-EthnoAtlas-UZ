@@ -10,6 +10,16 @@
 <meta property="og:title" content="Research and data — EthnoAtlas UZ">
 <meta property="og:description" content="Sources, licences, methodology, coverage and downloads for EthnoAtlas UZ published aggregates.">
 <meta property="og:url" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/research/">
+<meta property="og:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the fourteen territorial units of Uzbekistan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research and data — EthnoAtlas UZ">
+<meta name="twitter:description" content="Sources, licences, methodology, coverage and downloads for EthnoAtlas UZ published aggregates.">
+<meta name="twitter:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.png">
+<meta name="twitter:image:alt" content="Map of the fourteen territorial units of Uzbekistan">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("ethno-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="alternate" hreflang="en" href="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/research/">
@@ -73,8 +83,10 @@ breakdown.</p>
 <h2 id="boundaries">Boundary documentation</h2>
 <p>Modern maps use candidate research boundaries aggregated to the
 14 territorial units — not official administrative boundaries. The
-GeoJSON export keeps the undissolved candidate rings with ODbL
-attribution in every feature; dissolve before area analysis. No
+GeoJSON export carries the same dissolved, topology-preserving
+candidate region geometry, with ODbL attribution in every
+feature; internal district edges are not retained, and the
+candidate geometry is not for cadastral area analysis. No
 verified historical boundary geometry is held, so historical
 counts are never drawn on modern polygons. The full boundary
 research register (unit, names, hierarchy, year, source, scale,
@@ -135,6 +147,11 @@ district/city table on 26 December 2026 (leaf units only, small
 counts flagged, subunits held, table only); there are no
 mahalla-level ethnicity maps.</li>
 <li>A reported 0 in a source cell is shown as 0.</li>
+<li>Displayed shares and percentages are rounded to one decimal
+place (percentage-point differences likewise); a nonzero share
+below 0.05% is shown as &lt;0.1%, and 0.0% means a true zero.
+Counts are unchanged and downloadable data keep full
+precision.</li>
 <li>Shares use published totals as denominators; counts and shares
 are both shown. Diversity indices are computed on as-published
 categories and are not comparable across datasets with different
