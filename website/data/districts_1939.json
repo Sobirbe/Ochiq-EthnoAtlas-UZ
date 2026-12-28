@@ -160,7 +160,16 @@
        "share_pct": 6.777841823855618,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Бухара",
+     "name_display_en": "Bukhara",
+     "name_display_uz": "Buxoro",
+     "name_display_ru": "Бухара",
+     "name_display_kaa": "Buxara",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u002",
@@ -239,7 +248,16 @@
        "share_pct": 2.113853111788418,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Гиждуван",
+     "name_display_en": "Gizhduvan",
+     "name_display_uz": "Gijduvan",
+     "name_display_ru": "Гиждуван",
+     "name_display_kaa": "Gizhduvan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u003",
@@ -318,7 +336,16 @@
        "share_pct": 9.475532396918894,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Каган",
+     "name_display_en": "Kagan",
+     "name_display_uz": "Kagan",
+     "name_display_ru": "Каган",
+     "name_display_kaa": "Kagan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u004",
@@ -397,7 +424,16 @@
        "share_pct": 2.701845626942348,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Карши",
+     "name_display_en": "Karshi",
+     "name_display_uz": "Qarşi",
+     "name_display_ru": "Карши",
+     "name_display_kaa": "Karshi",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u005",
@@ -476,7 +512,16 @@
        "share_pct": 2.697310669539542,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Шахрисябз",
+     "name_display_en": "Shakhrisabz",
+     "name_display_uz": "Şahrisabz",
+     "name_display_ru": "Шахрисябз",
+     "name_display_kaa": "Shakhrisabz",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u006",
@@ -555,7 +600,16 @@
        "share_pct": 0.46855146124523506,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Бешкентский (б.Октябрьский)",
+     "name_display_en": "Beshkent",
+     "name_display_uz": "Beşkent",
+     "name_display_ru": "Бешкент",
+     "name_display_kaa": "Beshkent",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": "Октябрьский",
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u009",
@@ -634,7 +688,16 @@
        "share_pct": 4.210378230636279,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Бухарский (рц в г. Бухаре)",
+     "name_display_en": "Bukhara",
+     "name_display_uz": "Buxoro",
+     "name_display_ru": "Бухара",
+     "name_display_kaa": "Buxara",
+     "name_centre_source_ru": "Бухаре",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u010",
@@ -713,7 +776,16 @@
        "share_pct": 0.388613389280946,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Вобкентский",
+     "name_display_en": "Vobkent",
+     "name_display_uz": "Vobkent",
+     "name_display_ru": "Вобкент",
+     "name_display_kaa": "Vobkent",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u013",
@@ -792,7 +864,16 @@
        "share_pct": 0.3081037088710615,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Гиждуванский (рц в г. Гиждуване)",
+     "name_display_en": "Gizhduvan",
+     "name_display_uz": "Gijduvan",
+     "name_display_ru": "Гиждуван",
+     "name_display_kaa": "Gizhduvan",
+     "name_centre_source_ru": "Гиждуване",
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u014",
@@ -871,7 +952,16 @@
        "share_pct": 1.3946734935615759,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Гузарский",
+     "name_display_en": "Guzar",
+     "name_display_uz": "Guzar",
+     "name_display_ru": "Гузар",
+     "name_display_kaa": "Guzar",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u017",
@@ -950,7 +1040,16 @@
        "share_pct": 0.4925821213092775,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Декхан-Абадский",
+     "name_display_en": "Dekhan-Abad",
+     "name_display_uz": "Dexan-Abad",
+     "name_display_ru": "Декхан-Абад",
+     "name_display_kaa": "Dekhan-Abad",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u020",
@@ -1029,7 +1128,16 @@
        "share_pct": 7.092018301982715,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Каганский (рц в г. Кагане)",
+     "name_display_en": "Kagan",
+     "name_display_uz": "Kagan",
+     "name_display_ru": "Каган",
+     "name_display_kaa": "Kagan",
+     "name_centre_source_ru": "Кагане",
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u021",
@@ -1108,7 +1216,16 @@
        "share_pct": 0.386045181584215,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Камашинский",
+     "name_display_en": "Kamashin",
+     "name_display_uz": "Kamaşin",
+     "name_display_ru": "Камашин",
+     "name_display_kaa": "Kamashin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_01_u024",
@@ -1187,7 +1304,16 @@
        "share_pct": 1.3488019082727962,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Каракульский",
+     "name_display_en": "Karakul",
+     "name_display_uz": "Karakul",
+     "name_display_ru": "Каракуль",
+     "name_display_kaa": "Karakul",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u027",
@@ -1266,7 +1392,16 @@
        "share_pct": 1.346192996742671,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Каршинский (рц в г. Карши)",
+     "name_display_en": "Karshi",
+     "name_display_uz": "Qarşi",
+     "name_display_ru": "Карши",
+     "name_display_kaa": "Karshi",
+     "name_centre_source_ru": "Карши",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u030",
@@ -1345,7 +1480,16 @@
        "share_pct": 0.8208180220482505,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кассанский",
+     "name_display_en": "Kassan",
+     "name_display_uz": "Kassan",
+     "name_display_ru": "Кассан",
+     "name_display_kaa": "Kassan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u033",
@@ -1424,7 +1568,16 @@
        "share_pct": 16.745928201675014,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кенимехский",
+     "name_display_en": "Kenimekh",
+     "name_display_uz": "Kenimex",
+     "name_display_ru": "Кенимех",
+     "name_display_kaa": "Kenimekh",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u036",
@@ -1503,7 +1656,16 @@
        "share_pct": 2.3517062712167234,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кермининский",
+     "name_display_en": "Kerminin",
+     "name_display_uz": "Kerminin",
+     "name_display_ru": "Керминин",
+     "name_display_kaa": "Kerminin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_01_u039",
@@ -1582,7 +1744,16 @@
        "share_pct": 1.1570747939196855,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кзыл-Тепинский",
+     "name_display_en": "Kzyl-Tepin",
+     "name_display_uz": "Kzil-Tepin",
+     "name_display_ru": "Кзыл-Тепин",
+     "name_display_kaa": "Kzyl-Tepin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_01_u042",
@@ -1661,7 +1832,16 @@
        "share_pct": 0.39311191224975073,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Китабский",
+     "name_display_en": "Kitab",
+     "name_display_uz": "Kitab",
+     "name_display_ru": "Китаб",
+     "name_display_kaa": "Kitab",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u045",
@@ -1740,7 +1920,16 @@
        "share_pct": 0.47702560505085934,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Рометанский",
+     "name_display_en": "Rometan",
+     "name_display_uz": "Rometan",
+     "name_display_ru": "Рометан",
+     "name_display_kaa": "Rometan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u048",
@@ -1819,7 +2008,16 @@
        "share_pct": 0.4405106660684423,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Свердловский",
+     "name_display_en": "Sverdlov",
+     "name_display_uz": "Sverdlov",
+     "name_display_ru": "Свердлов",
+     "name_display_kaa": "Sverdlov",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u051",
@@ -1898,7 +2096,16 @@
        "share_pct": 0.6452689547755466,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Чиракчинский",
+     "name_display_en": "Chirakchin",
+     "name_display_uz": "Çirakçin",
+     "name_display_ru": "Чиракчин",
+     "name_display_kaa": "Chirakchin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_01_u054",
@@ -1977,7 +2184,16 @@
        "share_pct": 0.5931439537115111,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Шафриканский",
+     "name_display_en": "Shafrikan",
+     "name_display_uz": "Şafrikan",
+     "name_display_ru": "Шафрикан",
+     "name_display_kaa": "Shafrikan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u057",
@@ -2056,7 +2272,16 @@
        "share_pct": 0.8045148895292987,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Шахрисябзский  (рц в г. Шахрисябзе)",
+     "name_display_en": "Shakhrisabz",
+     "name_display_uz": "Şahrisabz",
+     "name_display_ru": "Шахрисябз",
+     "name_display_kaa": "Shakhrisabz",
+     "name_centre_source_ru": "Шахрисябзе",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u058",
@@ -2135,7 +2360,16 @@
        "share_pct": 0.6637991645642913,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Яккабагский",
+     "name_display_en": "Yakkabag",
+     "name_display_uz": "Yakkabag",
+     "name_display_ru": "Яккабаг",
+     "name_display_kaa": "Yakkabag",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u061",
@@ -2214,7 +2448,16 @@
        "share_pct": 4.823731728288908,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Термез",
+     "name_display_en": "Termez",
+     "name_display_uz": "Termiz",
+     "name_display_ru": "Термез",
+     "name_display_kaa": "Termez",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u062",
@@ -2293,7 +2536,16 @@
        "share_pct": 0.5919854280510018,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Байсунский",
+     "name_display_en": "Baysun",
+     "name_display_uz": "Baysun",
+     "name_display_ru": "Байсун",
+     "name_display_kaa": "Baysun",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u065",
@@ -2372,7 +2624,16 @@
        "share_pct": 1.228442478405117,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Денауский",
+     "name_display_en": "Denau",
+     "name_display_uz": "Denau",
+     "name_display_ru": "Денау",
+     "name_display_kaa": "Denau",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u068",
@@ -2451,7 +2712,16 @@
        "share_pct": 1.434400890317794,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Джар-Курганский",
+     "name_display_en": "Jar-Kurgan",
+     "name_display_uz": "Jar-Kurgan",
+     "name_display_ru": "Джар-Курган",
+     "name_display_kaa": "Jar-Kurgan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u072",
@@ -2530,7 +2800,16 @@
        "share_pct": 1.070982328791575,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Сары-Ассийский",
+     "name_display_en": "Sary-Assiy",
+     "name_display_uz": "Sari-Assiy",
+     "name_display_ru": "Сары-Ассий",
+     "name_display_kaa": "Sary-Assiy",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u075",
@@ -2609,7 +2888,16 @@
        "share_pct": 3.061609230073147,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Термезский (рц в г. Термезе)",
+     "name_display_en": "Termez",
+     "name_display_uz": "Termiz",
+     "name_display_ru": "Термез",
+     "name_display_kaa": "Termez",
+     "name_centre_source_ru": "Термезе",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u079",
@@ -2688,7 +2976,16 @@
        "share_pct": 0.29217322405724616,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ширабадский",
+     "name_display_en": "Shirabad",
+     "name_display_uz": "Şirabad",
+     "name_display_ru": "Ширабад",
+     "name_display_kaa": "Shirabad",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_01_u082",
@@ -2767,7 +3064,16 @@
        "share_pct": 1.7500533552852222,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Шурчинский",
+     "name_display_en": "Shurchin",
+     "name_display_uz": "Şurçin",
+     "name_display_ru": "Шурчин",
+     "name_display_kaa": "Shurchin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     }
    ]
   },
@@ -2929,7 +3235,16 @@
        "share_pct": 6.4043204214759,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Самарканд",
+     "name_display_en": "Samarkand",
+     "name_display_uz": "Samarqand",
+     "name_display_ru": "Самарканд",
+     "name_display_kaa": "Samarqand",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u002",
@@ -3015,7 +3330,16 @@
        "share_pct": 7.391500904159132,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Джизак",
+     "name_display_en": "Jizzakh",
+     "name_display_uz": "Jizzax",
+     "name_display_ru": "Джизак",
+     "name_display_kaa": "Jizzax",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u003",
@@ -3101,7 +3425,16 @@
        "share_pct": 5.830971699211926,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Катта-Курган",
+     "name_display_en": "Katta-Kurgan",
+     "name_display_uz": "Kattaqörğon",
+     "name_display_ru": "Катта-Курган",
+     "name_display_kaa": "Katta-Kurgan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u004",
@@ -3187,7 +3520,16 @@
        "share_pct": 0.8238068232695579,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ак-Дарьинский",
+     "name_display_en": "Ak-Darin",
+     "name_display_uz": "Ak-Darin",
+     "name_display_ru": "Ак-Дарьин",
+     "name_display_kaa": "Ak-Darin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_03_u007",
@@ -3273,7 +3615,16 @@
        "share_pct": 0.900550336316638,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Булунгурский",
+     "name_display_en": "Bulungur",
+     "name_display_uz": "Bulungur",
+     "name_display_ru": "Булунгур",
+     "name_display_kaa": "Bulungur",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u010",
@@ -3359,7 +3710,16 @@
        "share_pct": 0.5330594679186228,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Галля-Аральский",
+     "name_display_en": "Gallya-Aral",
+     "name_display_uz": "Gallya-Aral",
+     "name_display_ru": "Галля-Араль",
+     "name_display_kaa": "Gallya-Aral",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u013",
@@ -3445,7 +3805,16 @@
        "share_pct": 0.6925839366128941,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Джамбайский",
+     "name_display_en": "Jambay",
+     "name_display_uz": "Jambay",
+     "name_display_ru": "Джамбай",
+     "name_display_kaa": "Jambay",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u016",
@@ -3531,7 +3900,16 @@
        "share_pct": 0.23422694461597426,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Джизакский (рц в г. Джизаке)",
+     "name_display_en": "Jizzakh",
+     "name_display_uz": "Jizzax",
+     "name_display_ru": "Джизак",
+     "name_display_kaa": "Jizzax",
+     "name_centre_source_ru": "Джизаке",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u017",
@@ -3617,7 +3995,16 @@
        "share_pct": 0.9401098655709883,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Зааминский",
+     "name_display_en": "Zaamin",
+     "name_display_uz": "Zaamin",
+     "name_display_ru": "Заамин",
+     "name_display_kaa": "Zaamin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_03_u021",
@@ -3703,7 +4090,16 @@
        "share_pct": 0.8148341603551841,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кара-Дарьинский",
+     "name_display_en": "Kara-Darin",
+     "name_display_uz": "Kara-Darin",
+     "name_display_ru": "Кара-Дарьин",
+     "name_display_kaa": "Kara-Darin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_03_u024",
@@ -3789,7 +4185,16 @@
        "share_pct": 0.5368780683873561,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Катта-Курганский (рц в г. Катта-Кургане)",
+     "name_display_en": "Katta-Kurgan",
+     "name_display_uz": "Kattaqörğon",
+     "name_display_ru": "Катта-Курган",
+     "name_display_kaa": "Katta-Kurgan",
+     "name_centre_source_ru": "Катта-Кургане",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u025",
@@ -3875,7 +4280,16 @@
        "share_pct": 0.35174196018376724,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Комсомольский",
+     "name_display_en": "Komsomol",
+     "name_display_uz": "Komsomol",
+     "name_display_ru": "Комсомоль",
+     "name_display_kaa": "Komsomol",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u028",
@@ -3961,7 +4375,16 @@
        "share_pct": 0.5048990201959608,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Митанский",
+     "name_display_en": "Mitan",
+     "name_display_uz": "Mitan",
+     "name_display_ru": "Митан",
+     "name_display_kaa": "Mitan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u031",
@@ -4047,7 +4470,16 @@
        "share_pct": 1.318295739348371,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Нарпайский",
+     "name_display_en": "Narpay",
+     "name_display_uz": "Narpay",
+     "name_display_ru": "Нарпай",
+     "name_display_kaa": "Narpay",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u034",
@@ -4133,7 +4565,16 @@
        "share_pct": 0.6964832281841464,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Нур-Атаский",
+     "name_display_en": "Nur-Ata",
+     "name_display_uz": "Nur-Ata",
+     "name_display_ru": "Нур-Ата",
+     "name_display_kaa": "Nur-Ata",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u037",
@@ -4219,7 +4660,16 @@
        "share_pct": 0.5697939439043677,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Пай-Арыкский",
+     "name_display_en": "Pay-Aryk",
+     "name_display_uz": "Pay-Arik",
+     "name_display_ru": "Пай-Арык",
+     "name_display_kaa": "Pay-Aryk",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u040",
@@ -4305,7 +4755,16 @@
        "share_pct": 2.786106713846727,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Паст-Даргомский",
+     "name_display_en": "Past-Dargom",
+     "name_display_uz": "Past-Dargom",
+     "name_display_ru": "Паст-Даргом",
+     "name_display_kaa": "Past-Dargom",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u043",
@@ -4391,7 +4850,16 @@
        "share_pct": 1.9414216577614904,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Пахтакорский",
+     "name_display_en": "Pakhtakor",
+     "name_display_uz": "Paxtakor",
+     "name_display_ru": "Пахтакор",
+     "name_display_kaa": "Pakhtakor",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u046",
@@ -4477,7 +4945,16 @@
        "share_pct": 8.311615262023063,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Самаркандский (рц в г. Самарканде)",
+     "name_display_en": "Samarkand",
+     "name_display_uz": "Samarqand",
+     "name_display_ru": "Самарканд",
+     "name_display_kaa": "Samarqand",
+     "name_centre_source_ru": "Самарканде",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u047",
@@ -4563,7 +5040,16 @@
        "share_pct": 0.4807692307692308,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ургутский",
+     "name_display_en": "Urgut",
+     "name_display_uz": "Urgut",
+     "name_display_ru": "Ургут",
+     "name_display_kaa": "Urgut",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u050",
@@ -4649,7 +5135,16 @@
        "share_pct": 0.2002907446293006,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Фаришский",
+     "name_display_en": "Farish",
+     "name_display_uz": "Fariş",
+     "name_display_ru": "Фариш",
+     "name_display_kaa": "Farish",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_03_u053",
@@ -4735,7 +5230,16 @@
        "share_pct": 1.0410368802902055,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Хатарчинский",
+     "name_display_en": "Khatarchin",
+     "name_display_uz": "Xatarçin",
+     "name_display_ru": "Хатарчин",
+     "name_display_kaa": "Khatarchin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     }
    ]
   },
@@ -4897,7 +5401,16 @@
        "share_pct": 3.9531245993281536,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Ташкент",
+     "name_display_en": "Tashkent",
+     "name_display_uz": "Toşkent",
+     "name_display_ru": "Ташкент",
+     "name_display_kaa": "Tashkent",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u008",
@@ -4983,7 +5496,16 @@
        "share_pct": 4.18787755379081,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Чирчик",
+     "name_display_en": "Chirchik",
+     "name_display_uz": "Çirçik",
+     "name_display_ru": "Чирчик",
+     "name_display_kaa": "Chirchik",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u009",
@@ -5069,7 +5591,16 @@
        "share_pct": 3.0074723646019885,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Янги-Юль",
+     "name_display_en": "Yangi-Yul",
+     "name_display_uz": "Yangi-Yul",
+     "name_display_ru": "Янги-Юль",
+     "name_display_kaa": "Yangi-Yul",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u010",
@@ -5155,7 +5686,16 @@
        "share_pct": 2.5472561796542625,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ак-Курганский",
+     "name_display_en": "Ak-Kurgan",
+     "name_display_uz": "Ak-Kurgan",
+     "name_display_ru": "Ак-Курган",
+     "name_display_kaa": "Ak-Kurgan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u013",
@@ -5241,7 +5781,16 @@
        "share_pct": 0.33221476510067116,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ахан-Гаранский",
+     "name_display_en": "Akhan-Garan",
+     "name_display_uz": "Axan-Garan",
+     "name_display_ru": "Ахан-Гаран",
+     "name_display_kaa": "Akhan-Garan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u016",
@@ -5327,7 +5876,16 @@
        "share_pct": 1.9348437241607408,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Беговатский",
+     "name_display_en": "Begovat",
+     "name_display_uz": "Begovat",
+     "name_display_ru": "Беговат",
+     "name_display_kaa": "Begovat",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u019",
@@ -5413,7 +5971,16 @@
        "share_pct": 2.1508267240220458,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Верхне-Чирчикский",
+     "name_display_en": "Verkhne-Chirchik",
+     "name_display_uz": "Verxne-Çirçik",
+     "name_display_ru": "Верхне-Чирчик",
+     "name_display_kaa": "Verkhne-Chirchik",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u022",
@@ -5499,7 +6066,16 @@
        "share_pct": 0.841357050898475,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Калининский",
+     "name_display_en": "Kalinin",
+     "name_display_uz": "Kalinin",
+     "name_display_ru": "Калинин",
+     "name_display_kaa": "Kalinin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u023",
@@ -5585,7 +6161,16 @@
        "share_pct": 2.006047643631536,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Мирзачульский",
+     "name_display_en": "Mirzachul",
+     "name_display_uz": "Mirzaçul",
+     "name_display_ru": "Мирзачуль",
+     "name_display_kaa": "Mirzachul",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u026",
@@ -5671,7 +6256,16 @@
        "share_pct": 1.669603154627066,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Нижне-Чирчикский",
+     "name_display_en": "Nizhne-Chirchik",
+     "name_display_uz": "Nijne-Çirçik",
+     "name_display_ru": "Нижне-Чирчик",
+     "name_display_kaa": "Nizhne-Chirchik",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u029",
@@ -5757,7 +6351,16 @@
        "share_pct": 1.8181366274373345,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Орджоникидзеский",
+     "name_display_en": "Orjonikidze",
+     "name_display_uz": "Orjonikidze",
+     "name_display_ru": "Орджоникидзе",
+     "name_display_kaa": "Orjonikidze",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u032",
@@ -5843,7 +6446,16 @@
        "share_pct": 6.25568887050062,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Паркентский",
+     "name_display_en": "Parkent",
+     "name_display_uz": "Parkent",
+     "name_display_ru": "Паркент",
+     "name_display_kaa": "Parkent",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u035",
@@ -5929,7 +6541,16 @@
        "share_pct": 1.0468291696166683,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Пскентский",
+     "name_display_en": "Pskent",
+     "name_display_uz": "Pskent",
+     "name_display_ru": "Пскент",
+     "name_display_kaa": "Pskent",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u038",
@@ -6015,7 +6636,16 @@
        "share_pct": 1.321380647085135,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Средне-Чирчикский",
+     "name_display_en": "Sredne-Chirchik",
+     "name_display_uz": "Sredne-Çirçik",
+     "name_display_ru": "Средне-Чирчик",
+     "name_display_kaa": "Sredne-Chirchik",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u041",
@@ -6101,7 +6731,16 @@
        "share_pct": 2.6770002620839417,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Сыр-Дарьинский",
+     "name_display_en": "Syr-Darin",
+     "name_display_uz": "Sir-Darin",
+     "name_display_ru": "Сыр-Дарьин",
+     "name_display_kaa": "Syr-Darin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_04_u044",
@@ -6187,7 +6826,16 @@
        "share_pct": 2.256505296902001,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Хавастский",
+     "name_display_en": "Khavast",
+     "name_display_uz": "Xavast",
+     "name_display_ru": "Хаваст",
+     "name_display_kaa": "Khavast",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u047",
@@ -6273,7 +6921,16 @@
        "share_pct": 1.3439447405961409,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Чиназский",
+     "name_display_en": "Chinaz",
+     "name_display_uz": "Çinaz",
+     "name_display_ru": "Чиназ",
+     "name_display_kaa": "Chinaz",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_04_u051",
@@ -6359,7 +7016,16 @@
        "share_pct": 1.639817798022442,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Янги-Юльский (рц в г. Янги-Юле )",
+     "name_display_en": "Yangi-Yul",
+     "name_display_uz": "Yangi-Yul",
+     "name_display_ru": "Янги-Юль",
+     "name_display_kaa": "Yangi-Yul",
+     "name_centre_source_ru": "Янги-Юле",
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     }
    ]
   },
@@ -6508,7 +7174,16 @@
        "share_pct": 10.576221735959153,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Фергана",
+     "name_display_en": "Fergana",
+     "name_display_uz": "Farğona",
+     "name_display_ru": "Фергана",
+     "name_display_kaa": "Ferǵana",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u002",
@@ -6587,7 +7262,16 @@
        "share_pct": 6.274866297533736,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Андижан",
+     "name_display_en": "Andijan",
+     "name_display_uz": "Andijon",
+     "name_display_ru": "Андижан",
+     "name_display_kaa": "Andijan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u003",
@@ -6666,7 +7350,16 @@
        "share_pct": 7.75946600508004,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Коканд",
+     "name_display_en": "Kokand",
+     "name_display_uz": "Qöqon",
+     "name_display_ru": "Коканд",
+     "name_display_kaa": "Kokand",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u004",
@@ -6745,7 +7438,16 @@
        "share_pct": 3.460499662390277,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Ленинск",
+     "name_display_en": "Leninsk",
+     "name_display_uz": "Leninsk",
+     "name_display_ru": "Ленинск",
+     "name_display_kaa": "Leninsk",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u005",
@@ -6824,7 +7526,16 @@
        "share_pct": 4.992718499358793,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Маргелан",
+     "name_display_en": "Margelan",
+     "name_display_uz": "Margelan",
+     "name_display_ru": "Маргелан",
+     "name_display_kaa": "Margelan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u006",
@@ -6903,7 +7614,16 @@
        "share_pct": 2.408790324608383,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Наманган",
+     "name_display_en": "Namangan",
+     "name_display_uz": "Namangan",
+     "name_display_ru": "Наманган",
+     "name_display_kaa": "Namangan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u007",
@@ -6982,7 +7702,16 @@
        "share_pct": 0.988155668358714,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Чуст",
+     "name_display_en": "Chust",
+     "name_display_uz": "Çust",
+     "name_display_ru": "Чуст",
+     "name_display_kaa": "Chust",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u008",
@@ -7061,7 +7790,16 @@
        "share_pct": 1.7516218721037997,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Аимский",
+     "name_display_en": "Aim",
+     "name_display_uz": "Aim",
+     "name_display_ru": "Аим",
+     "name_display_kaa": "Aim",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u011",
@@ -7140,7 +7878,16 @@
        "share_pct": 0.6499864937871421,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Алты-Арыкский",
+     "name_display_en": "Alty-Aryk",
+     "name_display_uz": "Alti-Arik",
+     "name_display_ru": "Алты-Арык",
+     "name_display_kaa": "Alty-Aryk",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u017",
@@ -7219,7 +7966,16 @@
        "share_pct": 0.7695467024059143,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Алтын-Кульский",
+     "name_display_en": "Altyn-Kul",
+     "name_display_uz": "Altin-Kul",
+     "name_display_ru": "Алтын-Куль",
+     "name_display_kaa": "Altyn-Kul",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u020",
@@ -7298,7 +8054,16 @@
        "share_pct": 0.7678276730652306,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Андижанский (рц в г. Андижане)",
+     "name_display_en": "Andijan",
+     "name_display_uz": "Andijon",
+     "name_display_ru": "Андижан",
+     "name_display_kaa": "Andijan",
+     "name_centre_source_ru": "Андижане",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u021",
@@ -7377,7 +8142,16 @@
        "share_pct": 0.7258945204599473,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Багдадский",
+     "name_display_en": "Bagdad",
+     "name_display_uz": "Bagdad",
+     "name_display_ru": "Багдад",
+     "name_display_kaa": "Bagdad",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u024",
@@ -7456,7 +8230,16 @@
        "share_pct": 1.5423601551745714,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Балыкчинский",
+     "name_display_en": "Balykchin",
+     "name_display_uz": "Balikçin",
+     "name_display_ru": "Балыкчин",
+     "name_display_kaa": "Balykchin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_05_u027",
@@ -7535,7 +8318,16 @@
        "share_pct": 0.9096502021444893,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ворошиловский",
+     "name_display_en": "Voroshilov",
+     "name_display_uz": "Voroşilov",
+     "name_display_ru": "Ворошилов",
+     "name_display_kaa": "Voroshilov",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u031",
@@ -7614,7 +8406,16 @@
        "share_pct": 1.3778448039484508,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Джалял-Кулукский",
+     "name_display_en": "Jalyal-Kuluk",
+     "name_display_uz": "Jalyal-Kuluk",
+     "name_display_ru": "Джалял-Кулук",
+     "name_display_kaa": "Jalyal-Kuluk",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u034",
@@ -7693,7 +8494,16 @@
        "share_pct": 0.7178199542131305,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Избаскентский",
+     "name_display_en": "Izbaskent",
+     "name_display_uz": "Izbaskent",
+     "name_display_ru": "Избаскент",
+     "name_display_kaa": "Izbaskent",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u038",
@@ -7772,7 +8582,16 @@
        "share_pct": 0.6374066654525588,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кагановичский",
+     "name_display_en": "Kaganovich",
+     "name_display_uz": "Kaganoviç",
+     "name_display_ru": "Каганович",
+     "name_display_kaa": "Kaganovich",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u042",
@@ -7851,7 +8670,16 @@
        "share_pct": 0.5807047644186354,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кассан-Сайский",
+     "name_display_en": "Kassan-Say",
+     "name_display_uz": "Kassan-Say",
+     "name_display_ru": "Кассан-Сай",
+     "name_display_kaa": "Kassan-Say",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u045",
@@ -7930,7 +8758,16 @@
        "share_pct": 0.3633116158233372,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кировский",
+     "name_display_en": "Kirov",
+     "name_display_uz": "Kirov",
+     "name_display_ru": "Киров",
+     "name_display_kaa": "Kirov",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u048",
@@ -8009,7 +8846,16 @@
        "share_pct": 0.33813801954783296,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кокандский  (рц в г. Коканде)",
+     "name_display_en": "Kokand",
+     "name_display_uz": "Qöqon",
+     "name_display_ru": "Коканд",
+     "name_display_kaa": "Kokand",
+     "name_centre_source_ru": "Коканде",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u049",
@@ -8088,7 +8934,16 @@
        "share_pct": 0.6725695376084428,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Куйбышевский",
+     "name_display_en": "Kuybyshev",
+     "name_display_uz": "Kuybişev",
+     "name_display_ru": "Куйбышев",
+     "name_display_kaa": "Kuybyshev",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u052",
@@ -8167,7 +9022,16 @@
        "share_pct": 0.7212876679172213,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кувинский",
+     "name_display_en": "Kuvin",
+     "name_display_uz": "Kuvin",
+     "name_display_ru": "Кувин",
+     "name_display_kaa": "Kuvin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_05_u055",
@@ -8246,7 +9110,16 @@
        "share_pct": 0.7154407053726699,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ленинский (рц в г. Ленинске)",
+     "name_display_en": "Lenin",
+     "name_display_uz": "Lenin",
+     "name_display_ru": "Ленин",
+     "name_display_kaa": "Lenin",
+     "name_centre_source_ru": "Ленинске",
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u056",
@@ -8325,7 +9198,16 @@
        "share_pct": 1.0272462745789612,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Маргеланский (рц в г. Маргелане)",
+     "name_display_en": "Margelan",
+     "name_display_uz": "Margelan",
+     "name_display_ru": "Маргелан",
+     "name_display_kaa": "Margelan",
+     "name_centre_source_ru": "Маргелане",
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u057",
@@ -8404,7 +9286,16 @@
        "share_pct": 2.0326405506412497,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Мархаматский",
+     "name_display_en": "Markhamat",
+     "name_display_uz": "Marxamat",
+     "name_display_ru": "Мархамат",
+     "name_display_kaa": "Markhamat",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u060",
@@ -8483,7 +9374,16 @@
        "share_pct": 0.3250321162686313,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Молотовский",
+     "name_display_en": "Molotov",
+     "name_display_uz": "Molotov",
+     "name_display_ru": "Молотов",
+     "name_display_kaa": "Molotov",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u063",
@@ -8562,7 +9462,16 @@
        "share_pct": 0.22023099036699562,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Наманганский (рц в г. Намангане)",
+     "name_display_en": "Namangan",
+     "name_display_uz": "Namangan",
+     "name_display_ru": "Наманган",
+     "name_display_kaa": "Namangan",
+     "name_centre_source_ru": "Намангане",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u064",
@@ -8641,7 +9550,16 @@
        "share_pct": 1.0110812701708456,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Нарынский",
+     "name_display_en": "Naryn",
+     "name_display_uz": "Narin",
+     "name_display_ru": "Нарын",
+     "name_display_kaa": "Naryn",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_05_u067",
@@ -8720,7 +9638,16 @@
        "share_pct": 1.406036517202832,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Папский",
+     "name_display_en": "Pap",
+     "name_display_uz": "Pap",
+     "name_display_ru": "Пап",
+     "name_display_kaa": "Pap",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u070",
@@ -8799,7 +9726,16 @@
        "share_pct": 1.4410681399631675,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Пахта-Абадский",
+     "name_display_en": "Pakhta-Abad",
+     "name_display_uz": "Paxta-Abad",
+     "name_display_ru": "Пахта-Абад",
+     "name_display_kaa": "Pakhta-Abad",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u073",
@@ -8878,7 +9814,16 @@
        "share_pct": 1.0385223515883284,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Сталинский",
+     "name_display_en": "Stalin",
+     "name_display_uz": "Stalin",
+     "name_display_ru": "Сталин",
+     "name_display_kaa": "Stalin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u076",
@@ -8957,7 +9902,16 @@
        "share_pct": 1.1460815047021944,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ташлакский",
+     "name_display_en": "Tashlak",
+     "name_display_uz": "Taşlak",
+     "name_display_ru": "Ташлак",
+     "name_display_kaa": "Tashlak",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u079",
@@ -9036,7 +9990,16 @@
        "share_pct": 0.7300998460870595,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Тюря-Курганский",
+     "name_display_en": "Tyurya-Kurgan",
+     "name_display_uz": "Tyurya-Kurgan",
+     "name_display_ru": "Тюря-Курган",
+     "name_display_kaa": "Tyurya-Kurgan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u083",
@@ -9115,7 +10078,16 @@
        "share_pct": 0.7507301487739381,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Уйчинский",
+     "name_display_en": "Uychin",
+     "name_display_uz": "Uyçin",
+     "name_display_ru": "Уйчин",
+     "name_display_kaa": "Uychin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_05_u086",
@@ -9194,7 +10166,16 @@
        "share_pct": 4.233988482432212,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Уч-Курганский",
+     "name_display_en": "Uch-Kurgan",
+     "name_display_uz": "Uç-Kurgan",
+     "name_display_ru": "Уч-Курган",
+     "name_display_kaa": "Uch-Kurgan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u089",
@@ -9273,7 +10254,16 @@
        "share_pct": 1.963613780002192,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ферганский (рц в г. Фергане)",
+     "name_display_en": "Fergana",
+     "name_display_uz": "Farğona",
+     "name_display_ru": "Фергана",
+     "name_display_kaa": "Ferǵana",
+     "name_centre_source_ru": "Фергане",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u093",
@@ -9352,7 +10342,16 @@
        "share_pct": 1.6373541777698821,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Фрунзенский",
+     "name_display_en": "Frunzen",
+     "name_display_uz": "Frunzen",
+     "name_display_ru": "Фрунзен",
+     "name_display_kaa": "Frunzen",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u096",
@@ -9431,7 +10430,16 @@
        "share_pct": 0.7664472030959442,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ходжи-Абадский",
+     "name_display_en": "Khoji-Abad",
+     "name_display_uz": "Xoji-Abad",
+     "name_display_ru": "Ходжи-Абад",
+     "name_display_kaa": "Khoji-Abad",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u099",
@@ -9510,7 +10518,16 @@
        "share_pct": 0.31993713515940725,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Чустский (рц в г. Чусте)",
+     "name_display_en": "Chust",
+     "name_display_uz": "Çust",
+     "name_display_ru": "Чуст",
+     "name_display_kaa": "Chust",
+     "name_centre_source_ru": "Чусте",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_05_u100",
@@ -9589,7 +10606,16 @@
        "share_pct": 0.34331988792068235,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Янги-Курганский",
+     "name_display_en": "Yangi-Kurgan",
+     "name_display_uz": "Yangi-Kurgan",
+     "name_display_ru": "Янги-Курган",
+     "name_display_kaa": "Yangi-Kurgan",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     }
    ]
   },
@@ -9699,7 +10725,16 @@
        "share_pct": 7.290044060705862,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Ургенч",
+     "name_display_en": "Urgench",
+     "name_display_uz": "Urganç",
+     "name_display_ru": "Ургенч",
+     "name_display_kaa": "Urgench",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_06_u002",
@@ -9757,7 +10792,16 @@
        "share_pct": 1.7607098294745598,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Хива",
+     "name_display_en": "Khiva",
+     "name_display_uz": "Xiva",
+     "name_display_ru": "Хива",
+     "name_display_kaa": "Khiva",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_06_u003",
@@ -9815,7 +10859,16 @@
        "share_pct": 0.8558724215171676,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Гурленский",
+     "name_display_en": "Gurlen",
+     "name_display_uz": "Gurlen",
+     "name_display_ru": "Гурлен",
+     "name_display_kaa": "Gurlen",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_06_u006",
@@ -9873,7 +10926,16 @@
        "share_pct": 3.0076225295761048,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кош-Купырский",
+     "name_display_en": "Kosh-Kupyr",
+     "name_display_uz": "Koş-Kupir",
+     "name_display_ru": "Кош-Купыр",
+     "name_display_kaa": "Kosh-Kupyr",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_06_u009",
@@ -9931,7 +10993,16 @@
        "share_pct": 2.856760852125858,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Мангитский",
+     "name_display_en": "Mangit",
+     "name_display_uz": "Mangit",
+     "name_display_ru": "Мангит",
+     "name_display_kaa": "Mangit",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_06_u012",
@@ -9989,7 +11060,16 @@
        "share_pct": 0.7772846008452439,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ургенчский (рц в г. Ургенче)",
+     "name_display_en": "Urgench",
+     "name_display_uz": "Urganç",
+     "name_display_ru": "Ургенч",
+     "name_display_kaa": "Urgench",
+     "name_centre_source_ru": "Ургенче",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_06_u013",
@@ -10047,7 +11127,16 @@
        "share_pct": 0.5969431264076269,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Хазараспский",
+     "name_display_en": "Khazarasp",
+     "name_display_uz": "Xazarasp",
+     "name_display_ru": "Хазарасп",
+     "name_display_kaa": "Khazarasp",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_06_u016",
@@ -10105,7 +11194,16 @@
        "share_pct": 1.0402446349587724,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ханкинский",
+     "name_display_en": "Khankin",
+     "name_display_uz": "Xankin",
+     "name_display_ru": "Ханкин",
+     "name_display_kaa": "Khankin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_06_u019",
@@ -10163,7 +11261,16 @@
        "share_pct": 0.35051722663930923,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Хивинский (рц в г. Хиве)",
+     "name_display_en": "Khiva",
+     "name_display_uz": "Xiva",
+     "name_display_ru": "Хива",
+     "name_display_kaa": "Khiva",
+     "name_centre_source_ru": "Хиве",
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_06_u020",
@@ -10221,7 +11328,16 @@
        "share_pct": 0.5295543539063957,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Шаватский",
+     "name_display_en": "Shavat",
+     "name_display_uz": "Şavat",
+     "name_display_ru": "Шават",
+     "name_display_kaa": "Shavat",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_06_u023",
@@ -10279,7 +11395,16 @@
        "share_pct": 0.5224030540486236,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Янги-Арыкский",
+     "name_display_en": "Yangi-Aryk",
+     "name_display_uz": "Yangi-Arik",
+     "name_display_ru": "Янги-Арык",
+     "name_display_kaa": "Yangi-Aryk",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     }
    ]
   },
@@ -10402,7 +11527,16 @@
        "share_pct": 7.901448683942053,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Турткуль",
+     "name_display_en": "Turtkul",
+     "name_display_uz": "Turtkul",
+     "name_display_ru": "Турткуль",
+     "name_display_kaa": "Turtkul",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u002",
@@ -10467,7 +11601,16 @@
        "share_pct": 3.347360367253252,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Нукус",
+     "name_display_en": "Nukus",
+     "name_display_uz": "Nukus",
+     "name_display_ru": "Нукус",
+     "name_display_kaa": "Nukus",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "attested modern form",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u003",
@@ -10532,7 +11675,16 @@
        "share_pct": 3.3691062631949333,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Ходжейли",
+     "name_display_en": "Khojeyli",
+     "name_display_uz": "Xojeyli",
+     "name_display_ru": "Ходжейли",
+     "name_display_kaa": "Khojeyli",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u004",
@@ -10597,7 +11749,16 @@
        "share_pct": 3.3293978748524204,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "г. Чимбай",
+     "name_display_en": "Chimbay",
+     "name_display_uz": "Çimbay",
+     "name_display_ru": "Чимбай",
+     "name_display_kaa": "Chimbay",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u005",
@@ -10662,7 +11823,16 @@
        "share_pct": 0.9010640706361784,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кара-Узякский",
+     "name_display_en": "Kara-Uzyak",
+     "name_display_uz": "Kara-Uzyak",
+     "name_display_ru": "Кара-Узяк",
+     "name_display_kaa": "Kara-Uzyak",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u008",
@@ -10727,7 +11897,16 @@
        "share_pct": 0.4707341993869508,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кегейлинский",
+     "name_display_en": "Kegeylin",
+     "name_display_uz": "Kegeylin",
+     "name_display_ru": "Кегейлин",
+     "name_display_kaa": "Kegeylin",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_02_u011",
@@ -10792,7 +11971,16 @@
        "share_pct": 0.9585418830862216,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кипчакский",
+     "name_display_en": "Kipchak",
+     "name_display_uz": "Kipçak",
+     "name_display_ru": "Кипчак",
+     "name_display_kaa": "Kipchak",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u014",
@@ -10857,7 +12045,16 @@
        "share_pct": 0.4545129196192112,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Куйбышевский (рц в г. Нукусе)",
+     "name_display_en": "Kuybyshev",
+     "name_display_uz": "Kuybişev",
+     "name_display_ru": "Куйбышев",
+     "name_display_kaa": "Kuybyshev",
+     "name_centre_source_ru": "Нукусе",
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u015",
@@ -10922,7 +12119,16 @@
        "share_pct": 0.6273461202241991,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Кунградский",
+     "name_display_en": "Kungrad",
+     "name_display_uz": "Kungrad",
+     "name_display_ru": "Кунград",
+     "name_display_kaa": "Kungrad",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u018",
@@ -10987,7 +12193,16 @@
        "share_pct": 2.488765986864846,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Муйнакский",
+     "name_display_en": "Muynak",
+     "name_display_uz": "Muynak",
+     "name_display_ru": "Муйнак",
+     "name_display_kaa": "Muynak",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u021",
@@ -11052,7 +12267,16 @@
        "share_pct": 0.6303879310344828,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Тамдынский",
+     "name_display_en": "Tamdyn",
+     "name_display_uz": "Tamdin",
+     "name_display_ru": "Тамдын",
+     "name_display_kaa": "Tamdyn",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": true
     },
     {
      "id": "uzssr1939_oblast_02_u024",
@@ -11117,7 +12341,16 @@
        "share_pct": 0.3795917147383208,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Тахта-Купырский",
+     "name_display_en": "Takhta-Kupyr",
+     "name_display_uz": "Taxta-Kupir",
+     "name_display_ru": "Тахта-Купыр",
+     "name_display_kaa": "Takhta-Kupyr",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u027",
@@ -11182,7 +12415,16 @@
        "share_pct": 0.5916614159917628,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Турткульский (рц в г. Турткуле)",
+     "name_display_en": "Turtkul",
+     "name_display_uz": "Turtkul",
+     "name_display_ru": "Турткуль",
+     "name_display_kaa": "Turtkul",
+     "name_centre_source_ru": "Турткуле",
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u028",
@@ -11247,7 +12489,16 @@
        "share_pct": 0.5431246640830528,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Ходжейлиский (рц в г. Ходжейли)",
+     "name_display_en": "Khojeyli",
+     "name_display_uz": "Xojeyli",
+     "name_display_ru": "Ходжейли",
+     "name_display_kaa": "Khojeyli",
+     "name_centre_source_ru": "Ходжейли",
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u029",
@@ -11312,7 +12563,16 @@
        "share_pct": 0.30848963474827246,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Чимбайский (рц в г. Чимбае)",
+     "name_display_en": "Chimbay",
+     "name_display_uz": "Çimbay",
+     "name_display_ru": "Чимбай",
+     "name_display_kaa": "Chimbay",
+     "name_centre_source_ru": "Чимбае",
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     },
     {
      "id": "uzssr1939_oblast_02_u030",
@@ -11377,7 +12637,16 @@
        "share_pct": 0.6835475688921371,
        "flag_small_count": false
       }
-     ]
+     ],
+     "name_source_ru": "Шаббазский",
+     "name_display_en": "Shabbaz",
+     "name_display_uz": "Şabbaz",
+     "name_display_ru": "Шаббаз",
+     "name_display_kaa": "Shabbaz",
+     "name_centre_source_ru": null,
+     "name_former_source_ru": null,
+     "name_display_basis": "source-stem transliteration",
+     "name_display_uncertain": false
     }
    ]
   }
