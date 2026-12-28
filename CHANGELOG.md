@@ -18,10 +18,12 @@
   (17 uncertain stems flagged, 30 attested-form exceptions,
   Kattaqörğon/Jizzax in latest Uzbek orthography).
 - og:image + twitter card on all 240 pages: text-free map preview
-  website/assets/og-map.png (1200x630, from dissolved geometry,
-  scripts/make_og_image.py) + og-map.svg fallback (not referenced;
-  PNG primary). BINARY: og-map.png needs a binary-capable push
-  route; meta tags point at the absolute URL meanwhile.
+  website/assets/og-map.svg (1200x630, from dissolved geometry,
+  scripts/make_og_image.py), referenced by absolute live URL.
+  SVG is text and deploys via the UTF-8 push route; the earlier
+  binary og-map.png crashed CI check_site (FileNotFound) and was
+  removed — PNG generation is now optional (--png, local only,
+  unreferenced, never required by CI).
 - History narrative: observations vs documented explanations
   separated, only from literature already verified in the repo
   (Abramson 2001, Ferrando 2008, Vareikis & Zelensky 1924,
