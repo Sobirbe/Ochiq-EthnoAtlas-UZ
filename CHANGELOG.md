@@ -1,5 +1,113 @@
 # Changelog
 
+## 2026-12-28 — Task C content (built locally, not pushed)
+
+- Home: discrete-marker small multiples of national shares
+  1926-2026 for the seven 2026-named groups below the map (no
+  connectors across the 1926 territory break / 2021 estimate /
+  2026 truncation; ring, hollow square and double-ring markers;
+  1dp labels; Trends seven-groups CSV; compact source label).
+  Fifth featured finding: mother tongue table 2.10, Tajiks
+  752,839/1,276,941 = 59.0% and Kyrgyz 75,426/219,091 = 34.4%
+  displayed (exact 58.96%/34.43%), generated and checker-recomputed.
+- 1939 names: clean display name + source-spelling second column
+  on the districts page; display/source/centre/former/basis/
+  uncertain fields in districts_1939.json and CSV; both forms in
+  search-index aliases and district search. Rules in
+  website/scripts/district_names_1939.py + METHODOLOGY.md
+  (17 uncertain stems flagged, 30 attested-form exceptions,
+  Kattaqörğon/Jizzax in latest Uzbek orthography).
+- og:image + twitter card on all 240 pages: text-free map preview
+  website/assets/og-map.png (1200x630, from dissolved geometry,
+  scripts/make_og_image.py) + og-map.svg fallback (not referenced;
+  PNG primary). BINARY: og-map.png needs a binary-capable push
+  route; meta tags point at the absolute URL meanwhile.
+- History narrative: observations vs documented explanations
+  separated, only from literature already verified in the repo
+  (Abramson 2001, Ferrando 2008, Vareikis & Zelensky 1924,
+  Tursunov 1957, Saipova 2025, Fedorko 2020, Bedrina &
+  Tukhtarova 2016, boundary register); migration/deportation
+  evidence stated thin (only documented item: 1937 Korean
+  deportation note). Full references in About
+  #history-references.
+- Five languages, dictionaries 2,983 strings each (UZ latest
+  ş/ç, UZ-Cyrl regenerated via make_uz_cyrl.py, RU, KAA
+  machine-assisted labelled). check_site 104,218/0, JS smoke
+  1,365/0, repo tests 32/32; screenshots
+  ~/workspace/your_files/ethnoatlas-taskc-20261228/. Not pushed.
+
+## 2026-12-28 — Uzbek orthography + one-decimal percentages (built locally, not pushed)
+
+- Uzbek (Latin) fully converted to the latest orthography
+  (ş/ç, Ş/Ç initial): no sh/ch digraphs remain in the UI
+  dictionary, embedded JS strings or generated Uzbek pages
+  outside documented exceptions (Shukurov as published — the
+  Şukurov citation variants normalised to it — Ochiq Tuman
+  brand, SHA/OCHA, English, Google Sheets, Qaraqalpaqsha,
+  URL-parameter names share/shannon, source label latish,
+  URLs/file names/identifiers). Generic ochiq -> oçiq; place
+  names already latest (Toşkent, Qaşqadaryo). Search folding
+  still accepts old sh/ch, o'/g' and Cyrillic spellings.
+  Uzbek (Cyrillic) dictionary regenerated from the corrected
+  Latin via make_uz_cyrl.py (ş->ш, ç->ч).
+- Displayed shares/percentages rounded to one decimal place
+  site-wide (89.4%, 3.3%, 65.9, 18.4): build.py share(),
+  percentage-point differences, legend edges and fixed bins
+  (2.0/10.0/50.0%), map/compare/trends/explorer/analysis JS
+  (incl. CR shares), chart labels/axes/tooltips, findings.
+  Floor rule: nonzero below 0.05% reads <0.1% (localised
+  <0,1%), 0.0% is a true zero only; documented in Research
+  methodology in all five languages. Counts unchanged; CSV
+  downloads and methodology/validation formulas keep full
+  precision (the 0.05% threshold itself is the checker's sole
+  allowlisted 2-decimal %). Dictionaries re-keyed
+  2,907 -> 2,807 strings/language (1-decimal keys; duplicate
+  precision variants merged).
+- Research boundary text corrected: the GeoJSON export now
+  carries the same dissolved, topology-preserving candidate
+  region geometry (internal district edges not retained, not
+  for cadastral area analysis) — EN + UZ + UZ-Cyrl (regen) +
+  RU + KAA (machine-assisted, labelled as such).
+- check_site.py guards: no sh/ch in generated Uzbek pages,
+  dictionary values or search-index Uzbek titles outside the
+  exception list; no displayed % with 2+ decimals or integer %
+  in any language (allowlist above); findings recomputed at
+  one decimal; floor-rule and stale-sentence checks.
+  Verified: build.py (5 languages, 240 pages), check_site
+  103,613/0, JS smoke 1,365/0, repo tests 32/32; screenshots
+  ~/workspace/your_files/ethnoatlas-taskb-20261228/. Not pushed.
+
+## 2026-12-28 — External review: map geometry + display fixes (built locally, not pushed)
+
+- Geometry: districts now dissolved to the 14 regions before
+  simplification and shared boundary arcs simplified once
+  (`website/scripts/extract_boundaries.py`, stdlib), fixing stray
+  interior line fragments from per-district-ring simplification.
+  `region_boundaries.json` 82,624 -> 28,637 B (211 district rings /
+  4,766 pts -> 18 region rings / 1,344 pts; 0 interior segments,
+  0 proper crossings); GeoJSON download regenerated with holes
+  grouped into outer polygons (85,207 -> 33,211 B).
+  `check_site.py` guards: no interior/exterior stray segment
+  (winding test), no repeated segment, shared borders identical,
+  rendered outline segment count equals ring + inset segments.
+- Display: exposed Aral bed faded; Tashkent/Fergana callout now
+  carries an eastern inset (same dissolved geometry, cropped
+  viewBox, tracks shading and count circles, clickable; no new
+  locale strings); label points spread, count-mode labels lift
+  above proportional circles, colliding eastern main-map labels
+  hidden on mobile (carried by the inset); mobile zoom is a
+  top-left row and the inset a top-right overlay, neither covering
+  Andijan/Fergana; single-row dropdowns fit full English text at
+  390px (compact chevron, rebalanced flex) and carry the full
+  option text as `title` for longer options/languages.
+  Adaptive (Jenks) default, slogan, five languages and single-row
+  controls preserved; no locale dictionaries edited.
+- Verified: build.py + build_i18n.py, check_site 100,197 checks /
+  240 pages / 0 failures, JS smoke 1,365/0, repo tests 32/32;
+  count + share screenshots desktop/mobile in
+  `~/workspace/your_files/ethnoatlas-review20261228/`.
+  Not pushed.
+
 ## 2026-12-28 — EthnoAtlas 3.0 Milestone 5 (P13–P15, final QA)
 
 - P13 Mobile/performance: 94 headless-Chromium loads (18 pages

@@ -111,7 +111,12 @@
   }
   function valueText(indicator, v) {
     if (indicator === "eff") return num(v, 2);
-    if (indicator.indexOf("cr") === 0) return num(v, 2) + "%";
+    if (indicator.indexOf("cr") === 0)
+      // CR shares are displayed percentages: 1dp, floor rule.
+      return (v === 0 ? num(0, 1)
+        : (v > 0 && v < 0.05
+          ? (LANG === "en" ? "<0.1" : "<0,1")
+          : num(v, 1))) + "%";
     return num(v, 3);
   }
   function renderChart(dsKey, indicator) {

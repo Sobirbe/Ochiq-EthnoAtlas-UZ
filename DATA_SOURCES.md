@@ -189,10 +189,17 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   units by the first four digits of the SOATO code (region
   membership per the SIAT classifier's own region rows, via Ochiq
   Tuman `data/district_names.json`); all 14 units match the site
-  region registry exactly (14/14, verified in check_site). Rings
-  simplified (Douglas–Peucker 0.015°) for display; internal
-  district borders are not drawn, so the map never implies
-  district-level data. **ODbL offer (M10):** the vendored geometry
+  region registry exactly (14/14, verified in check_site).
+  Districts are dissolved to regions before simplification
+  (internal district edges cancel and are neither stored nor
+  drawn, so the map never implies district-level data); the
+  dissolved boundary graph is split into shared arcs at junction
+  vertices and each arc simplified once (Douglas–Peucker
+  0.015°) for display, so a border shared by two regions is
+  identical in both (external review 2026-12-28: the previous
+  per-district-ring simplification drew stray interior line
+  fragments; check_site.py now guards that no stored segment is
+  interior to its region). **ODbL offer (M10):** the vendored geometry
   (`website/data/region_boundaries.json`) is a derivative database of
   OpenStreetMap data and is offered under the Open Database License
   (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/1-0/), with

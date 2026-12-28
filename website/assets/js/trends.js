@@ -34,7 +34,7 @@
       caption: "2026-yilgi aholi röyxatida nomi keltirilgan yetti guruh, ",
       group: "Etnik guruh", shareH: "Uluş (%)", countH: "Son (kişi)",
       play: "▶ Ijro etiş", pause: "⏸ Töxtatiş",
-      reduced: "Harakat kamaytirilishi afzal körilgani uçun ijro öçirilgan; Oldingi/Keyingi tugmalaridan yoki slayderdan foydalaning."},
+      reduced: "Harakat kamaytirilişi afzal körilgani uçun ijro öçirilgan; Oldingi/Keyingi tugmalaridan yoki slayderdan foydalaning."},
     "uz-cyrl": {nsp: "алоҳида эълон қилинмаган", ref: "Ҳисоб санаси: ",
       terr: ". Ҳудуд: ", denom: ". Махраж: ", persons: " киши.",
       scroll: "Айлантириладиган жадвал: етти гуруҳ, ",
@@ -60,7 +60,13 @@
   };
   var T = STR[LANG] || STR.en;
   function fmt(n) { return LANG === "en" ? n.toLocaleString("en-US") : n.toLocaleString("ru-RU"); }
-  function share(v) { var t = v >= 0.1 ? v.toFixed(2) : v.toFixed(3); return LANG === "en" ? t : t.replace(".", ","); }
+  function share(v) {
+    // Displayed percentages: one decimal; nonzero <0.05 reads
+    // "<0.1", 0.0 is a true zero (owner instruction 2026-12-28).
+    var t = v === 0 ? "0.0" : (v > 0 && v < 0.05 ? "<0.1"
+      : v.toFixed(1));
+    return LANG === "en" ? t : t.replace(".", ",");
+  }
 
   function apply(index) {
     var stop = stops[index];

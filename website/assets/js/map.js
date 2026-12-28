@@ -37,7 +37,7 @@
       rankedBy: ", tartiblangan: ", rankShare: "birlik aholisidagi uluş",
       rankCount: "son", unit: "Hududiy birlik", shareH: "Uluş (%)",
       countH: "Son (kişi)", denomH: "Maxraj (kişi)",
-      adaptiveNote: "Uşbu guruh uçun moslaşuvçan chegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanmaydi; taqqoslaş uçun Belgilangan rejimini tanlang.", fixedNote: "Belgilangan chegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.", shareRegion: "Har bir hudud aholisidagi uluş", countRegion: "Har bir hududdagi son", nationalTotal: "Mamlakat böyiça jami", of: function (a, b) { return b + " dan " + a; }},
+      adaptiveNote: "Uşbu guruh uçun moslaşuvçan çegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanmaydi; taqqoslaş uçun Belgilangan rejimini tanlang.", fixedNote: "Belgilangan çegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.", shareRegion: "Har bir hudud aholisidagi uluş", countRegion: "Har bir hududdagi son", nationalTotal: "Mamlakat böyiça jami", of: function (a, b) { return b + " dan " + a; }},
     "uz-cyrl": {nsp: " (2026-йилда алоҳида эълон қилинмаган)",
       openProfile: ". Ҳудуд профилини очиш.",
       where: function (l) { return l + " ҳар бир ҳудуд аҳолисидаги улуши"; },
@@ -107,7 +107,13 @@
                "uz-cyrl": "Лойиҳа ҳақида", ru: "О проекте",
                kaa: "Joybar haqqında"};
   function fmt(n) { return LANG === "en" ? n.toLocaleString("en-US") : n.toLocaleString("ru-RU"); }
-  function share(v) { var t = v >= 0.1 ? v.toFixed(2) : v.toFixed(3); return LANG === "en" ? t : t.replace(".", ","); }
+  function share(v) {
+    // Displayed percentages: one decimal; nonzero <0.05 reads
+    // "<0.1", 0.0 is a true zero (owner instruction 2026-12-28).
+    var t = v === 0 ? "0.0" : (v > 0 && v < 0.05 ? "<0.1"
+      : v.toFixed(1));
+    return LANG === "en" ? t : t.replace(".", ",");
+  }
   function slug(name) {
     return name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
@@ -164,11 +170,11 @@
         shannon: "H = −Σs ln s eʼlon qilingan kategoriyalar böyiça; 2026 (k=8) qisqartirişning quyi chegarasi va 2021 (k=22) bilan taqqoslanmaydi.",
         effective: "exp(H): bir xil xilma-xillikka ega teng ölçamli guruhlar, eʼlon qilingan kategoriyalar böyiça (2026 k=8 quyi chegara; 2021 k=22 bilan taqqoslanmaydi).",
         lq: "Hududiy uluşning milliy uluşga nisbati. 1 atrofida markazlaşgan divergensiya şkalasi: 1 dan yuqori = mamlakatga nisbatan köproq jamlangan."},
-      classNote: {adaptive: "Uşbu tanlov uçun moslaşuvçan Jenks chegaralari — ranglar tanlovlar orasida taqqoslanmaydi; taqqoslaş uçun Belgilangan rejimini tanlang.",
-        fixed: "Belgilangan chegaralar — ranglar uşbu körsatkiç böyiça guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.",
+      classNote: {adaptive: "Uşbu tanlov uçun moslaşuvçan Jenks çegaralari — ranglar tanlovlar orasida taqqoslanmaydi; taqqoslaş uçun Belgilangan rejimini tanlang.",
+        fixed: "Belgilangan çegaralar — ranglar uşbu körsatkiç böyiça guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.",
         continuous: "Uşbu tanlovning minimum va maksimumi orasidagi uzluksiz gradient — ranglar tanlovlar orasida taqqoslanmaydi.",
-        quantile: "Uşbu tanlov uçun kvantil chegaralar (har sinfda teng hududlar) — ranglar tanlovlar orasida taqqoslanmaydi.",
-        equal: "Uşbu tanlovning minimum va maksimumi orasidagi teng interval chegaralari — ranglar tanlovlar orasida taqqoslanmaydi."},
+        quantile: "Uşbu tanlov uçun kvantil çegaralar (har sinfda teng hududlar) — ranglar tanlovlar orasida taqqoslanmaydi.",
+        equal: "Uşbu tanlovning minimum va maksimumi orasidagi teng interval çegaralari — ranglar tanlovlar orasida taqqoslanmaydi."},
       aggregated: "Boşqa etnik guruhlar (jami)",
       population: "Aholi", referenceDate: "Hisob sanasi",
       selectedGroup: "Tanlangan guruh", ofNational: "guruhning mamlakat böyiça jami sonidan şu yerda yaşaydi",
@@ -469,6 +475,16 @@
       var gid = grpSel ? grpSel.value : data.fixed_group;
       var mode = measSel.value;
       if (!T2.mode[mode]) mode = "share";
+      // CSS lifts labels above the proportional circles in
+      // count mode; select titles carry the full option text
+      // when the single-row controls truncate it at phone width.
+      if (block.setAttribute) block.setAttribute("data-mode", mode);
+      [dsSel, grpSel, measSel, classSel].forEach(function (sel) {
+        if (!sel || !sel.options || !sel.setAttribute) return;
+        var opt = sel.options[sel.selectedIndex];
+        if (opt && opt.textContent)
+          sel.setAttribute("title", opt.textContent);
+      });
       var classMode = classSel ? classSel.value : "adaptive";
       if (grpSel) grpSel.disabled = !GROUP_MODES[mode];
       var got = compute(dsKey, gid, mode), ds = got.ds,
@@ -548,8 +564,14 @@
         ).forEach(function (c) {
           if (mode === "count") {
             c.removeAttribute("hidden");
+            // inset circles are drawn smaller so they do not
+            // swamp the enlarged eastern labels
+            var scale = (c.classList && c.classList.contains &&
+                         c.classList.contains("inset-circle"))
+              ? 0.55 : 1;
             c.setAttribute("r",
-              (4 + 26 * Math.sqrt(values[region] / hi)).toFixed(1));
+              (scale * (4 + 26 * Math.sqrt(values[region] / hi)))
+                .toFixed(1));
           } else { c.setAttribute("hidden", ""); c.setAttribute("r", "0"); }
         });
         block.querySelectorAll(
@@ -591,7 +613,8 @@
       } else {
         var edges, labels;
         if (classMode === "fixed" && mode === "share") {
-          labels = ["<0.5%", "0.5–<2%", "2–<10%", "10–<50%", "≥50%"];
+          labels = ["<0.5%", "0.5–<2.0%", "2.0–<10.0%",
+                    "10.0–<50.0%", "≥50.0%"];
         } else if (classMode === "fixed" && mode === "count") {
           labels = ["<1,000", "1,000–<10,000", "10,000–<100,000",
             "100,000–<1,000,000", "≥1,000,000"];
@@ -609,7 +632,8 @@
               ["≥" + fmtValue(mode, breaks[3])]);
         }
         if (LANG !== "en") labels = labels.map(function (t) {
-          return t.replace(/(\d),(\d{3})/g, "$1 $2"); });
+          return t.replace(/(\d),(\d{3})/g, "$1 $2")
+            .replace(/(\d)\.(\d)/g, "$1,$2"); });
         var counts = [0, 0, 0, 0, 0];
         vals.forEach(function (v) { counts[cls(v)] += 1; });
         for (var i = 0; i < 5; i++) {

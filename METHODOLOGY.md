@@ -32,6 +32,13 @@ component: `LICENSE`.
   excludes Karakalpakstan; it is not modern Uzbekistan). Shares are
   recomputed from published counts and indicated as changes from
   the source material.
+- Display rounding (owner instruction 2026-12-28): displayed
+  shares and percentages are rounded to one decimal place in
+  tables, charts, labels, axes and tooltips (percentage-point
+  differences likewise); a nonzero share below 0.05% is shown as
+  <0.1% and 0.0% means a true zero. Counts are unchanged;
+  downloadable data and methodology/validation formulas keep
+  full precision.
 
 ## No interpolation, no invented geography
 
@@ -48,6 +55,57 @@ component: `LICENSE`.
   asserted. District-level publication requires a separate
   disclosure and data-quality review; there are no mahalla-level
   ethnicity maps.
+
+## 1939 district/city display names
+
+- The source label is preserved verbatim (`name_source_ru`, also
+  `name_ru`) and shown as the second name column; display names
+  never overwrite it. Rules are implemented in
+  `website/scripts/district_names_1939.py` and applied identically
+  by the extractor, the site build, the CSV and the search index.
+- `г.` prefix -> type city; trailing `(рц в г. X)` -> district
+  centre field (prepositional form as published), `(б.Y)` ->
+  former-name field. District adjectives lose `-ский`; every
+  language displays the resulting place stem with the type in its
+  own column, so a city and its same-stem district share a display
+  name and are told apart by type and source spelling.
+- English is a clean transliteration of the stem (дж -> j, never
+  dzh; кх -> kh; ж -> zh, х -> kh, ш -> sh, ч -> ch); Uzbek is the
+  same stem in the latest Latin orthography (ş/ç; дж/ж -> j,
+  х -> x), introducing q/ğ/ö only in attested modern forms
+  (Kattaqörğon, Jizzax, Qarşi, Şahrisabz, Termiz, Qöqon, Buxoro,
+  Samarqand, Toşkent, Farğona, Andijon, Çust, Urganç, Xiva,
+  Namangan, Nukus) where the stem identity is unambiguous.
+  Russian display is the stem, with four noun restorations
+  (Бухар -> Бухара, Каршин -> Карши, Хивин -> Хива,
+  Ферган -> Фергана). Karakalpak reuses the English form except
+  four forms already attested in the site's Karakalpak
+  dictionary; Karakalpak names are never invented.
+- Where the adjective stem is not the place name itself
+  (inserted -ин-, e.g. Камашинский, Ак-Дарьинский), the display
+  name is flagged `name_display_uncertain` (17 of 141 units,
+  shown with ‡) instead of being corrected into a guessed modern
+  equivalent. No display name asserts that a 1939 district equals
+  a modern district.
+
+## Home-page historical visual and History narrative
+
+- The home-page small multiples (seven groups named in 2026,
+  1926-2026) show discrete markers only: no connectors across the
+  1926 territory break (ring), the 2021 administrative estimate
+  (hollow square) or the 2026 publication truncation (double
+  ring), and no interpolation between observations. Values are
+  generated from `historical_national.json` and the published
+  2021/2026 aggregates; the downloadable CSV is the Trends
+  seven-groups file. Full citations live once in About.
+- The History narrative separates descriptive observations in the
+  published record from explanations documented in literature
+  already verified in this repository (`literature/`), with full
+  references in About (#history-references) and short labels in
+  place. Where that verified evidence is thin (migration flows by
+  ethnic group; deportations beyond the documented 1937 Korean
+  deportation note), the page says so instead of supplying a
+  figure or narrative from unverified sources.
 
 ## Diversity: fractionalization F
 
@@ -132,6 +190,38 @@ component: `LICENSE`.
   lower bound. Every visual carries a plain interpretation,
   formula, one source line with denominator and year,
   limitations ("How to read this"), and a CSV download.
+
+- Analysis tab workspace (3.0 P7) replaces the long Analysis
+  page: eight server-rendered panels (Overview / Diversity /
+  Concentration / Composition / Similarity / Urbanisation /
+  Gender / Historical), one shown at a time with JavaScript and
+  the tab in the URL hash (legacy `#matrix` / `#urban-rural`
+  map to Composition / Urbanisation); without JavaScript all
+  panels render and the tab links are anchors. Each panel
+  opens with a generated plain-language main finding; method
+  and formula are expandable; citations stay once in About
+  with one compact source label per visual.
+- Simpson diversity 1 − Σ sᵢ² is fractionalization F itself —
+  an identity, shown under both names for findability and
+  never counted as independent evidence; its complement
+  Σ sᵢ² is HHI. The Simpson column/CSV field therefore repeats
+  F exactly (checker-asserted).
+- Regional composition similarity = 1 − ½Σ|pᵢ − qᵢ| over the
+  as-published categories (residual as one category, each
+  unit's own population as denominator; 1 = identical shares),
+  with Jensen–Shannon divergence
+  ½KL(p‖m) + ½KL(q‖m), m = (p + q)/2, in nats (0 to ln 2).
+  Similarity matrix, most/least similar pairs and
+  region-vs-national values are 2026 (k = 8: similarity an
+  upper bound, divergence a lower bound under truncation);
+  2021 pairs (k = 22) are shown separately and never compared
+  directly with 2026.
+- Percentage-point (pp) change is the arithmetic difference
+  of two shares, shown only 1989 → 2026 for groups named in
+  both censuses, each share on its own denominator, with
+  territory/classification breaks stated. No 2021 → 2026 pp
+  change and no 2021-vs-2026 diversity comparison: estimate
+  and census are not comparable as change.
 
 ## Community profiles and historical explorer (2.8/2.9)
 

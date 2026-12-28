@@ -65,8 +65,8 @@
       caption: "Taqqoslanayotgan hududlarning etnik tarkibi",
       indCaption: "Taqqoslanayotgan hududlar uçun xilma-xillik va joylaşuv kvotsientlari",
       lqNote: "LQ 1 dan yuqori bölsa, guruh hududda mamlakatga nisbatan köproq jamlangan.",
-      duplicate: "Har bir hudud faqat bir marta qatnasişi mumkin; takrorlar olib taşlandi. Bitta maʼlumotlar töplamida ikkitadan törtgacha turli hududni tanlang — töplamlar heç qaçan aralaştirilmaydi.",
-      suCaption: "Etnik guruhlar böyiça jins nisbati va şahar uluşi, 2026-yilgi aholi röyxati (yakuniy), faqat milliy — hududiy bölinma eʼlon qilinmagan, shuning uçun bular hududiy qiymatlar emas",
+      duplicate: "Har bir hudud faqat bir marta qatnasişi mumkin; takrorlar olib taşlandi. Bitta maʼlumotlar töplamida ikkitadan törtgaça turli hududni tanlang — töplamlar heç qaçan aralaştirilmaydi.",
+      suCaption: "Etnik guruhlar böyiça jins nisbati va şahar uluşi, 2026-yilgi aholi röyxati (yakuniy), faqat milliy — hududiy bölinma eʼlon qilinmagan, şuning uçun bular hududiy qiymatlar emas",
       womenPer100: "100 erkakka ayollar", urbanShare: "Guruhning şahar uluşi (%)",
       suNA: "2021-yilgi maʼmuriy baho faylida şahar/qişloq yoki jins bölinmasi yöq; 2026-yilgi aholi röyxati tanlanganda milliy 2026 qiymatlari körsatiladi."},
     "uz-cyrl": {group: "Этник гуруҳ (эълон қилинганидек)", count: "сон",
@@ -137,7 +137,10 @@
                          : n.toLocaleString("ru-RU");
   }
   function share(v) {
-    var t = v >= 0.1 ? v.toFixed(2) : v.toFixed(3);
+    // Displayed percentages: one decimal; nonzero <0.05 reads
+    // "<0.1", 0.0 is a true zero (owner instruction 2026-12-28).
+    var t = v === 0 ? "0.0" : (v > 0 && v < 0.05 ? "<0.1"
+      : v.toFixed(1));
     return LANG === "en" ? t : t.replace(".", ",");
   }
   function dec(v, d) {
@@ -233,7 +236,7 @@
               T.nsp + "</span></td>";
           var d = v[1] - base[1];
           return '<td class="num">' + (d >= 0 ? "+" : "") +
-            dec(d, 2) + "</td>";
+            dec(d, 1) + "</td>";
         }).join("") + "</tr>";
     }).join("");
     ppBox.innerHTML = "<p><span>" + esc(UI.first_region) +
@@ -270,7 +273,7 @@
         cell(nShare, share) +
         cell(v && nShare !== null ? v[1] - nShare : null,
           function (x) {
-            return (x >= 0 ? "+" : "") + dec(x, 2); }) +
+            return (x >= 0 ? "+" : "") + dec(x, 1); }) +
         cell(v && nShare ? v[1] / nShare : null,
           function (x) { return dec(x, 2); }) + "</tr>";
     }).join("");
@@ -310,7 +313,7 @@
           cell(ev) + cell(nv) + '<td class="num">' +
           (diff === null
             ? '<span class="missing">' + T.nsp + "</span>"
-            : (diff >= 0 ? "+" : "") + dec(diff, 2)) +
+            : (diff >= 0 ? "+" : "") + dec(diff, 1)) +
           "</td></tr>";
       }).join("");
     }).join("");

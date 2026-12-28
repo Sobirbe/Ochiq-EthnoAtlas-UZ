@@ -2,6 +2,42 @@
 
 Last updated: 2026-12-28 (Uzbek Cyrillic mirror /uz-cyrl/ added on owner instruction — transliteration of the Latin text via scripts/make_uz_cyrl.py, 2,629 strings, 240 pages, switcher "Til:" label removed; check_site 94,309/0, JS smoke 1,145/0; built locally, not yet pushed. Earlier same day: Demoscope Weekly open licence confirmed by editor Kirill Vladimirovich Reshetnikov — republication welcome with source links; no specific licence name stated, recorded as "open licence (editor's confirmation)"; pending-permission wording replaced site-wide, in downloads and docs; record reports/demoscope_permission_granted_2026-12-28.md; built and checked locally, not yet pushed). Tranche entries below are a dated log and record the state at the time of writing; the phase-status table is the current claim.
 
+## 2026-12-28 — Task C content (built locally, not pushed)
+
+- Home: discrete-marker small multiples of national shares
+  1926-2026 for the seven 2026-named groups below the map (no
+  connectors across the 1926 territory break / 2021 estimate /
+  2026 truncation; ring, hollow square and double-ring markers;
+  1dp labels; Trends seven-groups CSV; compact source label).
+  Fifth featured finding: mother tongue table 2.10, Tajiks
+  752,839/1,276,941 = 59.0% and Kyrgyz 75,426/219,091 = 34.4%
+  displayed (exact 58.96%/34.43%), generated and checker-recomputed.
+- 1939 names: clean display name + source-spelling second column
+  on the districts page; display/source/centre/former/basis/
+  uncertain fields in districts_1939.json and CSV; both forms in
+  search-index aliases and district search. Rules in
+  website/scripts/district_names_1939.py + METHODOLOGY.md
+  (17 uncertain stems flagged, 30 attested-form exceptions,
+  Kattaqörğon/Jizzax in latest Uzbek orthography).
+- og:image + twitter card on all 240 pages: text-free map preview
+  website/assets/og-map.png (1200x630, from dissolved geometry,
+  scripts/make_og_image.py) + og-map.svg fallback (not referenced;
+  PNG primary). BINARY: og-map.png needs a binary-capable push
+  route; meta tags point at the absolute URL meanwhile.
+- History narrative: observations vs documented explanations
+  separated, only from literature already verified in the repo
+  (Abramson 2001, Ferrando 2008, Vareikis & Zelensky 1924,
+  Tursunov 1957, Saipova 2025, Fedorko 2020, Bedrina &
+  Tukhtarova 2016, boundary register); migration/deportation
+  evidence stated thin (only documented item: 1937 Korean
+  deportation note). Full references in About
+  #history-references.
+- Five languages, dictionaries 2,983 strings each (UZ latest
+  ş/ç, UZ-Cyrl regenerated via make_uz_cyrl.py, RU, KAA
+  machine-assisted labelled). check_site 104,218/0, JS smoke
+  1,365/0, repo tests 32/32; screenshots
+  ~/workspace/your_files/ethnoatlas-taskc-20261228/. Not pushed.
+
 ## Authorization
 Sobir Shukurov granted full autonomous execution authorization for Phases 0–12 on 2026-12-26 (routine research, development, commits to the authorized repo, deployment to free hosting). Exceptions: expenditure; restricted/confidential data; irreversible deletion; credential disclosure; formal journal submission/external publication; unresolvable legal/ethical/scientific issues; platform-mandated confirmations.
 
@@ -327,3 +363,9 @@ Not started / In progress / Completed and verified / Completed with limitations 
 
 ## 2026-12-26 — Phase 2 Milestone 4 (2.10–2.16, final), built locally, not pushed
 - 2.10 i18n parity (192 pages, 2,630 strings/language, identical key sets, stable ids), language switch preserves map/compare/explorer/analysis URL state (analysis rank params added), Uzbek terminology normalised. 2.11 search 243 entries (indicators, publications, historical labels; exact-before-partial, grouped, keyboard), URL parameters documented. 2.12 research centre (catalogue, dictionary, correspondence summary from 1,684-row crosswalk, boundary docs, revision/corrections registers, reproducibility, APA/BibTeX/RIS citation generator, publications, limitations/licences; CSV/JSON/GeoJSON/SVG/PNG/PDF-print exports (XLSX twins removed 2026-12-26 deploy fix: binary, not pushable via UTF-8-only route; CSV opens in spreadsheet software), Parquet documented unavailable — no pyarrow; CITATION.cff + .zenodo.json ready, no DOI/deposit invented). 2.13 mobile 320–1920 + landscape, overflow fixed to zero. 2.14 lab perf/a11y (headless only, no field CWV/Lighthouse claim; CLS 0, WCAG 2.2 AA audit). 2.15 QA: check_site 46,725/0, JS smoke 908/0, repo tests 32/32. 2.16 reports/phase2_final.md (features, before/after, validation, multilingual, mobile, limitations, deployment checklist, ~2.4MB push batches; commit/live verification pending parent push with Sobir present). Screenshots ~/workspace/your_files/ethnoatlas-phase2/m4/. Phase 2 complete locally.
+
+## 2026-12-28 — External-review map geometry/display fixes, built locally, not pushed
+- Dissolved-before-simplification region geometry (shared-arc simplification, stdlib extractor), regenerated region_boundaries.json + GeoJSON download, checker interior-segment guard; faded Aral bed, eastern inset in Tashkent/Fergana callout, label-collision and mobile zoom/dropdown fixes. check_site 100,197/0, JS smoke 1,365/0, repo tests 32/32; screenshots ~/workspace/your_files/ethnoatlas-review20261228/. No locale dictionaries edited; not pushed.
+
+## 2026-12-28 — Task B: Uzbek orthography + one-decimal percentages, built locally, not pushed
+- Uzbek Latin sh/ch digraphs converted to ş/ç site-wide (dictionary, JS, generated pages; documented exceptions only: Shukurov, Ochiq Tuman, SHA/OCHA, English/Sheets, Qaraqalpaqsha, share/shannon parameters, latish source label, URLs/identifiers); UZ-Cyrl regenerated from corrected Latin. Displayed percentages one decimal everywhere incl. pp differences, legend bins, JS and findings; floor <0.1% for nonzero <0.05%, 0.0% true zero; counts/CSV full precision. Stale undissolved-GeoJSON Research sentence replaced with dissolved topology-preserving wording in all five languages (KAA machine-assisted). Dictionaries 2,807 strings/language. check_site 103,613/0 (new orthography/percentage guards), JS smoke 1,365/0, repo tests 32/32; screenshots ~/workspace/your_files/ethnoatlas-taskb-20261228/. Not pushed.

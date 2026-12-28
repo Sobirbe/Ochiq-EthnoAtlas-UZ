@@ -52,8 +52,10 @@
                          : n.toLocaleString("ru-RU");
   }
   function share(v) {
-    var t = v >= 0.1 ? v.toFixed(2)
-      : (v >= 0.01 ? v.toFixed(3) : v.toFixed(4));
+    // Displayed percentages: one decimal; nonzero <0.05 reads
+    // "<0.1", 0.0 is a true zero (owner instruction 2026-12-28).
+    var t = v === 0 ? "0.0" : (v > 0 && v < 0.05 ? "<0.1"
+      : v.toFixed(1));
     return LANG === "en" ? t : t.replace(".", ",");
   }
   function mode() {
@@ -204,7 +206,9 @@
       var persons = a[0] - b[0];
       diff = "<p><span>" + esc(L.ui_difference) +
         "</span>: <strong>" +
-        (pp >= 0 ? "+" : "") + pp.toFixed(2) +
+        (pp >= 0 ? "+" : "") +
+        (LANG === "en" ? pp.toFixed(1)
+          : pp.toFixed(1).replace(".", ",")) +
         "</strong> <span>" + esc(L.ui_pp) +
         "</span> · <strong>" +
         (persons >= 0 ? "+" : "-") +
