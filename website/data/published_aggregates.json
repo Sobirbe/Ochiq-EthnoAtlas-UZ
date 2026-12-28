@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "provenance": "Extracted by website/scripts/extract_published.py, run sandboxed over data/raw/egov/2-001-1779.csv and data/raw/nsc2026-final/table_2.1/2.3/2.4/2.10_en.csv. All published row/column sums validated exactly. This file contains only the 2021 administrative estimate (CC BY-SA 4.0) and 2026 census final results (CC BY 4.0); historical 1926-1989 tables are in historical_national.json (Demoscope Weekly attribution, not CC BY, permission request sent 2026-12-26, reply pending). Changes by EthnoAtlas UZ: shares recomputed on published denominators, fractionalization computed on as-published categories.",
+ "provenance": "Extracted by website/scripts/extract_published.py, run sandboxed over data/raw/egov/2-001-1779.csv and data/raw/nsc2026-final/table_2.1/2.3/2.4/2.10_en.csv. All published row/column sums validated exactly. This file contains only the 2021 administrative estimate (CC BY-SA 4.0) and 2026 census final results (CC BY 4.0); historical 1926-1989 tables are in historical_national.json (Demoscope Weekly attribution and source links; open licence, editor's confirmation 28 December 2026; not CC BY). Changes by EthnoAtlas UZ: shares recomputed on published denominators, fractionalization computed on as-published categories.",
  "groups": [
   {
    "id": "eth_uzbek",

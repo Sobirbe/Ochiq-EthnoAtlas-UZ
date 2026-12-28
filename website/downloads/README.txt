@@ -56,12 +56,12 @@ Datasets and licences (attribution required — do not strip)
    cited per census (incl. Russian State Archive of the Economy,
    RGAE fond 1562, opis 336; 1989 Goskomstat working archive,
    Table 9s). NOT CC BY: attribution to Demoscope Weekly and the
-   original materials is required and rights remain with the
-   source. Published on the project owner's decision of
-   26 December 2026 with full attribution; a permission request
-   was sent to the Demoscope Weekly editors
-   (demoscope@demoscope.ru) on 26 December 2026 and a reply is
-   pending - permission has not been granted or claimed. Counts as
+   original materials, with links to the Demoscope Weekly source
+   pages, is required. Open licence (editor's confirmation,
+   28 December 2026): editor Kirill Vladimirovich Reshetnikov
+   confirmed the tables are published under an open licence and
+   republication is welcome with source links; no specific
+   licence name was stated, so none is claimed here. Counts as
    published, original Russian labels preserved (incl. 1926
    «Казаки», period label for Kazakhs, not merged), shares
    recomputed on the published denominator.

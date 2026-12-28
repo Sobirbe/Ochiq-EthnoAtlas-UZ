@@ -11,6 +11,6 @@ share_pct,"Percent of the stated denominator, recomputed on the published total"
 denominator,Explicit base of every share
 reference_date,"Date the count refers to, as published"
 source / source_url,Original publisher and direct link
-licence / licence_url / licence_note,Terms that travel with the row; Demoscope-derived rows are not CC BY
+licence / licence_url / licence_note,"Terms that travel with the row; Demoscope-derived rows are not CC BY — open licence (editor's confirmation, 28 December 2026), attribution and source links required"
 value_status,reported (including genuine zero) / missing / suppressed / not_applicable — never conflated
 comparability_status,"direct / partial / incompatible / insufficient, with the reason on the Historical explorer"
