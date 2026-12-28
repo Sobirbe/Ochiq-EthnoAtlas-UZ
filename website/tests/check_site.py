@@ -45,6 +45,16 @@ def check(cond, msg):
         FAILURES.append(msg)
 
 
+def share1(v):
+    """Displayed percentage at one decimal (owner instruction
+    2026-12-28): nonzero below 0.05 reads <0.1, 0.0 is true zero."""
+    if v == 0:
+        return "0.0"
+    if 0 < v < 0.05:
+        return "<0.1"
+    return f"{v:.1f}"
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -305,6 +315,10 @@ def main():
             body_text = re.sub(
                 r'<details class="lang-menu">.*?</details>', "",
                 raw, flags=re.S)
+            # data-search carries multilingual search aliases
+            # (all name forms) by design; not page text
+            body_text = re.sub(r'data-search="[^"]*"', "",
+                               body_text)
             check(not re.search(r"[ÖĞŞÇöğşç]", body_text),
                   f"{rel}: Latin Uzbek letters leaked into "
                   "Cyrillic page")
@@ -416,8 +430,12 @@ def main():
             check(f'data-region="{region}"' in raw
                   and f'href="{prefix}regions/{slug}/"' in raw,
                   f"{rel}: map region link missing for {region}")
-        check(raw.count('class="map-region') == 15,
-              f"{rel}: expected 14 regions + Tashkent city marker")
+        check(raw.count('class="map-region') == 22,
+              f"{rel}: expected 14 regions + Tashkent city marker "
+              "+ 7 eastern-inset duplicates")
+        check('class="territorial-map inset-map"' in raw
+              and 'class="map-callout map-inset"' in raw,
+              f"{rel}: eastern inset missing")
         for needle in ("2021 administrative estimate (not a census)",
                        "candidate research",
                        "not official administrative boundaries",
@@ -443,6 +461,86 @@ def main():
                               f"{rel}: map value mismatch {key} {gid} {region}")
             check("eth_tatar" not in embedded["datasets"]["nsc2026"]["groups"],
                   f"{rel}: truncated group present in 2026 map data")
+    # dissolved boundary geometry (external review 2026-12-28):
+    # stray interior line fragments came from simplifying district
+    # rings separately. Guard the class: every stored segment must
+    # be region boundary (one side inside, one side outside the
+    # region, by winding number at a 0.0001-degree offset from the
+    # segment midpoint), no segment may repeat within a region,
+    # borders shared by two regions must be identical segments in
+    # both, and the rendered home-map outlines must draw each
+    # ring segment exactly once (main map + inset duplicates).
+    import math as _math
+    from collections import Counter as _Counter
+    _bounds = json.loads((ROOT / "data" / "region_boundaries.json")
+                         .read_text(encoding="utf-8"))
+    check(len(_bounds["regions"]) == 14,
+          "boundaries: expected 14 territorial units")
+    _seg_owners = {}
+    _ring_segments = 0
+    for _code, _reg in sorted(_bounds["regions"].items()):
+        _rings = [[tuple(pt) for pt in ring] for ring in _reg["rings"]]
+        _segs = [seg for ring in _rings
+                 for seg in zip(ring, ring[1:])]
+        _ring_segments += len(_segs)
+        _dups = [s for s, n in
+                 _Counter(tuple(sorted(s)) for s in _segs).items()
+                 if n > 1]
+        check(not _dups,
+              f"boundaries {_code}: {len(_dups)} repeated segments "
+              "(internal district edges retained?)")
+        for _ring in _rings:
+            check(len(_ring) >= 4 and _ring[0] == _ring[-1],
+                  f"boundaries {_code}: ring not closed")
+            check(all(a != b for a, b in zip(_ring, _ring[1:])),
+                  f"boundaries {_code}: consecutive duplicate points")
+
+        def _inside(pt, rings=_rings):
+            wn = 0
+            for ring in rings:
+                for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+                    if y1 <= pt[1]:
+                        if y2 > pt[1] and ((x2 - x1) * (pt[1] - y1)
+                                           - (pt[0] - x1) * (y2 - y1)) > 0:
+                            wn += 1
+                    elif y2 <= pt[1] and ((x2 - x1) * (pt[1] - y1)
+                                          - (pt[0] - x1) * (y2 - y1)) < 0:
+                        wn -= 1
+            return wn != 0
+
+        _stray = []
+        for _a, _b in _segs:
+            _seg_owners.setdefault(tuple(sorted((_a, _b))),
+                                   set()).add(_code)
+            _mx, _my = (_a[0] + _b[0]) / 2, (_a[1] + _b[1]) / 2
+            _dx, _dy = _b[0] - _a[0], _b[1] - _a[1]
+            _len = _math.hypot(_dx, _dy)
+            if not _len:
+                continue
+            _nx, _ny = -_dy / _len * 1e-4, _dx / _len * 1e-4
+            if _inside((_mx + _nx, _my + _ny)) == \
+                    _inside((_mx - _nx, _my - _ny)):
+                _stray.append((_a, _b))
+        check(not _stray,
+              f"boundaries {_code}: {len(_stray)} interior/exterior "
+              f"stray segments, e.g. {_stray[:2]}")
+    check(all(len(owners) <= 2 for owners in _seg_owners.values()),
+          "boundaries: segment owned by more than two regions")
+    _home = (ROOT / "index.html").read_text(encoding="utf-8")
+    _outline_segs = 0
+    for _d in re.findall(r'class="region-outline" d="([^"]+)"', _home):
+        for _chain in _d.split("M"):
+            if _chain:
+                _outline_segs += _chain.count("L")
+    # main map draws every ring segment once; the inset redraws
+    # the seven eastern regions' segments once more
+    _inset_codes = {"1708", "1724", "1727", "1726", "1714",
+                    "1703", "1730"}
+    _inset_segs = sum(len(ring) - 1 for code in _inset_codes
+                      for ring in _bounds["regions"][code]["rings"])
+    check(_outline_segs == _ring_segments + _inset_segs,
+          f"home outlines: {_outline_segs} segments drawn, expected "
+          f"{_ring_segments} ring + {_inset_segs} inset")
     # community mini-maps: present on all 22 profiles, 14 linked
     # regions + marker, embedded values match published aggregates,
     # truncated groups have NO 2026 dataset/shading in the mini-map
@@ -1282,10 +1380,11 @@ def main():
           "search index too large for lazy load")
     home_raw = (ROOT / "index.html").read_text(encoding="utf-8")
     check(home_raw.index('id="home-map-block"')
+          < home_raw.index('class="home-history"')
           < home_raw.index('class="key-stats"')
           < home_raw.index("<h2>Discover the atlas</h2>")
           < home_raw.index("<h2>Featured findings</h2>"),
-          "home: order must be map, stats, discover, findings")
+          "home: order must be map, history, stats, discover, findings")
     check("Ethnic composition, 2026 census" not in home_raw
           and "<h2>Census timeline</h2>" not in home_raw,
           "home: duplicated composition/timeline sections back")
@@ -1316,8 +1415,8 @@ def main():
                    "Largest share change between censuses",
                    "Most similar regions"):
         check(needle in home_raw, f"home: 3.0 element missing {needle!r}")
-    check(home_raw.count('class="card finding"') == 4,
-          "home: featured findings must be exactly four cards")
+    check(home_raw.count('class="card finding"') == 5,
+          "home: featured findings must be exactly five cards")
     check(home_raw.count('class="discover-grid discover-pathways"') == 1
           and home_raw.split('discover-pathways')[1]
               .split("</div>")[0].count('class="card"') >= 1,
@@ -1569,9 +1668,12 @@ def main():
                         "quantile", "equal"):
                 check(f'value="{cls}"' in raw,
                       f"{prefix}{page_rel}: classification {cls} missing")
-            check(raw.count('class="prop-circle"') == 14
+            # 14 main-map circles + 7 eastern-inset duplicates;
+            # exact-value labels stay main-map only
+            check(raw.count('class="prop-circle"')
+                  + raw.count('class="prop-circle inset-circle"') == 21
                   and raw.count('class="map-value"') == 14,
-                  f"{prefix}{page_rel}: circles/value labels != 14")
+                  f"{prefix}{page_rel}: circles/value labels != 21/14")
             # 3.0 cartography: no M-codes shown, classification in
             # expandable settings, panel visible with national
             # summary by default, close button hidden until a
@@ -1655,7 +1757,7 @@ def main():
               and f"{_m.exp(h):.2f}" in comp_en,
               f"compare: diversity values for {region} mismatch")
         top = max(reg["groups"].items(), key=lambda kv: kv[1]["count"])
-        check(f"{top[1]['share_pct']:.2f}%" in comp_en,
+        check(f"{share1(top[1]['share_pct'])}%" in comp_en,
               f"compare: largest share for {region} mismatch")
     check("national only" in comp_en and "never compared" in comp_en,
           "compare: national-only / incompatible explanation missing")
@@ -1989,6 +2091,26 @@ def main():
               and f["geometry"]["coordinates"]
               for f in geo["features"]),
           "GeoJSON: empty geometry")
+    # dissolved geometry: GeoJSON rings are exactly the stored
+    # region rings, with holes grouped into their outer polygon
+    # (Tashkent Region carries the Tashkent-city hole), and the
+    # geometry note states the dissolve, not retained internals
+    _bounds = json.loads((ROOT / "data" / "region_boundaries.json")
+                         .read_text(encoding="utf-8"))
+    _geo_rings = sum(len(poly) for f in geo["features"]
+                     for poly in f["geometry"]["coordinates"])
+    _src_rings = sum(len(r["rings"])
+                     for r in _bounds["regions"].values())
+    check(_geo_rings == _src_rings,
+          f"GeoJSON: {_geo_rings} rings, boundaries file has "
+          f"{_src_rings}")
+    check(any(len(poly) > 1 for f in geo["features"]
+              for poly in f["geometry"]["coordinates"]),
+          "GeoJSON: no polygon carries a hole ring")
+    check(all("dissolved" in f["properties"]["geometry_note"]
+              and "undissolved" not in f["properties"]["geometry_note"]
+              for f in geo["features"]),
+          "GeoJSON: geometry_note must state dissolved rings")
     for rel in ("downloads/data_dictionary.csv",
                 "downloads/classification_correspondence.csv"):
         check((ROOT / rel).exists() and
@@ -2277,7 +2399,7 @@ def main():
             for r in c["rows"] if r.get("group_id") == "eth_uzbek"][0]
     _diff = nsc["national"]["eth_uzbek"]["share_pct"] \
         - _u89["share_pct"]
-    check(f"{_diff:+.2f}" in _exp_en
+    check(f"{_diff:+.1f}" in _exp_en
           and "not a measured rate of change" in _exp_en,
           "explorer compare: 2026 vs 1989 arithmetic diff wrong")
     _exp_js = (ROOT / "assets/js/explorer.js") \
@@ -2300,7 +2422,7 @@ def main():
     _pp = (nsc["regional"][_b]["groups"]["eth_uzbek"]["share_pct"]
            - nsc["regional"][_a]["groups"]["eth_uzbek"]
            ["share_pct"])
-    check(f"{_pp:+.2f}" in _comp_en
+    check(f"{_pp:+.1f}" in _comp_en
           and "Differences in percentage points" in _comp_en,
           "compare M3: pp difference missing/wrong")
     check("How does my region compare with Uzbekistan?"
@@ -2313,7 +2435,7 @@ def main():
               ["share_pct"]
               - egov["regional"][_a]["groups"]["eth_karakalpak"]
               ["share_pct"])
-    check(f"{_d2126:+.2f}" in _comp_en,
+    check(f"{_d2126:+.1f}" in _comp_en,
           "compare M3: 2021-2026 arithmetic difference wrong")
     _reg = (ROOT / "regions/tashkent-city/index.html") \
         .read_text(encoding="utf-8")
@@ -2464,6 +2586,244 @@ def main():
                 .splitlines() if ln and not ln.startswith("#")]
         check(len(rows) == len(set(rows)),
               f"{f.name}: duplicate rows in download")
+
+    # --- Display rules (owner instruction 2026-12-28): Uzbek
+    # Latin latest orthography (Ö Ğ Ş Ç, no sh/ch digraphs outside
+    # documented exceptions) and one-decimal displayed
+    # percentages site-wide (floor <0.1% for nonzero <0.05%,
+    # 0.0% true zero only; counts unchanged, CSV full precision,
+    # methodology/validation formulas keep precision).
+    import html as _html
+
+    def _visible(raw):
+        raw = re.sub(r"<script.*?</script>", "", raw, flags=re.S)
+        raw = re.sub(r"<style.*?</style>", "", raw, flags=re.S)
+        attrs = " ".join(re.findall(
+            r'\b(?:aria-label|title|alt|placeholder)="([^"]*)"', raw))
+        meta = " ".join(re.findall(
+            r'<meta (?:name="description"|property="og:'
+            r'(?:title|description)") content="([^"]*)"', raw))
+        return (_html.unescape(re.sub(r"<[^>]+>", " ", raw)) + " "
+                + _html.unescape(attrs) + " " + _html.unescape(meta))
+
+    # Documented sh/ch exceptions: personal name as published,
+    # brand/project name, acronyms, language endonym, foreign
+    # product name, URL-parameter names, source label as
+    # published. URLs, paths and file names are stripped first.
+    UZ_EXCEPT = {"Shukurov", "Shukurovning", "Shukurovga",
+                 "shukurov", "Ochiq", "OCHA", "SHA", "English",
+                 "Qaraqalpaqsha", "Sheets", "share", "shannon",
+                 "latish"}
+
+    def _uz_digraphs(text):
+        text = re.sub(r"https?://\S+", " ", text)
+        text = re.sub(r"\b[\w./-]+\.(?:csv|json|md|py|html|txt)\b",
+                      " ", text)
+        text = re.sub(r"\b[\w-]+(?:/[\w./-]+)+\b", " ", text)
+        return sorted({w for w in re.findall(
+            r"[A-Za-zÖöĞğŞşÇç'ʻʼ]+", text)
+            if re.search(r"(?i)sh|ch", w) and w not in UZ_EXCEPT})
+
+    for path in pages:
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith("uz/"):
+            bad = _uz_digraphs(_visible(
+                path.read_text(encoding="utf-8")))
+            check(not bad,
+                  f"{rel}: sh/ch digraphs in Uzbek Latin {bad[:5]}")
+    _uz_dict = json.loads((ROOT / "locales" / "strings_uz.json")
+                          .read_text(encoding="utf-8"))
+    for _k, _v in _uz_dict.items():
+        bad = _uz_digraphs(_v)
+        check(not bad,
+              f"strings_uz value sh/ch digraphs {bad[:5]}: {_k[:60]!r}")
+    _idx = json.loads((ROOT / "assets" / "search-index.json")
+                      .read_text(encoding="utf-8"))
+    for _e in _idx["entries"]:
+        if _e["type"] in ("district1939", "publication"):
+            continue    # transliterated/original titles as published
+        bad = _uz_digraphs(_e["t"].get("uz", ""))
+        check(not bad,
+              f"search index uz title sh/ch {bad[:5]}: {_e['t']}")
+
+    # One-decimal percentages: no 2+-decimal or integer % in
+    # visible text of any language. Allowlist: the methodology
+    # floor threshold itself (0.05% / 0,05%); validation formulas
+    # carry no % values; downloads are not pages and keep full
+    # precision (verified against the JSON elsewhere).
+    PCT_ALLOW = {"0.05%", "0,05%"}
+    for path in pages:
+        rel = path.relative_to(ROOT).as_posix()
+        text = _visible(path.read_text(encoding="utf-8"))
+        bad = sorted({m for m in re.findall(r"\d+[.,]\d{2,}%", text)
+                      if m not in PCT_ALLOW})
+        check(not bad, f"{rel}: % with 2+ decimals {bad[:5]}")
+        integ = sorted({m.group(0) for m in
+                        re.finditer(r"(?<![\d.,])\d+%", text)})
+        check(not integ, f"{rel}: integer % displayed {integ[:5]}")
+    # JS display code: share/pp/CR formatting at one decimal
+    for _js in ("map.js", "compare.js", "trends.js", "explorer.js"):
+        _src = (ROOT / "assets" / "js" / _js).read_text(
+            encoding="utf-8")
+        check("v.toFixed(2)" not in _src
+              and "v.toFixed(3)" not in _src
+              and "pp.toFixed(2)" not in _src,
+              f"{_js}: share/pp formatting not one-decimal")
+    _an_js = (ROOT / "assets" / "js" / "analysis.js").read_text(
+        encoding="utf-8")
+    check('num(v, 2) + "%"' not in _an_js,
+          "analysis.js: CR percentage not one-decimal")
+    # findings recomputed at one decimal
+    _home = (ROOT / "index.html").read_text(encoding="utf-8")
+    _nat = nsc["national"]
+    check(f"{share1(_nat['eth_uzbek']['share_pct'])}%" in _home
+          and f"{share1(_nat['eth_tajik']['share_pct'])}%" in _home,
+          "home finding: national shares not one-decimal")
+    _u89s = [r for c in hist["censuses"] if c["year"] == 1989
+             for r in c["rows"] if r.get("group_id") == "eth_uzbek"][0]
+    _pp26 = _nat["eth_uzbek"]["share_pct"] - _u89s["share_pct"]
+    check(f"{share1(_u89s['share_pct'])}%" in _home
+          and f"{_pp26:+.1f}" in _home,
+          "home finding: pp change not one-decimal")
+    _trends = (ROOT / "trends/index.html").read_text(encoding="utf-8")
+    _u26 = [r for c in hist["censuses"] if c["year"] == 1926
+            for r in c["rows"] if r.get("group_id") == "eth_uzbek"][0]
+    _t26 = [r for c in hist["censuses"] if c["year"] == 1926
+            for r in c["rows"] if r.get("group_id") == "eth_tajik"][0]
+    check(f"{share1(_u26['share_pct'])}%" in _trends
+          and f"{share1(_t26['share_pct'])}%" in _trends,
+          "trends headlines: 1926 shares not one-decimal")
+    # floor rule: nonzero tiny share reads <0.1%, true zero 0.0%
+    _est = (ROOT / "communities/estonian/index.html").read_text(
+        encoding="utf-8")
+    check("&lt;0.1%" in _est and "0.000" not in _visible(_est),
+          "floor rule: tiny nonzero share must read <0.1%")
+    _res = (ROOT / "research/index.html").read_text(encoding="utf-8")
+    check("undissolved" not in _res
+          and "dissolved, topology-preserving" in
+          " ".join(_res.split()),
+          "research: stale undissolved GeoJSON sentence")
+
+    # --- Task C: home historical visual, mother-tongue finding,
+    # 1939 clean names, og/twitter cards, History narrative ---
+    for path in pages:
+        raw = path.read_text(encoding="utf-8")
+        check('property="og:image" content="https://sobirbe.github.io/'
+              'Ochiq-EthnoAtlas-UZ/assets/og-map.png"' in raw
+              and 'name="twitter:card" '
+                  'content="summary_large_image"' in raw
+              and 'name="twitter:image" '
+                  'content="https://sobirbe.github.io/'
+                  'Ochiq-EthnoAtlas-UZ/assets/og-map.png"' in raw
+              and 'property="og:image:alt"' in raw
+              and 'name="twitter:image:alt"' in raw,
+              f"{path.relative_to(ROOT)}: og/twitter card incomplete")
+    _png = (ROOT / "assets/og-map.png").read_bytes()
+    check(_png[:8] == b"\x89PNG\r\n\x1a\n"
+          and int.from_bytes(_png[16:20], "big") == 1200
+          and int.from_bytes(_png[20:24], "big") == 630,
+          "og-map.png: not a 1200x630 PNG")
+    check((ROOT / "assets/og-map.svg").exists(),
+          "og-map.svg fallback missing")
+    _hist_sec = home_raw.split('class="home-history"')[1] \
+        .split('class="key-stats"')[0]
+    _hist_t = " ".join(_hist_sec.split())
+    check("National shares, 1926–2026" in _hist_t
+          and "Markers only" in _hist_t
+          and "including the Tajik ASSR, excluding Karakalpakstan"
+              in _hist_t
+          and "hollow marker" in _hist_t
+          and "publication truncation" in _hist_t
+          and 'href="downloads/charts/trends-seven-groups.csv"'
+              in _hist_sec,
+          "home history: heading/breaks/CSV missing")
+    check(_hist_sec.count("hist-point-break") == 7
+          and _hist_sec.count("hist-point-trunc") == 7
+          and _hist_sec.count("hist-point-est") == 7
+          and 'stroke="#006D77"' not in _hist_sec,
+          "home history: discrete break markers/connectors wrong")
+    for _gid in _named:
+        check(share1(_nat[_gid]["share_pct"]) in _hist_sec,
+              f"home history: 2026 share missing {_gid}")
+    _tongue = _nsc["mother_tongue_own_national"]
+    for _gid, _exact in (("eth_tajik", (752839, 1276941)),
+                         ("eth_kyrgyz", (75426, 219091))):
+        _v = _tongue[_gid]
+        check((_v["mother_tongue_own_language"], _v["total"])
+              == _exact,
+              f"mother tongue table 2.10 counts changed {_gid}")
+        check(f"<strong>{share1(100 * _exact[0] / _exact[1])}%</strong>"
+              in home_raw,
+              f"home mother-tongue finding value wrong {_gid}")
+    check("Mother tongue and ethnic group" in home_raw
+          and 'href="languages/">Mother tongue in Languages</a>'
+              in home_raw,
+          "home mother-tongue finding/link missing")
+    for _prefix, _needle in (("uz/", "Milliy uluşlar"),
+                             ("uz-cyrl/", "Миллий улушлар"),
+                             ("ru/", "Доли по республике"),
+                             ("kaa/", "Milliy úlesler")):
+        _raw = (ROOT / (_prefix + "index.html")).read_text(
+            encoding="utf-8")
+        check(_needle in _raw
+              and _raw.count("hist-point-break") == 7,
+              f"{_prefix}home: historical visual not localised")
+    _units = [u for o in dist["oblasts"] for u in o["units"]]
+    check(all(u.get("name_source_ru") == u["name_ru"]
+              and u.get("name_display_en")
+              and u.get("name_display_uz")
+              and u.get("name_display_ru")
+              and "g." not in u["name_display_en"]
+              and "dzh" not in u["name_display_en"].lower()
+              and "rts" not in u["name_display_en"].lower()
+              for u in _units),
+          "districts_1939: clean display/source fields wrong")
+    check(sum(u["name_display_uncertain"] for u in _units) == 17,
+          "districts_1939: uncertain-name flag count != 17")
+    _katta = [u for u in _units
+              if u["name_source_ru"] == "г. Катта-Курган"][0]
+    check(_katta["name_display_en"] == "Katta-Kurgan"
+          and _katta["name_display_uz"] == "Kattaqörğon"
+          and _katta["level"] == "city",
+          "districts_1939: Katta-Kurgan display wrong")
+    _jiz = [u for u in _units
+            if u["name_source_ru"].startswith("Джизакский")][0]
+    check(_jiz["name_display_en"] == "Jizzakh"
+          and _jiz["name_display_uz"] == "Jizzax"
+          and _jiz["name_centre_source_ru"] == "Джизаке",
+          "districts_1939: Jizzakh district display/centre wrong")
+    check("Source spelling (1939)" in draw
+          and "Katta-Kurgan" in draw and "г. Катта-Курган" in draw
+          and draw.count("‡") >= 17,
+          "districts page: clean name + source column missing")
+    check(all(row["name_source_ru"] == row["district_or_city"]
+              and row["name_display_en"]
+              for row in drows),
+          "districts CSV: name fields missing/mismatched")
+    _didx = [e for e in idx if e["type"] == "district1939"]
+    _kidx = [e for e in _didx
+             if "г. Катта-Курган" in e["a"]][0]
+    check("Katta-Kurgan" in _kidx["a"]
+          and "Kattaqörğon" in _kidx["a"]
+          and _kidx["t"]["uz"].startswith("Kattaqörğon"),
+          "search index: district both-name-forms aliases missing")
+    _explorer = " ".join((ROOT / "explorer/index.html")
+                          .read_text(encoding="utf-8").split())
+    for _needle in ("Category, territory and population change",
+                    "Observations in the published record",
+                    "Explanations documented in the verified literature",
+                    "Abramson (2001)", "Ferrando (2008)",
+                    "Fedorko (2020)", "Bedrina and Tukhtarova (2016)",
+                    "1937 deportation of Koreans",
+                    "thinnest",
+                    'href="../about/#history-references"'):
+        check(_needle in _explorer,
+              f"explorer History narrative lacks {_needle!r}")
+    check('id="history-references"' in about_raw
+          and "10.1017/cbo9780511606045.008" in about_raw
+          and "10.1080/00905990802080737" in about_raw
+          and "10.22378/he.2025-10-1.56-66" in about_raw,
+          "about: History literature references missing")
 
     # JS execution smoke test (node) — catches the C1 class
     node = shutil.which("node")

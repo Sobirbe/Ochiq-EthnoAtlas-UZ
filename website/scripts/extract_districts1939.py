@@ -155,12 +155,18 @@ def main():
                     "share_pct": 100.0 * v / d["total"],
                     "flag_small_count": 1 <= v <= 4,
                 })
-            out_units.append({
+            unit = {
                 "id": d["id"], "name_ru": d["district"],
                 "name_translit": translit(d["district"]),
                 "level": d["level"], "total": d["total"],
                 "cells": cells,
-            })
+            }
+            # clean display names + source spelling fields
+            # (rules in district_names_1939.py)
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from district_names_1939 import display_fields
+            unit.update(display_fields(d["district"], d["level"]))
+            out_units.append(unit)
         oblasts.append({
             "label_ru": o["oblast"],
             "label_en": OBLAST_EN[o["oblast"]],
@@ -201,8 +207,8 @@ def main():
                        "table for the Uzbek SSR; original census "
                        "materials RGAE fond 1562, opis 336. Derived "
                        "table by EthnoAtlas UZ.",
-        "licence_status": "Open licence (editor's confirmation, 28 December 2026): Demoscope Weekly editor Kirill Vladimirovich Reshetnikov confirmed the tables are published under an open licence and republication is welcome with links to the Demoscope Weekly source pages. No specific licence name was stated; not under the site's CC BY claim and not relicensed by this project. Attribution and source links required. Published after
-                          disclosure review on 26 December 2026.",
+        "licence_status": "Open licence (editor's confirmation, 28 December 2026): Demoscope Weekly editor Kirill Vladimirovich Reshetnikov confirmed the tables are published under an open licence and republication is welcome with links to the Demoscope Weekly source pages. No specific licence name was stated; not under the site's CC BY claim and not relicensed by this project. Attribution and source links required. Published "
+                          "after disclosure review on 26 December 2026.",
         "oblasts": oblasts,
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1),

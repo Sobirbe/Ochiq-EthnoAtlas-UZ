@@ -25,8 +25,10 @@ links stay inside the language tree and asset/download links point
 at the shared root copies. Every page (English included) gets a
 language switcher and hreflang alternates.
 
-Uzbek uses the latest Latin orthography (Ö Ğ Ş Ç), as on the
-project owner's other sites. The Karakalpak version is
+Uzbek uses the latest Latin orthography (Ö Ğ Ş Ç; no sh/ch
+digraphs outside documented exceptions such as the name
+Shukurov, Ochiq Tuman, SHA/OCHA and source labels as
+published), as on the project owner's other sites. The Karakalpak version is
 machine-assisted and pending native-speaker review; that status is
 stated in its footer and About page.
 """
@@ -135,12 +137,22 @@ def fmt_numbers(text):
     """Locale number formatting for visible text: space thousands
     separator, comma decimal separator in percentages. Values are
     unchanged; table numbers (2.1), versions (0.4.0) and dataset
-    ids are untouched because only %-suffixed decimals convert."""
+    ids are untouched because only %-suffixed decimals, bare
+    numeric cells (shares, signed pp differences, "<0.1" floor
+    labels) and decimal ranges (legend edges) convert."""
     text = re.sub(r"\b\d{1,3}(?:,\d{3})+\b",
                   lambda m: m.group(0).replace(",", " "), text)
     text = re.sub(r"\b(\d+)\.(\d+)%", r"\1,\2%", text)
-    text = re.sub(r"\b(\d+)\.(\d+)(?=–\d+,\d+%)", r"\1,\2", text)
-    if re.fullmatch(r"\d+\.\d+", text.strip()):
+    text = re.sub(r"\b(\d+)\.(\d+)(?=–<?\d+,\d+%)", r"\1,\2", text)
+    # legend/index ranges without % on both sides ("0.10–<0.20")
+    text = re.sub(r"\b(\d+)\.(\d+)(?=–<?\d+\.\d+)",
+                  r"\1,\2", text)
+    text = re.sub(r"(?<=–<)(\d+)\.(\d+)", r"\1,\2", text)
+    text = re.sub(r"(?<=–)(\d+)\.(\d+)(?![\d%])", r"\1,\2", text)
+    text = re.sub(r"^<(\d+)\.(\d+)", r"<\1,\2", text)
+    # parenthesised signed pp finding values: "(+18.0"
+    text = re.sub(r"\(([+-]\d+)\.(\d+)$", r"(\1,\2", text)
+    if re.fullmatch(r"[+-]?<?\d+\.\d+", text.strip()):
         text = text.replace(".", ",")
     return text
 
@@ -172,7 +184,9 @@ class Translator:
 
     def attr(self, value):
         norm = re.sub(r"\s+", " ", html.unescape(value)).strip()
-        return html.escape(self.tr(norm), quote=True)
+        # aria/title/alt/meta text carries the same displayed
+        # percentages as visible text: localise numbers too.
+        return html.escape(fmt_numbers(self.tr(norm)), quote=True)
 
     def json_block(self, raw):
         data = json.loads(raw)
@@ -282,6 +296,15 @@ def translate_page(raw, lang, rel, table):
                  lambda m: '<meta name="description" content="' + t.attr(m.group(1)) + '"', raw)
     raw = re.sub(r'<meta property="og:description" content="([^"]*)"',
                  lambda m: '<meta property="og:description" content="' + t.attr(m.group(1)) + '"', raw)
+    # twitter card mirrors og; image alt is user-facing text too
+    if _title:
+        raw = re.sub(r'<meta name="twitter:title" content="[^"]*">',
+                     '<meta name="twitter:title" content="'
+                     + t.attr(_title.group(1)) + '">', raw, count=1)
+    raw = re.sub(r'<meta name="twitter:description" content="([^"]*)"',
+                 lambda m: '<meta name="twitter:description" content="' + t.attr(m.group(1)) + '"', raw)
+    raw = re.sub(r'<meta (?:property="og:image:alt"|name="twitter:image:alt") content="([^"]*)"',
+                 lambda m: m.group(0).split(' content=')[0] + ' content="' + t.attr(m.group(1)) + '"', raw)
     # text nodes
     raw = re.sub(r'<style>.*?</style>', lambda m: m.group(0), raw, flags=re.S)
     raw = re.sub(r'>([^<]+)<',

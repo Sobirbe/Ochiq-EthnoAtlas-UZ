@@ -225,7 +225,8 @@ function testMapPage(rel, lang) {
         sels.classification.value = "fixed";
         sels.classification.dispatch("change"); runs++;
         const fixedLegend = byId[uid + "-legend"].innerHTML;
-        if (!/(50%|50 %)/.test(fixedLegend))
+        if (!/50[.,]0%/.test(fixedLegend) ||
+            /\d+[.,]\d{2,}%/.test(fixedLegend))
           fail(`${rel} ${uid}: fixed legend thresholds missing`);
         sels.classification.value = "continuous";
         sels.classification.dispatch("change"); runs++;
@@ -433,7 +434,17 @@ function testSearch(lang) {
     if (win.__ethnoSearch.results().length)
       fail(`search ${lang}: false positives`);
     if (win.__ethnoSearch.norm("Toşkent") !==
-        win.__ethnoSearch.norm("Toshkent"))
+        win.__ethnoSearch.norm("Toshkent") ||
+        win.__ethnoSearch.norm("uçun") !==
+        win.__ethnoSearch.norm("uchun") ||
+        win.__ethnoSearch.norm("şuning") !==
+        win.__ethnoSearch.norm("shuning") ||
+        win.__ethnoSearch.norm("özbek") !==
+        win.__ethnoSearch.norm("o'zbek") ||
+        win.__ethnoSearch.norm("ğalaba") !==
+        win.__ethnoSearch.norm("g'alaba") ||
+        win.__ethnoSearch.norm("учун") !==
+        win.__ethnoSearch.norm("uçun"))
       fail(`search ${lang}: old/new spelling fold broken`);
     if (win.__ethnoSearch.norm("Тошкент") !==
         win.__ethnoSearch.norm("Toşkent") ||

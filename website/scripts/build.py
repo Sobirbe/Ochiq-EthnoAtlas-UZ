@@ -73,10 +73,19 @@ def fmt(n):
 
 
 def share(v):
-    """Adaptive precision so small published shares never read as 0.00."""
+    """Displayed share/percentage: one decimal place site-wide
+    (owner instruction 2026-12-28). A nonzero share below 0.05%
+    reads "<0.1" (never a misleading 0.0); 0.0 is a true zero
+    only. Counts are unchanged and downloads keep full
+    precision; methodology/validation formulas keep theirs.
+    The "<" is escaped to &lt; at write() time."""
     if v is None:
         return "—"
-    return f"{v:.2f}" if v >= 0.1 else (f"{v:.3f}" if v >= 0.01 else f"{v:.4f}")
+    if v == 0:
+        return "0.0"
+    if 0 < v < 0.05:
+        return "<0.1"
+    return f"{v:.1f}"
 
 
 def slug(name):
@@ -210,14 +219,24 @@ SHORT = {"Republic of Karakalpakstan": "Karakalpakstan",
          "Tashkent city": "Tashkent city"}
 for _r in REGIONS:
     SHORT.setdefault(_r, _r.replace(" Region", ""))
+# Label points spread to reduce collisions in the crowded east
+# and south (external review 2026-12-28); also the proportional-
+# circle centres in count mode and keyboard-navigation centres.
 LABEL_POS = {
-    "Republic of Karakalpakstan": (58.6, 42.9), "Khorezm Region": (60.9, 41.55),
-    "Navoi Region": (64.3, 41.9), "Bukhara Region": (63.6, 39.6),
-    "Kashkadarya Region": (66.1, 38.75), "Surkhandarya Region": (67.5, 38.15),
-    "Samarkand Region": (66.6, 39.85), "Jizzakh Region": (67.85, 40.35),
-    "Syrdarya Region": (68.65, 40.7), "Tashkent Region": (70.05, 41.75),
-    "Tashkent city": (68.95, 41.42), "Namangan Region": (71.35, 41.25),
-    "Andijan Region": (72.45, 40.8), "Fergana Region": (71.35, 40.3)}
+    "Republic of Karakalpakstan": (58.6, 42.9), "Khorezm Region": (61.05, 41.3),
+    "Navoi Region": (64.3, 41.9), "Bukhara Region": (63.5, 39.55),
+    "Kashkadarya Region": (65.8, 38.85), "Surkhandarya Region": (67.65, 37.95),
+    "Samarkand Region": (66.35, 39.8), "Jizzakh Region": (67.8, 40.3),
+    "Syrdarya Region": (68.6, 40.62), "Tashkent Region": (70.15, 41.85),
+    "Tashkent city": (69.0, 41.35), "Namangan Region": (71.45, 41.32),
+    "Andijan Region": (72.5, 40.92), "Fergana Region": (71.25, 40.18)}
+# Eastern inset (Tashkent/Fergana callout): the same dissolved
+# geometry re-drawn at a cropped viewBox so the small eastern
+# units stay legible and clickable; map.js shades every
+# .map-region[data-region] copy, so the inset tracks the main map.
+INSET_REGIONS = ("Jizzakh Region", "Syrdarya Region",
+                 "Tashkent Region", "Tashkent city",
+                 "Namangan Region", "Andijan Region", "Fergana Region")
 MAP_PALETTE = ["#E6F2F2", "#BFE0DE", "#7FBFBF", "#2E8B8B", "#006D77"]
 # stroke one step darker than fill: region edges stay visible even
 # for the lightest class, internal district borders stay hidden
@@ -240,10 +259,14 @@ def _path(rings):
 
 
 def _outline_path(rings, prec=1):
-    """Outer boundary only: edges shared by two district rings are
-    internal and dropped, so candidate district geometry never
-    shows internal borders on the regional map. Boundary edges
-    are chained into polylines to keep the path compact."""
+    """Region outline: data/region_boundaries.json rings are
+    dissolved region boundaries (districts dissolved before
+    simplification, shared arcs simplified once — see
+    extract_boundaries.py), so every ring segment is boundary
+    and is drawn exactly once; check_site.py guards that no
+    segment is interior and that the outline segment count
+    equals the ring segment count. Edges are chained into
+    polylines to keep the path compact."""
     from collections import Counter, defaultdict
     edges = Counter()
     for ring in rings:
@@ -343,14 +366,16 @@ def adaptive_breaks(values, measure="share"):
 
 
 def _break_label(v, measure):
+    # Legend interval edges are displayed percentages too: 1dp,
+    # same floor rule as share().
     if measure == "share":
-        return f"{v:.2f}%" if v >= 0.1 else f"{v:.3f}%"
+        return share(v) + "%"
     return fmt(round(v))
 
 
 def classification_control(uid):
     return f"""<div><label for="{uid}-classification">Classification</label>
-  <select id="{uid}-classification">
+  <select id="{uid}-classification" title="Adaptive (Jenks)">
     <option value="adaptive" selected>Adaptive (Jenks)</option>
     <option value="fixed">Fixed (comparable)</option>
     <option value="continuous">Continuous gradient</option>
@@ -381,7 +406,8 @@ def _legend_items(values, breaks, measure="share", adaptive=False):
                   f"{_break_label(edges[i + 1], measure)}"
                   for i in range(5)]
     elif measure == "share":
-        labels = ["<0.5%", "0.5–<2%", "2–<10%", "10–<50%", "≥50%"]
+        labels = ["<0.5%", "0.5–<2.0%", "2.0–<10.0%",
+                  "10.0–<50.0%", "≥50.0%"]
     else:
         labels = ["<1,000", "1,000–<10,000", "10,000–<100,000",
                   "100,000–<1,000,000", "≥1,000,000"]
@@ -569,19 +595,75 @@ def territorial_map(uid, depth):
         f'<li><span>{esc(SHORT[r])}</span>: '
         f'<strong data-callout="{esc(r)}">{share(default[r])}%</strong></li>'
         for r in ("Tashkent city", "Tashkent Region", "Fergana Region"))
+    # Eastern inset inside the callout: duplicate shapes/labels/
+    # circles for the seven small eastern units at a cropped
+    # viewBox. Duplicates are aria-hidden and out of the tab
+    # order (the main map carries the accessible links, as with
+    # the Tashkent city marker); map.js re-shades, re-labels and
+    # re-sizes every [data-region] copy, and clicks open the
+    # same region panel. No new user-facing strings: the title
+    # and short region names are existing dictionary keys.
+    inset_shapes, inset_labels, inset_circles = [], [], []
+    for region in INSET_REGIONS:
+        rings = BOUND["regions"][REGION_CODE[region]]["rings"]
+        cls = _class(default[region], breaks)
+        cell = NSC["regional"][region]["groups"]["eth_uzbek"]
+        title = (f'{region}: Uzbeks {share(cell["share_pct"])}% '
+                 f'({fmt(cell["count"])} of '
+                 f'{fmt(NSC["regional"][region]["denominator"])}) — '
+                 f'2026 census (final results). Open region profile.')
+        inset_shapes.append(
+            f'<a class="map-region" tabindex="-1" aria-hidden="true" '
+            f'href="{p}regions/{slug(region)}/" '
+            f'data-region="{esc(region)}" aria-label="{esc(title)}">'
+            f'<title>{esc(title)}</title>'
+            f'<path d="{_path(rings)}" fill="{MAP_PALETTE[cls]}" '
+            f'stroke="{MAP_PALETTE[cls]}"/>'
+            f'<path class="region-outline" '
+            f'd="{_outline_path(rings)}"/></a>')
+        # inset-only label points: Jizzakh/Syrdarya labels would
+        # clip at the crop's west edge at their main-map points
+        _ipos = {"Jizzakh Region": (68.35, 40.22),
+                 "Syrdarya Region": (68.95, 40.6),
+                 "Tashkent city": (69.15, 41.28),
+                 "Tashkent Region": (70.35, 41.95),
+                 "Namangan Region": (71.7, 41.38),
+                 "Andijan Region": (72.6, 40.85),
+                 "Fergana Region": (71.25, 40.05)}.get(
+                     region, LABEL_POS[region])
+        cx, cy = _xy(*_ipos)
+        inset_labels.append(
+            f'<text class="map-label inset-label" '
+            f'data-region="{esc(region)}" x="{cx:.0f}" y="{cy:.0f}" '
+            f'text-anchor="middle">{esc(SHORT[region])}</text>')
+        _ccx, _ccy = _xy(*LABEL_POS[region])
+        inset_circles.append(
+            f'<circle class="prop-circle inset-circle" '
+            f'data-region="{esc(region)}" '
+            f'cx="{_ccx:.0f}" cy="{_ccy:.0f}" r="0" hidden/>')
+    _ix0, _iy0 = _xy(67.55, 42.4)
+    _ix1, _iy1 = _xy(73.3, 39.85)
+    inset_svg = (
+        f'<svg class="territorial-map inset-map" '
+        f'viewBox="{_ix0:.0f} {_iy0:.0f} {_ix1 - _ix0:.0f} '
+        f'{_iy1 - _iy0:.0f}" role="group" '
+        f'aria-label="Tashkent and Fergana">'
+        f"{''.join(inset_shapes)}"
+        f'<g class="prop-circles">{"".join(inset_circles)}</g>'
+        f"{''.join(inset_labels)}</svg>")
     return f"""
 <section class="map-block" id="{uid}-block" aria-labelledby="{uid}-h">
 <h2 id="{uid}-h">Ethnic composition of Uzbekistan</h2>
 <div class="map-controls">
   <div><label for="{uid}-dataset">Dataset</label>
-  <select id="{uid}-dataset">
+  <select id="{uid}-dataset" title="2026 census (final results)">
     <option value="nsc2026" selected>2026 census (final results)</option>
     <option value="egov2021">2021 administrative estimate (not a census)</option>
   </select></div>
   <div><label for="{uid}-measure">Indicator</label>
-  <select id="{uid}-measure">{mode_opts}</select></div>
+  <select id="{uid}-measure" title="Population share">{mode_opts}</select></div>
   <div><label for="{uid}-group">Ethnic group</label>
-  <select id="{uid}-group">{group_opts}</select></div>
+  <select id="{uid}-group" title="Uzbeks">{group_opts}</select></div>
 </div>
 <details class="map-advanced" id="{uid}-advanced">
 <summary>Map settings</summary>
@@ -621,8 +703,9 @@ def territorial_map(uid, depth):
 <button type="button" id="{uid}-zoom-reset" aria-label="Reset view">⟲</button>
 <button type="button" id="{uid}-fullscreen" aria-label="Fullscreen">⛶</button>
 </div>
-<div class="map-callout" id="{uid}-callout">
+<div class="map-callout map-inset" id="{uid}-callout">
 <strong>Tashkent and Fergana</strong>
+{inset_svg}
 <ul>{callout_rows}</ul>
 </div>
 <div class="map-tooltip" id="{uid}-tooltip" hidden></div>
@@ -752,7 +835,7 @@ def mini_map(group):
         for r in ranked[:5])
     if in_2026:
         controls_ds = f"""<div><label for="{uid}-dataset">Dataset</label>
-  <select id="{uid}-dataset">
+  <select id="{uid}-dataset" title="2026 census (final results)">
     <option value="nsc2026" selected>2026 census (final results)</option>
     <option value="egov2021">2021 administrative estimate (not a census)</option>
   </select></div>"""
@@ -790,7 +873,7 @@ def mini_map(group):
 <div class="map-controls">
   {controls_ds}
   <div><label for="{uid}-measure">Show</label>
-  <select id="{uid}-measure">
+  <select id="{uid}-measure" title="Share of region (%)">
     <option value="share" selected>Share of region (%)</option>
     <option value="count">Count (persons)</option>
   </select></div>
@@ -877,17 +960,21 @@ def hist_series_value(gid, year):
     return None
 
 
-def historical_chart():
+def historical_chart(discrete=False):
     """Small multiples: share (%) of the seven groups named in 2026,
     census points 1926-1989 + 2026, with the 2021 administrative
     estimate as a separate unconnected marker. Dashed connectors
     join census points only; nothing is interpolated and no values
     exist between censuses. Each panel has its own labelled scale.
     No colour is assigned to any group (single blue, marker shape
-    encodes dataset type)."""
+    encodes dataset type). discrete=True (home page): markers
+    only, no connectors at all, so nothing is joined across the
+    1926 territory break, the 2021 estimate or the 2026
+    truncation; those three observations carry distinct marker
+    shapes (ring, hollow square, double ring)."""
     years = [c["year"] for c in HIST_CENSUSES] + [2026]
     panels = []
-    pw, ph, pad_l, pad_b, pad_t = 340, 190, 44, 34, 30
+    pw, ph, pad_l, pad_b, pad_t = 340, 202, 44, 46, 30
     for gid in NAMED_2026:
         pts = []
         for census, row in hist_profile_rows(gid):
@@ -928,11 +1015,15 @@ def historical_chart():
             x, _ = xy(year, 0)
             anchor = "end" if year in (2021, 2026) else "middle"
             dx = -3 if year == 2021 else 0
-            el.append(f'<text x="{x + dx:.0f}" y="{ph - pad_b + 15}" '
+            # 2021/2026 ticks are 5 years apart on a century
+            # scale: stagger the 2021 label to a second row
+            dy = 27 if year == 2021 else 15
+            el.append(f'<text x="{x + dx:.0f}" y="{ph - pad_b + dy}" '
                       f'text-anchor="{anchor}" font-size="10" '
                       f'fill="currentColor">{year}</text>')
         # dashed census connectors; 1989->2026 segment lighter (gap)
-        for (y1, v1), (y2, v2) in zip(pts, pts[1:]):
+        for (y1, v1), (y2, v2) in ([] if discrete
+                                   else zip(pts, pts[1:])):
             x1, yy1 = xy(y1, v1); x2, yy2 = xy(y2, v2)
             dash = "2 4" if y1 == 1989 else "5 3"
             el.append(f'<line x1="{x1:.1f}" y1="{yy1:.1f}" x2="{x2:.1f}" '
@@ -941,9 +1032,28 @@ def historical_chart():
                       f'</line>')
         for year, val in pts:
             x, y = xy(year, val)
-            el.append(f'<circle class="hist-point" data-year="{year}" '
-                      f'data-cx="{x:.1f}" cx="{x:.1f}" cy="{y:.1f}" '
-                      f'r="3.6" fill="#102A43"></circle>')
+            if discrete and year == 1926:
+                # territory break: hollow ring, not a solid point
+                el.append(f'<circle class="hist-point hist-point-break" '
+                          f'data-year="{year}" data-cx="{x:.1f}" '
+                          f'cx="{x:.1f}" cy="{y:.1f}" r="4.4" '
+                          f'fill="#ffffff" stroke="#102A43" '
+                          f'stroke-width="2"></circle>')
+            elif discrete and year == 2026:
+                # publication truncation: double ring
+                el.append(f'<circle class="hist-point hist-point-trunc" '
+                          f'data-year="{year}" data-cx="{x:.1f}" '
+                          f'cx="{x:.1f}" cy="{y:.1f}" r="6" '
+                          f'fill="none" stroke="#8A5A24" '
+                          f'stroke-width="1.6"></circle>'
+                          f'<circle class="hist-point" '
+                          f'data-year="{year}" data-cx="{x:.1f}" '
+                          f'cx="{x:.1f}" cy="{y:.1f}" r="3.6" '
+                          f'fill="#102A43"></circle>')
+            else:
+                el.append(f'<circle class="hist-point" data-year="{year}" '
+                          f'data-cx="{x:.1f}" cx="{x:.1f}" cy="{y:.1f}" '
+                          f'r="3.6" fill="#102A43"></circle>')
             anchor = "end" if year == 2026 else "middle"
             el.append(f'<text x="{x:.1f}" y="{y - 7:.1f}" '
                       f'text-anchor="{anchor}" font-size="10.5" '
@@ -953,18 +1063,37 @@ def historical_chart():
                   f'data-year="2021" data-cx="{x:.1f}" x="{x - 4:.1f}" '
                   f'y="{y - 4:.1f}" width="8" height="8" fill="#ffffff" '
                   f'stroke="#102A43" stroke-width="1.8"></rect>')
-        el.append(f'<text x="{x - 6:.1f}" y="{y + 4:.1f}" '
+        # estimate value below its hollow square in the discrete
+        # home chart, so it cannot collide with the 2026 label
+        ey = y + 17 if discrete else y + 4
+        el.append(f'<text x="{x - 6:.1f}" y="{ey:.1f}" '
                   f'text-anchor="end" font-size="10.5" '
                   f'font-style="italic" fill="currentColor">'
                   f'{share(est)}</text>')
+        aria = (f'{LABEL[gid]} share of the published national '
+                f'total at each observation, 1926 to 2026, '
+                f'markers only, with the 2021 administrative '
+                f'estimate as a hollow marker. Exact values are '
+                f'in the downloadable CSV.' if discrete else
+                f'{LABEL[gid]} share of population at each census '
+                f'1926 to 2026, with the 2021 administrative '
+                f'estimate as a separate marker. Exact values are '
+                f'in the data table below.')
         panels.append(f'<svg viewBox="0 0 {pw} {ph}" role="img" '
-                      f'focusable="false" aria-label="{esc(LABEL[gid])} '
-                      f'share of population at each census 1926 to '
-                      f'2026, with the 2021 administrative estimate '
-                      f'as a separate marker. Exact values are in '
-                      f'the data table below.">'
+                      f'focusable="false" aria-label="{esc(aria)}">'
                       + "".join(el) + "</svg>")
     grid = "".join(f'<div class="hist-panel">{p}</div>' for p in panels)
+    if discrete:
+        return ('<div class="hist-grid">' + grid + "</div>"
+                '<p class="source">● census point. ○ 1926 census on '
+                'a different territory (including the Tajik ASSR, '
+                'excluding Karakalpakstan). □ 2021 administrative '
+                'estimate — not a census, shown as a hollow '
+                'marker. ◎ 2026 census final results, which name '
+                'only seven groups plus “other ethnic groups” '
+                '(publication truncation). Each panel has its own '
+                'scale, so slopes are not comparable between '
+                'panels.</p>')
     return ('<div class="hist-grid">' + grid + "</div>"
             '<p class="source">● census point (1926–1989 historical '
             'censuses; 2026 census final results). □ 2021 '
@@ -1184,6 +1313,16 @@ def page(depth, current, title, description, body, extra_js=None):
 <meta property="og:title" content="{esc(title)} — {esc(LOCALE['site_title'])}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="__CANONICAL__">
+<meta property="og:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the fourteen territorial units of Uzbekistan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)} — {esc(LOCALE['site_title'])}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.png">
+<meta name="twitter:image:alt" content="Map of the fourteen territorial units of Uzbekistan">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem("ethno-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 <link rel="stylesheet" href="{p}assets/css/site.css">
@@ -1233,6 +1372,10 @@ SITE_URL = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/"
 
 
 def write(rel, content):
+    # Floor/legend labels ("<0.1%", "<0.5%") are plain text, not
+    # markup: escape the "<" so pages and the i18n text-node pass
+    # see a text node (dictionary keys unescape back to "<0.1%").
+    content = content.replace("<0.", "&lt;0.")
     depth = rel.count("/")
     content = content.replace("__ABOUT_SOURCES__",
                               "../" * depth + "about/#sources")
@@ -1293,7 +1436,8 @@ def discover():
 
 
 def featured_findings():
-    """Four featured findings (3.0), each generated from the
+    """Five featured findings (3.0 + mother tongue, Task C),
+    each generated from the
     published aggregates and linked to its evidence. Descriptive
     only, no causal claims. Text is built from translatable
     fragments with values in separate nodes, so no number is ever
@@ -1331,6 +1475,10 @@ def featured_findings():
                         for g in comp(a)), a, b)
          for a, b in itertools.combinations(REGIONS, 2)))
     sim_val, sim_a, sim_b = sim_best
+    tongue = NSC["mother_tongue_own_national"]
+    def tongue_pct(gid):
+        v = tongue[gid]
+        return 100 * v["mother_tongue_own_language"] / v["total"]
     cards = [
         ("Most diverse region",
          f'<span>{esc(most)}</span> <span>has the highest ethnic '
@@ -1358,7 +1506,7 @@ def featured_findings():
          f'both the 1989 and 2026 censuses:</span> '
          f'<strong>{share(share_1989[ch_gid])}% → '
          f'{share(NSC["national"][ch_gid]["share_pct"])}% '
-         f'({ch_val:+.2f}</strong> <span>percentage points</span>'
+         f'({ch_val:+.1f}</strong> <span>percentage points</span>'
          f'<strong>)</strong>.',
          "trends/", "Census series in History"),
         ("Most similar regions",
@@ -1369,6 +1517,16 @@ def featured_findings():
          f'shares):</span> <strong>{sim_val:.3f}</strong>.',
          f"compare/?regions={slug(sim_a)},{slug(sim_b)}",
          "Compare these regions"),
+        ("Mother tongue and ethnic group",
+         f'<span>{esc(LABEL["eth_tajik"])}</span>: '
+         f'<strong>{share(tongue_pct("eth_tajik"))}%</strong> '
+         f'<span>named their own group\'s language as mother '
+         f'tongue in the 2026 census (table 2.10);</span> '
+         f'<span>{esc(LABEL["eth_kyrgyz"])}</span>: '
+         f'<strong>{share(tongue_pct("eth_kyrgyz"))}%</strong>. '
+         f'<span>Ethnicity and mother tongue are separate census '
+         f'answers.</span>',
+         "languages/", "Mother tongue in Languages"),
     ]
     items = "".join(
         f'<div class="card finding"><h3>{esc(title)}</h3>'
@@ -1378,7 +1536,8 @@ def featured_findings():
     return (f'<h2>Featured findings</h2>'
             f'<div class="findings-grid">{items}</div>'
             f'<p class="source"><span>Findings are computed from '
-            f'the 2026 census final results, except the 1989 figure '
+            f'the 2026 census final results (the mother-tongue '
+            f'finding from its table 2.10), except the 1989 figure '
             f'in the share-change finding, which is from the '
             f'historical census series.</span> · '
             f'<a href="__ABOUT_SOURCES__">About</a></p>')
@@ -1392,6 +1551,18 @@ def home():
 <p class="hero-slogan">One homeland, many peoples</p>
 </section>
 {territorial_map("home-map", 0)}
+<section class="home-history" id="home-history">
+<h2>National shares, 1926–2026</h2>
+<p>Share of the published national total for the seven groups
+named in the 2026 census, at each published observation. Markers
+only: nothing is joined across territory, classification or
+measurement breaks, and nothing is interpolated between
+observations.</p>
+{historical_chart(discrete=True)}
+<p class="source"><span>Censuses 1926–1989 · Historical boundaries</span>; <span>2021 Administrative Estimate (not a census)</span>; <span>2026 Census (final) · 15 Jan 2026</span> · <span>Denominators per observation in the downloadable CSV</span> · <a href="__ABOUT_SOURCES__">About</a></p>
+{csv_link("charts/trends-seven-groups.csv", 0)}
+<p><a href="trends/">Census series in History</a></p>
+</section>
 {key_stats()}
 {discover()}
 {featured_findings()}
@@ -2652,7 +2823,7 @@ def region_page(region):
         e, n = ev["groups"][gid], nv["groups"].get(gid)
         en, nn = EGOV["national"][gid], NSC["national"].get(gid)
         def diff(a, b):
-            return f"{a - b:+.2f}"
+            return f"{a - b:+.1f}"
         comp_rows.append([
             f'<a href="../../communities/{SLUG[gid]}/">'
             f'{esc(g["label"])}</a>',
@@ -2854,7 +3025,7 @@ def _compare_pp_html(regions, key="nsc2026"):
         cells = [esc(_group_display(gid))]
         for r in regions[1:]:
             v = ds["regional"][r]["groups"].get(gid)
-            cells.append(f"{v['share_pct'] - base['share_pct']:+.2f}"
+            cells.append(f"{v['share_pct'] - base['share_pct']:+.1f}"
                          if v and base else NSP)
         rows.append(cells)
     intro = ('<p><span>' + COMPARE_UI["first_region"]
@@ -2878,7 +3049,7 @@ def _compare_national_html(region, key="nsc2026"):
             esc(_group_display(gid)),
             share(v["share_pct"]) if v else NSP,
             share(nat["share_pct"]) if nat else NSP,
-            f"{v['share_pct'] - nat['share_pct']:+.2f}"
+            f"{v['share_pct'] - nat['share_pct']:+.1f}"
             if v and nat else NSP,
             f"{v['share_pct'] / nat['share_pct']:.2f}"
             if v and nat else NSP])
@@ -2924,7 +3095,7 @@ def _compare_2126_html(regions):
                 esc(_group_display(gid)),
                 share(e["share_pct"]),
                 share(n["share_pct"]) if n else NSP,
-                f"{n['share_pct'] - e['share_pct']:+.2f}"
+                f"{n['share_pct'] - e['share_pct']:+.1f}"
                 if n else NSP])
     return ('<p><span>' + COMPARE_UI["diff_2126_note"]
             + "</span></p>" + table(
@@ -3487,7 +3658,7 @@ def _compare_observations_html(gid, year_a, year_b):
                 "measured rate of change.")
         diff = ('<p><span>Arithmetic difference (selected '
                 'minus comparison)</span>: <strong>'
-                + f"{pa - pb:+.2f}" + '</strong> '
+                + f"{pa - pb:+.1f}" + '</strong> '
                 '<span>percentage points</span> · <strong>'
                 + f"{ca - cb:+,}" + '</strong> '
                 '<span>persons</span>. <span>' + note
@@ -3558,6 +3729,79 @@ observation to the next. There is no modern district series, no
 mahalla-level ethnicity, and mother tongue is a separate
 dimension that is never relabelled as ethnicity. The 1897 census
 is a documented gap above, not a data point.</span></p>
+<h3>Category, territory and population change</h3>
+<p>Two kinds of statement follow, kept apart: what the published
+observations show, and explanations documented in the verified
+literature held by this project. The second kind is thinner than
+the first, and is stated as such. Full references are in
+<a href="../about/#history-references">About</a>.</p>
+<h4>Observations in the published record</h4>
+<ul class="tight">
+<li>Category lists and labels change between censuses: period
+labels in 1926 («Казаки», «Эсты», «Белоруссы»), the 1959 Tatar
+and Jewish aggregates, and consolidation by 1939, for example
+Fergana and Samarkand Turks counted within Uzbeks in the project
+literature review's account. A group can therefore grow or
+shrink in the tables because the classification moved, not only
+because people did.</li>
+<li>Territory moves as well. The project boundary register logs
+the 1924 national-state delimitation, the 1929 withdrawal of
+the Tajik ASSR and Khodjent Okrug from the Uzbek SSR, the 1936
+transfer of the Karakalpak ASSR into the Uzbek SSR, and the
+1938 oblast division behind the 1939 district table. Some
+register dates are identified-not-verified and the decree texts
+are still to be archived, so the register is a research log,
+not a legal history.</li>
+<li>Between the 1989 and 2026 censuses there is no census
+observation at all: the 2021 figure in between is an
+administrative estimate. Any statement about change across
+those 37 years rests on estimates or on the two endpoints,
+with territory and classification breaks inside the
+difference.</li>
+</ul>
+<h4>Explanations documented in the verified literature</h4>
+<ul class="tight">
+<li>Classification itself is part of the history. Abramson
+(2001) treats Soviet classification as a legacy that post-Soviet
+census-making inherited, and Ferrando (2008) examines census
+treatment of minorities in Central Asia; both are methodological
+warnings that categories and counts are not neutral, not
+measurements of any one group's change.</li>
+<li>State-building and delimitation are documented as shaping
+the counted composition from the start: Vareikis and Zelensky
+(1924) is the contemporary delimitation literature, Tursunov
+(1957) the mid-Soviet historiography of the Uzbek SSR's
+formation, and Saipova (2025) studies national-state
+construction and its effect on the republic's national
+composition, using the 1926 census. This project holds their
+bibliographic records and the literature review's synthesis,
+not audited full texts, so no figure is taken from them
+here.</li>
+<li>For the post-1989 decades, Fedorko (2020) compares the 1989
+census with current-accounting data at 1 January 2019 for the
+ten largest groups and hypothesises assimilation behind the
+falling Samarkand share of all Tajiks in that series. That is
+an estimate-based hypothesis in one study, recorded here as
+such; the underlying district tables are closed, and the 2026
+census has since shown a census-versus-accounting break, so it
+is not presented as a measured census change.</li>
+<li>Migration and deportation are where the verified evidence
+held here is thinnest, and this page says so rather than
+filling the gap. Bedrina and Tukhtarova (2016) study migration
+flows from Uzbekistan to Russia and embed a 1926–2017
+nationality-profile series, but this project holds no verified
+migration-flow series by ethnic group. On deportation, the
+only documented item held is the 1937 deportation of Koreans
+to Central Asia, noted in the 1939 district disclosure review
+because the 1939 Korean cells record a recently displaced
+population; no verified literature held here quantifies
+deportations' effect on the republic's composition, so no such
+figure or narrative is given.</li>
+</ul>
+<p>Where this page gives no explanation, that is a statement
+about the verified evidence held, not about the past: absence
+of a documented explanation here is not evidence that nothing
+happened.</p>
 """
 
 
@@ -3810,11 +4054,14 @@ def districts_1939():
         f'{esc(o["label_en"])}</option>' for o in DIST["oblasts"]]
     sections = []
     for o in DIST["oblasts"]:
-        headers = ["District or city (original label)", "Type",
-                   "Total"] + [g["label_en"] for g in o["groups"]]
+        headers = ["District or city", "Source spelling (1939)",
+                   "Type", "Total"] + [g["label_en"]
+                                        for g in o["groups"]]
         rows, attrs = [], []
         for u in o["units"]:
-            cells = [esc(u["name_ru"]),
+            mark = " ‡" if u["name_display_uncertain"] else ""
+            cells = [esc(u["name_display_en"]) + mark,
+                     esc(u["name_source_ru"]),
                      "City" if u["level"] == "city" else "District",
                      fmt(u["total"])]
             for c in u["cells"]:
@@ -3822,12 +4069,16 @@ def districts_1939():
                 cells.append(f"{fmt(c['count'])}{flag} "
                              f"({share(c['share_pct'])}%)")
             rows.append(cells)
-            attrs.append(
-                f'data-search="{esc(u["name_ru"])} '
-                f'{esc(u["name_translit"])} '
-                f'{esc(o["label_ru"])} {esc(o["label_en"])}"')
+            aliases = " ".join(filter(None, [
+                u["name_display_en"], u["name_display_uz"],
+                u["name_display_ru"], u["name_display_kaa"],
+                u["name_source_ru"], u["name_translit"],
+                u.get("name_centre_source_ru") or "",
+                u.get("name_former_source_ru") or "",
+                o["label_ru"], o["label_en"]]))
+            attrs.append(f'data-search="{esc(aliases)}"')
         subtotal = [f"<strong>{esc(o['label_en'])} total</strong>",
-                    "", f"<strong>{fmt(o['total'])}</strong>"] + [
+                    "", "", f"<strong>{fmt(o['total'])}</strong>"] + [
             f"<strong>{fmt(g['count'])} "
             f"({share(g['share_pct'])}%)</strong>"
             for g in o["groups"]]
@@ -3838,7 +4089,7 @@ def districts_1939():
             f"{o['label_en']} ({o['label_ru']}), 1939 census: "
             f"count (share of the district or city total, %)",
             headers, rows,
-            numeric_cols=tuple(range(2, len(headers))),
+            numeric_cols=tuple(range(3, len(headers))),
             row_attrs=attrs)
         sections.append(
             f'<section data-oblast-section="{esc(o["slug"])}">'
@@ -3862,8 +4113,9 @@ oblasts. A group not distributed in an oblast is inside its
 residual — not zero, and never shown as 0. A reported 0 is shown as
 0. Counts of 1–4 are flagged †: tiny figures from an 87-year-old
 census, published as printed after disclosure review, never
-altered. District and city names are the original Russian labels;
-1939 districts do not correspond to modern districts.</div>
+altered. The first name column is a clean display name; the
+second column gives the source spelling exactly as published in
+1939. 1939 districts do not correspond to modern districts.</div>
 <h2>1939 oblasts</h2>
 {summary}
 <p class="source"><span>1939 Census · Historical boundaries</span> · <span>Denominator</span>: <span>{fmt(DIST['denominator'])}</span> · <a href="__ABOUT_SOURCES__">About</a></p>
@@ -3893,6 +4145,20 @@ double count.</li>
 <li>Shares are recomputed on each district, city or oblast total.
 Counts are reproduced as published; original Russian labels are
 preserved.</li>
+<li>Names: the source packs type and notes into the label
+(“г.” for a city, “(рц в г. …)” for a district centre, “(б.…)”
+for a former name). The display name strips those into the Type
+column and the data fields; district adjectives lose the
+“-ский” ending, and the stem is transliterated (дж → j, never
+dzh; Uzbek in the latest orthography, ş/ç, with q/ğ/ö only in
+attested modern forms such as Kattaqörğon and Jizzax). Where
+the adjective stem is not the place name itself, the display
+name is flagged ‡ ({sum(1 for o in DIST['oblasts'] for u in o['units'] if u['name_display_uncertain'])}
+units) instead of being silently corrected into a guessed
+modern equivalent. No display name asserts that a 1939 district
+equals a modern district. The rules are documented in
+METHODOLOGY.md in the repository and in
+scripts/district_names_1939.py.</li>
 <li>Disclosure review (26 December 2026): district aggregates
 from a census taken 87 years ago, smallest unit 8,470 people,
 ethnicity the only attribute — no individual or household can be
@@ -3918,8 +4184,9 @@ asserted.</li>
 </ul>
 <p>Downloads: <a href="../downloads/districts_1939.csv">
 districts_1939.csv</a> — every published cell with oblast,
-district/city, group, count, share, denominator, small-count flag,
-source, attribution and licence status;
+district/city (clean display names in English, Uzbek and Russian
+plus the 1939 source spelling), group, count, share, denominator,
+small-count flag, source, attribution and licence status;
 <a href="../data/districts_1939.json">districts_1939.json</a> —
 the same aggregates as consumed by the site build.</p>
 {cite_block('Districts and cities, 1939 census')}"""
@@ -4507,7 +4774,7 @@ def analysis():
          "Largest group share minus national share (pp)"],
         [[f'<a href="../regions/{slug(r)}/">{esc(r)}</a>',
           f"{sim:.3f}", f"{jsd:.3f}",
-          f"{100 * (max(comp26[r].values()) - max(nat_shares.values())):+.2f}"]
+          f"{100 * (max(comp26[r].values()) - max(nat_shares.values())):+.1f}"]
          for jsd, sim, r in vs_nat],
         numeric_cols=(1, 2, 3))
     pairs21 = sorted(_pair_rows(EGOV), reverse=True)
@@ -4567,7 +4834,7 @@ def analysis():
          "Change (pp)"],
         [[f'<a href="../communities/{SLUG[gid]}/">'
           f'{esc(LABEL[gid])}</a>', share(s89), share(s26),
-          f"{change:+.2f}"] for gid, s89, s26, change in pp],
+          f"{change:+.1f}"] for gid, s89, s26, change in pp],
         numeric_cols=(1, 2, 3))
 
     guide_rows = [
@@ -4751,7 +5018,7 @@ the 2026 census (final results), national</figcaption>
 {csv_link("charts/analysis-sex-urban-2026.csv", 1)}"""
 
     historical = f"""
-{finding(f"<span>Between the 1989 and 2026 censuses, the largest national share rise among groups named in both was</span> <span>{esc(LABEL[pp_max[0]])}</span> <strong>({pp_max[3]:+.2f}</strong> <span>percentage points); the largest fall was</span> <span>{esc(LABEL[pp_min[0]])}</span> <strong>({pp_min[3]:+.2f}</strong> <span>percentage points). Territory and classification breaks sit inside those differences.</span>")}
+{finding(f"<span>Between the 1989 and 2026 censuses, the largest national share rise among groups named in both was</span> <span>{esc(LABEL[pp_max[0]])}</span> <strong>({pp_max[3]:+.1f}</strong> <span>percentage points); the largest fall was</span> <span>{esc(LABEL[pp_min[0]])}</span> <strong>({pp_min[3]:+.1f}</strong> <span>percentage points). Territory and classification breaks sit inside those differences.</span>")}
 <figure class="chart"><figcaption>Fractionalization F and Shannon H
 at each census 1926–2026, with the 2021 administrative estimate as
 a separate marker; published category count k under each
@@ -4767,7 +5034,7 @@ point</figcaption>
 <h3>Share change in percentage points, 1989–2026</h3>
 {pp_tbl}
 {method_note(
-    "A percentage point (pp) is the arithmetic difference between two percentages: a share moving from 8% to 10% rises by 2 pp, not by 2 percent. Only groups named in both the 1989 and 2026 censuses are shown.",
+    "A percentage point (pp) is the arithmetic difference between two percentages: a share moving from 8.0% to 10.0% rises by 2.0 pp, not by 2.0 percent. Only groups named in both the 1989 and 2026 censuses are shown.",
     "Change (pp) = 2026 national share (%) − 1989 national share (%), each share on its own census denominator.",
     "The two censuses differ in territory, classification and coverage, so a pp change mixes demographic change with those breaks and is never a pure measure of population movement. No pp change is shown between the 2021 estimate and the 2026 census: an administrative estimate and a census are not comparable as change.")}
 {csv_link("charts/analysis-pp-change-1989-2026.csv", 1)}
@@ -5316,7 +5583,9 @@ def source_registry():
          "website/scripts/extract_boundaries.py (vendored, "
          "simplified about 0.015 degrees)",
          "candidate research boundaries, not official; "
-         "undissolved rings retained",
+         "districts dissolved to regions before simplification, "
+         "shared boundary arcs simplified once, no internal "
+         "district edges retained",
          "verified 26 December 2026"],
     ]
     path = ROOT / "downloads" / "source_registry.csv"
@@ -5434,15 +5703,43 @@ def research_exports():
     bpath = ROOT / "data" / "region_boundaries.json"
     if bpath.exists():
         bounds = json.loads(bpath.read_text(encoding="utf-8"))
+        def _signed_area(ring):
+            return sum(ring[i][0] * ring[i + 1][1]
+                       - ring[i + 1][0] * ring[i][1]
+                       for i in range(len(ring) - 1)) / 2
+
+        def _contains(ring, pt):
+            inside = False
+            for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+                if (y1 > pt[1]) != (y2 > pt[1]):
+                    if pt[0] < (x2 - x1) * (pt[1] - y1) / (y2 - y1) + x1:
+                        inside = not inside
+            return inside
+
         features = []
         for code, region in sorted(bounds["regions"].items()):
-            polys = []
+            # Dissolved rings: outer rings clockwise in lon/lat
+            # (negative signed area), holes counter-clockwise.
+            # Group each hole into the outer ring containing it
+            # (e.g. Tashkent city inside Tashkent Region) so the
+            # GeoJSON is a valid MultiPolygon, not a hole drawn
+            # as a separate filled polygon.
+            outers, holes = [], []
             for ring in region["rings"]:
                 pts = [list(pt) for pt in ring]
                 if pts and pts[0] != pts[-1]:
                     pts.append(pts[0])
-                if len(pts) >= 4:
-                    polys.append([pts])
+                if len(pts) < 4:
+                    continue
+                (outers if _signed_area(pts) < 0 else holes).append(pts)
+            polys = [[outer] for outer in outers]
+            for hole in holes:
+                for poly in polys:
+                    if _contains(poly[0], hole[0]):
+                        poly.append(hole)
+                        break
+                else:
+                    polys.append([hole])
             features.append({
                 "type": "Feature",
                 "properties": {
@@ -5451,10 +5748,14 @@ def research_exports():
                     "boundary_status": "candidate research "
                     "boundaries, not official administrative "
                     "boundaries",
-                    "geometry_note": "undissolved candidate rings "
-                    "aggregated to the territorial unit, simplified "
-                    "about 0.015 degrees; internal edges retained — "
-                    "dissolve before area analysis",
+                    "geometry_note": "dissolved candidate region "
+                    "rings: districts dissolved to the territorial "
+                    "unit before simplification, shared boundary "
+                    "arcs simplified once (about 0.015 degrees) so "
+                    "borders shared with neighbouring regions are "
+                    "identical in both; internal district edges "
+                    "are not retained. Candidate geometry — not "
+                    "for cadastral area analysis",
                     "attribution": "© OpenStreetMap contributors; "
                     "HDX COD-AB (OCHA); pdlpad/SOATO",
                     "licence": "ODbL 1.0 derivative database "
@@ -5499,8 +5800,10 @@ DuckDB, pandas and R.</p>
 <h2 id="boundaries">Boundary documentation</h2>
 <p>Modern maps use candidate research boundaries aggregated to the
 14 territorial units — not official administrative boundaries. The
-GeoJSON export keeps the undissolved candidate rings with ODbL
-attribution in every feature; dissolve before area analysis. No
+GeoJSON export carries the same dissolved, topology-preserving
+candidate region geometry, with ODbL attribution in every
+feature; internal district edges are not retained, and the
+candidate geometry is not for cadastral area analysis. No
 verified historical boundary geometry is held, so historical
 counts are never drawn on modern polygons. The full boundary
 research register (unit, names, hierarchy, year, source, scale,
@@ -5531,6 +5834,11 @@ district/city table on 26 December 2026 (leaf units only, small
 counts flagged, subunits held, table only); there are no
 mahalla-level ethnicity maps.</li>
 <li>A reported 0 in a source cell is shown as 0.</li>
+<li>Displayed shares and percentages are rounded to one decimal
+place (percentage-point differences likewise); a nonzero share
+below 0.05% is shown as &lt;0.1%, and 0.0% means a true zero.
+Counts are unchanged and downloadable data keep full
+precision.</li>
 <li>Shares use published totals as denominators; counts and shares
 are both shown. Diversity indices are computed on as-published
 categories and are not comparable across datasets with different
@@ -5797,6 +6105,25 @@ Creative Commons licence for the Demoscope tables. They are
 <strong>not</strong> covered by the site-content CC BY 4.0
 licence and are not relicensed by this project.</p>
 </details>
+<details class="about-section" id="history-references"><summary><h2>Literature cited in History</h2></summary>
+<p>Short labels on the History page refer to these works, held
+in the project literature catalogue
+(<code>literature/literature_master.csv</code> and
+<code>literature/verified_references.bib</code> in the
+repository). Bibliographic verification is recorded there;
+where a full text has not been obtained and audited, the
+History page says so and takes no figure from the work.</p>
+<ul class="tight">
+<li>Vareikis, I. and Zelensky, I. (1924). Национально-государственное размежевание Средней Азии. Sredneaziatskoe gosudarstvennoe izdatelstvo, Tashkent.</li>
+<li>Tursunov, Kh. T. (1957). Образование УзССР. Izdatelstvo AN UzSSR, Tashkent.</li>
+<li>Abramson, David M. (2001). Identity counts: the Soviet legacy and the census in Uzbekistan. In Kertzer and Arel (eds), Census and Identity, Cambridge University Press. DOI 10.1017/cbo9780511606045.008.</li>
+<li>Ferrando, Olivier (2008). Manipulating the Census: Ethnic Minorities in the Nationalizing States of Central Asia. Nationalities Papers 36(3), 489–520. DOI 10.1080/00905990802080737.</li>
+<li>Bedrina, E. B. and Tukhtarova, E. Kh. (2016). Factors Monitoring of Migration Flows from Uzbekistan to Russia. Bulletin of Ural Federal University. Series Economics and Management 15(4), 589–611. DOI 10.15826/vestnik.2016.15.4.30.</li>
+<li>Fedorko, V. N. (2020). Трансформация этнического состава населения и территориальной структуры основных национальностей Узбекистана в 1989–2019 годах. Izvestiya Geographical Society of Uzbekistan 58, 73–81.</li>
+<li>Saipova, Kamola D. (2025). Национально-государственное строительство и его воздействие на формирование национального состава Узбекской ССР. Istoricheskaya etnologiya [Historical Ethnology] 10(1), 56–66. DOI 10.22378/he.2025-10-1.56-66.</li>
+<li>Project research logs: literature review and boundary research register (<code>literature/literature_review.md</code>, <code>reports/boundary_research_register.md</code> and <code>data/metadata/boundary_change_log.csv</code> in the repository), including their verification statuses and stated gaps.</li>
+</ul>
+</details>
 <details class="about-section" id="methodology"><summary><h2>Methodology</h2></summary>
 <p>Census observations, administrative estimates, reconstructions and projections are always distinguished and never mixed into one series.</p>
 <p><a href="../research/#methodology">Methodology in brief</a> · <a href="../research/#integrity">Data integrity and verification</a></p>
@@ -6021,6 +6348,15 @@ def downloads():
                  "links to the source pages; no specific licence "
                  "name was stated. Published after disclosure "
                  "review on 26 December 2026.\n")
+        fh.write("# Names: district_or_city is the source label "
+                 "verbatim; name_display_en/uz/ru are clean display "
+                 "names (type prefix and centre/former-name notes "
+                 "split into their own fields, district adjective "
+                 "stem transliterated, attested modern forms only "
+                 "where unambiguous); name_display_uncertain=true "
+                 "flags a stem that is not the place name itself. "
+                 "No display name asserts equivalence with a "
+                 "modern district.\n")
         fh.write("# Leaf units only: 116 whole districts + 25 whole "
                  "cities in the six 1939 oblasts. Each oblast "
                  "distributed only a few nationalities; everyone "
@@ -6044,6 +6380,10 @@ def downloads():
         w.writerow(["dataset", "dataset_kind", "census_year",
                     "reference_date", "oblast_1939", "oblast_label_ru",
                     "district_or_city", "district_or_city_translit",
+                    "name_display_en", "name_display_uz",
+                    "name_display_ru", "name_source_ru",
+                    "name_centre_source_ru", "name_former_source_ru",
+                    "name_display_basis", "name_display_uncertain",
                     "unit_type", "group_label_en", "original_label",
                     "count", "share_pct", "denominator",
                     "flag_small_count", "value_status", "source",
@@ -6056,7 +6396,14 @@ def downloads():
                         "districts_1939", "census", 1939,
                         DIST["reference_date"], o["label_en"],
                         o["label_ru"], u["name_ru"],
-                        u["name_translit"], u["level"],
+                        u["name_translit"], u["name_display_en"],
+                        u["name_display_uz"], u["name_display_ru"],
+                        u["name_source_ru"],
+                        u["name_centre_source_ru"] or "",
+                        u["name_former_source_ru"] or "",
+                        u["name_display_basis"],
+                        str(u["name_display_uncertain"]).lower(),
+                        u["level"],
                         c["label_en"], c["label_ru"], c["count"],
                         round(c["share_pct"], 6), u["total"],
                         str(c["flag_small_count"]).lower(),
@@ -6590,7 +6937,7 @@ REGION_ALIASES = {
     "Andijan Region": ["Andijan", "Andijon", "Андижан", "Андижон"],
     "Bukhara Region": ["Bukhara", "Buxoro", "Бухара", "Бухоро"],
     "Jizzakh Region": ["Jizzakh", "Jizzax", "Джизак", "Жиззах"],
-    "Kashkadarya Region": ["Kashkadarya", "Qashqadaryo", "Кашкадарья", "Қашқадарё"],
+    "Kashkadarya Region": ["Kashkadarya", "Qashqadaryo", "Qaşqadaryo", "Кашкадарья", "Қашқадарё"],
     "Navoi Region": ["Navoi", "Navoiy", "Nawayı", "Навои", "Навоий"],
     "Namangan Region": ["Namangan", "Наманган"],
     "Samarkand Region": ["Samarkand", "Samarqand", "Самарканд", "Самарқанд"],
@@ -6668,7 +7015,7 @@ def search_index():
     # only as hidden search aliases, never as displayed labels.
     indicators = [
         ("Population share", "",
-         ["M01", "share", "ulush", "доля"]),
+         ["M01", "share", "ulush", "uluş", "доля"]),
         ("Population count", "",
          ["M02", "count", "son", "численность",
           "proportional circles"]),
@@ -6677,7 +7024,8 @@ def search_index():
          ["M04", "second largest"]),
         ("Ethnic diversity", "analysis/#diversity",
          ["M05", "fractionalization", "fractionalisation", "F",
-          "fraksionallashuv", "фракционализация"]),
+          "fraksionallashuv", "fraksionallaşuv",
+          "фракционализация"]),
         ("Diversity index — Shannon", "analysis/#diversity",
          ["M06", "Shannon", "H", "entropy", "Шеннон"]),
         ("Effective number of groups", "analysis/#diversity",
@@ -6738,14 +7086,21 @@ def search_index():
         for u in o["units"]:
             entries.append({
                 "type": "district1939", "url": "districts-1939/",
-                "t": {"en": f"{u['name_translit']} ({o['label_en']}, 1939)",
-                      "uz": f"{u['name_translit']} (1939)",
+                "t": {"en": f"{u['name_display_en']} "
+                            f"({o['label_en']}, 1939)",
+                      "uz": f"{u['name_display_uz']} (1939)",
                       "uz-cyrl": uz_cyrl(
-                          f"{u['name_translit']} (1939)"),
-                      "ru": f"{u['name_ru']} ({o['label_ru']}, 1939)",
-                      "kaa": f"{u['name_translit']} (1939)"},
-                "a": [u["name_ru"], u["name_translit"],
-                      o["label_ru"], o["label_en"]]})
+                          f"{u['name_display_uz']} (1939)"),
+                      "ru": f"{u['name_display_ru']} "
+                            f"({o['label_ru']}, 1939)",
+                      "kaa": f"{u['name_display_kaa']} (1939)"},
+                "a": sorted(set(filter(None, [
+                    u["name_source_ru"], u["name_translit"],
+                    u["name_display_en"], u["name_display_uz"],
+                    u["name_display_ru"], u["name_display_kaa"],
+                    u.get("name_centre_source_ru"),
+                    u.get("name_former_source_ru"),
+                    o["label_ru"], o["label_en"]])))})
     for year in (1926, 1939, 1959, 1970, 1979, 1989, 2021, 2026):
         kind = "estimate" if year == 2021 else "census"
         entries.append({"type": "census", "url": "trends/",

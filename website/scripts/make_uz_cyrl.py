@@ -14,9 +14,10 @@ Rules (Uzbek Latin -> Cyrillic):
   ya->я yo->ё yu->ю ye->е (yangi->янги, ayol->аёл, yuk->юк,
   yer->ер); word-initial / post-vocalic e->э (etnik->этник,
   eʼlon->эълон), elsewhere e->е (respublika->республика)
-  old-orthography digraphs still present in some strings:
-  sh->ш, ch->ч, ts->ц (boshqa->бошқа, uchun->учун,
-  litsenziya->лицензия); loanword -siya->-ция except versiya
+  sh/ch digraphs survive only in documented exceptions
+  (Shukurov, Ochiq Tuman, SHA/OCHA, source labels as
+  published) and still transliterate sh->ш, ch->ч; ts->ц
+  (litsenziya->лицензия); loanword -siya->-ция except versiya
   (tendensiya->тенденция, versiya->версия, Rossiya->Россия)
 
 Protected verbatim: URLs, e-mail addresses, file names, brand /
