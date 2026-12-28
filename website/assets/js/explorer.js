@@ -22,6 +22,16 @@
   var search = document.getElementById("explorer-search");
   var prev = document.getElementById("explorer-prev");
   var next = document.getElementById("explorer-next");
+  var play = document.getElementById("explorer-play");
+  var compareSel = document.getElementById(
+    "explorer-compare-year");
+  var compareBox = document.getElementById("explorer-compare");
+  var timeline = document.getElementById("explorer-timeline");
+  var measureShare = document.getElementById(
+    "explorer-measure-share");
+  var measureCount = document.getElementById(
+    "explorer-measure-count");
+  var timer = null;
   var statusEl = document.getElementById("explorer-status");
   var radios = {
     original: document.getElementById("explorer-mode-original"),
@@ -146,6 +156,90 @@
       "</th></tr></thead><tbody>" + body +
       "</tbody></table></div>";
   }
+  function measure() {
+    return measureCount && measureCount.checked
+      ? "count" : "share";
+  }
+  function selectedHtml(year, gid) {
+    var cell = data.harmonised[gid][String(year)];
+    if (!cell || cell[0] === null) return "";
+    var value = measure() === "count"
+      ? fmt(cell[0]) : share(cell[1]) + "%";
+    return '<p class="explorer-selected"><span>' +
+      esc(L.ui_selected_value) + "</span>: <strong>" +
+      esc(L[gid]) + "</strong> — <strong>" + value +
+      "</strong> (" + esc(statusText(cell[2])) + ")</p>";
+  }
+  function renderCompare(year, gid) {
+    if (!compareBox) return;
+    if (!compareSel || !compareSel.value) {
+      compareBox.innerHTML = "";
+      return;
+    }
+    var other = parseInt(compareSel.value, 10);
+    var rows = [year, other].map(function (y) {
+      var cell = data.harmonised[gid][String(y)];
+      var m = meta[y];
+      return "<tr><th scope=\"row\">" + esc(m.label) +
+        "</th><td>" + (cell[3] ? esc(cell[3]) : esc(L.ui_nsp)) +
+        '</td><td class="num">' +
+        (cell[0] === null ? esc(L.ui_nsp) : fmt(cell[0])) +
+        '</td><td class="num">' +
+        (cell[1] === null ? esc(L.ui_nsp) : share(cell[1])) +
+        '</td><td class="num">' +
+        (m.denominator === null ? esc(L.ui_nsp)
+                                : fmt(m.denominator)) +
+        "</td><td>" + esc(statusText(cell[2])) + "</td></tr>";
+    }).join("");
+    var a = data.harmonised[gid][String(year)];
+    var b = data.harmonised[gid][String(other)];
+    var diff;
+    if (a[0] === null || b[0] === null ||
+        a[2] === "incompatible" || b[2] === "incompatible" ||
+        a[2] === "insufficient" || b[2] === "insufficient") {
+      diff = "<p><span>" + esc(L.ui_no_difference) +
+        "</span></p>";
+    } else {
+      var pp = a[1] - b[1];
+      var persons = a[0] - b[0];
+      diff = "<p><span>" + esc(L.ui_difference) +
+        "</span>: <strong>" +
+        (pp >= 0 ? "+" : "") + pp.toFixed(2) +
+        "</strong> <span>" + esc(L.ui_pp) +
+        "</span> · <strong>" +
+        (persons >= 0 ? "+" : "-") +
+        fmt(Math.abs(persons)) + "</strong> <span>" +
+        esc(L.ui_count) + "</span>. <span>" +
+        esc(a[2] === "direct" && b[2] === "direct"
+          ? L.ui_difference_direct
+          : L.ui_difference_partial) + "</span></p>";
+    }
+    compareBox.innerHTML =
+      "<p><span>" + esc(L.ui_group) + "</span>: <strong>" +
+      esc(L[gid]) + "</strong></p>" +
+      '<div class="table-scroll" tabindex="0" role="region" ' +
+      'aria-label="' + esc(L.ui_compare_caption) + '">' +
+      "<table><caption>" + esc(L.ui_compare_caption) +
+      "</caption><thead><tr><th scope=\"col\">" +
+      esc(L.ui_observation) + "</th><th scope=\"col\">" +
+      esc(L.ui_original_label) +
+      '</th><th scope="col" class="num">' + esc(L.ui_count) +
+      '</th><th scope="col" class="num">' + esc(L.ui_share) +
+      '</th><th scope="col" class="num">' +
+      esc(L.ui_denominator) + "</th><th scope=\"col\">" +
+      esc(L.ui_status) + "</th></tr></thead><tbody>" + rows +
+      "</tbody></table></div>" + diff;
+  }
+  function syncTimeline(year) {
+    if (!timeline || !timeline.querySelectorAll) return;
+    timeline.querySelectorAll(".timeline-stop").forEach(
+      function (btn) {
+        var on = Number(btn.getAttribute("data-year")) === year;
+        btn.classList.toggle("is-selected", on);
+        if (on) btn.setAttribute("aria-current", "true");
+        else btn.removeAttribute("aria-current");
+      });
+  }
   function writeUrl(year, gid) {
     try {
       var params = new URLSearchParams();
@@ -154,6 +248,9 @@
       params.set("group", gid);
       if (comparable && comparable.checked)
         params.set("comparable", "1");
+      params.set("measure", measure());
+      if (compareSel && compareSel.value)
+        params.set("compare", compareSel.value);
       history.replaceState(null, "",
         location.pathname + "?" + params.toString() +
         location.hash);
@@ -165,8 +262,12 @@
     var idx = years.indexOf(year);
     if (prev) prev.disabled = idx <= 0;
     if (next) next.disabled = idx >= years.length - 1;
-    readout.innerHTML = mode() === "harmonised"
-      ? renderHarmonised(year, gid) : renderOriginal(year);
+    readout.innerHTML = selectedHtml(year, gid) +
+      (mode() === "harmonised"
+        ? renderHarmonised(year, gid) : renderOriginal(year));
+    readout.setAttribute("data-measure", measure());
+    syncTimeline(year);
+    renderCompare(year, gid);
     readout.setAttribute("data-mode", mode());
     readout.setAttribute("data-year", String(year));
     readout.setAttribute("data-group", gid);
@@ -193,19 +294,76 @@
       groupSel.value = q.get("group");
     if (comparable && q.get("comparable") === "1")
       comparable.checked = true;
+    if (q.get("measure") === "count" && measureCount) {
+      measureCount.checked = true;
+      if (measureShare) measureShare.checked = false;
+    }
+    if (compareSel &&
+        years.indexOf(parseInt(q.get("compare"), 10)) !== -1)
+      compareSel.value = q.get("compare");
   } catch (e) { /* no query string available */ }
+  function stopPlay() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (play) {
+      play.textContent = L.ui_play;
+      play.setAttribute("aria-pressed", "false");
+    }
+  }
   [yearSel, groupSel, comparable, radios.original,
-   radios.harmonised].forEach(function (el) {
-    if (el) el.addEventListener("change", render);
+   radios.harmonised, compareSel, measureShare,
+   measureCount].forEach(function (el) {
+    if (el) el.addEventListener("change", function () {
+      stopPlay(); render();
+    });
   });
+  if (timeline && timeline.querySelectorAll) {
+    timeline.querySelectorAll(".timeline-stop").forEach(
+      function (btn) {
+        btn.addEventListener("click", function () {
+          stopPlay();
+          yearSel.value = btn.getAttribute("data-year");
+          render();
+        });
+      });
+  }
+  if (play) {
+    if (typeof window !== "undefined" && window.matchMedia &&
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)").matches) {
+      play.disabled = true;
+      play.title = L.ui_reduced_motion;
+    } else {
+      play.addEventListener("click", function () {
+        if (timer) { stopPlay(); return; }
+        var idx = years.indexOf(
+          parseInt(yearSel.value, 10));
+        if (idx >= years.length - 1) {
+          yearSel.value = String(years[0]);
+          render();
+        }
+        play.textContent = L.ui_pause;
+        play.setAttribute("aria-pressed", "true");
+        // Discrete steps between published observations only:
+        // each tick lands exactly on the next observation,
+        // nothing is interpolated between them.
+        timer = setInterval(function () {
+          var i = years.indexOf(parseInt(yearSel.value, 10));
+          if (i >= years.length - 1) { stopPlay(); return; }
+          yearSel.value = String(years[i + 1]);
+          render();
+          if (i + 1 >= years.length - 1) stopPlay();
+        }, 1600);
+      });
+    }
+  }
   if (search) search.addEventListener("input", render);
   if (prev) prev.addEventListener("click", function () {
-    step(-1); });
+    stopPlay(); step(-1); });
   if (next) next.addEventListener("click", function () {
-    step(1); });
+    stopPlay(); step(1); });
   render();
   if (typeof window !== "undefined") {
     window.__ethnoExplorer = {render: render, step: step,
-      data: data, years: years};
+      stopPlay: stopPlay, data: data, years: years};
   }
 })();

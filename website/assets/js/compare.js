@@ -22,13 +22,21 @@
   var suBox = document.getElementById("compare-sexurban");
   var sourceBox = document.getElementById("compare-source");
   var message = document.getElementById("compare-message");
+  var simBox = document.getElementById("compare-similarity");
+  var ppBox = document.getElementById("compare-pp");
+  var natSection = document.getElementById("compare-national");
+  var natBody = document.getElementById("compare-national-body");
+  var natBtn = document.getElementById("compare-national-btn");
+  var diffBox = document.getElementById("compare-2126");
+  var UI = data.ui_labels || {};
+  var nationalOpen = false;
   var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
   var SEQ = ["#102A43", "#006D77", "#159E9C", "#8A5A24"];
   var STR = {
     en: {group: "Ethnic group (as published)", count: "count",
       nsp: "not separately published", scroll: "Scrollable table: ",
-      source: {nsc2026: "2026 census (final results)",
-        egov2021: "2021 administrative estimate (not a census)"},
+      source: {nsc2026: "Source: NSC Census 2026 (final)",
+        egov2021: "Source: data.egov.uz 2021 administrative estimate (not a census)"},
       denom: "Denominator", about: "About",
       population: "Population", largest: "Largest published group",
       categories: "categories", indicator: "Indicator",
@@ -45,8 +53,8 @@
       suNA: "The 2021 administrative estimate file has no urban/rural or sex split; national 2026 values are shown when the 2026 census is selected."},
     uz: {group: "Etnik guruh (eʼlon qilinganidek)", count: "son",
       nsp: "alohida eʼlon qilinmagan", scroll: "Aylantiriladigan jadval: ",
-      source: {nsc2026: "2026-yilgi aholi röyxati (yakuniy natijalar)",
-        egov2021: "2021-yilgi maʼmuriy baho (aholi röyxati emas)"},
+      source: {nsc2026: "Manba: Davlat statistika qömitasi, 2026-yilgi aholi röyxati (yakuniy)",
+        egov2021: "Manba: data.egov.uz, 2021-yilgi maʼmuriy baho (aholi röyxati emas)"},
       denom: "Maxraj", about: "Loyiha haqida",
       population: "Aholi", largest: "Eng katta eʼlon qilingan guruh",
       categories: "kategoriya", indicator: "Körsatkiç",
@@ -63,8 +71,8 @@
       suNA: "2021-yilgi maʼmuriy baho faylida şahar/qişloq yoki jins bölinmasi yöq; 2026-yilgi aholi röyxati tanlanganda milliy 2026 qiymatlari körsatiladi."},
     "uz-cyrl": {group: "Этник гуруҳ (эълон қилинганидек)", count: "сон",
       nsp: "алоҳида эълон қилинмаган", scroll: "Айлантириладиган жадвал: ",
-      source: {nsc2026: "2026-йилги аҳоли рўйхати (якуний натижалар)",
-        egov2021: "2021-йилги маъмурий баҳо (аҳоли рўйхати эмас)"},
+      source: {nsc2026: "Манба: Давлат статистика қўмитаси, 2026-йилги аҳоли рўйхати (якуний)",
+        egov2021: "Манба: data.egov.uz, 2021-йилги маъмурий баҳо (аҳоли рўйхати эмас)"},
       denom: "Махраж", about: "Лойиҳа ҳақида",
       population: "Аҳоли", largest: "Энг катта эълон қилинган гуруҳ",
       categories: "категория", indicator: "Кўрсаткич",
@@ -82,8 +90,8 @@
     ru: {group: "Этническая группа (как опубликовано)",
       count: "численность", nsp: "отдельно не опубликовано",
       scroll: "Прокручиваемая таблица: ",
-      source: {nsc2026: "Перепись населения 2026 года (окончательные итоги)",
-        egov2021: "Административная оценка 2021 года (не перепись)"},
+      source: {nsc2026: "Источник: Госкомстат, перепись населения 2026 года (окончательные итоги)",
+        egov2021: "Источник: data.egov.uz, административная оценка 2021 года (не перепись)"},
       denom: "Знаменатель", about: "О проекте",
       population: "Население", largest: "Крупнейшая опубликованная группа",
       categories: "категорий", indicator: "Показатель",
@@ -102,8 +110,8 @@
       suNA: "В файле административной оценки 2021 года нет деления по городу/полу; национальные значения 2026 года показаны при выборе переписи 2026 года."},
     kaa: {group: "Etnikalıq topar (járiyalanǵanınday)", count: "san",
       nsp: "ayrım járiyalanbaǵan", scroll: "Aylantırılatuǵın keste: ",
-      source: {nsc2026: "2026-jılǵı xalıq sanawı (juwmaqlawshı nátiyjeler)",
-        egov2021: "2021-jılǵı administrativ bahalaw (xalıq sanawı emes)"},
+      source: {nsc2026: "Derek: Mámleketlik statistika komiteti, 2026-jılǵı xalıq sanawı (juwmaqlawshı)",
+        egov2021: "Derek: data.egov.uz, 2021-jılǵı administrativ bahalaw (xalıq sanawı emes)"},
       denom: "Bóliwshi", about: "Joybar haqqında",
       population: "Xalıq", largest: "Eń úlken járiyalanǵan topar",
       categories: "kategoriya", indicator: "Kórsetkish",
@@ -164,6 +172,154 @@
     if (message) message.textContent = dup ? T.duplicate : "";
     return out;
   }
+  function nationalShares(ds) {
+    var out = {};
+    Object.keys(ds.national).forEach(function (gid) {
+      out[gid] = ds.national[gid] / ds.denominator;
+    });
+    return out;
+  }
+  function regionShares(ds, r) {
+    var out = {};
+    Object.keys(ds.groups).forEach(function (gid) {
+      out[gid] = ds.groups[gid][r][0] / ds.groups[gid][r][2];
+    });
+    return out;
+  }
+  function similarity(p, q) {
+    var total = 0;
+    Object.keys(p).forEach(function (gid) {
+      total += Math.abs(p[gid] - (q[gid] || 0));
+    });
+    return 1 - 0.5 * total;
+  }
+  function tableHtml(caption, headers, rows) {
+    return '<div class="table-scroll" tabindex="0" role="region" ' +
+      'aria-label="' + T.scroll + esc(caption) + '"><table>' +
+      "<caption>" + esc(caption) + "</caption><thead><tr>" +
+      headers.map(function (h, i) {
+        return '<th scope="col"' + (i ? ' class="num"' : "") +
+          ">" + esc(h) + "</th>";
+      }).join("") + "</tr></thead><tbody>" + rows +
+      "</tbody></table></div>";
+  }
+  function renderSimilarity(ds, regions) {
+    if (!simBox) return;
+    var nat = nationalShares(ds);
+    var rows = regions.map(function (r) {
+      var mine = regionShares(ds, r);
+      return '<tr><th scope="row">' + esc(label(r)) + "</th>" +
+        regions.map(function (other) {
+          return '<td class="num">' + (other === r ? "—" :
+            dec(similarity(mine, regionShares(ds, other)), 3)) +
+            "</td>";
+        }).join("") + '<td class="num">' +
+        dec(similarity(mine, nat), 3) + "</td></tr>";
+    }).join("");
+    simBox.innerHTML = tableHtml(UI.similarity_caption,
+      [T.group].concat(regions.map(label), [UI.uzbekistan]),
+      rows);
+  }
+  function renderPp(ds, regions) {
+    if (!ppBox) return;
+    var first = regions[0];
+    var rows = Object.keys(data.labels).map(function (gid) {
+      var base = ds.groups[gid] && ds.groups[gid][first];
+      return '<tr><th scope="row">' + esc(groupLabel(gid)) +
+        "</th>" + regions.slice(1).map(function (r) {
+          var v = ds.groups[gid] && ds.groups[gid][r];
+          if (!v || !base)
+            return '<td class="num"><span class="missing">' +
+              T.nsp + "</span></td>";
+          var d = v[1] - base[1];
+          return '<td class="num">' + (d >= 0 ? "+" : "") +
+            dec(d, 2) + "</td>";
+        }).join("") + "</tr>";
+    }).join("");
+    ppBox.innerHTML = "<p><span>" + esc(UI.first_region) +
+      "</span>: <strong>" + esc(label(first)) +
+      "</strong>. <span>" + esc(UI.pp_note) + "</span></p>" +
+      tableHtml(UI.pp_caption,
+        [T.group].concat(regions.slice(1).map(label)), rows);
+  }
+  function renderNational(ds, region) {
+    if (!natBody) return;
+    var nat = nationalShares(ds);
+    var mine = regionShares(ds, region);
+    var ranked = Object.keys(ds.groups).map(function (gid) {
+      return {gid: gid, share: ds.groups[gid][region][1]};
+    }).sort(function (a, b) { return b.share - a.share; });
+    var d = diversity(ds, region);
+    var natCounts = Object.keys(ds.national).map(function (gid) {
+      return ds.national[gid];
+    });
+    var natF = 1 - natCounts.reduce(function (a, c) {
+      var x = c / ds.denominator; return a + x * x;
+    }, 0);
+    var rows = Object.keys(data.labels).map(function (gid) {
+      var v = ds.groups[gid] && ds.groups[gid][region];
+      var nShare = ds.national[gid] !== undefined
+        ? 100 * ds.national[gid] / ds.denominator : null;
+      function cell(x, fn) {
+        return '<td class="num">' + (x === null
+          ? '<span class="missing">' + T.nsp + "</span>"
+          : fn(x)) + "</td>";
+      }
+      return '<tr><th scope="row">' + esc(groupLabel(gid)) +
+        "</th>" + cell(v ? v[1] : null, share) +
+        cell(nShare, share) +
+        cell(v && nShare !== null ? v[1] - nShare : null,
+          function (x) {
+            return (x >= 0 ? "+" : "") + dec(x, 2); }) +
+        cell(v && nShare ? v[1] / nShare : null,
+          function (x) { return dec(x, 2); }) + "</tr>";
+    }).join("");
+    natBody.innerHTML = "<h3><span>" + esc(label(region)) +
+      "</span> <span>" + esc(UI.national_caption) +
+      "</span></h3><p><span>" + esc(UI.similarity_national) +
+      "</span>: <strong>" + dec(similarity(mine, nat), 3) +
+      "</strong> · <span>" + esc(UI.largest) +
+      "</span>: <strong>" + esc(groupLabel(ranked[0].gid)) +
+      "</strong> " + share(ranked[0].share) + "% · <span>" +
+      esc(UI.second_largest) + "</span>: <strong>" +
+      esc(groupLabel(ranked[1].gid)) + "</strong> " +
+      share(ranked[1].share) + "% · <span>" +
+      esc(UI.diversity) + "</span>: F " + dec(d.f, 3) +
+      " / F " + dec(natF, 3) + " (k=" + d.k + " <span>" +
+      esc(UI.categories) + "</span>)</p>" +
+      tableHtml(UI.national_caption,
+        [T.group, UI.region_share, UI.national_share,
+         UI.difference_pp, UI.relative_concentration], rows);
+  }
+  function render2126(regions) {
+    if (!diffBox) return;
+    var e = data.datasets.egov2021, n = data.datasets.nsc2026;
+    var rows = regions.map(function (r) {
+      return Object.keys(data.labels).map(function (gid) {
+        var ev = e.groups[gid] && e.groups[gid][r];
+        var nv = n.groups[gid] && n.groups[gid][r];
+        function cell(v) {
+          return '<td class="num">' + (v
+            ? share(v[1])
+            : '<span class="missing">' + T.nsp + "</span>") +
+            "</td>";
+        }
+        var diff = ev && nv ? nv[1] - ev[1] : null;
+        return '<tr><th scope="row">' + esc(label(r)) +
+          "</th><td>" + esc(groupLabel(gid)) + "</td>" +
+          cell(ev) + cell(nv) + '<td class="num">' +
+          (diff === null
+            ? '<span class="missing">' + T.nsp + "</span>"
+            : (diff >= 0 ? "+" : "") + dec(diff, 2)) +
+          "</td></tr>";
+      }).join("");
+    }).join("");
+    diffBox.innerHTML = "<p><span>" +
+      esc(UI.diff_2126_note) + "</span></p>" +
+      tableHtml(UI.diff_2126_caption,
+        [UI.uzbekistan, T.group, UI.estimate_2021,
+         UI.census_2026, UI.arithmetic_difference], rows);
+  }
   function render() {
     var key = selDs.value, ds = data.datasets[key];
     var regions = selectedRegions();
@@ -180,7 +336,13 @@
         slugOf(r) + "/\">" + esc(label(r)) + "</a></h2><p>" +
         T.population + ": " + fmt(denom) + "<br>" + T.largest + ": " +
         esc(groupLabel(ranked[0].gid)) + ", " + share(ranked[0].share) +
-        "%<br>F: " + dec(d.f, 3) + " · H: " + dec(d.h, 3) + " · " +
+        "%<br><span>" + esc(UI.second_largest) + "</span>: " +
+        esc(groupLabel(ranked[1].gid)) + ", " +
+        share(ranked[1].share) + "%<br><span>" +
+        esc(UI.similarity_national) + "</span>: " +
+        dec(similarity(regionShares(ds, r),
+                       nationalShares(ds)), 3) +
+        "<br>F: " + dec(d.f, 3) + " · H: " + dec(d.h, 3) + " · " +
         dec(d.eff, 2) + " (" + d.k + " " + T.categories + ")</p></div>";
     }).join("");
     // grouped bars (share %)
@@ -305,12 +467,22 @@
     } else {
       suBox.innerHTML = "<p class=\"map-note\">" + T.suNA + "</p>";
     }
+    renderSimilarity(ds, regions);
+    renderPp(ds, regions);
+    renderNational(ds, regions[0]);
+    render2126(regions);
+    if (natSection) natSection.hidden = !nationalOpen;
+    if (natBtn)
+      natBtn.setAttribute("aria-expanded",
+                          nationalOpen ? "true" : "false");
     sourceBox.innerHTML = "<p class=\"source\">" + T.source[key] +
-      " · " + T.denom + ": " + DENOM[key] + " · " + REFDATE[key] + "</p>";
+      " · " + T.denom + ": " + DENOM[key] + " · " + REFDATE[key] +
+      " · <a href=\"../about/#sources\">" + T.about + "</a></p>";
     try {
       var params = new URLSearchParams();
       params.set("dataset", key);
       params.set("regions", regions.map(slugOf).join(","));
+      if (nationalOpen) params.set("national", "1");
       history.replaceState(null, "",
         location.pathname + "?" + params.toString() + location.hash);
     } catch (e) { /* sharing optional */ }
@@ -333,6 +505,60 @@
       });
       lines.push(gid + "," + cells.join(","));
     });
+    lines.push("# Composition similarity (1 = identical " +
+      "published-category shares), selected dataset");
+    lines.push("region," + regions.map(function (r) {
+      return "\"" + r + "\"";
+    }).join(",") + ",Uzbekistan");
+    regions.forEach(function (r) {
+      lines.push("\"" + r + "\"," + regions.map(function (o) {
+        return o === r ? "" : similarity(
+          regionShares(ds, r), regionShares(ds, o)).toFixed(6);
+      }).join(",") + "," + similarity(
+        regionShares(ds, r), nationalShares(ds)).toFixed(6));
+    });
+    lines.push("# Difference in share from the first region " +
+      "(percentage points), selected dataset");
+    lines.push("group," + regions.slice(1).map(function (r) {
+      return "\"" + r + " minus " + regions[0] + " pp\"";
+    }).join(","));
+    Object.keys(data.labels).forEach(function (gid) {
+      var base = ds.groups[gid] && ds.groups[gid][regions[0]];
+      lines.push(gid + "," + regions.slice(1).map(function (r) {
+        var v = ds.groups[gid] && ds.groups[gid][r];
+        return v && base ? (v[1] - base[1]).toFixed(6) : "";
+      }).join(","));
+    });
+    lines.push("# First region compared with Uzbekistan, " +
+      "selected dataset: region share, national share, " +
+      "difference pp, relative concentration");
+    lines.push("group,region_share_pct,national_share_pct," +
+      "difference_pp,relative_concentration");
+    Object.keys(data.labels).forEach(function (gid) {
+      var v = ds.groups[gid] && ds.groups[gid][regions[0]];
+      var nShare = ds.national[gid] !== undefined
+        ? 100 * ds.national[gid] / ds.denominator : null;
+      lines.push(gid + "," + (v ? v[1] : "") + "," +
+        (nShare === null ? "" : nShare.toFixed(6)) + "," +
+        (v && nShare !== null
+          ? (v[1] - nShare).toFixed(6) : "") + "," +
+        (v && nShare ? (v[1] / nShare).toFixed(6) : ""));
+    });
+    lines.push("# 2021 administrative estimate vs 2026 census: " +
+      "arithmetic difference in share (pp), NOT measured " +
+      "demographic change; empty = not separately published");
+    lines.push("region,group,share_2021_estimate_pct," +
+      "share_2026_census_pct,arithmetic_difference_pp");
+    regions.forEach(function (r) {
+      Object.keys(data.labels).forEach(function (gid) {
+        var e = data.datasets.egov2021.groups[gid];
+        var n = data.datasets.nsc2026.groups[gid];
+        var ev = e && e[r], nv = n && n[r];
+        lines.push("\"" + r + "\"," + gid + "," +
+          (ev ? ev[1] : "") + "," + (nv ? nv[1] : "") + "," +
+          (ev && nv ? (nv[1] - ev[1]).toFixed(6) : ""));
+      });
+    });
     if (typeof URL === "undefined" || !URL.createObjectURL) return;
     var a = document.createElement("a");
     a.href = URL.createObjectURL(
@@ -348,6 +574,7 @@
   try {
     var q = new URLSearchParams(location.search);
     if (data.datasets[q.get("dataset")]) selDs.value = q.get("dataset");
+    if (q.get("national") === "1") nationalOpen = true;
     if (q.get("regions")) {
       var wanted = q.get("regions").split(",").map(function (s) {
         return data.regions.filter(function (r) {
@@ -360,6 +587,13 @@
   } catch (e) { /* no query string */ }
   sels.concat([selDs]).filter(Boolean).forEach(function (sel) {
     sel.addEventListener("change", render);
+  });
+  if (natBtn) natBtn.addEventListener("click", function () {
+    nationalOpen = !nationalOpen;
+    render();
+    if (nationalOpen && natSection &&
+        natSection.scrollIntoView)
+      natSection.scrollIntoView();
   });
   render();
 })();

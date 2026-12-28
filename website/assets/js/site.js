@@ -12,7 +12,8 @@
   // are dropped rather than forwarded blindly.
   var COMPAT = ["dataset", "group", "mode", "measure",
     "classification", "region", "regions", "legend", "labels",
-    "values", "year", "comparable", "indicator", "rank_nsc2026",
+    "values", "year", "comparable", "compare", "national",
+    "indicator", "rank_nsc2026",
     "rank_egov2021", "return"];
   function langHref(base) {
     try {
@@ -26,7 +27,7 @@
     } catch (e) { return base; }
   }
   var langLinks = document.querySelectorAll
-    ? document.querySelectorAll(".lang a[hreflang]") : [];
+    ? document.querySelectorAll(".lang-menu a[hreflang]") : [];
   Array.prototype.forEach.call(langLinks, function (a) {
     var base = a.getAttribute("href");
     a.href = langHref(base);
@@ -57,6 +58,91 @@
       }
     }
   } catch (e) { /* no return state */ }
+
+  // --- 3.0 M4: theme + remembered language (P9/P10) ---
+  var LANGC = (document.documentElement.lang || "en")
+    .toLowerCase().replace("uz-latn", "uz")
+    .replace("uz-cyrl", "uz-cyrl");
+  var THEME_STR = {
+    en: {dark: "Dark mode", light: "Light mode"},
+    uz: {dark: "Tungi rejim", light: "Kunduzgi rejim"},
+    "uz-cyrl": {dark: "Тунги режим", light: "Кундузги режим"},
+    ru: {dark: "Тёмная тема", light: "Светлая тема"},
+    kaa: {dark: "Qarańǵı rejim", light: "Jarıq rejim"}};
+  function store(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function read(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function currentTheme() {
+    var t = (document.documentElement.dataset || {}).theme;
+    if (t === "dark" || t === "light") return t;
+    return (window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ? "dark" : "light";
+  }
+  function applyTheme(t, save) {
+    (document.documentElement.dataset ||
+      (document.documentElement.dataset = {})).theme = t;
+    if (save) store("ethno-theme", t);
+    var btn = document.querySelector("[data-theme-toggle]");
+    if (btn) {
+      var str = THEME_STR[LANGC] || THEME_STR.en;
+      btn.textContent = t === "dark" ? str.light : str.dark;
+      btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    }
+    return t;
+  }
+  var themeBtn = document.querySelector("[data-theme-toggle]");
+  if (themeBtn) {
+    applyTheme(currentTheme(), false);
+    themeBtn.addEventListener("click", function () {
+      applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+    });
+  }
+  // Remembered language: stored only on an explicit switcher
+  // click; redirect happens only on the English root home page,
+  // never on a deep link (data-root-home is set only there, and
+  // only the English tree redirects).
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".lang-menu a[data-lang]"),
+    function (a) {
+      a.addEventListener("click", function () {
+        store("ethno-lang", a.getAttribute("data-lang"));
+      });
+    });
+  function rootRedirectTarget() {
+    if (!document.documentElement.hasAttribute ||
+        !document.documentElement.hasAttribute("data-root-home"))
+      return null;
+    if (LANGC !== "en") return null;
+    var want = read("ethno-lang");
+    if (!want || want === "en" ||
+        ["uz", "uz-cyrl", "ru", "kaa"].indexOf(want) === -1)
+      return null;
+    return want + "/" + (location.search || "") +
+      (location.hash || "");
+  }
+  var redirect = rootRedirectTarget();
+  if (redirect) location.replace(redirect);
+  // About accordion: open the section a fragment link points to.
+  function openFragment() {
+    if (!location.hash) return;
+    var el = document.getElementById(
+      decodeURIComponent(location.hash.slice(1)));
+    if (!el) return;
+    var d = el.closest ? el.closest("details") : null;
+    if (d) d.open = true;
+    if (el.tagName === "DETAILS") el.open = true;
+  }
+  openFragment();
+  window.addEventListener("hashchange", openFragment);
+  if (typeof window !== "undefined") {
+    window.__ethnoPrefs = {applyTheme: applyTheme,
+      currentTheme: currentTheme,
+      rootRedirectTarget: rootRedirectTarget, lang: LANGC};
+  }
   var input = document.querySelector("[data-filter-input]");
   if (!input) return;
   var list = document.querySelector("[data-filter-list]");

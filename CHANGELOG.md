@@ -1,5 +1,127 @@
 # Changelog
 
+## 2026-12-28 — EthnoAtlas 3.0 Milestone 5 (P13–P15, final QA)
+
+- P13 Mobile/performance: 94 headless-Chromium loads (18 pages
+  at 360/1440px; 8 pages at 320/360/390/412/768/1024/1440/
+  1920px; dark scheme; landscape 844×390) — horizontal overflow
+  0px and console errors 0 everywhere; CLS 0 in 91 loads, max
+  0.0128. Lab page weights recorded honestly (home HTML
+  151,985 B, Analysis 260,981 B, CSS 39,692 B, map.js 69,790 B;
+  no Lighthouse run, no field CWV claim).
+- P14 Accessibility: computed WCAG AA contrast for all
+  text/background token pairs in light and dark schemes (all
+  ≥4.5:1); keyboard walk, labels, aria references, heading
+  order and target sizes audited in-browser. Three defects
+  found and fixed (CSS only, checker-guarded): mobile menu
+  label overlapping the language/theme controls ≤52rem;
+  language dropdown clipping off-screen at 844px landscape;
+  classification select 19px tall (now 44px).
+- P15 Critical review: `reports/critical_review_3_0.md` scored
+  **84/100** (UX 16.5/20, cartography 12/15, credibility
+  13.5/15, integrity 14/15, design 8/10, analytics 8.5/10,
+  mobile 4/5, performance 3.5/5, accessibility 4/5) with
+  evidence, honest weaknesses and backlog. Final report
+  `reports/phase3_final.md` (features, QA, screenshots list,
+  407-file / 27.38 MB push inventory in ~2.4 MB batches).
+- Downloads verified: 475 references, 0 missing; manifest
+  SHA-256 all match. Five languages, 240 pages. check_site
+  99,906/0, JS smoke 1,365/0, repo tests 32/32. Screenshots
+  `~/workspace/your_files/ethnoatlas-3-0/m5/`. Built locally,
+  **not pushed** — EthnoAtlas 3.0 complete locally.
+
+## 2026-12-28 — EthnoAtlas 3.0 Milestone 4 (P8–P12)
+
+- P8 Citations: About is an eleven-section accordion (project
+  and objectives; researcher and independence with ORCID;
+  sources and archive with the Demoscope Weekly open-licence
+  per-census source links; methodology; correspondence and
+  comparability; limitations; ethics; licensing; citation with
+  APA/BibTeX/RIS generator; revision history; contact and
+  corrections). Data pages keep only essential labels —
+  2026 Census (final) · 15 Jan 2026, 2021 Administrative
+  Estimate (not a census), year Census · Historical
+  boundaries — plus denominators. Export attribution preserved.
+- P9 Visual/dark: navy/teal/turquoise/blue/gold palette with
+  AA blue in both schemes; persisted light/dark toggle
+  (system preference by default); more whitespace/hierarchy.
+- P10 Multilingual: compact language dropdown; remembered
+  language redirects only from the English root home page,
+  never from deep links; page and URL state preserved.
+- P11 Search: typo tolerance by bounded edit distance
+  (exact matches first, categorized results, five
+  scripts/transliteration/partial; years never fuzzy).
+- P12 Integrity: `docs/data_integrity.md`; generated
+  `downloads/source_registry.csv` and SHA-256
+  `downloads/manifest.csv`; checker guards registry,
+  manifest hashes, duplicate keys/rows and attribution
+  headers in every export. Dataset version stays 0.7.0
+  (data unchanged).
+- Five languages (2,907 strings/dictionary; UZ-Cyrl derived).
+  check_site 99,903/0, JS smoke 1,365/0, repo tests 32/32.
+  Built locally, **not pushed**.
+
+## 2026-12-28 — EthnoAtlas 3.0 Milestone 2 (P7 Analysis tab workspace)
+
+- Analysis rebuilt as an eight-tab workspace (Overview /
+  Diversity / Concentration / Composition / Similarity /
+  Urbanisation / Gender / Historical) replacing the long page:
+  every panel server-rendered, JS tab switching with URL hash
+  state and arrow-key navigation, legacy `#matrix` /
+  `#urban-rural` anchors mapped to their tabs, no-JS fallback
+  shows all panels with anchor tab links. Each tab opens with
+  a generated plain-language main finding; method/formula in
+  expandable notes; citations once in About, compact source
+  label per visual.
+- Indicators: F, Shannon H, effective number, HHI, CR1/3/5,
+  LQ, dissimilarity D, plus Simpson diversity shown as the
+  identity it is (Simpson = F exactly, never independent
+  evidence), regional composition similarity matrix with
+  most/least similar pairs and Jensen–Shannon divergence
+  (nats), region-vs-national similarity/JSD, and 1989→2026
+  percentage-point change for groups named in both censuses.
+  Category treatment, denominators and the 2026 truncation
+  lower bound stated per tab; 2021 vs 2026 diversity never
+  compared directly. Validation 2026 F = 0.198868,
+  H = 0.525154, effective = 1.690719, HHI = 0.801132 asserted
+  at build, in check_site and in the JS smoke test.
+- New CSVs: analysis-similarity-2026 (91 pairs),
+  analysis-similarity-national-2026,
+  analysis-pp-change-1989-2026; Simpson column added to the
+  diversity/historical CSVs. Search indicators deep-link to
+  tabs. Five languages (2,777 strings/dictionary; UZ-Cyrl via
+  `make_uz_cyrl.py`, Jensen exception Йенсен). Built locally,
+  **not pushed**.
+
+## 2026-12-28 — EthnoAtlas 3.0 Milestone 1 (benchmarking, IA, homepage, cartography)
+
+- Benchmarking matrix: `reports/benchmarking_3_0.md` (focused
+  update of the 2026-12-26 report; OWID/ONS/US Census/Pantheon/
+  Data Commons/PopulationPyramid/Pudding/IPUMS/ABS/MacroMicro).
+- P1 IA: eight-item single-row nav (Home / Interactive Atlas /
+  Communities / History / Compare / Analysis / Research & Data /
+  About); dropdowns only where routes would orphan (Regions +
+  Languages under Interactive Atlas; Trends + 1939 districts
+  under History, landing = historical explorer). All URLs kept.
+- P2 Homepage: compact hero (title, explore-since-1926 subtitle,
+  slogan secondary), map 68% + always-visible national summary
+  panel 32% (region summary on selection; close/Esc returns to
+  national), map in first mobile viewport, four generated stats
+  below the map, three Discover pathways, four generated
+  evidence-linked findings (diversity leader, concentration
+  extreme, largest 1989–2026 share change among groups named in
+  both censuses, most similar regions by composition similarity).
+  Duplicated composition chart and census timeline removed from
+  home (data remain in Analysis/History/downloads).
+- P3 Cartography: plain indicator names, no M-codes in dropdowns
+  or captions (codes kept only as hidden search aliases);
+  classification and secondary controls in expandable Map
+  settings; keyboard navigation (arrows move between regions,
+  Space/Enter opens, Esc returns to national); zoom/pan/
+  fullscreen/download/share preserved.
+- Five languages (2,678 strings/dictionary; UZ-Cyrl derived via
+  `make_uz_cyrl.py`). Built locally, **not pushed**.
+
 ## 2026-12-28 — Uzbek (Cyrillic) version; switcher label removed
 
 - Owner instruction: remove the "Til:"/"Language:" label before the

@@ -19,7 +19,7 @@
     Arial,"Noto Sans","DejaVu Sans",sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0D1B2A;--surface:#12283D;--text:#E8EEF5;
+  :root:not([data-theme="light"]){--bg:#0D1B2A;--surface:#12283D;--text:#E8EEF5;
     --muted:#A9BCD2;--border:#2A4258;--accent:#5EC8C4;
     --accent2:#7FD1CE;--focus:#F0B429;--gold-text:#D9A85C;
     --notice-bg:#16324A;--warn-bg:#2E2410;--warn-border:#D9A85C;
@@ -299,7 +299,7 @@ tr.is-selected th,tr.is-selected td{background:var(--warn-bg)}
 .map-controls label{display:block;font-weight:600;font-size:.92rem;
   margin-bottom:.25rem;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis}
-.map-controls select,.compare-controls select{font:inherit;
+.map-controls select,.compare-controls select,.map-advanced-grid select{font:inherit;
   padding:.5rem .6rem;min-height:2.75rem;border:2px solid var(--muted);
   border-radius:6px;background:var(--surface);color:var(--text);
   width:100%;max-width:100%;text-overflow:ellipsis}
@@ -427,7 +427,10 @@ main{padding-top:.7rem}
 .lang{font-size:.82rem}
 @media (max-width:52rem){
   header.site .wrap{position:relative}
-  .nav-toggle-label{position:absolute;top:.35rem;right:1rem}
+  /* In flow below the masthead: absolute top-right (pre-3.0)
+     overlapped the language/theme controls added in M4
+     (M5 QA screenshot, 2026-12-28). */
+  .nav-toggle-label{position:static;padding:.45rem .2rem .2rem}
   .masthead{padding-top:.5rem}
   .hero h1{font-size:1.45rem}
   .hero-support{font-size:.98rem}
@@ -597,9 +600,215 @@ table.matrix th[scope="col"]{writing-mode:horizontal-tb}
 td a,th a{display:inline-block;padding:.3rem .15rem;min-height:1.5rem}
 input[type="checkbox"],input[type="radio"]{width:1.5rem;height:1.5rem;accent-color:#006D77}
 
-@media screen and (max-width: 48rem){
-  .map-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-  .map-controls>div:nth-child(-n+2){grid-column:1/-1}
-  .map-controls label{white-space:normal;font-size:.875rem}
-  .map-controls select{font-size:1rem}
+/* ---------- 3.0 Milestone 1: IA, homepage, cartography ---------- */
+/* Eight-item nav, single row on desktop in every language:
+   fluid size keeps the longest (Russian/Karakalpak) labels on
+   one line down to the mobile-menu breakpoint. */
+nav.main ul{gap:.1rem .3rem}
+nav.main a{font-size:clamp(.8rem,1.55vw,.95rem);padding:.45rem .25rem}
+/* Compact hero: title, subtitle, slogan secondary. No support
+   paragraph or action buttons duplicating the nav. */
+.hero{padding:.2rem 0 0}
+.hero-subtitle{max-width:42rem;margin:.15rem auto .1rem;
+  text-align:center;font-size:1.05rem;color:var(--text)}
+.hero-slogan{font-size:.98rem;margin:.1rem auto .2rem}
+/* Map dominant (68%) + always-visible summary panel (32%). */
+.map-layout{display:grid;align-items:start;gap:1rem;
+  grid-template-columns:minmax(0,68fr) minmax(0,32fr)}
+.map-block.panel-open .map-layout{display:grid;
+  grid-template-columns:minmax(0,68fr) minmax(0,32fr)}
+.region-panel{max-height:none}
+.panel-hint{color:var(--muted);font-size:.9rem}
+.panel-close[hidden]{display:none}
+/* Three controls in one row (classification moved into the
+   expandable map settings). */
+.map-controls>div{flex:1 1 0}
+.map-controls>div:first-child{flex-grow:1.35}
+.map-controls>div:last-child{flex-grow:1}
+.map-advanced-grid .map-toggles{align-items:center}
+/* Discover: three pathways; findings: 2x2 on desktop. */
+.discover-pathways{grid-template-columns:repeat(3,minmax(0,1fr))}
+.findings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.key-stats{margin:.8rem 0 .4rem}
+@media (max-width:52rem){
+  /* Map in the first mobile viewport: compact header + hero,
+     panel below the map (never a fixed sheet covering it). */
+  .masthead{gap:.25rem .8rem;padding:.4rem 0 .1rem}
+  .brand .title{font-size:1.15rem}
+  .brand .logo{width:2rem;height:2rem}
+  .site-search input{min-height:2.5rem;padding:.4rem .6rem}
+  .lang{font-size:.78rem}
+  main{padding-top:.45rem}
+  .hero h1{font-size:1.38rem}
+  .hero-subtitle{font-size:.97rem;line-height:1.45}
+  .hero-slogan{font-size:.92rem}
+  .map-block>h2{font-size:1.12rem;margin:.35rem 0 .15rem}
+  .map-layout,.map-block.panel-open .map-layout{display:block}
+  .region-panel{position:static;max-height:none;margin-top:.7rem;
+    border-radius:var(--radius);box-shadow:none}
+  .discover-pathways,.findings-grid{grid-template-columns:1fr}
+  figure.chart{padding:.5rem}
+}
+
+/* ---------- 3.0 P7: Analysis tab workspace ---------- */
+/* Tab links are anchors: without JS every panel is visible and
+   the links jump; with JS one panel shows and the hash holds
+   the tab. Print always shows every panel. */
+.analysis-tabs{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;
+  margin:1rem auto .6rem;max-width:64rem}
+.analysis-tabs a{display:inline-flex;align-items:center;min-height:2.75rem;
+  padding:.4rem .65rem;font-size:.95rem;border:2px solid var(--teal);border-radius:999px;
+  background:var(--surface);color:var(--text);font-weight:600;
+  text-decoration:none}
+.analysis-tabs a:hover{text-decoration:underline}
+.analysis-tabs a[aria-selected="true"]{background:#102A43;
+  border-color:#102A43;color:#fff}
+.analysis-tabs a:focus-visible{outline:3px solid var(--gold-text);
+  outline-offset:2px}
+.analysis-panel{max-width:62rem;margin:0 auto}
+.analysis-panel[hidden]{display:none}
+.analysis-panel>h2{text-align:center}
+.main-finding{max-width:46rem;margin:.6rem auto 1rem;padding:.7rem 1rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-left:5px solid var(--gold);border-radius:var(--radius);
+  font-size:1.02rem;text-align:left}
+@media print{
+  .analysis-tabs{display:none}
+  .analysis-panel[hidden]{display:block}
+}
+
+/* ---------- 3.0 M3: communities / history / compare ---------- */
+.card-aliases{color:var(--muted);font-size:.9rem;overflow-wrap:break-word}
+#community-controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;
+  align-items:end;justify-content:center;text-align:left}
+#community-controls label{display:block;font-size:.9rem}
+#community-controls p{flex-basis:100%;text-align:center;margin:.2rem 0}
+.history-timeline{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;
+  margin:1rem 0 .4rem;padding:0;justify-content:center}
+.history-timeline li{flex:1 1 6.2rem;max-width:9rem}
+.timeline-stop{width:100%;font:inherit;cursor:pointer;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:.45rem .3rem;color:var(--text);text-align:center}
+.timeline-stop .year{display:block;font-weight:800;color:var(--navy)}
+.timeline-stop .kind{display:block;font-size:.76rem;color:var(--muted)}
+.timeline-stop:hover{border-color:var(--turquoise)}
+.timeline-stop.is-selected{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.timeline-stop:focus-visible,.button-link:focus-visible,
+#compare-national-btn:focus-visible{outline:3px solid var(--focus,#159E9C);outline-offset:2px}
+.explorer-selected{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:.55rem .8rem}
+.button-link,#compare-national-btn{display:inline-block;font:inherit;font-weight:700;
+  background:#102A43;color:#fff;border:1px solid #102A43;
+  border-radius:var(--radius);padding:.55rem 1rem;text-decoration:none;cursor:pointer}
+.button-link:hover,#compare-national-btn:hover{background:#006D77}
+@media (max-width:640px){
+  .history-timeline li{flex-basis:4.6rem}
+  #community-controls>*{flex:1 1 100%}
+}
+@media print{
+  .history-timeline,#community-controls,#compare-national-btn{display:none}
+}
+#community-controls>div{flex:1 1 13rem;display:flex;flex-direction:column;gap:.3rem}
+#community-controls input,#community-controls select{width:100%;box-sizing:border-box}
+.compare-national-action{text-align:center;margin:.8rem 0}
+.explorer-controls{display:flex;flex-wrap:wrap;gap:.6rem .8rem;
+  align-items:end;justify-content:center;text-align:left}
+.explorer-controls fieldset{flex-basis:100%}
+.explorer-controls p{flex-basis:100%;text-align:center}
+@media (max-width:640px){
+  #compare-national-btn{width:100%;box-sizing:border-box}
+  .explorer-controls>*{flex:1 1 100%}
+  .explorer-controls button{flex:1 1 40%}
+}
+#community-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));align-items:end}
+#community-controls p{grid-column:1/-1}
+
+/* ---------- 3.0 M4: P8 About accordion, P9 visual/dark,
+   P10 language dropdown ---------- */
+/* Palette gains an AA blue beside navy/teal/turquoise/gold:
+   --blue #175E9E is 6.36:1 on --bg, 6.71:1 on white (light);
+   dark --blue #8FC1EA is 9.10:1 on dark --bg, 7.86:1 on dark
+   surface. Turquoise/gold remain decorative-only. */
+:root{--blue:#175E9E}
+:root[data-theme="dark"]{--bg:#0D1B2A;--surface:#12283D;
+  --text:#E8EEF5;--muted:#A9BCD2;--border:#2A4258;
+  --accent:#5EC8C4;--accent2:#7FD1CE;--focus:#F0B429;
+  --gold-text:#D9A85C;--notice-bg:#16324A;--warn-bg:#2E2410;
+  --warn-border:#D9A85C;--navy:#E8EEF5;--teal:#5EC8C4;
+  --blue:#8FC1EA;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--blue:#8FC1EA;color-scheme:dark}
+  :root[data-theme="light"] .btn-primary{background:var(--teal)}
+  :root[data-theme="light"] .btn-primary:hover{background:var(--navy);
+    border-color:var(--navy)}
+}
+:root[data-theme="dark"] .btn-primary{background:#006D77;color:#FFFFFF}
+:root[data-theme="dark"] .btn-primary:hover{background:#159E9C;
+  border-color:#159E9C}
+/* Whitespace and hierarchy: more air around sections, centred
+   titles kept (owner rule), prose measure unchanged. */
+main{padding:1.4rem 0 3rem}
+h2{margin:2.2rem 0 .8rem}
+h3{margin:1.7rem 0 .5rem}
+.lede{margin-bottom:1.3rem}
+.card{padding:1.15rem}
+.finding{border-top-color:var(--blue)}
+/* Header tools: compact language dropdown + theme toggle. */
+.header-tools{display:flex;align-items:center;gap:.5rem;
+  margin-left:auto;position:relative}
+.site-search{margin-left:auto}
+.header-tools{margin-left:0}
+/* position:static so the dropdown anchors to .header-tools
+   (position:relative): anchored to the summary it clipped off
+   the left edge at ~844px landscape widths (M5 QA, 2026-12-28). */
+.lang-menu{position:static;margin:0;border:none;padding:0;
+  background:none}
+.lang-menu summary{cursor:pointer;list-style:none;
+  display:inline-flex;align-items:center;min-height:2.75rem;
+  padding:.4rem .6rem;border:2px solid var(--muted);
+  border-radius:6px;background:var(--surface);color:var(--text);
+  font-size:.9rem;font-weight:600;white-space:nowrap}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-list{position:absolute;right:0;top:calc(100% + .25rem);
+  z-index:25;list-style:none;margin:0;padding:.4rem;min-width:11rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 10px 28px rgba(16,42,67,.25)}
+.lang-list a,.lang-list strong{display:block;padding:.5rem .6rem;
+  border-radius:5px;text-decoration:none;color:var(--text)}
+.lang-list a:hover{background:var(--notice-bg)}
+.theme-toggle{font:inherit;font-size:.9rem;font-weight:600;
+  min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--muted);
+  border-radius:6px;background:var(--surface);color:var(--text);
+  cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--blue);color:var(--blue)}
+/* About accordion: one section per topic, native <details>
+   (works without JS; site.js opens the section a fragment
+   link points into). */
+.about-section{max-width:52rem;margin:.7rem auto;
+  padding:.2rem 1.1rem .8rem}
+.about-section summary{cursor:pointer;padding:.55rem 0;
+  list-style:none}
+.about-section summary::-webkit-details-marker{display:none}
+.about-section summary h2{display:inline;font-size:1.2rem;
+  margin:0;text-align:left}
+.about-section summary::after{content:" ▾";color:var(--blue);
+  font-weight:700}
+.about-section[open ] summary::after{content:" ▴"}
+.about-section h3{text-align:left}
+@media (max-width:52rem){
+  .header-tools{margin-left:auto}
+  .lang-menu summary,.theme-toggle{min-height:2.5rem;
+    font-size:.82rem;padding:.3rem .45rem}
+  main{padding-top:.6rem}
+}
+@media print{
+  .header-tools{display:none}
+  .about-section{border:none}
+}
+@media (max-width:52rem){
+  .masthead{row-gap:.35rem}
+  .header-tools{flex-wrap:wrap;justify-content:flex-end;min-width:0}
+  .theme-toggle,.lang-menu summary{white-space:normal;text-align:center}
 }

@@ -1,10 +1,18 @@
-// EthnoAtlas UZ — analytical workspace (Phase 2.7, progressive
-// enhancement). Regional rankings re-render from the embedded
-// published counts: F, Shannon H, effective number, HHI and
-// CR1/CR3/CR5 are recomputed in the browser from unrounded counts,
-// each dataset separately (2026 k = 8 is a truncation lower bound,
-// never compared with 2021 k = 22). The server-rendered chart and
-// tables are complete without JavaScript.
+// EthnoAtlas UZ — Analysis tab workspace (3.0 P7, progressive
+// enhancement). Eight server-rendered panels (Overview, Diversity,
+// Concentration, Composition, Similarity, Urbanisation, Gender,
+// Historical): with JavaScript one panel shows at a time and the
+// tab lives in the URL hash (#diversity, #similarity, ...; legacy
+// #matrix -> Composition, #urban-rural -> Urbanisation); without
+// JavaScript every panel stays visible and the tab links are
+// ordinary anchors. Regional rankings re-render from the embedded
+// published counts: F, Simpson diversity (= F, an identity, never
+// independent), Shannon H, effective number, HHI and CR1/CR3/CR5
+// are recomputed in the browser from unrounded counts, each
+// dataset separately (2026 k = 8 is a truncation lower bound,
+// never compared with 2021 k = 22). Similarity, Jensen-Shannon
+// divergence, LQ, dissimilarity D and percentage-point change
+// are likewise recomputed from the embedded aggregates.
 (function () {
   "use strict";
   var dataEl = document.getElementById("analysis-data");
@@ -12,7 +20,13 @@
   var data = JSON.parse(dataEl.textContent);
   var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
   var SEQ = ["#102A43", "#006D77", "#159E9C"];
-  var COLS = ["region", "f", "h", "eff", "hhi", "cr1", "cr3", "cr5"];
+  var COLS = ["region", "f", "simpson", "h", "eff", "hhi",
+              "cr1", "cr3", "cr5"];
+  var TABS = data.tabs || ["overview", "diversity", "concentration",
+    "composition", "similarity", "urbanisation", "gender",
+    "historical"];
+  var LEGACY = {matrix: "composition", "urban-rural": "urbanisation"};
+  var currentTab = "overview";
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -22,9 +36,12 @@
     var t = v.toFixed(digits);
     return LANG === "en" ? t : t.replace(".", ",");
   }
-  function indices(counts) {
+  function sharesOf(counts) {
     var total = counts.reduce(function (a, b) { return a + b; }, 0);
-    var shares = counts.map(function (c) { return c / total; })
+    return counts.map(function (c) { return c / total; });
+  }
+  function indices(counts) {
+    var shares = sharesOf(counts)
       .sort(function (a, b) { return b - a; });
     var hhi = shares.reduce(function (a, x) { return a + x * x; }, 0);
     var h = -shares.reduce(function (a, x) {
@@ -33,18 +50,64 @@
       return shares.slice(0, n).reduce(function (a, x) {
         return a + x; }, 0) * 100;
     }
-    return {f: 1 - hhi, h: h, eff: Math.exp(h), hhi: hhi,
-            cr1: cr(1), cr3: cr(3), cr5: cr(5),
+    // Simpson diversity 1 - sum(s_i^2) IS fractionalization F.
+    return {f: 1 - hhi, simpson: 1 - hhi, h: h, eff: Math.exp(h),
+            hhi: hhi, cr1: cr(1), cr3: cr(3), cr5: cr(5),
             k: shares.length};
   }
-  function regionIndices(dsKey, region) {
+  function countsFor(dsKey, region) {
     var ds = data.datasets[dsKey];
-    var counts = region === null
-      ? Object.keys(ds.national).map(function (g) {
-          return ds.national[g]; })
-      : Object.keys(ds.regional[region]).map(function (g) {
-          return ds.regional[region][g]; });
-    return indices(counts);
+    var src = region === null ? ds.national : ds.regional[region];
+    return Object.keys(ds.national).map(function (g) {
+      return src[g]; });
+  }
+  function regionIndices(dsKey, region) {
+    return indices(countsFor(dsKey, region));
+  }
+  function similarityCounts(a, b) {
+    var p = sharesOf(a), q = sharesOf(b), s = 0;
+    for (var i = 0; i < p.length; i++) s += Math.abs(p[i] - q[i]);
+    return 1 - 0.5 * s;
+  }
+  function jsdCounts(a, b) {
+    var p = sharesOf(a), q = sharesOf(b), jsd = 0;
+    for (var i = 0; i < p.length; i++) {
+      var m = (p[i] + q[i]) / 2;
+      if (p[i] > 0) jsd += 0.5 * p[i] * Math.log(p[i] / m);
+      if (q[i] > 0) jsd += 0.5 * q[i] * Math.log(q[i] / m);
+    }
+    return jsd;
+  }
+  function pairSimilarity(dsKey, regionA, regionB) {
+    return similarityCounts(countsFor(dsKey, regionA),
+                            countsFor(dsKey, regionB));
+  }
+  function pairJsd(dsKey, regionA, regionB) {
+    return jsdCounts(countsFor(dsKey, regionA),
+                     countsFor(dsKey, regionB));
+  }
+  function lq(dsKey, gid, region) {
+    var ds = data.datasets[dsKey];
+    var regTotal = countsFor(dsKey, region)
+      .reduce(function (a, b) { return a + b; }, 0);
+    return (ds.regional[region][gid] / regTotal) /
+           (ds.national[gid] / ds.denominator);
+  }
+  function dissimilarity(dsKey, gid) {
+    var ds = data.datasets[dsKey];
+    var total = ds.national[gid];
+    var rest = ds.denominator - total, d = 0;
+    data.regions.forEach(function (r) {
+      var regTotal = countsFor(dsKey, r)
+        .reduce(function (a, b) { return a + b; }, 0);
+      d += Math.abs(ds.regional[r][gid] / total -
+                    (regTotal - ds.regional[r][gid]) / rest);
+    });
+    return 0.5 * d;
+  }
+  function ppChange(gid) {
+    var row = (data.pp_1989_2026 || {})[gid];
+    return row ? row.share_2026 - row.share_1989 : null;
   }
   function valueText(indicator, v) {
     if (indicator === "eff") return num(v, 2);
@@ -57,7 +120,8 @@
     var rows = data.regions.map(function (r) {
       return {region: r, value: regionIndices(dsKey, r)[indicator]};
     }).sort(function (a, b) { return b.value - a.value; });
-    var maxv = indicator === "f" || indicator === "hhi" ? 1
+    var maxv = indicator === "f" || indicator === "simpson" ||
+        indicator === "hhi" ? 1
       : Math.max.apply(null, rows.map(function (r) {
           return r.value; }));
     if (indicator.indexOf("cr") === 0) maxv = 100;
@@ -93,8 +157,6 @@
     if (!table) return;
     var dsKey = tableId.replace("rank-table-", "");
     var indicator = COLS[col];
-    // dir 1: indicators descending (largest first), region
-    // names ascending; dir -1 reverses either.
     var rows = data.regions.slice().sort(function (a, b) {
       if (indicator === "region")
         return dir * data.region_labels[a]
@@ -116,9 +178,90 @@
     table.setAttribute("data-order", rows.join("|"));
     table.setAttribute("data-sort-col", String(col));
   }
-  // URL state (Phase 2.10/2.11): ?rank_nsc2026=f&rank_egov2021=h
-  // (stable indicator ids, never translated labels), restored on
-  // load and carried across the language switch by site.js.
+
+  // ---- tabs: hash state, roving tabindex, arrow keys ----
+  function tabEls() {
+    return document.querySelectorAll
+      ? Array.prototype.slice.call(
+          document.querySelectorAll("[data-tab]")) : [];
+  }
+  function panelEls() {
+    return document.querySelectorAll
+      ? Array.prototype.slice.call(
+          document.querySelectorAll("[data-panel]")) : [];
+  }
+  function activateTab(id, opts) {
+    opts = opts || {};
+    if (LEGACY[id]) id = LEGACY[id];
+    if (TABS.indexOf(id) < 0) id = "overview";
+    currentTab = id;
+    tabEls().forEach(function (el) {
+      var on = el.getAttribute("data-tab") === id;
+      el.setAttribute("aria-selected", on ? "true" : "false");
+      el.setAttribute("tabindex", on ? "0" : "-1");
+      if (on && opts.focus && el.focus) el.focus();
+    });
+    panelEls().forEach(function (el) {
+      el.hidden = el.getAttribute("data-panel") !== id;
+    });
+    if (opts.hash) {
+      try {
+        var url = location.pathname + location.search + "#" + id;
+        if (opts.push && history.pushState)
+          history.pushState(null, "", url);
+        else
+          history.replaceState(null, "", url);
+      } catch (e) { /* sharing optional */ }
+    }
+    return id;
+  }
+  function tabFromHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    return LEGACY[h] || (TABS.indexOf(h) >= 0 ? h : "overview");
+  }
+  tabEls().forEach(function (el) {
+    el.addEventListener("click", function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      activateTab(el.getAttribute("data-tab"),
+                  {hash: true, push: true});
+    });
+    el.addEventListener("keydown", function (ev) {
+      var key = ev && ev.key;
+      var i = TABS.indexOf(el.getAttribute("data-tab"));
+      var next = null;
+      if (key === "ArrowRight") next = TABS[(i + 1) % TABS.length];
+      else if (key === "ArrowLeft")
+        next = TABS[(i - 1 + TABS.length) % TABS.length];
+      else if (key === "Home") next = TABS[0];
+      else if (key === "End") next = TABS[TABS.length - 1];
+      if (next) {
+        if (ev.preventDefault) ev.preventDefault();
+        activateTab(next, {hash: true, push: true, focus: true});
+      }
+    });
+  });
+  // in-page links to a tab (guide table, legacy anchors)
+  if (document.querySelectorAll) {
+    Array.prototype.forEach.call(
+      document.querySelectorAll('a[href^="#"]'), function (el) {
+        var target = (el.getAttribute("href") || "").slice(1);
+        if (TABS.indexOf(target) < 0 && !LEGACY[target]) return;
+        if (el.getAttribute("data-tab")) return;
+        el.addEventListener("click", function (ev) {
+          if (ev && ev.preventDefault) ev.preventDefault();
+          activateTab(target, {hash: true, push: true});
+        });
+      });
+  }
+  if (typeof window !== "undefined" && window.addEventListener)
+    window.addEventListener("hashchange", function () {
+      activateTab(tabFromHash(), {});
+    });
+  activateTab(tabFromHash(), {});
+
+  // URL state: ?rank_nsc2026=f&rank_egov2021=h (stable indicator
+  // ids), restored on load, carried across the language switch
+  // by site.js; the tab hash is preserved.
   function writeUrl() {
     try {
       var params = new URLSearchParams(location.search);
@@ -127,7 +270,8 @@
         if (sel) params.set("rank_" + dsKey, sel.value);
       });
       history.replaceState(null, "",
-        location.pathname + "?" + params.toString() + location.hash);
+        location.pathname + "?" + params.toString() +
+        "#" + currentTab);
     } catch (e) { /* sharing optional */ }
   }
   try {
@@ -165,6 +309,11 @@
   if (typeof window !== "undefined") {
     window.__ethnoAnalysis = {indices: indices,
       regionIndices: regionIndices, renderChart: renderChart,
-      sortTable: sortTable, data: data};
+      sortTable: sortTable, activateTab: activateTab,
+      pairSimilarity: pairSimilarity, pairJsd: pairJsd,
+      lq: lq, dissimilarity: dissimilarity, ppChange: ppChange,
+      tabs: TABS,
+      get currentTab() { return currentTab; },
+      data: data};
   }
 })();

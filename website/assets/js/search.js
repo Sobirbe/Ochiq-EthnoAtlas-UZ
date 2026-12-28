@@ -60,7 +60,7 @@
     s = String(s || "").toLowerCase()
       .replace(/[а-яёқғҳў]/g, function (c) { return CYR[c] || c; })
       .normalize("NFD").replace(/[̀-ͯ]/g, "")
-      .replace(/['‘’`ʼ]/g, "")
+      .replace(/ı/g, "i").replace(/['‘’`ʼ]/g, "")
       .replace(/sh/g, "s").replace(/ch/g, "c").replace(/zh/g, "j")
       .replace(/kh/g, "x").replace(/ts/g, "s").replace(/yu/g, "u")
       .replace(/ya/g, "a").replace(/[^a-z0-9]+/g, " ").trim();
@@ -93,7 +93,49 @@
       if (e._titles[i].indexOf(q) !== -1) return 3;
     for (i = 0; i < e._aliases.length; i++)
       if (e._aliases[i].indexOf(q) !== -1) return 4;
+    if (terms.every(function (t) {
+          return e._hay.indexOf(t) !== -1 || termFuzzy(e, t);
+        })) return 6;
     return terms.length > 1 ? 5 : 9;
+  }
+
+  // Typo tolerance (3.0 P11): bounded Damerau-Levenshtein
+  // (adjacent transposition costs 1). Threshold by term length:
+  // 1 edit for 4-6 letters, 2 for 7+; short terms and numbers
+  // (years) stay exact/substring only, so 1939 never fuzzy-matches
+  // 1926. Fuzzy hits rank after every exact/substring hit.
+  function editDistance(a, b, cap) {
+    if (Math.abs(a.length - b.length) > cap) return cap + 1;
+    var prev2 = null, prev = [], cur = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur[0] = i;
+      var best = cur[0];
+      for (j = 1; j <= b.length; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+                          prev[j - 1] + cost);
+        if (prev2 && i > 1 && j > 1 &&
+            a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+          cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > cap) return cap + 1;
+      prev2 = prev; prev = cur; cur = [];
+    }
+    return prev[b.length];
+  }
+  function fuzzyCap(term) {
+    if (/^[0-9]+$/.test(term) || term.length < 4) return 0;
+    return term.length >= 7 ? 2 : 1;
+  }
+  function termFuzzy(e, term) {
+    var cap = fuzzyCap(term);
+    if (!cap) return false;
+    var words = e._hay.split(" ");
+    for (var i = 0; i < words.length; i++)
+      if (editDistance(term, words[i], cap) <= cap) return true;
+    return false;
   }
   function load() {
     if (entries || loading) return;
@@ -113,7 +155,7 @@
     var terms = q.split(" ");
     var hits = entries.filter(function (e) {
       return terms.every(function (t) {
-        return e._hay.indexOf(t) !== -1;
+        return e._hay.indexOf(t) !== -1 || termFuzzy(e, t);
       });
     }).map(function (e) { return {e: e, s: score(e, q, terms)}; })
       .sort(function (a, b) {
@@ -179,6 +221,7 @@
   });
   // Exposed for the JS smoke test.
   window.__ethnoSearch = {norm: norm, score: score,
+    editDistance: editDistance, termFuzzy: termFuzzy,
     setEntries: function (list) { entries = list.map(prepare); },
     run: run, results: function () { return flat; }};
 })();

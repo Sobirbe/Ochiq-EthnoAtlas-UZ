@@ -1,9 +1,10 @@
-// EthnoAtlas UZ — advanced cartography + region panel (Phase
-// 2.4/2.5, progressive enhancement, zero dependencies). The
-// server-rendered default view (2026 census, Uzbeks, share) is
-// complete without JavaScript. Modes M01-M08 only where data
-// support them; M09/M10 national-only, M11 table-only and M12
-// no comparable pair are disabled with reasons in the markup.
+// EthnoAtlas UZ — advanced cartography + summary panel
+// (progressive enhancement, zero dependencies). The
+// server-rendered default view (2026 census, Uzbeks, population
+// share, national summary panel) is complete without JavaScript.
+// Indicators are shown only where data support them; urban/sex
+// are national-only, historical is table-only and change has no
+// comparable pair — those options are disabled with reasons.
 // Sequential teal-navy shading encodes value only, never group
 // identity; diverging scale only for location quotient near 1;
 // counts are proportional circles, never dot density.
@@ -82,24 +83,25 @@
   // date); full source/licence/attribution in About (#sources),
   // linked from every page footer.
   var SOURCES = {
-    nsc2026: "2026 census (final results) · Share of each region's population · National total: " +
+    nsc2026: "Source: NSC Census 2026 (final) · Share of each region's population · National total: " +
       "39,047,321 · 15 January 2026",
-    egov2021: "2021 administrative estimate (not a census) · Share of each region's population · National total: 34,558,891 · " +
+    egov2021: "Source: data.egov.uz 2021 administrative estimate " +
+      "(not a census) · Share of each region's population · National total: 34,558,891 · " +
       "1 January 2021 (inferred; see notes)"
   };
   var SOURCES_I18N = {
     uz: {
-      nsc2026: "2026-yilgi aholi röyxati (yakuniy natijalar) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 39 047 321 · 2026-yil 15-yanvar",
-      egov2021: "2021-yilgi maʼmuriy baho (aholi röyxati emas) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 34 558 891 · 2021-yil 1-yanvar (taxmin qilingan; izohlarni qarang)"},
+      nsc2026: "Manba: Davlat statistika qömitasi, 2026-yilgi aholi röyxati (yakuniy) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 39 047 321 · 2026-yil 15-yanvar",
+      egov2021: "Manba: data.egov.uz, 2021-yilgi maʼmuriy baho (aholi röyxati emas) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 34 558 891 · 2021-yil 1-yanvar (taxmin qilingan; izohlarni qarang)"},
     "uz-cyrl": {
-      nsc2026: "2026-йилги аҳоли рўйхати (якуний натижалар) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 39 047 321 · 2026-йил 15-январ",
-      egov2021: "2021-йилги маъмурий баҳо (аҳоли рўйхати эмас) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 34 558 891 · 2021-йил 1-январ (тахмин қилинган; изоҳларни қаранг)"},
+      nsc2026: "Манба: Давлат статистика қўмитаси, 2026-йилги аҳоли рўйхати (якуний) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 39 047 321 · 2026-йил 15-январ",
+      egov2021: "Манба: data.egov.uz, 2021-йилги маъмурий баҳо (аҳоли рўйхати эмас) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 34 558 891 · 2021-йил 1-январ (тахмин қилинган; изоҳларни қаранг)"},
     ru: {
-      nsc2026: "Перепись населения 2026 года (окончательные итоги) · Доля в населении каждого региона · Итого по стране: 39 047 321 · 15 января 2026 года",
-      egov2021: "Административная оценка 2021 года (не перепись) · Доля в населении каждого региона · Итого по стране: 34 558 891 · 1 января 2021 года (выведено; см. примечания)"},
+      nsc2026: "Источник: Госкомстат, перепись населения 2026 года (окончательные итоги) · Доля в населении каждого региона · Итого по стране: 39 047 321 · 15 января 2026 года",
+      egov2021: "Источник: data.egov.uz, административная оценка 2021 года (не перепись) · Доля в населении каждого региона · Итого по стране: 34 558 891 · 1 января 2021 года (выведено; см. примечания)"},
     kaa: {
-      nsc2026: "2026-jılǵı xalıq sanawı (juwmaqlawshı nátiyjeler) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 39 047 321 · 2026-jıl 15-yanvar",
-      egov2021: "2021-jılǵı administrativ bahalaw (xalıq sanawı emes) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 34 558 891 · 2021-jıl 1-yanvar (boljanǵan; eskertpelerdi qarań)"}
+      nsc2026: "Derek: Mámleketlik statistika komiteti, 2026-jılǵı xalıq sanawı (juwmaqlawshı) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 39 047 321 · 2026-jıl 15-yanvar",
+      egov2021: "Derek: data.egov.uz, 2021-jılǵı administrativ bahalaw (xalıq sanawı emes) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 34 558 891 · 2021-jıl 1-yanvar (boljanǵan; eskertpelerdi qarań)"}
   };
   var ABOUT = {en: "About", uz: "Loyiha haqida",
                "uz-cyrl": "Лойиҳа ҳақида", ru: "О проекте",
@@ -110,18 +112,16 @@
     return name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
   }
-  // Phase 2.4/2.5 strings: modes M01-M08, panel, downloads.
-  // M09 urban / M10 sex are national-only, M11 historical is
-  // table-only and M12 change has no comparable pair; those
-  // options are disabled in the markup with the reason stated.
+  // Indicator/panel/download strings, plain-language names
+  // (3.0: no M-codes shown to readers).
   var STR2 = {
-    en: {mode: {share: "Share of region (%)", count: "Count (persons)",
-        largest: "Largest published group, share (%)",
-        second: "Second-largest published group, share (%)",
-        fractionalisation: "Fractionalisation F",
-        shannon: "Shannon diversity H",
+    en: {mode: {share: "Population share", count: "Population count",
+        largest: "Largest ethnic group",
+        second: "Second-largest ethnic group",
+        fractionalisation: "Ethnic diversity",
+        shannon: "Diversity index — Shannon",
         effective: "Effective number of groups",
-        lq: "Location quotient"},
+        lq: "Relative concentration"},
       note: {share: "Share of each region's own population.",
         count: "Proportional circles at each region's label point; circle area encodes the count. Not a dot-density map: no settlement locations are shown.",
         largest: "Shading is the largest published group's share. “Other ethnic groups (aggregated)” is a residual of unpublished groups, never a single community.",
@@ -138,7 +138,7 @@
       aggregated: "Other ethnic groups (aggregated)",
       population: "Population", referenceDate: "Reference date",
       selectedGroup: "Selected group", ofNational: "of the group's national total lives here",
-      lqLabel: "Location quotient", diversity: "Diversity",
+      lqLabel: "Relative concentration", diversity: "Diversity",
       leading: "Leading published communities",
       urbanSex: "Urban share and sex ratio (national, 2026)",
       urban: "urban", womenPer100: "women per 100 men",
@@ -146,14 +146,16 @@
       historical: "Historical observations",
       historicalText: "National censuses 1926, 1939, 1959, 1970, 1979, 1989 (Trends page); 1939 districts and cities are a table only, on 1939 territories — no regional historical series is published here.",
       value: "Value", groupH: "Group",
-      continuousLegend: "low to high"},
-    uz: {mode: {share: "Hududdagi uluş (%)", count: "Son (kişi)",
-        largest: "Eng katta eʼlon qilingan guruh uluşi (%)",
-        second: "Ikkinçi eng katta eʼlon qilingan guruh uluşi (%)",
-        fractionalisation: "Fraksionallaşuv F",
-        shannon: "Şennon xilma-xilligi H",
+      continuousLegend: "low to high", uzbekistan: "Uzbekistan",
+      allRegions: "All regions", fullProfile: "Full profile",
+      selectRegion: "Select a region on the map for its summary."},
+    uz: {mode: {share: "Aholi uluşi", count: "Aholi soni",
+        largest: "Eng katta etnik guruh",
+        second: "Ikkinçi eng katta etnik guruh",
+        fractionalisation: "Etnik xilma-xillik",
+        shannon: "Xilma-xillik indeksi — Şennon",
         effective: "Guruhlarning effektiv soni",
-        lq: "Joylaşuv kvotsienti"},
+        lq: "Nisbiy jamlanganlik"},
       note: {share: "Har bir hududning öz aholisidagi uluş.",
         count: "Har bir hudud yorliği nuqtasidagi mutanosib doiralar; doira maydoni sonni bildiradi. Bu nuqta-zichlik xaritasi emas: yaşaş joylari körsatilmaydi.",
         largest: "Soyalanış — eng katta eʼlon qilingan guruh uluşi. “Boşqa etnik guruhlar (jami)” eʼlon qilinmagan guruhlar qoldiği, heç qaçan bitta jamoa emas.",
@@ -170,7 +172,7 @@
       aggregated: "Boşqa etnik guruhlar (jami)",
       population: "Aholi", referenceDate: "Hisob sanasi",
       selectedGroup: "Tanlangan guruh", ofNational: "guruhning mamlakat böyiça jami sonidan şu yerda yaşaydi",
-      lqLabel: "Joylaşuv kvotsienti", diversity: "Xilma-xillik",
+      lqLabel: "Nisbiy jamlanganlik", diversity: "Xilma-xillik",
       leading: "Yetakçi eʼlon qilingan jamoalar",
       urbanSex: "Şahar uluşi va jins nisbati (milliy, 2026)",
       urban: "şahar", womenPer100: "100 erkakka ayollar",
@@ -178,14 +180,16 @@
       historical: "Tarixiy kuzatuvlar",
       historicalText: "Milliy aholi röyxatlari 1926, 1939, 1959, 1970, 1979, 1989 (Tendensiyalar sahifasi); 1939 tuman va şaharlari faqat jadval, 1939 hududlarida — hududiy tarixiy qator bu yerda eʼlon qilinmaydi.",
       value: "Qiymat", groupH: "Guruh",
-      continuousLegend: "pastdan yuqoriga"},
-    "uz-cyrl": {mode: {share: "Ҳудуддаги улуш (%)", count: "Сон (киши)",
-        largest: "Энг катта эълон қилинган гуруҳ улуши (%)",
-        second: "Иккинчи энг катта эълон қилинган гуруҳ улуши (%)",
-        fractionalisation: "Фраксионаллашув Ф",
-        shannon: "Шеннон хилма-хиллиги Ҳ",
+      continuousLegend: "pastdan yuqoriga", uzbekistan: "Özbekiston",
+      allRegions: "Barça hududlar", fullProfile: "Töliq profil",
+      selectRegion: "Hudud xulosasini köriş uçun xaritada uni tanlang."},
+    "uz-cyrl": {mode: {share: "Аҳоли улуши", count: "Аҳоли сони",
+        largest: "Энг катта этник гуруҳ",
+        second: "Иккинчи энг катта этник гуруҳ",
+        fractionalisation: "Этник хилма-хиллик",
+        shannon: "Хилма-хиллик индекси — Шеннон",
         effective: "Гуруҳларнинг эффектив сони",
-        lq: "Жойлашув квоциэнти"},
+        lq: "Нисбий жамланганлик"},
       note: {share: "Ҳар бир ҳудуднинг ўз аҳолисидаги улуш.",
         count: "Ҳар бир ҳудуд ёрлиғи нуқтасидаги мутаносиб доиралар; доира майдони сонни билдиради. Бу нуқта-зичлик харитаси эмас: яшаш жойлари кўрсатилмайди.",
         largest: "Сояланıш — энг катта эълон қилинган гуруҳ улуши. “Бошқа этник гуруҳлар (жами)” эълон қилинмаган гуруҳлар қолдиғи, ҳеч қачан битта жамоа эмас.",
@@ -202,7 +206,7 @@
       aggregated: "Бошқа этник гуруҳлар (жами)",
       population: "Аҳоли", referenceDate: "Ҳисоб санаси",
       selectedGroup: "Танланган гуруҳ", ofNational: "гуруҳнинг мамлакат бўйича жами сонидан шу ерда яшайди",
-      lqLabel: "Жойлашув квоциэнти", diversity: "Хилма-хиллик",
+      lqLabel: "Нисбий жамланганлик", diversity: "Хилма-хиллик",
       leading: "Етакчи эълон қилинган жамоалар",
       urbanSex: "Шаҳар улуши ва жинс нисбати (миллий, 2026)",
       urban: "шаҳар", womenPer100: "100 эркакка аёллар",
@@ -210,14 +214,16 @@
       historical: "Тарихий кузатувлар",
       historicalText: "Миллий аҳоли рўйхатлари 1926, 1939, 1959, 1970, 1979, 1989 (Тенденциялар саҳифаси); 1939 туман ва шаҳарлари фақат жадвал, 1939 ҳудудларида — ҳудудий тарихий қатор бу ерда эълон қилинмайди.",
       value: "Қиймат", groupH: "Гуруҳ",
-      continuousLegend: "пастдан юқорига"},
-    ru: {mode: {share: "Доля в регионе (%)", count: "Численность (человек)",
-        largest: "Крупнейшая опубликованная группа, доля (%)",
-        second: "Вторая по величине опубликованная группа, доля (%)",
-        fractionalisation: "Фракционализация F",
-        shannon: "Разнообразие Шеннона H",
+      continuousLegend: "пастдан юқорига", uzbekistan: "Ўзбекистон",
+      allRegions: "Барча ҳудудлар", fullProfile: "Тўлиқ профил",
+      selectRegion: "Ҳудуд хулосасини кўриш учун харитада уни танланг."},
+    ru: {mode: {share: "Доля населения", count: "Численность населения",
+        largest: "Крупнейшая этническая группа",
+        second: "Вторая по величине этническая группа",
+        fractionalisation: "Этническое разнообразие",
+        shannon: "Индекс разнообразия — Шеннон",
         effective: "Эффективное число групп",
-        lq: "Коэффициент локализации"},
+        lq: "Относительная концентрация"},
       note: {share: "Доля в собственном населении каждого региона.",
         count: "Пропорциональные круги в точке подписи каждого региона; площадь круга кодирует численность. Это не карта точечной плотности: места поселений не показаны.",
         largest: "Заливка — доля крупнейшей опубликованной группы. «Другие этнические группы (агрегировано)» — остаток неопубликованных групп, никогда не одна община.",
@@ -234,7 +240,7 @@
       aggregated: "Другие этнические группы (агрегировано)",
       population: "Население", referenceDate: "Дата учёта",
       selectedGroup: "Выбранная группа", ofNational: "от общей численности группы по стране живёт здесь",
-      lqLabel: "Коэффициент локализации", diversity: "Разнообразие",
+      lqLabel: "Относительная концентрация", diversity: "Разнообразие",
       leading: "Ведущие опубликованные общины",
       urbanSex: "Доля городского населения и соотношение полов (по стране, 2026)",
       urban: "городское", womenPer100: "женщин на 100 мужчин",
@@ -242,14 +248,16 @@
       historical: "Исторические наблюдения",
       historicalText: "Национальные переписи 1926, 1939, 1959, 1970, 1979, 1989 (страница «Тенденции»); районы и города 1939 года — только таблица, на территориях 1939 года — региональный исторический ряд здесь не опубликован.",
       value: "Значение", groupH: "Группа",
-      continuousLegend: "от низкого к высокому"},
-    kaa: {mode: {share: "Aymaqtaǵı úles (%)", count: "San (adam)",
-        largest: "Eń úlken járiyalanǵan topar úlesi (%)",
-        second: "Ekinshi eń úlken járiyalanǵan topar úlesi (%)",
-        fractionalisation: "Frakcionallasıw F",
-        shannon: "Shennon hár túrliligi H",
+      continuousLegend: "от низкого к высокому", uzbekistan: "Узбекистан",
+      allRegions: "Все регионы", fullProfile: "Полный профиль",
+      selectRegion: "Выберите регион на карте, чтобы увидеть его сводку."},
+    kaa: {mode: {share: "Xalıq úlesi", count: "Xalıq sanı",
+        largest: "Eń úlken etnikalıq topar",
+        second: "Ekinshi eń úlken etnikalıq topar",
+        fractionalisation: "Etnikalıq hár túrlilik",
+        shannon: "Hár túrlilik indeksi — Shennon",
         effective: "Toparlardıń effektiv sanı",
-        lq: "Jaylasıw kvocienti"},
+        lq: "Salıstırmalı jıynalǵanlıq"},
       note: {share: "Hár bir aymaqtıń óz xalqındaǵı úles.",
         count: "Hár bir aymaq belgisi noqatındaǵı proporcional sheńberler; sheńber maydanı sandı bildiredi. Bul noqat-tıǵızlıq kartası emes: jasaw orınları kórsetilmeydi.",
         largest: "Reńlew — eń úlken járiyalanǵan topar úlesi. “Basqa etnikalıq toparlar (jámi)” járiyalanbaǵan toparlar qaldıǵı, hesh qashan bir jámáát emes.",
@@ -266,7 +274,7 @@
       aggregated: "Basqa etnikalıq toparlar (jámi)",
       population: "Xalıq", referenceDate: "Esap sánesi",
       selectedGroup: "Tańlanǵan topar", ofNational: "topardıń mámleket boyınsha jámi sanınan usı jerde jasaydı",
-      lqLabel: "Jaylasıw kvocienti", diversity: "Hár túrlilik",
+      lqLabel: "Salıstırmalı jıynalǵanlıq", diversity: "Hár túrlilik",
       leading: "Jetekshi járiyalanǵan jámáátler",
       urbanSex: "Qala úlesi hám jınıs qatnası (milliy, 2026)",
       urban: "qala", womenPer100: "100 erkekke hayallar",
@@ -274,7 +282,9 @@
       historical: "Tariyxıy baqlawlar",
       historicalText: "Milliy xalıq sanawları 1926, 1939, 1959, 1970, 1979, 1989 (Tendenciyalar beti); 1939 rayonları hám qalaları tek keste, 1939 aymaqlarında — aymaqlıq tariyxıy qatar bul jerde járiyalanbaydı.",
       value: "Mánis", groupH: "Topar",
-      continuousLegend: "tómennen joqarıǵa"}
+      continuousLegend: "tómennen joqarıǵa", uzbekistan: "Ózbekstan",
+      allRegions: "Barlıq aymaqlar", fullProfile: "Tolıq profil",
+      selectRegion: "Aymaq juwmaǵın kóriw ushın kartadan aymaqtı tańlań."}
   };
   var T2 = STR2[LANG] || STR2.en;
   var DIVERGING = ["#C98A3D", "#E8DCC0", "#E6F2F2", "#2E8B8B", "#102A43"];
@@ -369,6 +379,7 @@
         panelTitle = el("panel-title"), panelBody = el("panel-body"),
         panelProfile = el("panel-profile"),
         panelCompare = el("panel-compare"),
+        panelClose = el("panel-close"),
         searchInput = el("region-search"),
         svg = el("svg"), figure = el("figure");
     var prefix = block.getAttribute("data-prefix") ||
@@ -402,7 +413,9 @@
     function sourceHtml(dsKey, mode) {
       var base = (SOURCES_I18N[LANG] || SOURCES)[dsKey];
       if (mode === "count") base = base.replace(T.shareRegion, T.countRegion);
-      return "<p class=\"source\">" + base + "</p>";
+      return "<p class=\"source\">" + base +
+        " · <a href=\"" + prefix + "about/#sources\">" +
+        (ABOUT[LANG] || ABOUT.en) + "</a></p>";
     }
     function compute(dsKey, gid, mode) {
       var ds = data.datasets[dsKey], values = {}, extra = {};
@@ -651,8 +664,10 @@
         "<th scope=\"col\" class=\"num\">" + T.denomH + "</th>" +
         "</tr></thead><tbody>" + rows + "</tbody></table></div>";
       sourceBox.innerHTML = sourceHtml(dsKey, mode);
-      if (selectedRegion && panel && !panel.hidden)
-        fillPanel(selectedRegion);
+      if (panel && !isMini) {
+        if (selectedRegion) fillPanel(selectedRegion);
+        else fillNational();
+      }
     }
     function stateParams() {
       var params = new URLSearchParams();
@@ -674,6 +689,58 @@
           location.hash);
       } catch (e) { /* file:// or stub: sharing is optional */ }
     }
+    function fillNational() {
+      // Default panel (3.0): national summary, always visible.
+      if (!panel) return;
+      var dsKey = dsSel ? dsSel.value : data.default_dataset;
+      var gid = grpSel ? grpSel.value : data.fixed_group;
+      var ds = data.datasets[dsKey];
+      var shares = Object.keys(ds.national).map(function (g) {
+        return ds.national[g] / ds.denominator; });
+      var f = 1 - shares.reduce(function (a, x) {
+        return a + x * x; }, 0);
+      var h = -shares.reduce(function (a, x) {
+        return x > 0 ? a + x * Math.log(x) : a; }, 0);
+      var leading = Object.keys(ds.national).map(function (g) {
+        return {gid: g, count: ds.national[g],
+                share: 100 * ds.national[g] / ds.denominator};
+      }).sort(function (a, b) { return b.count - a.count; })
+        .slice(0, 3);
+      panel.hidden = false;
+      if (panel.removeAttribute) panel.removeAttribute("data-region");
+      panelTitle.textContent = T2.uzbekistan;
+      var html = "<dl class=\"panel-facts\">" +
+        "<div><dt>" + T2.population + "</dt><dd>" +
+        fmt(ds.denominator) + "</dd></div>" +
+        "<div><dt>" + T2.referenceDate + "</dt><dd>" +
+        esc(ds.reference_date) + "</dd></div>";
+      if (ds.national[gid] !== undefined) {
+        html += "<div><dt>" + T2.selectedGroup + ": " +
+          esc(groupLabel(data, gid)) + "</dt><dd>" +
+          fmt(ds.national[gid]) + " (" +
+          share(100 * ds.national[gid] / ds.denominator) +
+          "%)</dd></div>";
+      }
+      html += "<div><dt>" + T2.diversity + "</dt><dd>F " +
+        dec(f, 3) + " · H " + dec(h, 3) + " · " +
+        dec(Math.exp(h), 2) + " (k=" + shares.length +
+        ")</dd></div></dl>" +
+        "<h4>" + T2.leading + "</h4><ol class=\"top-list\">" +
+        leading.map(function (g) {
+          return "<li>" + esc(groupLabel(data, g.gid)) + " — " +
+            share(g.share) + "% (" + fmt(g.count) + ")</li>";
+        }).join("") + "</ol>" +
+        "<p class=\"panel-hint\">" + T2.selectRegion + "</p>";
+      panelBody.innerHTML = html;
+      if (panelClose) panelClose.hidden = true;
+      if (panelProfile) {
+        panelProfile.setAttribute("href", prefix + "regions/");
+        panelProfile.textContent = T2.allRegions;
+      }
+      if (panelCompare) {
+        panelCompare.setAttribute("href", prefix + "compare/");
+      }
+    }
     function fillPanel(region) {
       if (!panel) return;
       var dsKey = dsSel ? dsSel.value : data.default_dataset;
@@ -689,8 +756,7 @@
         "<div><dt>" + T2.population + "</dt><dd>" + fmt(denom) +
         "</dd></div>" +
         "<div><dt>" + T2.referenceDate + "</dt><dd>" +
-        esc(ds.reference_date) + " · " + esc(ds.kind_label) +
-        "</dd></div>";
+        esc(ds.reference_date) + "</dd></div>";
       if (cell) {
         var natTotal = ds.national[gid];
         var lq = (cell[1]) / (100 * natTotal / ds.denominator);
@@ -728,10 +794,11 @@
       html += "<h4>" + T2.historical + "</h4><p>" +
         T2.historicalText + " <a href=\"" + prefix +
         "districts-1939/\">1939</a> · <a href=\"" + prefix +
-        "trends/\">1926–1989</a></p>" +
-        sourceHtml(dsKey, measSel.value);
+        "trends/\">1926–1989</a></p>";
       panelBody.innerHTML = html;
       panel.setAttribute("data-region", region);
+      if (panelClose) panelClose.hidden = false;
+      if (panelProfile) panelProfile.textContent = T2.fullProfile;
       var back = prefix + (location.pathname.indexOf("/atlas/") !== -1
         ? "atlas/" : "") + "?" + stateParams().toString() +
         "#" + uid + "-block";
@@ -753,10 +820,12 @@
       writeUrl();
     }
     function closePanel() {
+      // Closing a region returns to the national summary; the
+      // panel itself stays visible (3.0 layout).
       selectedRegion = null;
-      if (panel) panel.hidden = true;
       if (block.classList && block.classList.toggle)
         block.classList.toggle("panel-open", false);
+      fillNational();
       renderSelection();
       writeUrl();
     }
@@ -800,8 +869,54 @@
         openPanel(link.getAttribute("data-region"));
       });
     });
-    var closeBtn = el("panel-close");
-    if (closeBtn) closeBtn.addEventListener("click", closePanel);
+    // Keyboard navigation (3.0): Tab reaches each region (they
+    // are links); arrow keys move focus to the nearest region in
+    // that direction (label-point centres), Space opens the
+    // summary like Enter/click, Esc returns to the national
+    // summary. Zoom buttons stay ordinary buttons.
+    var regionLinks = {};
+    block.querySelectorAll(".map-region").forEach(function (link) {
+      var r = link.getAttribute("data-region");
+      if (!regionLinks[r]) regionLinks[r] = link;
+    });
+    Object.keys(regionLinks).forEach(function (region) {
+      var link = regionLinks[region];
+      link.addEventListener("keydown", function (e) {
+        var dirs = {ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+                    ArrowUp: [0, -1], ArrowDown: [0, 1]};
+        if (dirs[e.key] && data.centers) {
+          e.preventDefault();
+          var c = data.centers[region], best = null, bestScore = 1e18;
+          data.regions.forEach(function (other) {
+            if (other === region) return;
+            var o = data.centers[other];
+            var dx = o[0] - c[0], dy = o[1] - c[1];
+            var dist = Math.hypot(dx, dy) || 1;
+            var dot = (dx * dirs[e.key][0] + dy * dirs[e.key][1]) / dist;
+            if (dot < 0.35) return;
+            var score = dist / dot;
+            if (score < bestScore) { bestScore = score; best = other; }
+          });
+          if (best && regionLinks[best].focus) regionLinks[best].focus();
+        } else if ((e.key === " " || e.key === "Spacebar") && panel) {
+          e.preventDefault();
+          openPanel(region);
+        } else if (e.key === "Escape" && panel && selectedRegion) {
+          e.preventDefault();
+          closePanel();
+        }
+      });
+    });
+    if (block.addEventListener) block.addEventListener("keydown",
+      function (e) {
+        if (e.key === "Escape" && panel && selectedRegion &&
+            !(e.target && e.target.classList &&
+              e.target.classList.contains &&
+              e.target.classList.contains("map-region"))) {
+          closePanel();
+        }
+      });
+    if (panelClose) panelClose.addEventListener("click", closePanel);
     // zoom / pan / fullscreen (viewBox manipulation, zero deps)
     function applyView() {
       if (svg && view) svg.setAttribute("viewBox",
