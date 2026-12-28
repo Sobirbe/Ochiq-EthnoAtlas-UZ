@@ -142,8 +142,9 @@ def main():
     check(data.get("schema_version") == 2, "data schema_version != 2")
     check(len(data["groups"]) == 22, "expected 22 published groups")
     check(len(data["regions"]) == 14, "expected 14 regions")
-    expected_pages = 192  # 48 EN pages x 4 languages (EN root +
-    # uz/ + ru/ + kaa/ mirrors, Phase 10)
+    expected_pages = 240  # 48 EN pages x 5 languages (EN root +
+    # uz/ + uz-cyrl/ + ru/ + kaa/ mirrors; Cyrillic added
+    # 2026-12-28 on the owner's instruction)
     check(len(pages) == expected_pages,
           f"expected {expected_pages} pages, found {len(pages)}")
 
@@ -169,6 +170,16 @@ def main():
                    estimate="maʼmuriy baho", sharealike="CC BY-SA 4.0",
                    notcensus="emas", notes="Foydalaniş böyiça izohlar",
                    datasetnote="maʼlumotlar töplamini almaştiriş tendensiya emas"),
+        "uz-cyrl": dict(lang='<html lang="uz-Cyrl">',
+                   indep=("Мустақил тадқиқот лойиҳаси",
+                          "институционал"),
+                   labels=("Махраж", "Манба:"),
+                   footer="Манбалар ва лицензиялар — Лойиҳа ҳақида",
+                   cite="Қандай иқтибос келтириш",
+                   census="2026-йилги аҳоли рўйхати", final="якуний",
+                   estimate="маъмурий баҳо", sharealike="CC BY-SA 4.0",
+                   notcensus="эмас", notes="Фойдаланиш бўйича изоҳлар",
+                   datasetnote="маълумотлар тўпламини алмаштириш тенденция эмас"),
         "ru": dict(lang='<html lang="ru">',
                    indep=("Независимый исследовательский проект",
                           "институциональной поддержки"),
@@ -192,7 +203,8 @@ def main():
     }
     for path in pages:
         rel = path.relative_to(ROOT)
-        lang = rel.parts[0] if rel.parts[0] in ("uz", "ru", "kaa") \
+        lang = rel.parts[0] if rel.parts[0] in ("uz", "uz-cyrl",
+                                                 "ru", "kaa") \
             else "en"
         N = LANG_NEEDLES[lang]
         raw = path.read_text(encoding="utf-8")
@@ -221,7 +233,9 @@ def main():
         check(page.main_attrs.get("id") == "main"
               and page.main_attrs.get("tabindex") == "-1",
               f"{rel}: skip-link target main#main tabindex=-1 missing")
-        check(N["indep"][0] in text and "Sobir Shukurov" in text
+        check(N["indep"][0] in text
+              and ("Sobir Shukurov" in text
+                   or "Собир Шукуров" in text)
               and N["indep"][1] in text,
               f"{rel}: independence notice missing/incomplete")
         # declutter guards (Sobir, 2026-12-26): no duplicated
@@ -254,7 +268,8 @@ def main():
         # graph in small type (Sobir, 2026-12-26); not duplicated
         # in Research; About Notes on use is the full version
         if rel.as_posix() in ("index.html", "uz/index.html",
-                              "ru/index.html", "kaa/index.html"):
+                              "uz-cyrl/index.html", "ru/index.html",
+                              "kaa/index.html"):
             check(text.count(N["datasetnote"]) == 1,
                   f"{rel}: dataset note missing/repeated on homepage")
             check('<p class="dataset-note">' in raw,
@@ -267,6 +282,24 @@ def main():
                   f"{rel}: dataset note duplicated in Research")
         check(not re.search(r"lorem ipsum|\bTODO\b|\bFIXME\b", raw),
               f"{rel}: placeholder text present")
+        # language switcher: five languages, no "Til:"/"Language:"
+        # label (owner instruction 2026-12-28)
+        sw = re.search(r'<p class="lang">(.*?)</p>', raw, re.S)
+        check(sw is not None
+              and not re.search(r"(Til|Language|Язык):", sw.group(1))
+              and all(name in sw.group(1) for name in
+                      ("English", "Özbek", "Ўзбек", "Русский",
+                       "Qaraqalpaqsha")),
+              f"{rel}: switcher label/five languages wrong")
+        if lang == "uz-cyrl":
+            # no Latin-script Uzbek leakage: the new-orthography
+            # letters must not appear in Cyrillic page text
+            # (switcher names and protected brands excepted)
+            body_text = re.sub(r'<p class="lang">.*?</p>', "", raw,
+                               flags=re.S)
+            check(not re.search(r"[ÖĞŞÇöğşç]", body_text),
+                  f"{rel}: Latin Uzbek letters leaked into "
+                  "Cyrillic page")
         for svg in page.svgs:
             if "territorial-map" in svg.get("class", ""):
                 # interactive map: links inside must stay reachable,
@@ -623,8 +656,8 @@ def main():
                   f"{path.relative_to(ROOT)}: held/superseded content "
                   f"{needle!r} present in public file")
 
-    # locales (Phase 10): EN/UZ-Latn/RU/KAA published, UZ-Cyrl
-    # deferred; string dictionaries complete and in sync
+    # locales (Phase 10 + 2026-12-28): EN/UZ-Latn/UZ-Cyrl/RU/KAA
+    # published; string dictionaries complete and in sync
     locales = {}
     for name in ("en", "uz-Latn", "uz-Cyrl", "ru", "kaa"):
         locales[name] = json.loads(
@@ -633,18 +666,18 @@ def main():
     for name, loc in locales.items():
         check(set(loc) - {"_meta"} == en_keys,
               f"locale {name}: key set differs from en")
-    for name in ("uz-Latn", "ru", "kaa"):
+    for name in ("uz-Latn", "uz-Cyrl", "ru", "kaa"):
         check(locales[name]["_meta"]["status"] == "published",
               f"locale {name}: not marked published")
         check(all(locales[name][k] for k in en_keys),
               f"locale {name}: empty published string")
-    check(locales["uz-Cyrl"]["_meta"]["status"] == "deferred",
-          "locale uz-Cyrl: must stay deferred until reviewed "
-          "transliteration is checked")
+    check(locales["uz-Cyrl"]["_meta"]["status"] == "published",
+          "locale uz-Cyrl: Cyrillic version must be published "
+          "(owner instruction 2026-12-28)")
     check(all(locales["en"][k] for k in en_keys),
           "locale en: empty source string")
     string_dicts = {}
-    for lang in ("uz", "ru", "kaa"):
+    for lang in ("uz", "uz-cyrl", "ru", "kaa"):
         string_dicts[lang] = json.loads(
             (ROOT / "locales" / f"strings_{lang}.json")
             .read_text(encoding="utf-8"))
@@ -652,16 +685,23 @@ def main():
               f"strings_{lang}: dictionary suspiciously small")
         check(all(v.strip() for v in string_dicts[lang].values()),
               f"strings_{lang}: empty translation")
-    check(set(string_dicts["uz"]) == set(string_dicts["ru"])
-          == set(string_dicts["kaa"]),
+    check(set(string_dicts["uz"]) == set(string_dicts["uz-cyrl"])
+          == set(string_dicts["ru"]) == set(string_dicts["kaa"]),
           "string dictionaries: key sets differ across languages")
+    # Cyrillic dictionary is the transliteration of the Latin one:
+    # same keys, Cyrillic script in the values
+    check(all(re.search(r"[Ѐ-ӿ]", v)
+              for k, v in string_dicts["uz-cyrl"].items()
+              if re.search(r"[Ѐ-ӿ]", string_dicts["ru"].get(k, ""))
+              and len(v) > 30),
+          "strings_uz-cyrl: long values must be Cyrillic")
 
     # i18n mirrors: counterparts, switcher, hreflang, identical
     # embedded values, no untranslated sentinel strings, Karakalpak
     # machine-assisted notice, no stale pending-language wording
     en_rels = [p.relative_to(ROOT).as_posix() for p in pages
                if p.relative_to(ROOT).parts[0]
-               not in ("uz", "ru", "kaa")]
+               not in ("uz", "uz-cyrl", "ru", "kaa")]
     check(len(en_rels) == 48, f"expected 48 EN pages, {len(en_rels)}")
     SENTINELS = [                 "not separately published",
                  "Independent research project",
@@ -695,13 +735,14 @@ def main():
         en_raw = (ROOT / rel).read_text(encoding="utf-8")
         check('class="lang"' in en_raw
               and 'hreflang="uz-Latn"' in en_raw
+              and 'hreflang="uz-Cyrl"' in en_raw
               and 'hreflang="ru"' in en_raw
               and 'hreflang="kaa"' in en_raw
               and 'hreflang="x-default"' in en_raw,
               f"{rel}: EN switcher/hreflang incomplete")
         check("not yet available" not in en_raw,
               f"{rel}: stale pending-language wording")
-        for lang in ("uz", "ru", "kaa"):
+        for lang in ("uz", "uz-cyrl", "ru", "kaa"):
             mrel = f"{lang}/{rel}"
             mpath = ROOT / mrel
             check(mpath.exists(), f"missing mirror {mrel}")
@@ -709,7 +750,7 @@ def main():
                 continue
             raw = mpath.read_text(encoding="utf-8")
             check('class="lang"' in raw
-                  and f'lang="{"uz-Latn" if lang == "uz" else lang}"' in raw
+                  and f'lang="{"uz-Latn" if lang == "uz" else "uz-Cyrl" if lang == "uz-cyrl" else lang}"' in raw
                   and 'aria-current="true"' in raw
                   and 'hreflang="en"' in raw
                   and 'hreflang="x-default"' in raw,
@@ -1141,8 +1182,10 @@ def main():
         check((ROOT / rel).exists(), f"missing {rel}")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") \
         if (ROOT / "sitemap.xml").exists() else ""
-    check(sm.count("<url>") == 192 and "https://sobirbe.github.io/"
-          "Ochiq-EthnoAtlas-UZ/kaa/" in sm, "sitemap incomplete")
+    check(sm.count("<url>") == 240 and "https://sobirbe.github.io/"
+          "Ochiq-EthnoAtlas-UZ/kaa/" in sm
+          and "Ochiq-EthnoAtlas-UZ/uz-cyrl/" in sm,
+          "sitemap incomplete")
     for rel in en_rels:
         raw = (ROOT / rel).read_text(encoding="utf-8")
         check('rel="canonical" href="https://sobirbe.github.io/'
@@ -1178,7 +1221,7 @@ def main():
     check("legally accessible statistics," not in about_t,
           "about: unqualified legally-accessible claim remains")
     # C1: embedded JSON keys invariant in every language
-    for prefix in ("", "uz/", "ru/", "kaa/"):
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
         raw = (ROOT / (prefix + "index.html")).read_text(encoding="utf-8")
         m = re.search(r'id="home-map-data">(.*?)</script>', raw, re.S)
         check(m is not None, f"{prefix}home: map JSON missing")
@@ -1213,9 +1256,12 @@ def main():
           and types["district1939"] == 141
           and types["census"] == 8 and types["page"] >= 9,
           f"search index types wrong: {dict(types)}")
-    check(all(set(e["t"]) == {"en", "uz", "ru", "kaa"}
+    check(all(set(e["t"]) == {"en", "uz", "uz-cyrl", "ru", "kaa"}
               and all(e["t"].values()) for e in idx),
-          "search index: entry without 4-language titles")
+          "search index: entry without 5-language titles")
+    check(any(any("Тошкент" in a for a in (e["a"] or []))
+              for e in idx),
+          "search index: Uzbek Cyrillic alias missing")
     check(any("Toşkent" in (e["a"] or []) for e in idx),
           "search index: old/new Uzbek spelling alias missing")
     check(any(any("Ташкент" in a for a in (e["a"] or []))
@@ -1258,7 +1304,7 @@ def main():
         check(needle in home_raw, f"home: Phase 2.3 element missing {needle!r}")
     # six-item nav, every legacy route still linked from the header,
     # footer provenance links, logo mark (all languages via mirrors)
-    for prefix in ("", "uz/", "ru/", "kaa/"):
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
         raw = (ROOT / (prefix + "index.html")).read_text(
             encoding="utf-8")
         header = raw.split("</header>")[0]
@@ -1283,7 +1329,7 @@ def main():
     check("Data coverage" in atlas_raw
           and 'id="atlas-map-block"' in atlas_raw,
           "atlas: explore map + coverage/method missing")
-    for prefix in ("", "uz/", "ru/", "kaa/"):
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
         raw = (ROOT / (prefix + "index.html")).read_text(encoding="utf-8")
         check('class="source"' in raw and "#sources" in raw,
               f"{prefix}home: compact source line missing")
@@ -1296,7 +1342,8 @@ def main():
             .read_text(encoding="utf-8")
         check("Difference 2026" in prof or "Farq 2026" in prof
               or "Разница 2026" in prof
-              or "Ayırmashılıq 2026" in prof,
+              or "Ayırmashılıq 2026" in prof
+              or "Фарқ 2026" in prof,
               f"{prefix}region profile: national comparator missing")
     import csv as _csv
     def read_chart(rel):
@@ -1343,7 +1390,7 @@ def main():
     # --- external-review do-now: metadata, adaptive classification,
     # denominator caption, analytics, chips, corrections, ORCID ---
     import math as _m
-    for prefix in ("", "uz/", "ru/", "kaa/"):
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
         home = (ROOT / (prefix + "index.html")).read_text(encoding="utf-8")
         check('id="home-map-classification"' in home
               and 'value="adaptive" selected' in home
@@ -1431,7 +1478,7 @@ def main():
 
     # --- Phase 2 Milestone 2: advanced cartography (2.4), region
     # panel (2.5), comparison engine (2.6) ---
-    for prefix in ("", "uz/", "ru/", "kaa/"):
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
         for page_rel, uid in (("index.html", "home-map"),
                               ("atlas/index.html", "atlas-map")):
             raw = (ROOT / (prefix + page_rel)).read_text(encoding="utf-8")
@@ -1550,7 +1597,7 @@ def main():
                     "explorer/"):
         check(_needle in ana_raw,
               f"analysis M3 lacks {_needle!r}")
-    for prefix in ("", "uz/", "ru/", "kaa/"):
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
         _ana = (ROOT / (prefix + "analysis/index.html")) \
             .read_text(encoding="utf-8")
         check('id="analysis-data"' in _ana
@@ -1777,12 +1824,13 @@ def main():
 
     # --- Phase 2.10-2.12: i18n parity, search, research centre ---
     dicts = {}
-    for lang in ("uz", "ru", "kaa"):
+    for lang in ("uz", "uz-cyrl", "ru", "kaa"):
         dicts[lang] = json.loads((ROOT / "locales" /
             f"strings_{lang}.json").read_text(encoding="utf-8"))
     check(len({len(d) for d in dicts.values()}) == 1,
           "i18n: dictionary sizes differ across languages")
-    check(set(dicts["uz"]) == set(dicts["ru"]) == set(dicts["kaa"]),
+    check(set(dicts["uz"]) == set(dicts["uz-cyrl"])
+          == set(dicts["ru"]) == set(dicts["kaa"]),
           "i18n: dictionary keys differ across languages")
     # terminology consistency: one Uzbek term per concept
     check(not any("kvotsient" in v or "fraksiyalani" in v.lower()
@@ -1811,7 +1859,7 @@ def main():
     check("score" in search_js and "indicator" in search_js
           and "publication" in search_js,
           "search.js: ranking/grouped types missing")
-    for prefix in ("", "uz/", "ru/", "kaa/"):
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
         res = (ROOT / (prefix + "research/index.html")).read_text(
             encoding="utf-8")
         for anchor in ('id="downloads"', 'id="correspondence"',
@@ -1872,7 +1920,7 @@ def main():
                 decodable = False
             check(decodable,
                   f"{rel}: link target not UTF-8 text {href!r}")
-    for prefix in ("", "uz/", "ru/", "kaa/"):
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
         res = (ROOT / (prefix + "research/index.html")).read_text(
             encoding="utf-8")
         check(".xlsx" not in res.lower(),

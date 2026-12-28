@@ -388,8 +388,8 @@ function testSearch(lang) {
     const idx = JSON.parse(readFileSync(
       join(ROOT, "assets/search-index.json"), "utf8"));
     win.__ethnoSearch.setEntries(idx.entries);
-    for (const q of ["Toshkent", "Toşkent", "Ташкент", "tatar",
-                     "1939", "samarqand"]) {
+    for (const q of ["Toshkent", "Toşkent", "Ташкент", "Тошкент",
+                     "Самарқанд", "tatar", "1939", "samarqand"]) {
       input.value = q; win.__ethnoSearch.run(); runs++;
       if (!win.__ethnoSearch.results().length)
         fail(`search ${lang}: no results for ${q}`);
@@ -400,6 +400,11 @@ function testSearch(lang) {
     if (win.__ethnoSearch.norm("Toşkent") !==
         win.__ethnoSearch.norm("Toshkent"))
       fail(`search ${lang}: old/new spelling fold broken`);
+    if (win.__ethnoSearch.norm("Тошкент") !==
+        win.__ethnoSearch.norm("Toşkent") ||
+        win.__ethnoSearch.norm("Ўзбек") !==
+        win.__ethnoSearch.norm("Özbek"))
+      fail(`search ${lang}: Cyrillic/Latin fold broken`);
     // Phase 2.11: exact before partial, indicators, publications,
     // documented historical labels
     const first = (q) => { input.value = q;
@@ -776,6 +781,7 @@ function testM4(lang) {
 }
 
 for (const [prefix, lang] of [["", "en"], ["uz/", "uz-Latn"],
+                              ["uz-cyrl/", "uz-Cyrl"],
                               ["ru/", "ru"], ["kaa/", "kaa"]]) {
   testMapPage(prefix + "index.html", lang);
   testMapPage(prefix + "atlas/index.html", lang);

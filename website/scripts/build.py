@@ -1190,7 +1190,7 @@ def page(depth, current, title, description, body, extra_js=None):
        aria-label="Search results" hidden></div>
       <noscript><p class="search-noscript">Search needs JavaScript; use the navigation below.</p></noscript>
     </div>
-    <p class="lang">{esc(LOCALE['language_label'])}: {langs}</p>
+    <p class="lang">{langs}</p>
   </div>
   <input class="nav-toggle" type="checkbox" id="nav-toggle">
   <label class="nav-toggle-label" for="nav-toggle">Menu</label>
@@ -4488,10 +4488,11 @@ basics, attribution/licence labelling, historical and 1939
 district values against the extracted data, absence of held
 subunit data, and data integrity. Interface strings live in
 <code>website/locales/</code>: the site is published in English,
-Uzbek (Latin, latest orthography Ö Ğ Ş Ç), Russian and Karakalpak.
-The Karakalpak version is a machine-assisted translation pending
-native-speaker review and is labelled as such; Uzbek (Cyrillic) is
-deferred until a reviewed transliteration can be checked.</p>
+Uzbek (Latin, latest orthography Ö Ğ Ş Ç), Uzbek (Cyrillic),
+Russian and Karakalpak. The Karakalpak version is a
+machine-assisted translation pending native-speaker review and is
+labelled as such; the Uzbek (Cyrillic) version is a
+transliteration of the Uzbek (Latin) text.</p>
 {cite_block('Research and data')}"""
     return write("research/index.html",
                  page(1, "research/", "Research and data",
@@ -4628,11 +4629,12 @@ district/city table is therefore published table-only, and the
 corresponding sections state their coverage instead of showing
 placeholders or synthetic maps.</li>
 <li>The site is published in English, Uzbek (Latin, latest
-orthography Ö Ğ Ş Ç), Russian and Karakalpak. The Karakalpak
-version is a machine-assisted translation pending native-speaker
-review; region and group names follow the forms used on the
-project owner's other sites where attested. Uzbek (Cyrillic) is
-deferred until a reviewed transliteration can be checked.</li>
+orthography Ö Ğ Ş Ç), Uzbek (Cyrillic), Russian and Karakalpak.
+The Karakalpak version is a machine-assisted translation pending
+native-speaker review; region and group names follow the forms
+used on the project owner's other sites where attested. The Uzbek
+(Cyrillic) version is a transliteration of the Uzbek (Latin)
+text.</li>
 </ul>
 <h2 id="notes-on-use">Notes on use</h2>
 <p>2021 is an administrative estimate, not a census; 2026 is the
@@ -5378,24 +5380,25 @@ def chart_csvs():
 # ------------------------------------------------------- search ----
 REGION_ALIASES = {
     "Republic of Karakalpakstan": ["Karakalpakstan", "Qoraqalpoğiston",
-        "Qoraqalpogiston", "Qaraqalpaqstan", "Каракалпакстан",
+        "Qoraqalpogiston", "Qaraqalpaqstan", "Каракалпакстан", "Қорақалпоғистон",
         "Республика Каракалпакстан"],
-    "Andijan Region": ["Andijan", "Andijon", "Андижан"],
-    "Bukhara Region": ["Bukhara", "Buxoro", "Бухара"],
-    "Jizzakh Region": ["Jizzakh", "Jizzax", "Джизак"],
-    "Kashkadarya Region": ["Kashkadarya", "Qashqadaryo", "Кашкадарья"],
-    "Navoi Region": ["Navoi", "Navoiy", "Nawayı", "Навои"],
+    "Andijan Region": ["Andijan", "Andijon", "Андижан", "Андижон"],
+    "Bukhara Region": ["Bukhara", "Buxoro", "Бухара", "Бухоро"],
+    "Jizzakh Region": ["Jizzakh", "Jizzax", "Джизак", "Жиззах"],
+    "Kashkadarya Region": ["Kashkadarya", "Qashqadaryo", "Кашкадарья", "Қашқадарё"],
+    "Navoi Region": ["Navoi", "Navoiy", "Nawayı", "Навои", "Навоий"],
     "Namangan Region": ["Namangan", "Наманган"],
-    "Samarkand Region": ["Samarkand", "Samarqand", "Самарканд"],
+    "Samarkand Region": ["Samarkand", "Samarqand", "Самарканд", "Самарқанд"],
     "Surkhandarya Region": ["Surkhandarya", "Surxondaryo",
-        "Сурхандарья"],
-    "Syrdarya Region": ["Syrdarya", "Sirdaryo", "Сырдарья"],
+        "Сурхандарья", "Сурхондарё"],
+    "Syrdarya Region": ["Syrdarya", "Sirdaryo", "Сырдарья", "Сирдарё"],
     "Tashkent Region": ["Tashkent Region", "Toshkent viloyati",
-        "Toşkent viloyati", "Ташкентская область"],
-    "Fergana Region": ["Fergana", "Farg'ona", "Farğona", "Фергана"],
-    "Khorezm Region": ["Khorezm", "Xorazm", "Xorezm", "Хорезм"],
+        "Toşkent viloyati", "Ташкентская область",
+        "Тошкент вилояти"],
+    "Fergana Region": ["Fergana", "Farg'ona", "Farğona", "Фергана", "Фарғона"],
+    "Khorezm Region": ["Khorezm", "Xorazm", "Xorezm", "Хорезм", "Хоразм"],
     "Tashkent city": ["Tashkent", "Toshkent", "Toşkent", "Ташкент",
-        "Tashkent qalası", "Toşkent şahri"]}
+        "Tashkent qalası", "Toşkent şahri", "Тошкент шаҳри"]}
 
 
 def search_index():
@@ -5404,7 +5407,9 @@ def search_index():
     old/new Uzbek spellings, Russian labels, transliterations."""
     dicts = {lang: json.loads((ROOT / "locales" /
              f"strings_{lang}.json").read_text(encoding="utf-8"))
-             for lang in ("uz", "ru", "kaa")}
+             for lang in ("uz", "uz-cyrl", "ru", "kaa")}
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from make_uz_cyrl import translit as uz_cyrl
 
     def titles(en):
         return {"en": en,
@@ -5501,6 +5506,9 @@ def search_index():
                                 f"({r['year']}) — {title}",
                           "uz": f"{r['authors'].split(';')[0].strip()} "
                                 f"({r['year']}) — {title}",
+                          "uz-cyrl": uz_cyrl(
+                              f"{r['authors'].split(';')[0].strip()} "
+                              f"({r['year']}) — {title}"),
                           "ru": f"{r['authors'].split(';')[0].strip()} "
                                 f"({r['year']}) — "
                                 f"{r['original_title'].strip()}",
@@ -5515,6 +5523,8 @@ def search_index():
                 "type": "district1939", "url": "districts-1939/",
                 "t": {"en": f"{u['name_translit']} ({o['label_en']}, 1939)",
                       "uz": f"{u['name_translit']} (1939)",
+                      "uz-cyrl": uz_cyrl(
+                          f"{u['name_translit']} (1939)"),
                       "ru": f"{u['name_ru']} ({o['label_ru']}, 1939)",
                       "kaa": f"{u['name_translit']} (1939)"},
                 "a": [u["name_ru"], u["name_translit"],
@@ -5565,9 +5575,10 @@ def main():
                 districts_1939(), languages(), research(), about()]
     written += search_index()
     pages = [w for w in written if w.endswith(".html")]
-    # Phase 10: Uzbek (Latin) / Russian / Karakalpak mirrors +
-    # language switcher and hreflang on every page (build_i18n.py;
-    # dictionaries in website/locales/strings_{uz,ru,kaa}.json).
+    # Phase 10: Uzbek (Latin) / Uzbek (Cyrillic) / Russian /
+    # Karakalpak mirrors + language switcher and hreflang on every
+    # page (build_i18n.py; dictionaries in
+    # website/locales/strings_{uz,uz-cyrl,ru,kaa}.json).
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import build_i18n
     written += build_i18n.generate()
@@ -5575,7 +5586,7 @@ def main():
     urls = []
     for rel in pages:
         urls.append(SITE_URL + rel.replace("index.html", ""))
-        for lang in ("uz", "ru", "kaa"):
+        for lang in ("uz", "uz-cyrl", "ru", "kaa"):
             urls.append(SITE_URL + lang + "/" +
                         rel.replace("index.html", ""))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -5598,6 +5609,7 @@ def main():
         "</h1><p>The page you asked for is not on EthnoAtlas UZ. "
         "Start from the <a href=\"/Ochiq-EthnoAtlas-UZ/\">home "
         "page</a> · <a href=\"/Ochiq-EthnoAtlas-UZ/uz/\">Özbek</a>"
+        " · <a href=\"/Ochiq-EthnoAtlas-UZ/uz-cyrl/\">Ўзбек</a>"
         " · <a href=\"/Ochiq-EthnoAtlas-UZ/ru/\">Русский</a> · "
         "<a href=\"/Ochiq-EthnoAtlas-UZ/kaa/\">Qaraqalpaqsha</a>."
         "</p></div></main></body></html>\n", encoding="utf-8")
