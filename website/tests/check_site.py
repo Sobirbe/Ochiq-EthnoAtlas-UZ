@@ -2709,22 +2709,22 @@ def main():
     for path in pages:
         raw = path.read_text(encoding="utf-8")
         check('property="og:image" content="https://sobirbe.github.io/'
-              'Ochiq-EthnoAtlas-UZ/assets/og-map.png"' in raw
+              'Ochiq-EthnoAtlas-UZ/assets/og-map.svg"' in raw
               and 'name="twitter:card" '
                   'content="summary_large_image"' in raw
               and 'name="twitter:image" '
                   'content="https://sobirbe.github.io/'
-                  'Ochiq-EthnoAtlas-UZ/assets/og-map.png"' in raw
+                  'Ochiq-EthnoAtlas-UZ/assets/og-map.svg"' in raw
               and 'property="og:image:alt"' in raw
               and 'name="twitter:image:alt"' in raw,
               f"{path.relative_to(ROOT)}: og/twitter card incomplete")
-    _png = (ROOT / "assets/og-map.png").read_bytes()
-    check(_png[:8] == b"\x89PNG\r\n\x1a\n"
-          and int.from_bytes(_png[16:20], "big") == 1200
-          and int.from_bytes(_png[20:24], "big") == 630,
-          "og-map.png: not a 1200x630 PNG")
-    check((ROOT / "assets/og-map.svg").exists(),
-          "og-map.svg fallback missing")
+    _svg = (ROOT / "assets/og-map.svg").read_text(encoding="utf-8")
+    check(_svg.startswith("<svg") and 'viewBox="0 0 1200 630"' in _svg
+          and _svg.count("<path") >= 14,
+          "og-map.svg: not a valid 1200x630 SVG map")
+    check(all("og-map.png" not in p.read_text(encoding="utf-8")
+              for p in pages),
+          "og-map.png still referenced (binary cannot deploy)")
     _hist_sec = home_raw.split('class="home-history"')[1] \
         .split('class="key-stats"')[0]
     _hist_t = " ".join(_hist_sec.split())

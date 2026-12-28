@@ -1313,15 +1313,15 @@ def page(depth, current, title, description, body, extra_js=None):
 <meta property="og:title" content="{esc(title)} — {esc(LOCALE['site_title'])}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="__CANONICAL__">
-<meta property="og:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.svg">
+<meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Map of the fourteen territorial units of Uzbekistan">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)} — {esc(LOCALE['site_title'])}">
 <meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.png">
+<meta name="twitter:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.svg">
 <meta name="twitter:image:alt" content="Map of the fourteen territorial units of Uzbekistan">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem("ethno-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}}catch(e){{}}</script>

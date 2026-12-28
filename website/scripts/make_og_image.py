@@ -9,17 +9,13 @@ OpenStreetMap data with HDX COD-AB / pdlpad inserts, Aral
 outlines Natural Earth public domain). Uniform fill: the image
 encodes no data value and assigns no colour to any group.
 
-Outputs website/assets/og-map.png (1200x630, the og:image /
-twitter:image referenced by every page) and
-website/assets/og-map.svg (same drawing as vector fallback;
-og:image SVG support is poor, so the PNG is primary and the
-SVG is not referenced in meta tags).
-
-NOTE: the PNG is a binary file. The repository push route used
-for this project is UTF-8 text only, so the PNG must be pushed
-through a binary-capable route; until it is live the meta tags
-point at a not-yet-served URL. Regenerate with:
-  python3 website/scripts/make_og_image.py   (needs Pillow)
+Outputs website/assets/og-map.svg (1200x630, the og:image /
+twitter:image referenced by every page). SVG is text, so it
+travels the project's UTF-8-only push route and deploys in CI;
+a binary PNG broke the deploy checks and must not be referenced.
+Pass --png to also write a local og-map.png (needs Pillow);
+it is optional, unreferenced, and never required by CI.
+Regenerate with: python3 website/scripts/make_og_image.py
 """
 import json
 import math
@@ -80,6 +76,10 @@ def main():
            f'fill="{GOLD}"/></svg>\n')
     (ROOT / "assets" / "og-map.svg").write_text(svg, encoding="utf-8")
 
+    import sys
+    if "--png" not in sys.argv:
+        print("wrote og-map.svg (PNG skipped; pass --png for local PNG)")
+        return
     from PIL import Image, ImageDraw
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
