@@ -88,6 +88,7 @@ EXCEPTIONS = {
     "shukurov": "шукуров",
     "shannon": "шеннон",
     "jenks": "дженкс",
+    "jensen": "йенсен",
     "noyabr": "ноябрь",
     "obyekt": "объект",
     "ierarxiya": "иерархия",
@@ -135,7 +136,8 @@ def translit_word(word):
     if low in EXCEPTIONS:
         return _case(word, EXCEPTIONS[low])
     for stem, cyr in (("obyekt", "объект"), ("shannon", "шеннон"),
-                      ("jenks", "дженкс"), ("shukurov", "шукуров")):
+                      ("jenks", "дженкс"), ("jensen", "йенсен"),
+                      ("shukurov", "шукуров")):
         if low.startswith(stem) and len(low) > len(stem):
             rest = translit_word(low[len(stem):])
             return _case(word, cyr + rest)

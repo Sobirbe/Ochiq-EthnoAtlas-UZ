@@ -153,7 +153,7 @@ def main():
         "en": dict(lang='<html lang="en">',
                    indep=("Independent research project",
                           "does not imply institutional endorsement"),
-                   labels=("Denominator", "Source:"),
+                   labels=("Denominator",),
                    footer="Sources & licences — About",
                    cite="How to cite",
                    census="2026 census", final="final",
@@ -163,7 +163,7 @@ def main():
         "uz": dict(lang='<html lang="uz-Latn">',
                    indep=("Mustaqil tadqiqot loyihasi",
                           "institutsional"),
-                   labels=("Maxraj", "Manba:"),
+                   labels=("Maxraj",),
                    footer="Manbalar va litsenziyalar — Loyiha haqida",
                    cite="Qanday iqtibos keltiriş",
                    census="2026-yilgi aholi röyxati", final="yakuniy",
@@ -173,7 +173,7 @@ def main():
         "uz-cyrl": dict(lang='<html lang="uz-Cyrl">',
                    indep=("Мустақил тадқиқот лойиҳаси",
                           "институционал"),
-                   labels=("Махраж", "Манба:"),
+                   labels=("Махраж",),
                    footer="Манбалар ва лицензиялар — Лойиҳа ҳақида",
                    cite="Қандай иқтибос келтириш",
                    census="2026-йилги аҳоли рўйхати", final="якуний",
@@ -183,7 +183,7 @@ def main():
         "ru": dict(lang='<html lang="ru">',
                    indep=("Независимый исследовательский проект",
                           "институциональной поддержки"),
-                   labels=("Знаменатель", "Источник:"),
+                   labels=("Знаменатель",),
                    footer="Источники и лицензии — О проекте",
                    cite="Как цитировать",
                    census="переписи 2026", final="окончательн",
@@ -193,7 +193,7 @@ def main():
         "kaa": dict(lang='<html lang="kaa">',
                     indep=("Ǵárezsiz izertlew joybarı",
                            "institucional"),
-                    labels=("Bóliwshi", "Derek:"),
+                    labels=("Bóliwshi",),
                    footer="Derekler hám licenziyalar — Joybar haqqında",
                    cite="Qalay silteme beriw kerek",
                     census="2026-jılǵı xalıq sanaw", final="juwmaqlawshı",
@@ -215,7 +215,9 @@ def main():
         text = " ".join(" ".join(page.text).split())
         check(raw.lstrip().lower().startswith("<!doctype html>"),
               f"{rel}: missing doctype")
-        check(N["lang"] in raw, f"{rel}: missing {N['lang']}")
+        check(N["lang"] in raw or N["lang"].replace(
+                  '">', '" data-root-home="1">') in raw,
+              f"{rel}: missing {N['lang']}")
         check(bool(page.title.strip()), f"{rel}: empty <title>")
         check(page.h1 == 1, f"{rel}: {page.h1} h1 elements")
         # heading order: first heading is h1, never skip a level down
@@ -284,19 +286,25 @@ def main():
               f"{rel}: placeholder text present")
         # language switcher: five languages, no "Til:"/"Language:"
         # label (owner instruction 2026-12-28)
-        sw = re.search(r'<p class="lang">(.*?)</p>', raw, re.S)
+        sw = re.search(r'<details class="lang-menu">(.*?)</details>',
+                       raw, re.S)
         check(sw is not None
               and not re.search(r"(Til|Language|Язык):", sw.group(1))
               and all(name in sw.group(1) for name in
                       ("English", "Özbek", "Ўзбек", "Русский",
                        "Qaraqalpaqsha")),
               f"{rel}: switcher label/five languages wrong")
+        check('data-theme-toggle' in raw
+              and 'class="lang-menu"' in raw
+              and 'ethno-theme' in raw,
+              f"{rel}: theme toggle/language dropdown missing (M4)")
         if lang == "uz-cyrl":
             # no Latin-script Uzbek leakage: the new-orthography
             # letters must not appear in Cyrillic page text
             # (switcher names and protected brands excepted)
-            body_text = re.sub(r'<p class="lang">.*?</p>', "", raw,
-                               flags=re.S)
+            body_text = re.sub(
+                r'<details class="lang-menu">.*?</details>', "",
+                raw, flags=re.S)
             check(not re.search(r"[ÖĞŞÇöğşç]", body_text),
                   f"{rel}: Latin Uzbek letters leaked into "
                   "Cyrillic page")
@@ -336,16 +344,16 @@ def main():
         _parts = rel.parts[1:] if lang != "en" else rel.parts
         if (page.svgs or page.tables) and _parts[0] not in (
                 "about", "research", "atlas"):
-            for needle in N["labels"][:1]:
+            for needle in N["labels"]:
                 check(needle in text,
                       f"{rel}: data page lacks '{needle}' labelling")
         check(N["footer"] in text and "#sources" in raw,
               f"{rel}: footer Sources & licences link missing")
         parts = rel.parts[1:] if lang != "en" else rel.parts
         if parts[0] not in ("about", "research"):
-            check(raw.count('about/#sources"') == 1 and
-                  '<span>' + N["labels"][1] not in raw and
-                  "CC BY" not in text and N["cite"] not in text,
+            # one footer "How to cite" link (Phase 2.3) is allowed;
+            # a repeated citation/licence block is not
+            check("CC BY" not in text and text.count(N["cite"]) <= 1,
                   f"{rel}: repeated licence/citation block on "
                   "data page (references belong in About)")
         if N["census"] in text:
@@ -618,9 +626,10 @@ def main():
         check(f'href="{url}"' in (ROOT / "about/index.html")
               .read_text(encoding="utf-8"),
               f"about: Demoscope source link missing {url}")
-    check("2021 administrative estimate" in trends
-          and "2026 census (final" in trends,
-          "trends: estimate/census labels missing")
+    check("2021 Administrative Estimate (not a census)" in trends
+          and "2026 Census (final) · 15 Jan 2026" in trends
+          and "Historical boundaries" in trends,
+          "trends: essential dataset labels missing (P8)")
     home = " ".join((ROOT / "index.html").read_text(encoding="utf-8")
                     .split())
     check("39,047,321" in home and "final results" in home,
@@ -733,7 +742,7 @@ def main():
         return nums
     for rel in en_rels:
         en_raw = (ROOT / rel).read_text(encoding="utf-8")
-        check('class="lang"' in en_raw
+        check('class="lang-menu"' in en_raw
               and 'hreflang="uz-Latn"' in en_raw
               and 'hreflang="uz-Cyrl"' in en_raw
               and 'hreflang="ru"' in en_raw
@@ -749,7 +758,7 @@ def main():
             if not mpath.exists():
                 continue
             raw = mpath.read_text(encoding="utf-8")
-            check('class="lang"' in raw
+            check('class="lang-menu"' in raw
                   and f'lang="{"uz-Latn" if lang == "uz" else "uz-Cyrl" if lang == "uz-cyrl" else lang}"' in raw
                   and 'aria-current="true"' in raw
                   and 'hreflang="en"' in raw
@@ -789,14 +798,16 @@ def main():
     # decorative only and are checked as non-text below.
     light = {"text": "#172B4D", "muted": "#526581", "accent": "#006D77",
              "accent2": "#102A43", "focus": "#8A5A24",
+             "blue": "#175E9E",
              "bg": "#F7F9FC", "surface": "#FFFFFF",
              "notice-bg": "#EAF2F5", "warn-bg": "#FDF3E3"}
     dark = {"text": "#E8EEF5", "muted": "#A9BCD2", "accent": "#5EC8C4",
             "accent2": "#7FD1CE", "focus": "#F0B429",
+            "blue": "#8FC1EA",
             "bg": "#0D1B2A", "surface": "#12283D",
             "notice-bg": "#16324A", "warn-bg": "#2E2410"}
     for scheme_name, scheme in (("light", light), ("dark", dark)):
-        for fg in ("text", "muted", "accent", "accent2"):
+        for fg in ("text", "muted", "accent", "accent2", "blue"):
             for bg in ("bg", "surface", "notice-bg", "warn-bg"):
                 ratio = contrast(scheme[fg], scheme[bg])
                 check(ratio >= 4.5,
@@ -1271,53 +1282,98 @@ def main():
           "search index too large for lazy load")
     home_raw = (ROOT / "index.html").read_text(encoding="utf-8")
     check(home_raw.index('id="home-map-block"')
-          < home_raw.index("Ethnic composition, 2026 census"),
-          "home: map must precede composition chart (map-first)")
+          < home_raw.index('class="key-stats"')
+          < home_raw.index("<h2>Discover the atlas</h2>")
+          < home_raw.index("<h2>Featured findings</h2>"),
+          "home: order must be map, stats, discover, findings")
+    check("Ethnic composition, 2026 census" not in home_raw
+          and "<h2>Census timeline</h2>" not in home_raw,
+          "home: duplicated composition/timeline sections back")
     check("Who lives where" not in home_raw
           and "Explore the map</h2>" not in home_raw,
           "home: removed lede / old map heading still present")
-    # Phase 2.3 hero: century title, slogan secondary, intro link,
-    # key figures, then the map; slogan retained verbatim
+    # 3.0 hero: century title, explore-since-1926 subtitle, slogan
+    # secondary, then the map; no duplicated hero actions/stats
     check(home_raw.index(
               "<h1>A Century of Ethnic Diversity in Uzbekistan</h1>")
+          < home_raw.index("Explore how Uzbekistan's ethnic "
+                           "composition has been counted and named "
+                           "since 1926.")
           < home_raw.index("One homeland, many peoples")
-          < home_raw.index("Read the introduction")
-          < home_raw.index('class="key-stats"')
           < home_raw.index(
               '<h2 id="home-map-h">Ethnic composition of '
               'Uzbekistan</h2>'),
-          "home: hero order must be title, slogan, link, stats, map")
-    for needle in ('href="#home-map-block">Explore Atlas</a>',
-                   'href="compare/">Compare Data</a>',
-                   'href="research/#downloads">Download Data</a>',
-                   "39,047,321", "1926–2026",
+          "home: hero order must be title, subtitle, slogan, map")
+    for needle in ("39,047,321", "1926–2026",
                    'aria-label="Key figures"',
                    "<h2>Discover the atlas</h2>",
-                   'href="analysis/#diversity"',
-                   'href="analysis/#concentration"',
-                   'href="analysis/#urban-rural"',
-                   "<h2>Census timeline</h2>",
-                   'class="is-estimate"',
-                   "Administrative estimate (not a census)",
+                   'href="regions/">Explore by region</a>',
+                   'href="communities/">Meet the communities</a>',
+                   'href="explorer/">Trace a century of censuses</a>',
                    "<h2>Featured findings</h2>",
-                   "13 November 2026"):
-        check(needle in home_raw, f"home: Phase 2.3 element missing {needle!r}")
-    # six-item nav, every legacy route still linked from the header,
-    # footer provenance links, logo mark (all languages via mirrors)
+                   "Most diverse region",
+                   "Strongest concentration",
+                   "Largest share change between censuses",
+                   "Most similar regions"):
+        check(needle in home_raw, f"home: 3.0 element missing {needle!r}")
+    check(home_raw.count('class="card finding"') == 4,
+          "home: featured findings must be exactly four cards")
+    check(home_raw.count('class="discover-grid discover-pathways"') == 1
+          and home_raw.split('discover-pathways')[1]
+              .split("</div>")[0].count('class="card"') >= 1,
+          "home: discover pathways missing")
+    stats_block = home_raw.split('class="key-stats"')[1].split("</ul>")[0]
+    check(stats_block.count("<li>") == 4,
+          "home: key stats must be at most four")
+    # findings recomputed independently from published aggregates
+    import itertools as _it
+    _nsc = data["datasets"]["nsc2026"]
+    def _f(region):
+        reg = _nsc["regional"][region]
+        sh = [v["count"] / reg["denominator"]
+              for v in reg["groups"].values()]
+        return 1 - sum(x * x for x in sh)
+    _fby = {r: _f(r) for r in data["regions"]}
+    _most = max(_fby, key=_fby.get); _least = min(_fby, key=_fby.get)
+    check(_most in home_raw and f"F = {_fby[_most]:.3f}" in home_raw
+          and _least in home_raw
+          and f"F = {_fby[_least]:.3f}" in home_raw,
+          "home: diversity finding values mismatch")
+    _named = [g["id"] for g in data["groups"]
+              if g["in_nsc2026"] and g["id"] != "eth_other"]
+    _lq = max((_nsc["regional"][r]["groups"][g]["share_pct"]
+               / _nsc["national"][g]["share_pct"], g, r)
+              for g in _named for r in data["regions"])
+    check(f"<strong>{_lq[0]:.2f}</strong>" in home_raw
+          and _lq[2] in home_raw,
+          "home: concentration finding values mismatch")
+    def _comp(r):
+        reg = _nsc["regional"][r]
+        return {g: reg["groups"][g]["count"] / reg["denominator"]
+                for g in reg["groups"]}
+    _sim = max((1 - 0.5 * sum(abs(_comp(a)[g] - _comp(b)[g])
+                               for g in _comp(a)), a, b)
+               for a, b in _it.combinations(data["regions"], 2))
+    check(f"<strong>{_sim[0]:.3f}</strong>" in home_raw
+          and _sim[1] in home_raw and _sim[2] in home_raw,
+          "home: similarity finding values mismatch")
+    # 3.0 eight-item nav, every legacy route still linked from the
+    # header (dropdowns only for Regions/Languages and
+    # Trends/1939), footer provenance links, logo mark
     for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
         raw = (ROOT / (prefix + "index.html")).read_text(
             encoding="utf-8")
         header = raw.split("</header>")[0]
-        for route in ("atlas/", "regions/", "trends/",
-                      "districts-1939/", "languages/",
-                      "communities/", "analysis/", "research/",
-                      "about/"):
+        for route in ("atlas/", "regions/", "languages/",
+                      "communities/", "explorer/", "trends/",
+                      "districts-1939/", "compare/", "analysis/",
+                      "research/", "about/"):
             check(f'href="{route}"' in header,
                   f"{prefix}home: nav route {route} missing")
-        check(header.count('class="has-sub"') == 1
+        check(header.count('class="has-sub"') == 2
               and 'id="nav-toggle"' in header
               and 'class="logo"' in header,
-              f"{prefix}home: dropdown/menu/logo missing")
+              f"{prefix}home: dropdowns/menu/logo missing")
         footer = raw.split("<footer")[1]
         for needle in ("research/#methodology", "about/#sources",
                        "research/#corrections",
@@ -1325,6 +1381,12 @@ def main():
                        "orcid.org/0000-0002-2561-3589"):
             check(needle in footer,
                   f"{prefix}home: footer link {needle} missing")
+    _nav = home_raw.split('<nav class="main"')[1].split("</nav>")[0]
+    _labels = ["Home", "Interactive Atlas", "Communities", "History",
+               "Compare", "Analysis", "Research &amp; Data", "About"]
+    _pos = [_nav.index(f">{label}") for label in _labels]
+    check(_pos == sorted(_pos),
+          "home: nav order must be the 3.0 eight items")
     atlas_raw = (ROOT / "atlas/index.html").read_text(encoding="utf-8")
     check("Data coverage" in atlas_raw
           and 'id="atlas-map-block"' in atlas_raw,
@@ -1510,6 +1572,45 @@ def main():
             check(raw.count('class="prop-circle"') == 14
                   and raw.count('class="map-value"') == 14,
                   f"{prefix}{page_rel}: circles/value labels != 14")
+            # 3.0 cartography: no M-codes shown, classification in
+            # expandable settings, panel visible with national
+            # summary by default, close button hidden until a
+            # region is selected
+            check(not re.search(r"[—-]\s*M0[1-9]\b|\(M1[0-2]\)", raw),
+                  f"{prefix}{page_rel}: M-code label still shown")
+            _adv = raw.split(f'id="{uid}-advanced"')[1] \
+                .split("</details>")[0]
+            check(f'id="{uid}-classification"' in _adv
+                  and f'id="{uid}-region-search"' in _adv,
+                  f"{prefix}{page_rel}: classification not in "
+                  "expandable map settings")
+            _panel = raw.split(f'id="{uid}-panel"')[1] \
+                .split("</aside>")[0]
+            check(" hidden" not in raw.split(
+                      f'class="region-panel" id="{uid}-panel"')[1]
+                      .split(">")[0]
+                  and 'id="' + uid + '-panel-close" hidden' in raw
+                  and any(v in _panel for v in
+                          ("39,047,321", "39 047 321",
+                           "39\xa0047\xa0321")),
+                  f"{prefix}{page_rel}: default national panel "
+                  "not visible/populated")
+        for _name in ("Population share", "Population count",
+                      "Largest ethnic group",
+                      "Second-largest ethnic group", "Ethnic diversity",
+                      "Diversity index — Shannon",
+                      "Effective number of groups",
+                      "Relative concentration"):
+            check(f">{_name}</option>" in home_raw,
+                  f"home: plain indicator name missing {_name!r}")
+        _map_js = (ROOT / "assets/js/map.js").read_text(encoding="utf-8")
+        for _needle in ("ArrowLeft", "ArrowRight", "Escape",
+                        "fillNational", "Population share",
+                        "Relative concentration"):
+            check(_needle in _map_js,
+                  f"map.js: 3.0 keyboard/panel/plain-name missing {_needle}")
+        check("M01" not in _map_js and "M09" not in _map_js,
+              "map.js: M-code labels remain")
         comp = (ROOT / (prefix + "compare/index.html")).read_text(
             encoding="utf-8")
         for cid in ("compare-dataset", "compare-r1", "compare-r2",
@@ -1591,8 +1692,9 @@ def main():
                     'id="rank-indicator-egov2021"',
                     'id="rank-table-nsc2026"',
                     'id="analysis-data"', "analysis.js",
-                    "Dissimilarity D", "not a measure of neighbourhood "
-                    "segregation", "truncation lower bound",
+                    "Dissimilarity D",
+                    "must not be read as residential segregation",
+                    "truncation lower bound",
                     "never be compared directly",
                     "explorer/"):
         check(_needle in ana_raw,
@@ -1729,7 +1831,7 @@ def main():
                        "<h2>Names and labels</h2>",
                        "Leading regions by count",
                        "Leading regions by share",
-                       "<h2>Downloads</h2>",
+                       "<h2>References and downloads</h2>",
                        "Dissimilarity D compares",
                        f"community-{gid.replace('eth_', '')}.csv"):
             check(needle in raw,
@@ -1866,15 +1968,13 @@ def main():
                        'id="boundaries"', 'id="publications"',
                        'id="revisions"', 'id="corrections"',
                        'id="cite"', 'id="url-parameters"',
-                       '../about/#cite', "region_boundaries.geojson",
+                       'id="integrity"', "source_registry.csv",
+                       "manifest.csv",
+                       "region_boundaries.geojson",
                        "data_dictionary.csv",
                        "classification_correspondence.csv"):
             check(anchor in res,
                   f"{prefix}research: M4 element missing {anchor}")
-        info = (ROOT / (prefix + "about/index.html")).read_text(encoding="utf-8")
-        for anchor in ('id="cite"', 'id="cite-dataset"', 'id="cite-output"', 'research.js'):
-            check(anchor in info and 'id="cite-output"' not in res,
-                  f"{prefix}citation generator should be in About: {anchor}")
         check("10.5281" not in res and "zenodo.org/record" not in res,
               f"{prefix}research: invented DOI/Zenodo deposit")
     geo = json.loads((ROOT / "downloads/region_boundaries.geojson")
@@ -1945,6 +2045,425 @@ def main():
             raw = page_path.read_text(encoding="utf-8")
             check("mashina" in raw and "tekseriliwi" in raw,
                   f"{rel}: Karakalpak pending-review label missing")
+
+
+    # --- EthnoAtlas 3.0 P7: Analysis tab workspace ---
+    _tabs = ("overview", "diversity", "concentration",
+             "composition", "similarity", "urbanisation",
+             "gender", "historical")
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
+        _ana = (ROOT / (prefix + "analysis/index.html")) \
+            .read_text(encoding="utf-8")
+        check('role="tablist"' in _ana
+              and _ana.count('role="tab"') == 8
+              and _ana.count('role="tabpanel"') == 8
+              and _ana.count('class="main-finding"') == 8
+              and _ana.count('class="method-note"') >= 8,
+              f"{prefix}analysis: P7 tabs/findings/methods missing")
+        for _tab in _tabs:
+            check(f'data-tab="{_tab}"' in _ana
+                  and f'data-panel="{_tab}"' in _ana
+                  and f'id="tab-{_tab}"' in _ana
+                  and f'href="#{_tab}"' in _ana,
+                  f"{prefix}analysis: tab {_tab} missing")
+        # no-JS fallback: panels server-rendered visible, never
+        # pre-hidden; tab links are plain anchors
+        check('data-panel="overview">' in _ana
+              and ' hidden data-panel' not in _ana
+              and 'data-panel="historical" hidden' not in _ana,
+              f"{prefix}analysis: panels must render without JS")
+        for _legacy in ('id="matrix"', 'id="urban-rural"',
+                        'id="diversity"', 'id="concentration"'):
+            check(_legacy in _ana,
+                  f"{prefix}analysis: legacy anchor {_legacy} lost")
+    for _needle in ("Simpson diversity is fractionalization",
+                    "identical to F by",
+                    "never be counted as independent evidence",
+                    "Jensen–Shannon divergence",
+                    "Most similar", "Least similar",
+                    "percentage points (pp)",
+                    "Never compare 2021 with 2026 diversity",
+                    "0.198868", "0.525154", "1.690719", "0.801132",
+                    "analysis-similarity-2026.csv",
+                    "analysis-similarity-national-2026.csv",
+                    "analysis-pp-change-1989-2026.csv"):
+        check(_needle in ana_raw, f"analysis P7 lacks {_needle!r}")
+    check("activateTab" in analysis_js
+          and "hashchange" in analysis_js
+          and "ArrowRight" in analysis_js
+          and '"urban-rural": "urbanisation"' in analysis_js
+          and 'matrix: "composition"' in analysis_js,
+          "analysis.js: tab/hash/keyboard/legacy handling missing")
+    check(".analysis-tabs" in css
+          and ".analysis-panel[hidden]" in css
+          and ".main-finding" in css,
+          "css: P7 tab workspace rules missing")
+    # similarity + JSD recomputed independently, all 91 pairs
+    def _comp(ds, region):
+        reg = ds["regional"][region]
+        return {g: v["count"] / reg["denominator"]
+                for g, v in reg["groups"].items()}
+    def _sim(p, q):
+        return 1 - 0.5 * sum(abs(p[g] - q[g]) for g in p)
+    def _jsd(p, q):
+        m = {g: (p[g] + q[g]) / 2 for g in p}
+        return 0.5 * sum(
+            (p[g] * _m.log(p[g] / m[g]) if p[g] > 0 else 0)
+            + (q[g] * _m.log(q[g] / m[g]) if q[g] > 0 else 0)
+            for g in p)
+    _sim_rows = read_chart("charts/analysis-similarity-2026.csv")
+    check(len(_sim_rows) == 91,
+          f"similarity CSV rows {len(_sim_rows)} != 91")
+    _pairs = []
+    for row in _sim_rows:
+        _p = _comp(nsc, row["territorial_unit_a"])
+        _q = _comp(nsc, row["territorial_unit_b"])
+        _pairs.append((_sim(_p, _q), row["territorial_unit_a"],
+                       row["territorial_unit_b"]))
+        check(abs(float(row["composition_similarity"])
+                  - _sim(_p, _q)) < 1e-6
+              and abs(float(row["jensen_shannon_divergence"])
+                      - _jsd(_p, _q)) < 1e-6
+              and int(row["categories_k"]) == 8,
+              f"similarity mismatch {row['territorial_unit_a']} "
+              f"{row['territorial_unit_b']}")
+    _most = max(_pairs)
+    _least = min(_pairs)
+    check(f"{_most[0]:.3f}" in ana_raw
+          and f"{_least[0]:.3f}" in ana_raw
+          and _most[1] in ana_raw and _least[1] in ana_raw,
+          "analysis: most/least similar pair values not on page")
+    _nat_comp = {g: v["count"] / nsc["denominator"]
+                 for g, v in nsc["national"].items()}
+    for row in read_chart(
+            "charts/analysis-similarity-national-2026.csv"):
+        _p = _comp(nsc, row["territorial_unit"])
+        check(abs(float(row["composition_similarity"])
+                  - _sim(_p, _nat_comp)) < 1e-6
+              and abs(float(row["jensen_shannon_divergence"])
+                      - _jsd(_p, _nat_comp)) < 1e-6,
+              f"similarity-vs-national mismatch "
+              f"{row['territorial_unit']}")
+    # pp change recomputed; Simpson column identical to F
+    _c1989 = max(hist["censuses"], key=lambda c: c["year"])
+    _s1989 = {r["group_id"]: r["share_pct"]
+              for r in _c1989["rows"] if r.get("group_id")}
+    _pp_rows = read_chart("charts/analysis-pp-change-1989-2026.csv")
+    check(len(_pp_rows) == 7, f"pp CSV rows {len(_pp_rows)} != 7")
+    for row in _pp_rows:
+        gid = row["group_id"]
+        check(abs(float(row["share_1989_pct"]) - _s1989[gid]) < 1e-6
+              and abs(float(row["change_pp"])
+                      - (nsc["national"][gid]["share_pct"]
+                         - _s1989[gid])) < 1e-6,
+              f"pp change mismatch {gid}")
+    for _key in ("nsc2026", "egov2021"):
+        for row in read_chart(
+                f"charts/analysis-diversity-{_key}.csv"):
+            check(row["simpson_diversity_equals_F"]
+                  == row["fractionalization_F"],
+                  f"Simpson must equal F exactly ({_key})")
+    for row in read_chart("charts/analysis-historical-indices.csv"):
+        check(row["simpson_diversity_equals_F"]
+              == row["fractionalization_F"],
+              "historical Simpson must equal F exactly")
+    _ind_urls = {e["url"] for e in idx if e["type"] == "indicator"}
+    check({"analysis/#diversity", "analysis/#concentration",
+           "analysis/#similarity", "analysis/#historical"}
+          <= _ind_urls,
+          f"search: indicator tab deep links missing {_ind_urls}")
+
+
+    # ---- 3.0 Milestone 3: P5 communities, P4 history, P6 compare
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
+        _dir = (ROOT / (prefix + "communities/index.html")) \
+            .read_text(encoding="utf-8")
+        for _cid in ("community-search", "community-sort",
+                     "community-history",
+                     "community-concentration",
+                     "community-list", "community-status"):
+            check(f'id="{_cid}"' in _dir,
+                  f"{prefix}communities: {_cid} missing")
+        check("communities.js" in _dir
+              and _dir.count("data-community-card") == 22,
+              f"{prefix}communities: directory cards/JS missing")
+        _exp3 = (ROOT / (prefix + "explorer/index.html")) \
+            .read_text(encoding="utf-8")
+        for _cid in ("explorer-timeline", "explorer-play",
+                     "explorer-measure-share",
+                     "explorer-measure-count",
+                     "explorer-compare-year", "explorer-compare"):
+            check(f'id="{_cid}"' in _exp3,
+                  f"{prefix}explorer M3: {_cid} missing")
+        check(_exp3.count("timeline-stop") >= 9,
+              f"{prefix}explorer M3: timeline stops missing")
+        _comp3 = (ROOT / (prefix + "compare/index.html")) \
+            .read_text(encoding="utf-8")
+        for _cid in ("compare-national-btn", "compare-national",
+                     "compare-national-body",
+                     "compare-similarity", "compare-pp",
+                     "compare-2126"):
+            check(f'id="{_cid}"' in _comp3,
+                  f"{prefix}compare M3: {_cid} missing")
+    _dir_en = (ROOT / "communities/index.html") \
+        .read_text(encoding="utf-8")
+    check("koreys" in _dir_en and "корейцы" in _dir_en,
+          "directory: documented aliases missing from search")
+    _lyuli_card = [c for c in _dir_en.split("data-community-card")
+                   if "Lyuli" in c[:400]]
+    check(_lyuli_card and "цыгане" not in _lyuli_card[0][:900],
+          "directory: «цыгане» must not be a Lyuli alias")
+    for _val in ('value="population"', 'value="alpha"',
+                 'value="series"', 'value="none"',
+                 'value="2026"', 'value="2021"',
+                 'value="high"', 'value="medium"',
+                 'value="low"'):
+        check(_val in _dir_en,
+              f"directory: control option {_val} missing")
+    # profiles: discrete markers, ranking bars, benchmarks, related
+    for g in data["groups"]:
+        gid = g["id"]
+        raw = (ROOT / f"communities/{gid.replace('eth_', '')}"
+               "/index.html").read_text(encoding="utf-8")
+        check("Related communities" in raw
+              and "Peak relative concentration" in raw
+              and "Rank by population" in raw
+              and "Ranking bars:" in raw,
+              f"profile {gid}: M3 sections missing")
+        if gid in ("eth_other", "eth_lyuli"):
+            check("discrete markers only" not in raw,
+                  f"profile {gid}: no marker series may be drawn")
+        else:
+            check("discrete markers only" in raw
+                  and "never connected" in raw,
+                  f"profile {gid}: discrete history markers missing")
+        if gid in nsc["national"]:
+            check("National benchmark: urban share" in raw
+                  and "National benchmark: women per 100 men"
+                  in raw,
+                  f"profile {gid}: national benchmarks missing")
+    # related criterion recomputed: Korean closest is Tatars
+    def _dist(gid):
+        _t = egov["national"][gid]["count"]
+        return [egov["regional"][r]["groups"][gid]["count"] / _t
+                for r in data["regions"]]
+    _rel = sorted(
+        ((1 - 0.5 * sum(abs(a - b) for a, b in
+                        zip(_dist("eth_korean"), _dist(g["id"]))),
+          g["label"]) for g in data["groups"]
+         if g["id"] not in ("eth_korean", "eth_other")),
+        reverse=True)
+    _kor = (ROOT / "communities/korean/index.html") \
+        .read_text(encoding="utf-8")
+    check(_rel[0][1] == "Tatars"
+          and f"{_rel[0][0]:.3f}" in _kor
+          and "not a claim of linguistic"
+          in " ".join(_kor.split()),
+          "related: distribution criterion/value/disclaimer wrong")
+    # history storytelling + compare-observations default
+    _exp_en = (ROOT / "explorer/index.html") \
+        .read_text(encoding="utf-8")
+    for _needle in ("Reading a century of published observations",
+                    "What the published record shows",
+                    "Where the record breaks",
+                    "What it does not show",
+                    "Compare observations",
+                    "documented gap",
+                    "interpolates nothing",
+                    "never drawn on modern boundaries"):
+        check(_needle in _exp_en,
+              f"explorer M3 lacks {_needle!r}")
+    _u89 = [r for c in hist["censuses"] if c["year"] == 1989
+            for r in c["rows"] if r.get("group_id") == "eth_uzbek"][0]
+    _diff = nsc["national"]["eth_uzbek"]["share_pct"] \
+        - _u89["share_pct"]
+    check(f"{_diff:+.2f}" in _exp_en
+          and "not a measured rate of change" in _exp_en,
+          "explorer compare: 2026 vs 1989 arithmetic diff wrong")
+    _exp_js = (ROOT / "assets/js/explorer.js") \
+        .read_text(encoding="utf-8")
+    check("requestAnimationFrame" not in _exp_js
+          and "setInterval" in _exp_js
+          and "prefers-reduced-motion" in _exp_js,
+          "explorer.js: play must step discretely, reduced-motion safe")
+    # compare: similarity / pp / national / 2021-2026 recomputed
+    _comp_en = (ROOT / "compare/index.html") \
+        .read_text(encoding="utf-8")
+    _a, _b = data["regions"][0], data["regions"][13]
+    _sim_ab = _sim(_comp(nsc, _a), _comp(nsc, _b))
+    _sim_an = _sim(_comp(nsc, _a),
+                   {g: v["count"] / nsc["denominator"]
+                    for g, v in nsc["national"].items()})
+    check(f"{_sim_ab:.3f}" in _comp_en
+          and f"{_sim_an:.3f}" in _comp_en,
+          "compare M3: similarity values missing/wrong")
+    _pp = (nsc["regional"][_b]["groups"]["eth_uzbek"]["share_pct"]
+           - nsc["regional"][_a]["groups"]["eth_uzbek"]
+           ["share_pct"])
+    check(f"{_pp:+.2f}" in _comp_en
+          and "Differences in percentage points" in _comp_en,
+          "compare M3: pp difference missing/wrong")
+    check("How does my region compare with Uzbekistan?"
+          in _comp_en
+          and "Second-largest published group" in _comp_en
+          and "not measured" in _comp_en
+          and "demographic change" in _comp_en,
+          "compare M3: national button/second/2126 warning missing")
+    _d2126 = (nsc["regional"][_a]["groups"]["eth_karakalpak"]
+              ["share_pct"]
+              - egov["regional"][_a]["groups"]["eth_karakalpak"]
+              ["share_pct"])
+    check(f"{_d2126:+.2f}" in _comp_en,
+          "compare M3: 2021-2026 arithmetic difference wrong")
+    _reg = (ROOT / "regions/tashkent-city/index.html") \
+        .read_text(encoding="utf-8")
+    check("compare/?regions=tashkent-city" in _reg
+          and "national=1" in _reg
+          and "How does my region compare with Uzbekistan?"
+          in _reg,
+          "region profile: national-compare button missing")
+    _comp_js = (ROOT / "assets/js/compare.js") \
+        .read_text(encoding="utf-8")
+    for _needle in ("renderSimilarity", "renderPp",
+                    "renderNational", "render2126",
+                    "nationalOpen", "arithmetic_difference_pp"):
+        check(_needle in _comp_js,
+              f"compare.js M3: {_needle} missing")
+    _comm_js = (ROOT / "assets/js/communities.js") \
+        .read_text(encoding="utf-8")
+    for _needle in ("data-search", "data-population",
+                    "data-history", "data-concentration"):
+        check(_needle in _comm_js,
+              f"communities.js: {_needle} missing")
+
+
+    # --- 3.0 Milestone 4: P8 About accordion + essential labels,
+    # P9 dark, P10 language dropdown/remember, P11 fuzzy search,
+    # P12 registry/manifest/duplicates/downloads verification ---
+    import hashlib as _hl
+    for prefix in ("", "uz/", "uz-cyrl/", "ru/", "kaa/"):
+        ab = (ROOT / (prefix + "about/index.html")).read_text(
+            encoding="utf-8")
+        for sec in ("project", "researcher", "archive",
+                    "methodology", "comparability", "limitations",
+                    "ethics", "licensing", "citation", "revisions",
+                    "contact"):
+            check(f'<details class="about-section" id="{sec}"' in ab,
+                  f"{prefix}about: accordion section {sec} missing")
+        for anchor in ('id="sources"', 'id="demoscope-reference"',
+                       'id="notes-on-use"', 'id="cite"',
+                       'id="cite-dataset"', 'id="cite-output"',
+                       "research.js",
+                       "orcid.org/0000-0002-2561-3589",
+                       "ussr_nac_39_ra.xls"):
+            check(anchor in ab,
+                  f"{prefix}about: M4 element missing {anchor}")
+    site_js = (ROOT / "assets/js/site.js").read_text(encoding="utf-8")
+    for needle in ("ethno-theme", "ethno-lang", "data-root-home",
+                   "rootRedirectTarget", "data-theme-toggle",
+                   "lang-menu"):
+        check(needle in site_js, f"site.js: {needle} missing (M4)")
+    search_js = (ROOT / "assets/js/search.js").read_text(
+        encoding="utf-8")
+    for needle in ("editDistance", "termFuzzy", "fuzzyCap"):
+        check(needle in search_js,
+              f"search.js: {needle} missing (P11)")
+    css_m4 = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
+    for needle in ('[data-theme="dark"]', '[data-theme="light"]',
+                   "--blue:#175E9E", "--blue:#8FC1EA",
+                   ".lang-menu", ".about-section", ".theme-toggle"):
+        check(needle in css_m4, f"site.css: {needle} missing (M4)")
+    # M5 QA guards (2026-12-28): classification select in Map
+    # settings keeps the 44px map-control target size, and the
+    # language dropdown anchors to .header-tools (position:static
+    # on .lang-menu) so it cannot clip off-screen at ~844px.
+    check(".map-advanced-grid select" in css_m4,
+          "site.css: classification select lost map-control "
+          "styling/target size (M5)")
+    check(".lang-menu{position:static" in css_m4,
+          "site.css: lang-menu must stay position:static (M5)")
+    check(".nav-toggle-label{position:absolute" not in css_m4,
+          "site.css: mobile menu label must not be absolutely "
+          "positioned over header controls (M5)")
+    # essential labels only outside About/Research: no long
+    # source paragraphs (Demoscope named only in About/Research/
+    # downloads, licence blocks already guarded above)
+    for path in pages:
+        rel = path.relative_to(ROOT)
+        parts = rel.parts[1:] if rel.parts[0] in (
+            "uz", "uz-cyrl", "ru", "kaa") else rel.parts
+        if parts[0] in ("about", "research"):
+            continue
+        raw = path.read_text(encoding="utf-8")
+        check("Source: Demoscope" not in raw
+              and "Source: NSC" not in raw
+              and "Source: data.egov" not in raw,
+              f"{rel}: long source label back (P8)")
+    # source registry: 5 datasets, version + licence + provenance
+    def read_dl(rel):
+        lines = [ln for ln in (ROOT / "downloads" / rel)
+                 .read_text(encoding="utf-8").splitlines()
+                 if not ln.startswith("#")]
+        return list(csv.DictReader(lines))
+    registry = read_dl("source_registry.csv")
+    check([r["dataset"] for r in registry] ==
+          ["nsc2026", "egov2021", "historical_national",
+           "districts_1939", "region_boundaries"],
+          "source_registry: dataset rows wrong")
+    for r in registry:
+        check(r["dataset_version"] == "0.7.0" and r["licence"]
+              and r["provenance"] and r["validation"]
+              and r["source_url"].startswith("http"),
+              f"source_registry: incomplete row {r['dataset']}")
+    demo_row = [r for r in registry
+                if r["dataset"] == "historical_national"][0]
+    check("open licence" in demo_row["licence"]
+          and "not CC BY" in demo_row["licence"],
+          "source_registry: Demoscope licence wording wrong")
+    # manifest: every download file listed, hashes verify
+    manifest = read_dl("manifest.csv")
+    listed = {r["file"]: r for r in manifest}
+    actual = {f.relative_to(ROOT / "downloads").as_posix()
+              for f in (ROOT / "downloads").rglob("*")
+              if f.is_file() and f.name != "manifest.csv"}
+    check(set(listed) == actual,
+          "manifest: file list differs from downloads/")
+    for rel, r in listed.items():
+        data_bytes = (ROOT / "downloads" / rel).read_bytes()
+        check(int(r["bytes"]) == len(data_bytes)
+              and r["sha256"] == _hl.sha256(data_bytes).hexdigest(),
+              f"manifest: checksum mismatch {rel}")
+    # duplicate detection: keys in canonical downloads, full rows
+    # in every chart CSV; attribution header in every export
+    pub = read_dl("published_aggregates.csv")
+    keys = [(r["dataset"], r["geography"], r["group_id"],
+             r["measure"]) for r in pub]
+    check(len(keys) == len(set(keys)),
+          "published_aggregates: duplicate keys")
+    hist_rows = read_dl("historical_national.csv")
+    hcols = list(hist_rows[0].keys())
+    hkey = [c for c in hcols if c in
+            ("census_year", "year", "original_label", "group_id",
+             "geography")]
+    hkeys = [tuple(r[c] for c in hkey) for r in hist_rows]
+    check(len(hkeys) == len(set(hkeys)),
+          f"historical_national: duplicate keys {hkey}")
+    dist_rows = read_dl("districts_1939.csv")
+    dcols = list(dist_rows[0].keys())
+    dkey = [c for c in dcols if c in
+            ("oblast_1939", "district_or_city",
+             "original_label")]
+    dkeys = [tuple(r[c] for c in dkey) for r in dist_rows]
+    check(len(dkeys) == len(set(dkeys)),
+          f"districts_1939: duplicate keys {dkey}")
+    for f in sorted((ROOT / "downloads").rglob("*.csv")):
+        head = f.read_text(encoding="utf-8").splitlines()[:4]
+        check(any("EthnoAtlas UZ" in ln for ln in head),
+              f"{f.name}: attribution header missing")
+        rows = [ln for ln in f.read_text(encoding="utf-8")
+                .splitlines() if ln and not ln.startswith("#")]
+        check(len(rows) == len(set(rows)),
+              f"{f.name}: duplicate rows in download")
 
     # JS execution smoke test (node) — catches the C1 class
     node = shutil.which("node")

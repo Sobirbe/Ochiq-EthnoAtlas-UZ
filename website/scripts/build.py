@@ -39,6 +39,7 @@ Output: static HTML in website/ (relative links; works from file://,
 any sub-path, or any static host). No deployment is performed.
 """
 import csv
+import hashlib
 import html
 import json
 import re
@@ -390,7 +391,7 @@ def _legend_items(values, breaks, measure="share", adaptive=False):
         for i in range(5))
 
 
-def map_data_json():
+def map_data_json(ui_labels=None):
     """Embedded published aggregates for map/panel/compare JS.
     Regional cells [count, share_pct, denominator]; national counts
     for location quotients and share-of-group totals; 2026 national
@@ -407,6 +408,8 @@ def map_data_json():
             "centers": centers,
             "hist_years": [1926, 1939, 1959, 1970, 1979, 1989],
             "datasets": {}}
+    if ui_labels:
+        data["ui_labels"] = ui_labels
     for key, ds in DS.items():
         entry = {
             "kind_label": ds["kind_label"],
@@ -431,22 +434,52 @@ def map_data_json():
     return json.dumps(data, separators=(",", ":"), ensure_ascii=False)
 
 
+# Plain-language indicator names (3.0): internal mode ids stay
+# stable for URL state, but no M-codes are shown to readers.
 MAP_MODES = [
-    ("share", "Share of region (%) — M01"),
-    ("count", "Count, proportional circles — M02"),
-    ("largest", "Largest published group — M03"),
-    ("second", "Second-largest published group — M04"),
-    ("fractionalisation", "Fractionalisation F — M05"),
-    ("shannon", "Shannon diversity H — M06"),
-    ("effective", "Effective number of groups — M07"),
-    ("lq", "Location quotient — M08"),
+    ("share", "Population share"),
+    ("count", "Population count"),
+    ("largest", "Largest ethnic group"),
+    ("second", "Second-largest ethnic group"),
+    ("fractionalisation", "Ethnic diversity"),
+    ("shannon", "Diversity index — Shannon"),
+    ("effective", "Effective number of groups"),
+    ("lq", "Relative concentration"),
 ]
 MAP_MODES_UNAVAILABLE = [
-    ("urban", "Urban share by ethnicity — M09 (national only, not mapped)"),
-    ("sex", "Sex ratio — M10 (national only, not mapped)"),
-    ("historical", "Historical distribution — M11 (table only, no map)"),
-    ("change", "Change over time — M12 (no comparable pair, not mapped)"),
+    ("urban", "Urban share by ethnicity (national only, not mapped)"),
+    ("sex", "Sex ratio (national only, not mapped)"),
+    ("historical", "Historical distribution (table only, no map)"),
+    ("change", "Change over time (no comparable pair, not mapped)"),
 ]
+
+
+def national_panel_body(depth):
+    """Server-rendered default panel (3.0): the national summary is
+    visible before any selection, so the map+panel layout never
+    starts empty. assets/js/map.js re-renders the same summary for
+    the chosen dataset/group and replaces it with a region summary
+    on selection; closing a region returns here. Structured label/
+    value nodes keep every string translatable without embedding
+    numbers in sentences."""
+    nat = NSC["national"]
+    counts = [nat[g]["count"] for g in nat]
+    f, h, eff, _hhi, _c1, _c3, _c5, k = _indices(counts)
+    leading = sorted(nat, key=lambda g: -nat[g]["count"])[:3]
+    items = "".join(
+        f'<li><span>{esc("Other ethnic groups (aggregated)" if g == "eth_other" else LABEL[g])}</span>'
+        f' — {share(nat[g]["share_pct"])}% ({fmt(nat[g]["count"])})</li>'
+        for g in leading)
+    uz = nat["eth_uzbek"]
+    return f"""<dl class="panel-facts">
+<div><dt>Population</dt><dd>{fmt(NSC["denominator"])}</dd></div>
+<div><dt>Reference date</dt><dd>{esc(NSC["reference_date"])}</dd></div>
+<div><dt><span>Selected group</span>: <span>Uzbeks</span></dt><dd>{fmt(uz["count"])} ({share(uz["share_pct"])}%)</dd></div>
+<div><dt>Diversity</dt><dd>F {f:.3f} · H {h:.3f} · {eff:.2f} (k={k})</dd></div>
+</dl>
+<h4>Leading published communities</h4>
+<ol class="top-list">{items}</ol>
+<p class="panel-hint">Select a region on the map for its summary.</p>"""
 
 
 def territorial_map(uid, depth):
@@ -549,11 +582,11 @@ def territorial_map(uid, depth):
   <select id="{uid}-measure">{mode_opts}</select></div>
   <div><label for="{uid}-group">Ethnic group</label>
   <select id="{uid}-group">{group_opts}</select></div>
-  {classification_control(uid)}
 </div>
 <details class="map-advanced" id="{uid}-advanced">
-<summary>Map options</summary>
+<summary>Map settings</summary>
 <div class="map-advanced-grid">
+  {classification_control(uid)}
   <div><label for="{uid}-region-search">Find a region</label>
   <input id="{uid}-region-search" type="search" list="{uid}-regions"
    placeholder="Type a region name" autocomplete="off">
@@ -569,11 +602,11 @@ def territorial_map(uid, depth):
     <button type="button" id="{uid}-download-png">Download PNG</button>
   </div>
 </div>
-<p class="map-note">Counts are proportional circles at each region's label point — area encodes the count; this is not a dot-density map and shows no settlement locations. Urban share (M09) and sex ratio (M10) are published nationally only, historical distribution (M11) is a table without verified boundaries, and change (M12) has no comparable pair: the 2021 estimate and 2026 census are different measurements. Those modes are not mapped.</p>
+<p class="map-note">Counts are proportional circles at each region's label point — area encodes the count; this is not a dot-density map and shows no settlement locations. Urban share and sex ratio are published nationally only, historical distribution is a table without verified boundaries, and change over time has no comparable pair: the 2021 estimate and 2026 census are different measurements. Those indicators are not mapped.</p>
+<p class="map-note">Keyboard: Tab to a region, arrow keys move between regions, Enter opens its summary, Esc returns to the national summary.</p>
 </details>
 <figure class="chart map-figure" id="{uid}-figure">
-<figcaption id="{uid}-caption">Uzbeks, share of each territorial
-unit's population (%), 2026 census (final results)</figcaption>
+<figcaption id="{uid}-caption">Uzbeks, Population share, 2026 census (final results)</figcaption>
 <div class="map-layout" id="{uid}-layout">
 <div class="map-wrap">
 <svg class="territorial-map" id="{uid}-svg" viewBox="0 0 960 {MAP_H}" role="group"
@@ -594,14 +627,14 @@ unit's population (%), 2026 census (final results)</figcaption>
 </div>
 <div class="map-tooltip" id="{uid}-tooltip" hidden></div>
 </div>
-<aside class="region-panel" id="{uid}-panel" hidden
+<aside class="region-panel" id="{uid}-panel"
  aria-labelledby="{uid}-panel-title">
-<button type="button" class="panel-close" id="{uid}-panel-close"
- aria-label="Close region panel">×</button>
-<h3 id="{uid}-panel-title">Region details</h3>
-<div id="{uid}-panel-body"></div>
+<button type="button" class="panel-close" id="{uid}-panel-close" hidden
+ aria-label="Show national summary">×</button>
+<h3 id="{uid}-panel-title">Uzbekistan</h3>
+<div id="{uid}-panel-body">{national_panel_body(depth)}</div>
 <p class="panel-actions"><a id="{uid}-panel-profile"
- href="{p}regions/">Full profile</a>
+ href="{p}regions/">All regions</a>
 <a id="{uid}-panel-compare" href="{p}compare/">Compare</a></p>
 </aside>
 </div>
@@ -807,13 +840,19 @@ def hist_source_line(census=None, depth=1):
     status live once in About (#sources / #demoscope-reference);
     Sobir instruction 2026-12-26: do not repeat reference blocks
     under every figure."""
-    if census is None:
-        return ""
-    return (f'<p class="source"><span>{census["year"]} census</span> · '
-            f'<span>{LOCALE["denominator"]}</span>: '
-            f'<span>{fmt(census["denominator"])}</span> · '
-            f'<span>{esc(census["reference_date"])}</span> · '
-            f'<span>{esc(census["territory"])}</span></p>')
+    if census is not None:
+        return (f'<p class="source"><span>{census["year"]} Census'
+                f' · Historical boundaries</span> · '
+                f'<span>{LOCALE["denominator"]}</span>: '
+                f'<span>{fmt(census["denominator"])}</span> · '
+                f'<a href="__ABOUT_SOURCES__">About</a></p>')
+    return ('<p class="source"><span>Censuses 1926–1989 · '
+            'Historical boundaries</span> · '
+            '<span>Denominators per census in the tables below</span>'
+            ' · <a href="__ABOUT_SOURCES__">About</a></p>')
+
+def hist_about_href(depth):
+    return "../" * depth + "about/#demoscope-reference"
 
 
 def hist_profile_rows(gid):
@@ -942,27 +981,33 @@ def historical_chart():
 
 
 # ------------------------------------------------------- source lines ----
-DATASET_LABEL = {"nsc2026": "2026 census (final results)",
-                 "egov2021": "2021 administrative estimate (not a census)"}
+SOURCE_SHORT = {"nsc2026": "2026 Census (final) · 15 Jan 2026",
+                "egov2021": "2021 Administrative Estimate "
+                            "(not a census)"}
 
 
 def source_line(key, denominator=None, regional=False):
-    """Show the population base and date. References live in About."""
+    """One compact line per visual: source, denominator, reference
+    date, link to the full references in About (#sources). Not the
+    old citation blocks (Sobir, 2026-12-26). __ABOUT_SOURCES__ is
+    resolved to a depth-correct relative href in write()."""
     ds = DS[key]
     denom = denominator if denominator is not None else ds["denominator"]
     if regional:
         # Regional shares use each region's own denominator; the
         # national total is context, not the denominator (external
         # review 2026-12-26, point 2.3).
-        return (f'<p class="source"><span>{esc(DATASET_LABEL[key])}</span> · '
+        return (f'<p class="source"><span>'
+                f'{esc(SOURCE_SHORT[key])}</span> · '
                 f"<span>Share of each region's population</span> · "
                 f'<span>National total</span>: '
                 f'<span>{fmt(denom)}</span> · '
-                f'<span>{esc(ds["reference_date"])}</span></p>')
-    return (f'<p class="source"><span>{esc(DATASET_LABEL[key])}</span> · '
+                f'<a href="__ABOUT_SOURCES__">About</a></p>')
+    return (f'<p class="source"><span>'
+            f'{esc(SOURCE_SHORT[key])}</span> · '
             f'<span>{LOCALE["denominator"]}</span>: '
             f'<span>{fmt(denom)}</span> · '
-            f'<span>{esc(ds["reference_date"])}</span></p>')
+            f'<a href="__ABOUT_SOURCES__">About</a></p>')
 
 
 def csv_link(rel, depth):
@@ -997,48 +1042,24 @@ def table(caption, headers, rows, numeric_cols=(), row_attrs=None):
 
 
 def historical_notice(depth=1):
-    """What remains held: regional historical tables. National
-    historical tables and the 1939 district/city table (table
-    only) are published."""
+    """Compact coverage label only; the full source, licence and
+    coverage account lives once in About (3.0 P8)."""
     return """<div class="notice" id="historical-coverage">
 <strong>Historical national tables and the 1939 district/city
-table published; regional historical tables held.</strong> National
-ethnic-composition tables for the 1926, 1939, 1959, 1970, 1979 and
-1989 censuses are published on the <a href="{trends}">Trends</a>
-page and in the community profiles, and the 1939 district/city
-table (141 districts and cities) is published table-only on the
-<a href="{districts}">1939 districts</a> page, both derived from
-the Demoscope Weekly historical census archive with full
-attribution (see <a href="{about}">About</a> for the reference and
-licence status). Regional (oblast) historical tables were not
-openly available in that archive for 1959–1989 and are not
-published here. Historical counts are never drawn on modern
-boundaries and district counts are never inferred from regional or
-national shares.
-</div>""".replace("{trends}", "../" * depth + "trends/").replace(
-        "{districts}", "../" * depth + "districts-1939/").replace(
+table published; regional historical tables held.</strong>
+<a href="{about}">About</a></div>""".replace(
         "{about}", "../" * depth + "about/#demoscope-reference")
 
 
 def district_notice(depth=1):
+    """Compact label only (3.0 P8); detail in About."""
     return """<div class="notice" id="district-coverage">
 <strong>District data: 1939 published as a table; modern district
 data pending release.</strong>
-The 1939 census district/city table (141 whole districts and
-cities in the six 1939 oblasts) is published on the
-<a href="{districts}">1939 districts</a> page after disclosure and
-data-quality review — table only, because 1939 boundary geometry
-is not yet verified and historical counts are never drawn on
-modern boundaries. The 2021 estimate and the 2026 census final
-tables used on this site stop at the 14 territorial units;
-district-level 2026 results have not been released in the sources
-used (<strong>2021 administrative estimate (not a census)</strong>).
-Pre-census district-level ethnic data from current statistical
-accounting are not openly available (author correspondence, 2026).
-District counts are never inferred from regional shares, and
-there are no mahalla-level ethnicity maps.
-</div>""".replace("{districts}",
-                   "../" * depth + "districts-1939/")
+<a href="{districts}">1939 districts</a> ·
+<a href="{about}">About</a></div>""".replace(
+        "{districts}", "../" * depth + "districts-1939/").replace(
+        "{about}", "../" * depth + "about/#notes-on-use")
 
 
 def status_chips(depth=1):
@@ -1048,7 +1069,7 @@ def status_chips(depth=1):
     chips = [("1926 · historical boundaries", "notes-on-use"),
              ("1939 · historical classification", "notes-on-use"),
              ("2021 · administrative estimate", "notes-on-use"),
-             ("2026 · census, final", "notes-on-use")]
+             ("2026 · census, final", "sources")]
     items = "".join(
         f'<li><a class="chip" href="{p}about/#{anchor}">{esc(label)}</a></li>'
         for label, anchor in chips)
@@ -1090,19 +1111,23 @@ def coverage_table():
 
 
 # ------------------------------------------------------------ template ----
-# Six-item navigation (Phase 2.3): every existing route is preserved;
-# Regions / Trends / Historical districts 1939 / Languages group under
-# Explore Atlas in a dropdown whose links are always in the DOM
+# Eight-item navigation (3.0 P1): Home / Interactive Atlas /
+# Communities / History / Compare / Analysis / Research & Data /
+# About, single row on desktop. Every existing route/URL is
+# preserved; dropdowns only where a route would otherwise orphan
+# (Regions + Languages under Interactive Atlas; Trends + 1939
+# districts under History, whose landing is the historical
+# explorer). Dropdown links are always in the DOM
 # (hover/focus-within on desktop, expanded list in the mobile menu).
 NAV = [("Home", "", ()),
-       ("Explore Atlas", "atlas/",
+       ("Interactive Atlas", "atlas/",
         (("Regions", "regions/"),
-         ("Compare regions", "compare/"),
-         ("Trends and comparison", "trends/"),
-         ("Historical explorer", "explorer/"),
-         ("Historical districts 1939", "districts-1939/"),
          ("Languages", "languages/"))),
        ("Communities", "communities/", ()),
+       ("History", "explorer/",
+        (("Trends and comparison", "trends/"),
+         ("Historical districts 1939", "districts-1939/"))),
+       ("Compare", "compare/", ()),
        ("Analysis", "analysis/", ()),
        ("Research & Data", "research/", ()),
        ("About", "about/", ())]
@@ -1135,17 +1160,20 @@ def page(depth, current, title, description, body, extra_js=None):
         items.append(f'<li{cls}><a href="{p}{path or "./"}"{cur}>'
                      f'{esc(label)}</a>{sub_html}</li>')
     nav = "".join(items)
-    langs = " · ".join(
-        [f'<strong aria-current="true">{esc(LOCALE["language_en"])}</strong>']
-        + [f'<span>{name} ({esc(LOCALE["language_pending"])})</span>'
-           for name in ("Uzbek (Latin)", "Uzbek (Cyrillic)", "Russian",
-                        "Karakalpak")])
+    # Compact language dropdown + theme toggle (3.0 P9/P10); the
+    # dropdown links are (re)generated per language by build_i18n.
+    langs = ('<details class="lang-menu"><summary aria-label="Language">'
+             + esc(LOCALE["language_en"]) + '<span aria-hidden="true"> ▾</span></summary>'
+             '<ul class="lang-list"><li><strong aria-current="true">'
+             + esc(LOCALE["language_en"]) + '</strong></li></ul>'
+             '</details>')
     js_files = (["search.js"] + ([extra_js] if isinstance(extra_js, str)
                 else list(extra_js or [])))
     js_tags = "".join(f'<script src="{p}assets/js/{j}" defer></script>'
                       for j in js_files)
+    root_attr = ' data-root-home="1"' if depth == 0 and not current else ""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en"{root_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1157,6 +1185,7 @@ def page(depth, current, title, description, body, extra_js=None):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="__CANONICAL__">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
+<script>try{{var t=localStorage.getItem("ethno-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 <link rel="stylesheet" href="{p}assets/css/site.css">
 </head>
 <body>
@@ -1174,7 +1203,7 @@ def page(depth, current, title, description, body, extra_js=None):
        aria-label="Search results" hidden></div>
       <noscript><p class="search-noscript">Search needs JavaScript; use the navigation below.</p></noscript>
     </div>
-    <p class="lang">{langs}</p>
+    <div class="header-tools">{langs}<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode">Dark mode</button></div>
   </div>
   <input class="nav-toggle" type="checkbox" id="nav-toggle">
   <label class="nav-toggle-label" for="nav-toggle">Menu</label>
@@ -1187,6 +1216,7 @@ def page(depth, current, title, description, body, extra_js=None):
 <p>{esc(LOCALE['independent_notice'])}</p>
 <nav class="footer-links" aria-label="Footer">
 <a href="{p}research/#methodology">Methodology</a>
+<a href="{p}about/#sources">How to cite</a>
 <a href="{p}about/#sources">Sources &amp; licences — About</a>
 <a href="{p}research/#corrections">Corrections</a>
 <a href="https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ">GitHub</a>
@@ -1204,6 +1234,8 @@ SITE_URL = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/"
 
 def write(rel, content):
     depth = rel.count("/")
+    content = content.replace("__ABOUT_SOURCES__",
+                              "../" * depth + "about/#sources")
     if "__CANONICAL__" in content:
         url = SITE_URL + rel.replace("index.html", "")
         content = content.replace("__CANONICAL__", url)
@@ -1219,49 +1251,15 @@ def cite_block(title):
     return ""
 
 # --------------------------------------------------------------- pages ----
-def composition_2026():
-    nat = NSC["national"]
-    order = sorted(nat, key=lambda g: -nat[g]["count"])
-    items = [(LABEL[g], nat[g]["share_pct"],
-              f"{share(nat[g]['share_pct'])}%") for g in order]
-    chart = bar_chart(items, "Horizontal bar chart of the ethnic "
-                      "composition of Uzbekistan, 2026 census final "
-                      "results: "
-                      + "; ".join(f"{LABEL[g]} "
-                                  f"{share(nat[g]['share_pct'])} percent"
-                                  for g in order)
-                      + ". Linear scale. Exact values are in the data "
-                        "table below.", max_value=100)
-    rows = [[esc(LABEL[g]), fmt(nat[g]["count"]),
-             share(nat[g]["share_pct"])] for g in order]
-    tbl = table("Ethnic composition of Uzbekistan, 2026 census "
-                "(final results, seven named groups + other)",
-                [LOCALE["group"], "Count (persons)", LOCALE["share_pct"]],
-                rows, numeric_cols=(1, 2))
-    return (f'<section id="composition" aria-label="Composition today">'
-            f'<figure class="chart"><figcaption>Ethnic composition, '
-            f'2026 census (final results)</figcaption>{chart}'
-            f'{source_line("nsc2026")}</figure>'
-            f'{tbl}'
-            f'{csv_link("charts/home-composition-2026.csv", 0)}'
-            f'<p>“Other ethnic groups” is the published residual '
-            f'category: every group not among the seven named, '
-            f'including groups named in the 2021 administrative '
-            f'estimate such as Tatars, Koreans and Ukrainians. Their '
-            f'absence as separate lines is a publication truncation, '
-            f'not a disappearance, and never a zero.</p></section>')
-
-
 def key_stats():
-    """Homepage key figures, generated from the published data files
-    (never typed in): 2026 census denominator, census span, mapped
-    territorial units, 1939 district/city units."""
+    """Homepage key figures (max four), generated from the published
+    data files, never typed in. Population itself sits in the map
+    panel, so it is not repeated here."""
     years = [c["year"] for c in HIST_CENSUSES] + [2026]
     stats = [
-        (fmt(NSC["denominator"]),
-         "Population, 2026 census (final results)"),
         (f"{min(years)}–{max(years)}", "Years covered by censuses"),
         (fmt(len(REGIONS)), "Territorial units mapped"),
+        (fmt(len(GROUPS)), "Community profiles"),
         (fmt(DIST["units_total"]),
          "Historical districts and cities, 1939"),
     ]
@@ -1273,111 +1271,129 @@ def key_stats():
 
 
 def discover():
+    """Three Discover pathways (3.0): region, community, history.
+    Each card is one route and one sentence; deeper entry points
+    live in the nav, not repeated here."""
     cards = [
-        ("Composition today", "#composition",
-         "Seven named groups and the published residual in the 2026 "
-         "census final results — and why the residual is not a "
-         "disappearance."),
-        ("Diversity by region", "analysis/#diversity",
-         "Fractionalization and Shannon diversity for the 14 "
-         "territorial units, computed separately for each dataset."),
-        ("Where groups concentrate", "analysis/#concentration",
-         "Location quotients show where each named group is most "
-         "concentrated relative to its national share."),
-        ("A century of censuses", "trends/",
-         "National series from 1926 to 1989 and 2026, with territory "
-         "and classification breaks stated, never interpolated."),
-        ("Urban and rural", "analysis/#urban-rural",
-         "Urban share and sex composition by named group in the 2026 "
-         "census final results."),
+        ("Explore by region", "regions/",
+         "Fourteen territorial units, each with its composition "
+         "and comparison with the national picture."),
+        ("Meet the communities", "communities/",
+         "Community profiles with regional distribution, "
+         "concentration and historical series where published."),
+        ("Trace a century of censuses", "explorer/",
+         "From 1926 to 2026, with territory and classification "
+         "breaks stated — never interpolated."),
     ]
     items = "".join(
         f'<div class="card"><h3><a href="{href}">{esc(title)}</a></h3>'
         f'<p>{esc(text)}</p></div>' for title, href, text in cards)
     return (f'<h2>Discover the atlas</h2>'
-            f'<div class="discover-grid">{items}</div>')
-
-
-def census_timeline():
-    """Census years as filled markers; the 2021 administrative
-    estimate as a hollow gold marker, always labelled not a census."""
-    items = []
-    for c in HIST_CENSUSES:
-        items.append((c["year"], "Census", False))
-    items.append((2021, "Administrative estimate (not a census)", True))
-    items.append((2026, "Census (final results)", False))
-    items.sort()
-    lis = "".join(
-        f'<li{" class=\"is-estimate\"" if est else ""}>'
-        f'<span class="marker" aria-hidden="true"></span>'
-        f'<a href="trends/"><span class="year">{year}</span>'
-        f'<span class="kind">{esc(kind)}</span></a></li>'
-        for year, kind, est in items)
-    return (f'<h2>Census timeline</h2>'
-            f'<ol class="timeline">{lis}</ol>'
-            f'<p class="timeline-note">Census years are observations; '
-            f'2021 is an administrative estimate, not a census, and '
-            f'is never joined to the census series.</p>')
+            f'<div class="discover-grid discover-pathways">{items}</div>')
 
 
 def featured_findings():
-    """Evidence-linked findings computed from the 2026 published
-    aggregates; descriptive only, no causal claims."""
+    """Four featured findings (3.0), each generated from the
+    published aggregates and linked to its evidence. Descriptive
+    only, no causal claims. Text is built from translatable
+    fragments with values in separate nodes, so no number is ever
+    typed into a sentence. Similarity is Bray-Curtis composition
+    similarity, 1 - half the sum of absolute share differences,
+    on the eight published 2026 categories. The share-change
+    finding compares only groups named in both the 1989 and 2026
+    censuses; territory/classification breaks are stated in
+    History, and the 2021 estimate is never used as a census."""
+    import itertools
     f_by_region = {r: _diversity(NSC, r)[0] for r in REGIONS}
     most = max(f_by_region, key=f_by_region.get)
     least = min(f_by_region, key=f_by_region.get)
-    nat_uz = NSC["national"]["eth_uzbek"]["share_pct"]
-    kk = NSC["regional"]["Republic of Karakalpakstan"]["groups"]
-    majority = sum(
-        1 for r in REGIONS
-        if NSC["regional"][r]["groups"]["eth_uzbek"]["share_pct"] > 50)
-    urb = NSC["urban_rural_national"]
-    ru_urb = 100 * urb["eth_russian"]["urban"] / urb["eth_russian"]["total"]
-    kg_urb = 100 * urb["eth_kyrgyz"]["urban"] / urb["eth_kyrgyz"]["total"]
+    # concentration extreme: highest relative concentration (LQ)
+    # of any named group (residual excluded) in any region, 2026
+    lq_best = max(
+        ((_lq(NSC, gid, r), gid, r) for gid in NAMED_2026
+         for r in REGIONS))
+    lq_val, lq_gid, lq_region = lq_best
+    lq_cell = NSC["regional"][lq_region]["groups"][lq_gid]
+    # largest share change, groups named in both 1989 and 2026
+    c1989 = max(HIST_CENSUSES, key=lambda c: c["year"])
+    share_1989 = {row["group_id"]: row["share_pct"]
+                  for row in c1989["rows"]}
+    changes = [(NSC["national"][gid]["share_pct"] - share_1989[gid],
+                gid) for gid in NAMED_2026 if gid in share_1989]
+    ch_val, ch_gid = max(changes, key=lambda t: abs(t[0]))
+    # most similar pair of regions by composition, 2026
+    def comp(r):
+        reg = NSC["regional"][r]
+        return {g: reg["groups"][g]["count"] / reg["denominator"]
+                for g in reg["groups"]}
+    sim_best = max(
+        ((1 - 0.5 * sum(abs(comp(a)[g] - comp(b)[g])
+                        for g in comp(a)), a, b)
+         for a, b in itertools.combinations(REGIONS, 2)))
+    sim_val, sim_a, sim_b = sim_best
     cards = [
-        ("Diversity is regional",
-         f"{most} is the most diverse territorial unit in the 2026 "
-         f"census final results (fractionalization "
-         f"F = {f_by_region[most]:.3f} on eight published categories, "
-         f"a truncation lower bound); {least} is the least diverse "
-         f"(F = {f_by_region[least]:.3f}).",
+        ("Most diverse region",
+         f'<span>{esc(most)}</span> <span>has the highest ethnic '
+         f'diversity in the 2026 census (fractionalisation F, eight '
+         f'published categories — a truncation lower bound):</span> '
+         f'<strong>F = {f_by_region[most]:.3f}</strong>. '
+         f'<span>Lowest:</span> <span>{esc(least)}</span> '
+         f'<strong>F = {f_by_region[least]:.3f}</strong>.',
          "analysis/#diversity", "Regional diversity in Analysis"),
-        ("A majority almost everywhere",
-         f"Uzbeks are {share(nat_uz)}% of the national population in "
-         f"2026 and a majority in {majority} of the 14 territorial "
-         f"units; in the Republic of Karakalpakstan they are "
-         f"{share(kk['eth_uzbek']['share_pct'])}%, alongside "
-         f"Karakalpaks at {share(kk['eth_karakalpak']['share_pct'])}%.",
-         "regions/republic-of-karakalpakstan/",
-         "Republic of Karakalpakstan profile"),
-        ("Urbanisation differs by group",
-         f"{share(ru_urb)}% of Russians counted in 2026 lived in "
-         f"urban areas, against {share(kg_urb)}% of Kyrgyz.",
-         "analysis/#urban-rural", "Urban share in Analysis"),
+        ("Strongest concentration",
+         f'<span>{esc(LABEL[lq_gid])}</span> — '
+         f'<span>{esc(lq_region)}</span>: <span>the highest '
+         f'relative concentration of any named group in 2026 '
+         f'(regional share divided by national share):</span> '
+         f'<strong>{lq_val:.2f}</strong>. <span>Regional '
+         f'share:</span> <strong>{share(lq_cell["share_pct"])}%'
+         f'</strong>. <span>National share:</span> '
+         f'<strong>{share(NSC["national"][lq_gid]["share_pct"])}%'
+         f'</strong>.',
+         "analysis/#concentration",
+         "Where groups concentrate in Analysis"),
+        ("Largest share change between censuses",
+         f'<span>{esc(LABEL[ch_gid])}</span> <span>show the '
+         f'largest national share change among groups named in '
+         f'both the 1989 and 2026 censuses:</span> '
+         f'<strong>{share(share_1989[ch_gid])}% → '
+         f'{share(NSC["national"][ch_gid]["share_pct"])}% '
+         f'({ch_val:+.2f}</strong> <span>percentage points</span>'
+         f'<strong>)</strong>.',
+         "trends/", "Census series in History"),
+        ("Most similar regions",
+         f'<span>{esc(sim_a)}</span> — <span>{esc(sim_b)}</span>: '
+         f'<span>the most similar ethnic composition of any pair '
+         f'of regions in 2026 (composition similarity on the '
+         f'eight published categories; 1 = identical '
+         f'shares):</span> <strong>{sim_val:.3f}</strong>.',
+         f"compare/?regions={slug(sim_a)},{slug(sim_b)}",
+         "Compare these regions"),
     ]
     items = "".join(
         f'<div class="card finding"><h3>{esc(title)}</h3>'
-        f'<p>{esc(text)}</p>'
+        f'<p>{body}</p>'
         f'<p class="finding-link"><a href="{href}">{esc(link)}</a></p>'
-        f'</div>' for title, text, href, link in cards)
+        f'</div>' for title, body, href, link in cards)
     return (f'<h2>Featured findings</h2>'
             f'<div class="findings-grid">{items}</div>'
-            f'{source_line("nsc2026")}')
+            f'<p class="source"><span>Findings are computed from '
+            f'the 2026 census final results, except the 1989 figure '
+            f'in the share-change finding, which is from the '
+            f'historical census series.</span> · '
+            f'<a href="__ABOUT_SOURCES__">About</a></p>')
 
 
 def home():
     body = f"""
 <section class="hero">
 <h1>A Century of Ethnic Diversity in Uzbekistan</h1>
+<p class="hero-subtitle">Explore how Uzbekistan's ethnic composition has been counted and named since 1926.</p>
 <p class="hero-slogan">One homeland, many peoples</p>
-<p class="hero-support">More than 130 nationalities share one homeland at the heart of the Silk Road. From the 1926 census to the 2026 census final results, presented on 13 November 2026, this atlas traces how its peoples have been counted and named — every figure tied to its source. <a href="about/#introduction">Read the introduction</a></p>
-<p class="hero-actions"><a class="btn btn-primary" href="#home-map-block">Explore Atlas</a><a class="btn btn-secondary" href="compare/">Compare Data</a><a class="btn btn-secondary" href="research/#downloads">Download Data</a></p>
 </section>
-{key_stats()}
 {territorial_map("home-map", 0)}
-{composition_2026()}
+{key_stats()}
 {discover()}
-{census_timeline()}
 {featured_findings()}
 {cite_block('Ethnic composition of Uzbekistan')}"""
     return write("index.html", page(0, "", "Home",
@@ -1390,7 +1406,7 @@ def home():
 
 def atlas():
     body = f"""
-<h1>Explore Atlas</h1>
+<h1>Interactive Atlas</h1>
 <p class="lede">Explore ethnic composition by territorial unit:
 choose a dataset, indicator and group, then select a region for
 its panel. What is mapped, what is not, and why is stated below
@@ -1468,6 +1484,56 @@ def _group_concentration(ds, gid):
             "peak_region": peak, "peak_lq": _lq(ds, gid, peak),
             "by_count": ranked_count, "by_share": ranked_share,
             "counts": counts, "total": total}
+
+def _shares(ds, region=None):
+    """Published-category shares (fractions) in dataset order.
+    The residual stays one published category, as published."""
+    if region is None:
+        return {g: v["count"] / ds["denominator"]
+                for g, v in ds["national"].items()}
+    reg = ds["regional"][region]
+    return {g: v["count"] / reg["denominator"]
+            for g, v in reg["groups"].items()}
+
+
+def _similarity(p, q):
+    """Composition similarity (overlap / Bray-Curtis similarity):
+    1 - half the sum of absolute share differences. 1 = identical
+    published-category shares, 0 = no overlap."""
+    return 1 - 0.5 * sum(abs(p[g] - q[g]) for g in p)
+
+
+def _jsd(p, q):
+    """Jensen-Shannon divergence in nats: 0 = identical shares,
+    ln 2 = maximally different. Symmetric; no direction."""
+    def kl(a, m):
+        return sum(a[g] * _math.log(a[g] / m[g])
+                   for g in a if a[g] > 0)
+    m = {g: (p[g] + q[g]) / 2 for g in p}
+    return 0.5 * kl(p, m) + 0.5 * kl(q, m)
+
+
+def _pair_rows(ds):
+    """[(similarity, jsd, region_a, region_b)] for all 91 pairs."""
+    import itertools
+    comp = {r: _shares(ds, r) for r in REGIONS}
+    return [(_similarity(comp[a], comp[b]), _jsd(comp[a], comp[b]),
+             a, b)
+            for a, b in itertools.combinations(REGIONS, 2)]
+
+
+def _pp_rows():
+    """1989 -> 2026 national share change in percentage points,
+    groups named in both censuses only. The 2021 estimate is
+    never used here: an estimate-to-census difference is not
+    demographic change."""
+    c1989 = max(HIST_CENSUSES, key=lambda c: c["year"])
+    share_1989 = {row["group_id"]: row["share_pct"]
+                  for row in c1989["rows"] if row.get("group_id")}
+    return [(gid, share_1989[gid],
+             NSC["national"][gid]["share_pct"],
+             NSC["national"][gid]["share_pct"] - share_1989[gid])
+            for gid in NAMED_2026 if gid in share_1989]
 
 
 def method_note(interpretation, formula, limitations):
@@ -1886,6 +1952,7 @@ census is on the <a href="../../trends/">Trends</a> page.</p>
                  "A missing row means not separately published in "
                  "that census table, never zero.")
     return ("<h2>Historical censuses, 1926–1989 (national)</h2>"
+            + history_marker_chart(gid)
             + tbl + hist_source_line(depth=2)
             + "".join(f"<p>{esc(n)}</p>" for n in notes))
 
@@ -1911,16 +1978,24 @@ def profile_summary(group):
         (f"{share(nat['share_pct'])}%",
          "Share of the national population in that dataset"),
         (f"{conc['peak_lq']:.2f}",
-         "Peak location quotient (region in the concentration "
-         "section below)"),
+         '<span>Peak relative concentration (location quotient)'
+         '</span> — <span>' + esc(conc["peak_region"])
+         + "</span>"),
         (f"{conc['d']:.3f}",
          "Dissimilarity D across the 14 territorial units in "
          "that dataset"),
     ]
     items = "".join(
         f'<li><span class="value">{esc(v)}</span>'
-        f'<span class="label">{esc(t)}</span></li>'
+        f'<span class="label">{t if t.startswith("<span>") else esc(t)}</span></li>'
         for v, t in stats)
+    rank = 1 + sum(1 for v in ds["national"].values()
+                   if v["count"] > nat["count"])
+    rank_line = ('<p class="map-note"><span>Rank by population '
+                 'among the published categories in that dataset'
+                 '</span>: <strong>' + str(rank) + "</strong> "
+                 "/ <strong>"
+                 + str(len(ds["national"])) + "</strong></p>")
     note = ""
     if key == "egov2021":
         note = ("<p>This group is not separately published in "
@@ -1934,7 +2009,7 @@ def profile_summary(group):
         note = ("<p>The figures above describe the published "
                 "residual aggregate, not a community.</p>")
     return (f'<ul class="key-stats" aria-label="Profile summary">'
-            f'{items}</ul>{note}')
+            f'{items}</ul>{rank_line}{note}')
 
 
 def names_section(group):
@@ -2028,6 +2103,23 @@ def concentration_section(group):
         f"Leading territorial units by share of the region's "
         f"population, {ds['kind_label']}", headers,
         lead_rows(conc["by_share"]), numeric_cols=(1, 2, 3, 4))
+    count_bars = ranking_bars(
+        [(r, ds["regional"][r]["groups"][gid]["count"],
+          fmt(ds["regional"][r]["groups"][gid]["count"]))
+         for r in conc["by_count"][:5]],
+        "Ranking bars: territorial units with the largest counts "
+        "of this group in the latest separately published "
+        "dataset. Exact values are in the table below.")
+    share_bars = ranking_bars(
+        [(r, ds["regional"][r]["groups"][gid]["share_pct"],
+          share(ds["regional"][r]["groups"][gid]["share_pct"])
+          + "%") for r in conc["by_share"][:5]],
+        "Ranking bars: territorial units where this group is "
+        "the largest share of the regional population, with the "
+        "national share as a dashed benchmark line. Exact "
+        "values are in the table below.",
+        benchmark=(ds["national"][gid]["share_pct"],
+                   "National share"))
     residual = ""
     if gid == "eth_other":
         residual = ("<p>These figures describe where the "
@@ -2038,8 +2130,10 @@ def concentration_section(group):
 <h2>Concentration, {esc(ds['kind_label'])}</h2>
 {summary}
 <h3>Leading regions by count</h3>
+<figure class="chart">{count_bars}</figure>
 {by_count}
 <h3>Leading regions by share</h3>
+<figure class="chart">{share_bars}</figure>
 {by_share}
 {source_line(key, regional=True)}
 <p>Dissimilarity D compares this group's distribution across the
@@ -2051,16 +2145,204 @@ matrix are in <a href="../../analysis/#concentration">Analysis</a>.</p>
 {residual}"""
 
 
+
+def history_marker_chart(gid):
+    """Discrete observation markers for one profile: share (%) at
+    each published observation only (1926-1989 censuses, the 2021
+    administrative estimate as a hollow square, the 2026 census).
+    Markers are equally spaced by observation, never connected:
+    no line, no interpolation, no value between observations.
+    A year with no separately published category shows no marker.
+    Returns "" where fewer than two observations are published
+    (the residual is not a series; Lyuli has one published point).
+    """
+    if gid in ("eth_other", "eth_lyuli"):
+        return ""
+    obs = []
+    for census, row in hist_profile_rows(gid):
+        obs.append((str(census["year"]), "census",
+                    row["share_pct"] if row else None))
+    e = EGOV["national"].get(gid)
+    obs.append(("2021", "estimate", e["share_pct"] if e else None))
+    n = NSC["national"].get(gid)
+    obs.append(("2026", "census", n["share_pct"] if n else None))
+    vals = [v for _, _, v in obs if v is not None]
+    if len(vals) < 2:
+        return ""
+    ymax = max(vals) * 1.18 or 1
+    width, height = 720, 230
+    pad_l, pad_r, pad_t, pad_b = 52, 16, 26, 34
+    pw, ph = width - pad_l - pad_r, height - pad_t - pad_b
+    el = []
+    for frac in (0, 0.5, 1):
+        y = pad_t + ph * (1 - frac)
+        el.append(f'<line x1="{pad_l}" y1="{y:.1f}" '
+                  f'x2="{pad_l + pw}" y2="{y:.1f}" '
+                  f'stroke="currentColor" stroke-opacity="0.25">'
+                  f'</line><text x="{pad_l - 6}" y="{y + 4:.1f}" '
+                  f'text-anchor="end" font-size="12" '
+                  f'fill="currentColor">{share(ymax * frac)}</text>')
+    for i, (year, kind, v) in enumerate(obs):
+        x = pad_l + pw * (i + 0.5) / len(obs)
+        el.append(f'<text x="{x:.1f}" y="{height - 12}" '
+                  f'text-anchor="middle" font-size="12.5" '
+                  f'fill="currentColor">{year}</text>')
+        if v is None:
+            el.append(f'<text x="{x:.1f}" y="{pad_t + ph - 6}" '
+                      f'text-anchor="middle" font-size="13" '
+                      f'fill="currentColor">—</text>')
+            continue
+        y = pad_t + ph * (1 - v / ymax)
+        if kind == "estimate":
+            el.append(f'<rect x="{x - 6:.1f}" y="{y - 6:.1f}" '
+                      f'width="12" height="12" fill="none" '
+                      f'stroke="#8A5A24" stroke-width="2.4"></rect>')
+        else:
+            el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" '
+                      f'fill="#006D77"></circle>')
+        el.append(f'<text x="{x:.1f}" y="{y - 12:.1f}" '
+                  f'text-anchor="middle" font-size="12" '
+                  f'fill="currentColor">{share(v)}%</text>')
+    return ('<figure class="chart"><figcaption>'
+            '<span>Share of the national population (%) at each '
+            'published observation — discrete markers only</span>'
+            '</figcaption>'
+            '<div class="chart-scroll" tabindex="0" role="region" '
+            'aria-label="Scrollable chart. Discrete markers: share '
+            'of the national population at each published '
+            'observation. Census observations are filled circles; '
+            'the 2021 administrative estimate is a hollow square; '
+            'a dash means not separately published. Markers are '
+            'not connected and nothing is interpolated. Exact '
+            'values are in the tables below.">'
+            f'<svg viewBox="0 0 {width} {height}" role="img" '
+            'focusable="false" aria-label="Discrete markers: share '
+            'of the national population at each published '
+            'observation, not connected, nothing interpolated. '
+            'Exact values are in the tables below.">'
+            + "".join(el) + "</svg></div>"
+            '<p class="map-note"><span>● census · □ 2021 '
+            'administrative estimate (not a census) · — not '
+            'separately published. Markers are equally spaced by '
+            'observation and are never connected: territory and '
+            'classification differ between observations, so the '
+            'gaps carry no values.</span></p></figure>')
+
+
+def ranking_bars(items, aria_label, benchmark=None):
+    """Top-five ranking bars. items: [(region, value, text)].
+    benchmark: optional (value, static label) drawn as a dashed
+    national-benchmark line on the same scale."""
+    vals = [v for _, v, _ in items]
+    maxv = max(vals + ([benchmark[0]] if benchmark else [])) or 1
+    label_w, bar_w, row_h = 205, 400, 30
+    width = 720
+    height = row_h * len(items) + (34 if benchmark else 8)
+    out = [f'<div class="chart-scroll" tabindex="0" role="region" '
+           f'aria-label="Scrollable chart. {esc(aria_label)}">',
+           f'<svg viewBox="0 0 {width} {height}" role="img" '
+           f'focusable="false" aria-label="{esc(aria_label)}">']
+    for i, (label, value, text) in enumerate(items):
+        y = i * row_h + 4
+        out.append(f'<text x="{label_w - 8}" y="{y + 16}" '
+                   f'text-anchor="end" font-size="13" '
+                   f'fill="currentColor">{esc(label)}</text>')
+        w = max(1.5, bar_w * value / maxv)
+        out.append(f'<rect x="{label_w}" y="{y + 3}" '
+                   f'width="{w:.1f}" height="18" '
+                   f'fill="#006D77"></rect>')
+        out.append(f'<text x="{label_w + w + 6:.1f}" y="{y + 16}" '
+                   f'font-size="13" fill="currentColor">'
+                   f'{esc(text)}</text>')
+    if benchmark:
+        bx = label_w + bar_w * benchmark[0] / maxv
+        out.append(f'<line x1="{bx:.1f}" y1="2" x2="{bx:.1f}" '
+                   f'y2="{row_h * len(items)}" stroke="#8A5A24" '
+                   f'stroke-width="2" stroke-dasharray="5 4">'
+                   f'</line><text x="{bx:.1f}" '
+                   f'y="{row_h * len(items) + 20}" '
+                   f'text-anchor="middle" font-size="12.5" '
+                   f'fill="currentColor">{esc(benchmark[1])}'
+                   f'</text>')
+    out.append("</svg></div>")
+    return "\n".join(out)
+
+
+def _distribution_similarity(gid, other):
+    """Overlap of two groups' regional distributions in the 2021
+    administrative estimate (the one dataset naming all 21 groups
+    + other): 1 - half the sum of absolute differences between
+    each region's share of the group. 1 = identical distribution
+    across the 14 units. Distribution only: it says nothing
+    about language, culture or relatedness."""
+    def dist(g):
+        total = EGOV["national"][g]["count"]
+        return [EGOV["regional"][r]["groups"][g]["count"] / total
+                for r in REGIONS]
+    a, b = dist(gid), dist(other)
+    return 1 - 0.5 * sum(abs(x - y) for x, y in zip(a, b))
+
+
+def related_section(group):
+    """Related communities by one transparent, evidence-only
+    criterion: closest regional distribution in the 2021
+    administrative estimate. The residual is excluded on both
+    sides; no cultural or linguistic relatedness is claimed."""
+    gid = group["id"]
+    if gid == "eth_other":
+        return ("<h2>Related communities</h2><p>No related "
+                "communities are listed for the residual: it is "
+                "an aggregate of unnamed groups, not a community "
+                "with a distribution of its own.</p>")
+    ranked = sorted(
+        (( _distribution_similarity(gid, g["id"]), g)
+         for g in GROUPS
+         if g["id"] not in (gid, "eth_other")),
+        key=lambda t: -t[0])[:3]
+    items = "".join(
+        f'<li><a href="../{SLUG[g["id"]]}/">{esc(g["label"])}</a>'
+        f' — {sim:.3f}</li>' for sim, g in ranked)
+    return f"""<h2>Related communities</h2>
+<p><span>Closest regional distributions in the 2021 administrative
+estimate — the one dataset that names every group here. The number
+is the overlap of the two groups' distributions across the 14
+territorial units (1 would mean identical distributions). It
+compares where counted members live, nothing else: it is not a
+claim of linguistic, cultural or historical relatedness, and the
+residual “other ethnic groups” is excluded.</span></p>
+<ol class="top-list">{items}</ol>"""
+
+
+def group_aliases(group):
+    """Documented aliases only: source labels as published plus
+    historical labels actually aligned with the group. A label
+    never equated with the group (e.g. «цыгане» for Lyuli) is
+    not an alias."""
+    gid = group["id"]
+    out = [v for v in group["source_labels"].values() if v]
+    for census, row in hist_profile_rows(gid):
+        if row and row["original_label"].lower() not in \
+                [a.lower() for a in out]:
+            out.append(row["original_label"])
+    return out
+
+
 def references_section(group):
     gid = group["id"]
     return f"""
-<h2>Downloads</h2>
+<h2>References and downloads</h2>
 <ul class="tight">
+<li>Full source references, licences and the Demoscope Weekly
+attribution and licence status: <a href="../../about/#sources">About — Sources and licences</a>.</li>
 <li>Every published observation for this group, with comparability
 status: <a href="../../explorer/">Historical explorer</a>.</li>
 <li>Methods, formulas and classification notes:
 <a href="../../research/#methodology">Research and data — Methodology</a>.</li>
 </ul>
+<p><span>Download: every published observation for this group
+(national, regional and historical), with location quotients and
+comparability status; empty cells mean not separately published,
+never zero.</span></p>
 {csv_link(f"charts/community-{SLUG[gid]}.csv", 2)}"""
 
 
@@ -2137,6 +2419,14 @@ def community_page(group):
             ["Urban / rural (2026 census, table 2.4)",
              f"{fmt(urb['urban'])} / {fmt(urb['rural'])}",
              f"{share(100 * urb['urban'] / urb['total'])}% urban"],
+            ["National benchmark: women per 100 men, all groups "
+             "(2026 census, table 2.3)",
+             f"{100 * sum(v['women'] for v in NSC['sex_national'].values()) / sum(v['men'] for v in NSC['sex_national'].values()):.1f}",
+             ""],
+            ["National benchmark: urban share, all groups "
+             "(2026 census, table 2.4)",
+             f"{share(100 * sum(v['urban'] for v in NSC['urban_rural_national'].values()) / NSC['denominator'])}%",
+             ""],
         ]
         tongue = NSC["mother_tongue_own_national"].get(gid)
         if tongue:
@@ -2186,11 +2476,8 @@ not comparable with each other. It is profiled here only so the
 truncation is explicit.</div>"""
     body = f"""
 <h1>{esc(label)}</h1>
-<p class="source">Source label in the 2021 administrative estimate:
-<span lang="uz">{esc(src_label)}</span></p>
 {other_note}
 {profile_summary(group)}
-{names_section(group)}
 <h2>National count and share</h2>
 <figure class="chart"><figcaption>{esc(label)} share of the national
 population: 2021 administrative estimate and 2026 census (final
@@ -2202,6 +2489,8 @@ results)</figcaption>{chart}</figure>
 {rtbl}{both_source_lines()}
 {concentration_section(group)}
 {extra}
+{names_section(group)}
+{related_section(group)}
 {references_section(group)}
 {cite_block(label)}"""
     return write(f"communities/{SLUG[gid]}/index.html",
@@ -2213,18 +2502,67 @@ results)</figcaption>{chart}</figure>
 
 
 def communities_index():
+    """Community directory (3.0 P5): search over names and
+    documented aliases, sort alphabetical / by latest separately
+    published population, filters for historical availability and
+    peak relative concentration. Cards carry the data attributes
+    assets/js/communities.js needs; without JavaScript every card
+    is visible in alphabetical order and the controls are hidden.
+    Latest populations mix datasets (2026 census for the seven
+    named groups, 2021 estimate for the rest) and each card says
+    which, so the sort is never read as one ranking."""
     cards = []
-    for g in GROUPS:
+    for g in sorted(GROUPS, key=lambda g: g["label"]):
         gid = g["id"]
         e, n = EGOV["national"][gid], NSC["national"].get(gid)
+        key = _latest_key(gid)
+        ds = DS[key]
+        conc = _group_concentration(ds, gid)
+        hist_years = [c["year"] for c, row in hist_profile_rows(gid)
+                      if row]
+        hist_attr = ("series" if hist_years else "none")
+        latest_attr = "2026" if n else "2021"
+        if conc["peak_lq"] >= 5:
+            conc_attr = "high"
+        elif conc["peak_lq"] >= 2:
+            conc_attr = "medium"
+        else:
+            conc_attr = "low"
+        aliases = group_aliases(g)
         status = (f"{fmt(e['count'])} persons ({share(e['share_pct'])}%) "
                   f"in the 2021 administrative estimate; ")
         status += (f"{fmt(n['count'])} ({share(n['share_pct'])}%) in the "
                    f"2026 census (final)." if n else
                    "not separately published in the 2026 census final "
                    "tables — inside “other ethnic groups”, never zero.")
-        cards.append(f'<div class="card"><h2><a href="{SLUG[gid]}/">'
-                     f'{esc(g["label"])}</a></h2><p>{esc(status)}</p></div>')
+        alias_line = ""
+        if aliases:
+            alias_line = ('<p class="card-aliases"><span>Also '
+                          'published as</span>: '
+                          + ", ".join(
+                              f"<span>{esc(a)}</span>"
+                              for a in aliases) + "</p>")
+        hist_line = ('<p><span>Historical census series</span>: '
+                     + (esc(", ".join(str(y) for y in hist_years))
+                        if hist_years else
+                        "<span>none separately published</span>")
+                     + "</p>")
+        peak_line = ('<p><span>Peak relative concentration</span>: '
+                     f"{conc['peak_lq']:.2f} — "
+                     f"<span>{esc(conc['peak_region'])}</span></p>")
+        search_text = esc(" ".join(
+            [g["label"]] + aliases).lower())
+        cards.append(
+            f'<div class="card" data-community-card '
+            f'data-name="{esc(g["label"].lower())}" '
+            f'data-population="{ds["national"][gid]["count"]}" '
+            f'data-latest="{latest_attr}" '
+            f'data-history="{hist_attr}" '
+            f'data-concentration="{conc_attr}" '
+            f'data-search="{search_text}">'
+            f'<h2><a href="{SLUG[gid]}/">'
+            f'{esc(g["label"])}</a></h2><p>{esc(status)}</p>'
+            f'{alias_line}{hist_line}{peak_line}</div>')
     body = f"""
 <h1>Ethnic communities</h1>
 <p class="lede">Profiles for every group published in the 2021
@@ -2233,19 +2571,49 @@ census final tables (seven named groups + other), each with its
 historical national series from the 1926–1989 censuses where the
 category was published. A group missing from a table is shown as
 “not separately published”, never as zero.</p>
-<noscript><style>.filter{{display:none}}</style></noscript><div class="filter"><label for="filter">Filter communities</label>
-<input id="filter" type="search" data-filter-input
- aria-describedby="filter-status"
- placeholder="Type a group name" autocomplete="off">
-<p id="filter-status" data-filter-status aria-live="polite"></p></div>
-<div class="cards" data-filter-list>{''.join(cards)}</div>
+<noscript><style>.filter{{display:none}}</style></noscript>
+<div class="filter" id="community-controls">
+<div><label for="community-search">Search communities and aliases</label>
+<input id="community-search" type="search"
+ aria-describedby="community-status"
+ placeholder="Type a group name or published alias"
+ autocomplete="off"></div>
+<div><label for="community-sort">Sort</label>
+<select id="community-sort">
+<option value="alpha" selected>Alphabetical</option>
+<option value="population">Latest separately published population</option>
+</select></div>
+<div><label for="community-history">Historical availability</label>
+<select id="community-history">
+<option value="all" selected>All communities</option>
+<option value="series">Historical census series published</option>
+<option value="none">No historical series separately published</option>
+<option value="2026">Named in the 2026 census</option>
+<option value="2021">Latest figure is the 2021 estimate</option>
+</select></div>
+<div><label for="community-concentration">Peak relative concentration</label>
+<select id="community-concentration">
+<option value="all" selected>All concentrations</option>
+<option value="high">High (peak location quotient at least 5)</option>
+<option value="medium">Medium (peak location quotient 2 to 5)</option>
+<option value="low">Low (peak location quotient below 2)</option>
+</select></div>
+<p id="community-status" aria-live="polite"></p>
+<p class="map-note"><span>Sorting by population uses each group's
+latest separately published figure — the 2026 census for the seven
+named groups, the 2021 administrative estimate for the rest — so
+it mixes two measurements and is not a single ranking. Peak
+relative concentration is the group's highest regional location
+quotient in that same latest dataset.</span></p>
+</div>
+<div class="cards" id="community-list">{''.join(cards)}</div>
 {both_source_lines()}
 {cite_block('Ethnic communities')}"""
     return write("communities/index.html",
                  page(1, "communities/", "Ethnic communities",
                       "Ethnic community profiles: 2021 administrative "
-                      "estimate and 2026 census final results.", body))
-
+                      "estimate and 2026 census final results.",
+                      body, extra_js="communities.js"))
 
 def region_page(region):
     ev = EGOV["regional"][region]
@@ -2321,6 +2689,7 @@ within the same dataset only. The 2026 census and the 2021
 estimate are different measurements; their columns are not a
 change over time.</p>
 {comp_tbl}
+<p><a class="button-link" href="../../compare/?regions={slug(region)}&amp;national=1">How does my region compare with Uzbekistan?</a></p>
 {cite_block(region)}"""
     return write(f"regions/{slug(region)}/index.html",
                  page(2, "regions/", region,
@@ -2395,6 +2764,177 @@ conflict or integration.</p>
 
 
 
+
+COMPARE_UI = {
+    "second_largest": "Second-largest published group",
+    "similarity_national": "Composition similarity with "
+                           "Uzbekistan",
+    "similarity_caption": "Composition similarity between the "
+                          "compared regions and with Uzbekistan "
+                          "(1 = identical published-category "
+                          "shares)",
+    "pp_caption": "Difference in share from the first region "
+                  "(percentage points)",
+    "pp_note": "Each value is that region's share minus the "
+               "first region's share, within the selected "
+               "dataset only.",
+    "national_caption": "Region compared with Uzbekistan: share "
+                        "of population (%), difference in "
+                        "percentage points and relative "
+                        "concentration",
+    "region_share": "Region (%)",
+    "national_share": "Uzbekistan (%)",
+    "difference_pp": "Difference (pp)",
+    "relative_concentration": "Relative concentration",
+    "uzbekistan": "Uzbekistan",
+    "first_region": "First region",
+    "diff_2126_caption": "2021 administrative estimate and 2026 "
+                         "census side by side, with the "
+                         "arithmetic difference",
+    "diff_2126_note": "The 2021 estimate and the 2026 census "
+                      "are different measurements with "
+                      "different coverage and category lists. "
+                      "The arithmetic difference (2026 minus "
+                      "2021) is shown explicitly so its size "
+                      "is visible; it is not measured "
+                      "demographic change and must not be "
+                      "read as growth or decline.",
+    "arithmetic_difference": "Arithmetic difference (pp)",
+    "estimate_2021": "2021 estimate (%)",
+    "census_2026": "2026 census (%)",
+    "largest": "Largest published group",
+    "diversity": "Diversity",
+    "categories": "categories",
+}
+
+
+def _largest_two(ds, region=None):
+    """[(gid, share_pct), ...] largest and second-largest
+    published categories (the residual counts as published and
+    is labelled aggregated wherever it appears)."""
+    if region is None:
+        vals = [(gid, v["share_pct"])
+                for gid, v in ds["national"].items()]
+    else:
+        vals = [(gid, v["share_pct"]) for gid, v in
+                ds["regional"][region]["groups"].items()]
+    return sorted(vals, key=lambda t: -t[1])[:2]
+
+
+def _group_display(gid):
+    return ("Other ethnic groups (aggregated)"
+            if gid == "eth_other" else LABEL[gid])
+
+
+def _compare_similarity_html(regions, key="nsc2026"):
+    ds = DS[key]
+    comp = {r: _shares(ds, r) for r in regions}
+    nat = _shares(ds)
+    rows = []
+    for r in regions:
+        cells = [f'<a href="../regions/{slug(r)}/">{esc(r)}</a>']
+        for other in regions:
+            cells.append("—" if other == r else
+                         f"{_similarity(comp[r], comp[other]):.3f}")
+        cells.append(f"{_similarity(comp[r], nat):.3f}")
+        rows.append(cells)
+    return table(
+        COMPARE_UI["similarity_caption"],
+        [LOCALE["geography"]] + regions + [COMPARE_UI["uzbekistan"]],
+        rows, numeric_cols=tuple(range(1, len(regions) + 2)))
+
+
+def _compare_pp_html(regions, key="nsc2026"):
+    ds = DS[key]
+    first = regions[0]
+    rows = []
+    for g in GROUPS:
+        gid = g["id"]
+        base = ds["regional"][first]["groups"].get(gid)
+        cells = [esc(_group_display(gid))]
+        for r in regions[1:]:
+            v = ds["regional"][r]["groups"].get(gid)
+            cells.append(f"{v['share_pct'] - base['share_pct']:+.2f}"
+                         if v and base else NSP)
+        rows.append(cells)
+    intro = ('<p><span>' + COMPARE_UI["first_region"]
+             + '</span>: <strong>' + esc(first)
+             + '</strong>. <span>' + COMPARE_UI["pp_note"]
+             + "</span></p>")
+    return intro + table(
+        COMPARE_UI["pp_caption"],
+        [LOCALE["group"]] + regions[1:], rows,
+        numeric_cols=tuple(range(1, len(regions))))
+
+
+def _compare_national_html(region, key="nsc2026"):
+    ds = DS[key]
+    rows = []
+    for g in GROUPS:
+        gid = g["id"]
+        v = ds["regional"][region]["groups"].get(gid)
+        nat = ds["national"].get(gid)
+        rows.append([
+            esc(_group_display(gid)),
+            share(v["share_pct"]) if v else NSP,
+            share(nat["share_pct"]) if nat else NSP,
+            f"{v['share_pct'] - nat['share_pct']:+.2f}"
+            if v and nat else NSP,
+            f"{v['share_pct'] / nat['share_pct']:.2f}"
+            if v and nat else NSP])
+    sim = _similarity(_shares(ds, region), _shares(ds))
+    top_r = _largest_two(ds, region)
+    top_n = _largest_two(ds)
+    f_r = _region_indices(ds, region)
+    f_n = _region_indices(ds)
+    summary = (
+        '<p><span>' + COMPARE_UI["similarity_national"]
+        + '</span>: <strong>' + f"{sim:.3f}" + '</strong> · '
+        '<span>' + COMPARE_UI["largest"] + '</span>: <strong>'
+        + esc(_group_display(top_r[0][0])) + '</strong> '
+        + share(top_r[0][1]) + '% · <span>'
+        + COMPARE_UI["second_largest"] + '</span>: <strong>'
+        + esc(_group_display(top_r[1][0])) + '</strong> '
+        + share(top_r[1][1]) + '% · <span>'
+        + COMPARE_UI["diversity"] + '</span>: F '
+        + f"{f_r[0]:.3f}" + ' / F '
+        + f"{f_n[0]:.3f}" + ' (k='
+        + str(f_r[7]) + ' <span>' + COMPARE_UI["categories"]
+        + '</span>)</p>')
+    head = ('<h3><span>' + esc(region) + '</span> <span>compared '
+            'with Uzbekistan</span></h3>')
+    return head + summary + table(
+        COMPARE_UI["national_caption"],
+        [LOCALE["group"], COMPARE_UI["region_share"],
+         COMPARE_UI["national_share"],
+         COMPARE_UI["difference_pp"],
+         COMPARE_UI["relative_concentration"]],
+        rows, numeric_cols=(1, 2, 3, 4))
+
+
+def _compare_2126_html(regions):
+    rows = []
+    for r in regions:
+        for g in GROUPS:
+            gid = g["id"]
+            e = EGOV["regional"][r]["groups"][gid]
+            n = NSC["regional"][r]["groups"].get(gid)
+            rows.append([
+                f'<a href="../regions/{slug(r)}/">{esc(r)}</a>',
+                esc(_group_display(gid)),
+                share(e["share_pct"]),
+                share(n["share_pct"]) if n else NSP,
+                f"{n['share_pct'] - e['share_pct']:+.2f}"
+                if n else NSP])
+    return ('<p><span>' + COMPARE_UI["diff_2126_note"]
+            + "</span></p>" + table(
+        COMPARE_UI["diff_2126_caption"],
+        [LOCALE["geography"], LOCALE["group"],
+         COMPARE_UI["estimate_2021"], COMPARE_UI["census_2026"],
+         COMPARE_UI["arithmetic_difference"]],
+        rows, numeric_cols=(2, 3, 4)))
+
+
 def _compare_summary_cards(regions, key="nsc2026"):
     ds = DS[key]
     cards = []
@@ -2404,12 +2944,20 @@ def _compare_summary_cards(regions, key="nsc2026"):
                         key=lambda kv: -kv[1]["count"])
         f, h, eff, k = _diversity(ds, r)
         top_gid, top = ranked[0]
+        second_gid, second = ranked[1]
+        sim = _similarity(_shares(ds, r), _shares(ds))
         cards.append(
             f'<div class="card compare-card"><h2>'
             f'<a href="../regions/{slug(r)}/">{esc(r)}</a></h2>'
             f'<p>Population: {fmt(reg["denominator"])}<br>'
-            f'Largest published group: {esc(LABEL[top_gid])}, '
+            f'Largest published group: <span>'
+            f'{esc(_group_display(top_gid))}</span>, '
             f'{share(top["share_pct"])}%<br>'
+            f'<span>{COMPARE_UI["second_largest"]}</span>: <span>'
+            f'{esc(_group_display(second_gid))}</span>, '
+            f'{share(second["share_pct"])}%<br>'
+            f'<span>{COMPARE_UI["similarity_national"]}</span>: '
+            f'{sim:.3f}<br>'
             f'Fractionalisation F: {f:.3f} · Shannon H: {h:.3f} · '
             f'Effective number: {eff:.2f} ({k} categories)</p></div>')
     return "".join(cards)
@@ -2562,6 +3110,8 @@ each other as change.</p>
   <div><label for="compare-r4">Fourth region</label>
   <select id="compare-r4">{opts(optional=True)}</select></div>
 </div>
+<p class="compare-national-action"><button type="button" id="compare-national-btn"
+ aria-expanded="false" aria-controls="compare-national">How does my region compare with Uzbekistan?</button></p>
 <noscript><style>.compare-controls{{display:none}}</style><p class="map-note">Interactive comparison needs JavaScript; the tables below compare the default pair in the 2026 census.</p></noscript>
 <p class="map-note" id="compare-message" role="status"></p>
 <div class="cards compare-cards" id="compare-summary">{_compare_summary_cards(regions0)}</div>
@@ -2570,6 +3120,17 @@ each other as change.</p>
 <div id="compare-source">{source_line("nsc2026")}</div></figure>
 <div id="compare-table">{comp_tbl}</div>
 <div id="compare-indicators">{ind_tbl}</div>
+<h2>Similarity</h2>
+<div id="compare-similarity">{_compare_similarity_html(regions0)}</div>
+<h2>Differences in percentage points</h2>
+<div id="compare-pp">{_compare_pp_html(regions0)}</div>
+<section id="compare-national" hidden>
+<h2>How does my region compare with Uzbekistan?</h2>
+<div id="compare-national-body">{_compare_national_html(regions0[0])}</div>
+</section>
+<noscript><style>#compare-national{{display:block}}</style></noscript>
+<h2>2021 estimate and 2026 census: the difference, explicitly</h2>
+<div id="compare-2126">{_compare_2126_html(regions0)}</div>
 <p><button type="button" id="compare-download">Download comparison (CSV)</button></p>
 <h2>Urban share and sex ratio: national context</h2>
 <p>Tables 2.3 and 2.4 of the 2026 census final results publish sex
@@ -2579,7 +3140,7 @@ shown or compared here; the 2021 estimate file has no urban/rural
 or sex split at all.</p>
 <div id="compare-sexurban">{su_tbl}</div>
 {cite_block('Compare regions')}
-<script type="application/json" id="compare-data">{map_data_json()}</script>
+<script type="application/json" id="compare-data">{map_data_json(COMPARE_UI)}</script>
 """
     return write("compare/index.html",
                  page(1, "compare/", "Compare regions",
@@ -2723,6 +3284,32 @@ def _explorer_data():
                                "published",
         "ui_caption_harmonised": "Harmonised classification "
                                  "series",
+        "ui_play": "▶ Play",
+        "ui_pause": "⏸ Pause",
+        "ui_reduced_motion": "Play is disabled because reduced "
+                             "motion is preferred; use Previous/"
+                             "Next or the timeline.",
+        "ui_compare_caption": "Comparing two published "
+                              "observations",
+        "ui_observation": "Observation",
+        "ui_difference": "Arithmetic difference (selected "
+                         "minus comparison)",
+        "ui_pp": "percentage points",
+        "ui_no_difference": "No difference is shown: at least "
+                            "one observation is missing, "
+                            "incompatible or insufficient, so "
+                            "subtracting would invent a change.",
+        "ui_difference_direct": "Both observations are direct, "
+                                "but territory and classification "
+                                "context still travels with the "
+                                "difference.",
+        "ui_difference_partial": "At least one observation is "
+                                 "partial — territory, definition "
+                                 "or measurement differs — so "
+                                 "this arithmetic difference is "
+                                 "not a measured rate of change.",
+        "ui_selected_value": "Selected group at the selected "
+                             "observation",
     })
     harmonised = {}
     for g in GROUPS:
@@ -2858,6 +3445,122 @@ def boundary_register_table():
         [[esc(c) for c in r] for r in rows])
 
 
+
+def _compare_observations_html(gid, year_a, year_b):
+    """Server-rendered default for the explorer compare panel
+    (assets/js/explorer.js re-renders the same structure).
+    Difference shown only where both observations carry values
+    and neither is incompatible/insufficient; always labelled
+    arithmetic, never a measured change where a break exists."""
+    meta = {m["year"]: m for m in _explorer_year_meta()}
+    rows = []
+    vals = {}
+    for year in (year_a, year_b):
+        status, orig, count, share_pct = \
+            comparability_status(gid, year)
+        vals[year] = (status, count, share_pct)
+        rows.append([
+            esc(meta[year]["label"]),
+            f'<span lang="ru">{esc(orig)}</span>' if orig else NSP,
+            fmt(count) if count is not None else NSP,
+            share(share_pct) if share_pct is not None else NSP,
+            fmt(meta[year]["denominator"])
+            if meta[year]["denominator"] else NSP,
+            esc(status)])
+    sa, ca, pa = vals[year_a]
+    sb, cb, pb = vals[year_b]
+    if (ca is None or cb is None
+            or "incompatible" in (sa, sb)
+            or "insufficient" in (sa, sb)):
+        diff = ("<p><span>No difference is shown: at least one "
+                "observation is missing, incompatible or "
+                "insufficient, so subtracting would invent a "
+                "change.</span></p>")
+    else:
+        note = ("Both observations are direct, but territory "
+                "and classification context still travels with "
+                "the difference."
+                if sa == sb == "direct" else
+                "At least one observation is partial — "
+                "territory, definition or measurement differs "
+                "— so this arithmetic difference is not a "
+                "measured rate of change.")
+        diff = ('<p><span>Arithmetic difference (selected '
+                'minus comparison)</span>: <strong>'
+                + f"{pa - pb:+.2f}" + '</strong> '
+                '<span>percentage points</span> · <strong>'
+                + f"{ca - cb:+,}" + '</strong> '
+                '<span>persons</span>. <span>' + note
+                + "</span></p>")
+    tbl = table(
+        "Comparing two published observations",
+        ["Observation", "Original published label",
+         "Count (persons)", LOCALE["share_pct"],
+         LOCALE["denominator"], "Comparability"],
+        rows, numeric_cols=(2, 3, 4))
+    return ('<p><span>Selected group</span>: <strong>'
+            + esc(LABEL[gid]) + "</strong></p>" + tbl + diff)
+
+
+def history_storytelling():
+    """Neutral, evidence-only reading sections for the History
+    explorer (3.0 P4): what the published record shows, what
+    breaks it, and what it does not show. Every number is
+    generated from the published tables; no causal claim."""
+    def sh(gid, year):
+        if year == 2026:
+            return NSC["national"][gid]["share_pct"]
+        row = hist_series_value(gid, year)
+        return row["share_pct"] if row else None
+    ks = [c["categories"] for c in HIST_CENSUSES]
+    return f"""
+<h2>Reading a century of published observations</h2>
+<h3>What the published record shows</h3>
+<ul class="tight">
+<li><span>Uzbek share of the published total</span>:
+1926 <strong>{share(sh("eth_uzbek", 1926))}%</strong>
+<span>(territory including the Tajik ASSR and excluding
+Karakalpakstan)</span>; 1989
+<strong>{share(sh("eth_uzbek", 1989))}%</strong>; 2026
+<strong>{share(sh("eth_uzbek", 2026))}%</strong>.
+<span>The three denominators are three different territories and
+classifications; the shares are observations, not points on one
+line.</span></li>
+<li><span>Russian share of the published total</span>:
+1959 <strong>{share(sh("eth_russian", 1959))}%</strong>
+<span>(the highest published census share in this series)</span>;
+2026 <strong>{share(sh("eth_russian", 2026))}%</strong>.</li>
+<li><span>Published categories (k), 1926–1989 censuses</span>:
+<strong>{min(ks)}–{max(ks)}</strong>.
+<span>Against 22 categories in the 2021 estimate and eight in the
+2026 census, diversity indices computed on different k are not
+comparable.</span></li>
+</ul>
+<h3>Where the record breaks</h3>
+<ul class="tight">
+<li><span>Territory:</span> <span>1926 includes the Tajik ASSR and
+excludes Karakalpakstan; later censuses use their own Uzbek SSR
+boundaries; 2021 and 2026 use the modern republic. Historical
+counts are never drawn on modern boundaries.</span></li>
+<li><span>Classification:</span> <span>category lists, labels and
+aggregates change between censuses — for example the 1959 Tatar
+and Jewish aggregates. Original labels are preserved and the
+comparability status travels with every value.</span></li>
+<li><span>Measurement:</span> <span>2021 is an administrative
+estimate, not a census, and 2026 names only seven groups plus the
+residual. A group inside the residual is not separately
+published, never zero.</span></li>
+</ul>
+<h3>What it does not show</h3>
+<p><span>There are no values between observations and nothing is
+interpolated; playing the timeline steps from one published
+observation to the next. There is no modern district series, no
+mahalla-level ethnicity, and mother tongue is a separate
+dimension that is never relabelled as ethnicity. The 1897 census
+is a documented gap above, not a data point.</span></p>
+"""
+
+
 def explorer():
     data = _explorer_data()
     meta = {m["year"]: m for m in data["years"]}
@@ -2882,6 +3585,24 @@ def explorer():
         f'<option value="{g["id"]}"'
         f'{" selected" if g["id"] == "eth_uzbek" else ""}>'
         f'{esc(g["label"])}</option>' for g in GROUPS)
+    compare_options = ('<option value="">— none —</option>'
+                       + "".join(
+        f'<option value="{y}"{" selected" if y == 1989 else ""}>'
+        f'{esc(meta[y]["label"])}</option>'
+        for y in EXPLORER_YEARS))
+    kind_short = {"gap": "documented gap", "census": "census",
+                  "estimate": "estimate, not a census",
+                  "administrative estimate":
+                      "estimate, not a census"}
+    timeline = "".join(
+        f'<li><button type="button" class="timeline-stop" '
+        f'data-year="{y}"'
+        f'{" aria-current=\"true\"" if y == 2026 else ""}>'
+        f'<span class="marker">'
+        f'{"□" if "estimate" in meta[y]["kind"] else "○" if meta[y]["kind"] == "gap" else "●"}</span> '
+        f'<span class="year">{y}</span> '
+        f'<span class="kind">{esc(kind_short[meta[y]["kind"]])}</span>'
+        f'</button></li>' for y in EXPLORER_YEARS)
     status_tbl = table(
         "Comparability status of every harmonised observation",
         ["Status", "Meaning"],
@@ -2997,28 +3718,24 @@ interpolated between observations.</p>
 <label for="explorer-year">Year</label>
 <select id="explorer-year">{year_options}</select>
 <button type="button" id="explorer-next" disabled>Next →</button>
+<button type="button" id="explorer-play" aria-pressed="false">▶ Play</button>
 <label for="explorer-group">Ethnic group</label>
 <select id="explorer-group">{group_options}</select>
+<fieldset class="mode-fieldset"><legend>Show</legend>
+<label for="explorer-measure-share"><input type="radio" id="explorer-measure-share" name="explorer-measure" value="share" checked> Share (%)</label>
+<label for="explorer-measure-count"><input type="radio" id="explorer-measure-count" name="explorer-measure" value="count"> Count (persons)</label>
+</fieldset>
+<label for="explorer-compare-year">Compare with observation</label>
+<select id="explorer-compare-year">{compare_options}</select>
 <label for="explorer-comparable"><input type="checkbox" id="explorer-comparable"> Comparable only (direct)</label>
 <label for="explorer-search">Search original labels</label>
 <input id="explorer-search" type="search" placeholder="Type an original label" autocomplete="off">
 <p id="explorer-status" role="status" aria-live="polite"></p>
 </div>
-<ul class="tight">
-<li><strong>Original observations:</strong> the category list
-exactly as published for the selected year, original labels
-preserved, shares recomputed on the published denominator.</li>
-<li><strong>Harmonised classification:</strong> only the
-defensibly aligned profile groups, matched by exact original
-label, with the comparability status of every observation.
-Categories that cannot be matched reliably are not aligned.</li>
-<li><strong>Harmonised geography:</strong> not available. No
-verified historical boundary geometry is held in this project,
-the 1939 district table is published table-only, and historical
-counts are never drawn on modern boundaries or transformed
-without a defensible method. The boundary research register
-below states what is held and what is missing.</li>
-</ul>
+<ol class="history-timeline" id="explorer-timeline" aria-label="Timeline of published observations">{timeline}</ol>
+<p class="map-note"><span>○ documented gap · ● census · □ estimate,
+not a census. The timeline stops only at published observations;
+playing it steps between them and interpolates nothing.</span></p>
 <div id="explorer-readout">
 <h3>{esc(meta[2026]["label"])}</h3>
 <p>Reference date: {esc(meta[2026]["reference_date"])}. Territory:
@@ -3027,7 +3744,10 @@ below states what is held and what is missing.</li>
 {default_tbl}
 {source_line("nsc2026")}
 </div>
+<h2>Compare observations</h2>
+<div id="explorer-compare">{_compare_observations_html("eth_uzbek", 2026, 1989)}</div>
 {csv_link("charts/explorer-harmonised.csv", 1)}
+{history_storytelling()}
 <div class="notice"><strong>1897 is a documented gap, not a data
 point.</strong> {esc(meta[1897]["warning"])} Mother tongue in 2026
 is published separately on the <a href="../languages/">Languages</a>
@@ -3040,7 +3760,7 @@ stated break; incompatible and insufficient observations are
 never filled, split, interpolated or shown as zero.</p>
 <details><summary>Harmonised matrix, all groups and years</summary>
 {matrix_tbl}
-<p class="source"><span>Denominators per observation in the explorer above</span></p>
+<p class="source"><span>Censuses 1926–1989 · Historical boundaries</span>; <span>2021 Administrative Estimate (not a census)</span>; <span>2026 Census (final) · 15 Jan 2026</span> · <span>Denominators per observation in the explorer above</span> · <a href="__ABOUT_SOURCES__">About</a></p>
 </details>
 <details><summary>Harmonised classification mapping</summary>
 {mapping_tbl}
@@ -3146,7 +3866,7 @@ altered. District and city names are the original Russian labels;
 1939 districts do not correspond to modern districts.</div>
 <h2>1939 oblasts</h2>
 {summary}
-<p class="source"><span>1939 census</span> · <span>Denominator</span>: <span>{fmt(DIST['denominator'])}</span> · <span>{esc(DIST['reference_date'])}</span> · <span>{esc(DIST['territory'])}</span></p>
+<p class="source"><span>1939 Census · Historical boundaries</span> · <span>Denominator</span>: <span>{fmt(DIST['denominator'])}</span> · <a href="__ABOUT_SOURCES__">About</a></p>
 <h2>District and city tables</h2>
 <noscript><style>.filter{{display:none}}</style><p class="map-note">Filtering and search need JavaScript; all district tables are shown below.</p></noscript>
 <div class="filter">
@@ -3501,7 +4221,8 @@ def _ranking_table(key, ds):
     rows_data = [(r, _region_indices(ds, r)) for r in REGIONS]
     rows_data.sort(key=lambda x: -x[1][0])
     headers = ["Territorial unit", "Fractionalization F",
-               "Shannon H", "Effective number of groups", "HHI",
+               "Simpson diversity (= F)", "Shannon H",
+               "Effective number of groups", "HHI",
                "CR1 (%)", "CR3 (%)", "CR5 (%)"]
     th = "".join(
         f'<th scope="col"{" class=num" if i else ""}>'
@@ -3511,7 +4232,8 @@ def _ranking_table(key, ds):
         for i, h in enumerate(headers))
     body = []
     for r, idx in rows_data:
-        cells = [f"{idx[0]:.3f}", f"{idx[1]:.3f}", f"{idx[2]:.2f}",
+        cells = [f"{idx[0]:.3f}", f"{idx[0]:.3f}",
+                 f"{idx[1]:.3f}", f"{idx[2]:.2f}",
                  f"{idx[3]:.3f}", share(100 * idx[4]),
                  share(100 * idx[5]), share(100 * idx[6])]
         body.append(
@@ -3553,32 +4275,83 @@ def _concentration_table(key, ds):
 
 
 def analysis():
-    # Analytical workspace (Phase 2.7). Every index is computed from
-    # the published aggregates, each dataset separately (k differs;
-    # never compared across datasets). Each visual carries one
-    # source line (source, denominator, reference date), a method
-    # note (interpretation, formula, limitations) and a CSV.
+    # Analysis tab workspace (EthnoAtlas 3.0 P7), replacing the
+    # long single page. Eight panels are server-rendered in full:
+    # with JavaScript, analysis.js shows one panel at a time and
+    # keeps the tab in the URL hash (#diversity, #similarity, ...;
+    # legacy #matrix and #urban-rural map to their tabs); without
+    # JavaScript every panel stays visible and the tab links are
+    # ordinary in-page anchors. Each panel opens with a plain-
+    # language main finding computed from the published
+    # aggregates; method and formula sit in expandable notes;
+    # citations live once in About, with one compact source label
+    # per visual. Every index is computed per dataset separately
+    # (k differs; 2021 and 2026 diversity are never compared
+    # directly; 2026 is a truncation lower bound). Simpson
+    # diversity 1 - sum(s_i^2) is fractionalization F itself, an
+    # identity, never an independent indicator.
     nat26 = _region_indices(NSC)
     nat21 = _region_indices(EGOV)
+    # validation constants, asserted at build time
+    assert f"{nat26[0]:.6f}" == "0.198868", nat26
+    assert f"{nat26[1]:.6f}" == "0.525154", nat26
+    assert f"{nat26[2]:.6f}" == "1.690719", nat26
+    assert f"{nat26[3]:.6f}" == "0.801132", nat26
     nat_rows = []
     for ds, idx in ((NSC, nat26), (EGOV, nat21)):
         nat_rows.append([esc(ds["kind_label"]), str(idx[7]),
-                         f"{idx[0]:.3f}", f"{idx[1]:.3f}",
-                         f"{idx[2]:.2f}", f"{idx[3]:.3f}",
-                         share(100 * idx[4]), share(100 * idx[5]),
-                         share(100 * idx[6]),
+                         f"{idx[0]:.3f}", f"{idx[0]:.3f}",
+                         f"{idx[1]:.3f}", f"{idx[2]:.2f}",
+                         f"{idx[3]:.3f}", share(100 * idx[4]),
+                         share(100 * idx[5]), share(100 * idx[6]),
                          fmt(ds["denominator"])])
     nat_tbl = table(
         "National diversity and composition concentration, each "
         "dataset on its as-published categories — the two rows are "
         "not comparable with each other",
         ["Dataset", "Published categories (k)",
-         "Fractionalization F", "Shannon H",
-         "Effective number of groups", "HHI", "CR1 (%)", "CR3 (%)",
-         "CR5 (%)", LOCALE["denominator"]], nat_rows,
-        numeric_cols=(1, 2, 3, 4, 5, 6, 7, 8, 9))
-    sections = []
-    for key in ("nsc2026", "egov2021"):
+         "Fractionalization F", "Simpson diversity (= F)",
+         "Shannon H", "Effective number of groups", "HHI",
+         "CR1 (%)", "CR3 (%)", "CR5 (%)", LOCALE["denominator"]],
+        nat_rows, numeric_cols=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10))
+    # generated main-finding values
+    f_by_region = {r: _region_indices(NSC, r)[0] for r in REGIONS}
+    most_div = max(f_by_region, key=f_by_region.get)
+    least_div = min(f_by_region, key=f_by_region.get)
+    lq_val, lq_gid, lq_region = max(
+        ((_lq(NSC, gid, r), gid, r) for gid in NAMED_2026
+         for r in REGIONS))
+    pairs26 = _pair_rows(NSC)
+    sim_most = max(pairs26)
+    sim_least = min(pairs26)
+    urb = NSC["urban_rural_national"]
+    sex = NSC["sex_national"]
+    urb_named = {g: 100 * urb[g]["urban"] / urb[g]["total"]
+                 for g in NAMED_2026}
+    urb_max = max(urb_named, key=urb_named.get)
+    urb_min = min(urb_named, key=urb_named.get)
+    sex_named = {g: 100 * sex[g]["women"] / sex[g]["men"]
+                 for g in NAMED_2026}
+    sex_max = max(sex_named, key=sex_named.get)
+    sex_min = min(sex_named, key=sex_named.get)
+    pp = _pp_rows()
+    pp_max = max(pp, key=lambda t: t[3])
+    pp_min = min(pp, key=lambda t: t[3])
+    nat_comp = sorted(NSC["national"].items(),
+                      key=lambda kv: -kv[1]["share_pct"])
+    second_gid, second_v = nat_comp[1]
+
+    def finding(html):
+        return f'<p class="main-finding">{html}</p>'
+
+    def panel(tab_id, label, inner):
+        return (f'<section class="analysis-panel" id="{tab_id}" '
+                f'role="tabpanel" aria-labelledby="tab-{tab_id}" '
+                f'data-panel="{tab_id}">'
+                f'<h2>{esc(label)}</h2>{inner}</section>')
+
+    # ---- Diversity: ranking chart/table per dataset, 2026 first
+    def ranking_section(key, heading=None):
         ds = DS[key]
         rows = sorted(((r, _region_indices(ds, r)) for r in REGIONS),
                       key=lambda x: -x[1][0])
@@ -3588,16 +4361,17 @@ def analysis():
             f"Ranked bar chart of fractionalization F by territorial "
             f"unit, {ds['kind_label']}. Exact values are in the data "
             f"table below.", max_value=1, sequential=True)
-        anchor = ' id="diversity"' if key == "nsc2026" else ""
         options = "".join(
             f'<option value="{v}"{" selected" if v == "f" else ""}>'
             f'{esc(t)}</option>' for v, t in (
-                ("f", "Fractionalization F"), ("h", "Shannon H"),
-                ("eff", "Effective number of groups"), ("hhi", "HHI"),
-                ("cr1", "CR1 (%)"), ("cr3", "CR3 (%)"),
-                ("cr5", "CR5 (%)")))
-        sections.append(f"""
-<h2{anchor}>Regional diversity, {esc(ds['kind_label'])}</h2>
+                ("f", "Fractionalization F"),
+                ("simpson", "Simpson diversity (= F)"),
+                ("h", "Shannon H"),
+                ("eff", "Effective number of groups"),
+                ("hhi", "HHI"), ("cr1", "CR1 (%)"),
+                ("cr3", "CR3 (%)"), ("cr5", "CR5 (%)")))
+        head = f"<h3>{esc(heading)}</h3>" if heading else ""
+        return f"""{head}
 <div class="filter"><label for="rank-indicator-{key}">Ranking indicator</label>
 <select id="rank-indicator-{key}" data-rank-indicator="{key}">{options}</select></div>
 <noscript><style>.filter{{display:none}}</style><p class="map-note">Ranking controls need JavaScript; the chart and table below are ranked by fractionalization F and every value is shown.</p></noscript>
@@ -3605,12 +4379,14 @@ def analysis():
 <div id="rank-chart-{key}">{chart}</div>
 {source_line(key, regional=True)}</figure>
 {_ranking_table(key, ds)}
-{method_note(
-    "Regions near the top of the F ranking have their population spread across more of the published categories; CR1 is the largest published group's share of the region, so a high CR1 and a low F describe the same concentration from opposite sides. HHI is the sum of squared shares: it rises towards 1 as one category dominates.",
-    "F = 1 − Σs_i²; H = −Σs_i ln s_i; effective number = exp(H); HHI = Σs_i² = 1 − F; CRn = sum of the n largest shares s_i, where s_i is a published category's share of the region (or of the country).",
-    "All values describe the as-published category list only. The 2026 list (seven named groups + other, k = 8) folds every unnamed group into the residual, so 2026 diversity is a truncation lower bound and must never be compared directly with 2021 (k = 22) or with historical values. Indices measure composition only — not harmony, conflict or integration.")}
-{csv_link(f"charts/analysis-diversity-{key}.csv", 1)}""")
-    # region x community share heatmap + LQ matrix, each dataset
+{csv_link(f"charts/analysis-diversity-{key}.csv", 1)}"""
+
+    diversity_method = method_note(
+        "Regions near the top of the F ranking have their population spread across more of the published categories; CR1 is the largest published group's share of the region, so a high CR1 and a low F describe the same concentration from opposite sides. HHI is the sum of squared shares: it rises towards 1 as one category dominates.",
+        "F = 1 − Σs_i²; H = −Σs_i ln s_i; effective number = exp(H); HHI = Σs_i² = 1 − F; CRn = sum of the n largest shares s_i, where s_i is a published category's share of the region (or of the country).",
+        "All values describe the as-published category list only. The 2026 list (seven named groups + other, k = 8) folds every unnamed group into the residual, so 2026 diversity is a truncation lower bound and must never be compared directly with 2021 (k = 22) or with historical values. Indices measure composition only — not harmony, conflict or integration.")
+
+    # ---- Composition matrices
     def share_cell(ds):
         def fn(gid, r):
             v = ds["regional"][r]["groups"][gid]["share_pct"]
@@ -3642,7 +4418,17 @@ def analysis():
         "group, 2021 administrative estimate (not a census): "
         "regional share divided by national share",
         list(EGOV["national"]), lq_cell(EGOV))
-    # strongest LQ concentrations (2026), as before
+    comp_rows = [[f'<a href="../communities/{SLUG[gid]}/">'
+                  f'{esc(LABEL[gid])}</a>', fmt(v["count"]),
+                  share(v["share_pct"])]
+                 for gid, v in nat_comp]
+    comp_tbl = table(
+        "National ethnic composition, 2026 census (final results): "
+        "seven named groups + other, as published",
+        [LOCALE["group"], "Count (persons)", LOCALE["share_pct"]],
+        comp_rows, numeric_cols=(1, 2))
+
+    # ---- Concentration: strongest LQs
     lq_rows = []
     for gid in NSC["national"]:
         for r in REGIONS:
@@ -3661,21 +4447,104 @@ def analysis():
           share(rs), share(ns), f"{lq:.2f}"]
          for lq, gid, r, rs, ns in top],
         numeric_cols=(2, 3, 4))
-    # sex ratio + urban share by group, 2026 national
-    sex, urb = NSC["sex_national"], NSC["urban_rural_national"]
-    order = sorted(sex, key=lambda g: -sex[g]["total"])
-    su_rows = [[f'<a href="../communities/{SLUG[g]}/">{esc(LABEL[g])}</a>',
-                fmt(sex[g]["men"]), fmt(sex[g]["women"]),
-                f"{100 * sex[g]['women'] / sex[g]['men']:.1f}",
-                share(100 * urb[g]["urban"] / urb[g]["total"])]
-               for g in order]
-    su_tbl = table(
-        "Sex composition and urban share by ethnic group, 2026 "
-        "census (final results, tables 2.3 and 2.4), national",
-        [LOCALE["group"], "Men", "Women",
-         "Women per 100 men", "Urban share of group (%)"],
-        su_rows, numeric_cols=(1, 2, 3, 4))
-    # historical observation indices
+
+    # ---- Similarity matrix, pairs, region vs national
+    comp26 = {r: _shares(NSC, r) for r in REGIONS}
+    sim_head = "".join(
+        f'<th scope="col" class="num">{esc(SHORT[r])}</th>'
+        for r in REGIONS)
+    sim_rows = []
+    for a in REGIONS:
+        cells = "".join(
+            _heat_cell(_similarity(comp26[a], comp26[b]),
+                       [0.6, 0.8, 0.9, 0.97], HEAT_SEQ,
+                       f"{_similarity(comp26[a], comp26[b]):.3f}")
+            for b in REGIONS)
+        sim_rows.append(
+            f'<tr><th scope="row"><a href="../regions/{slug(a)}/">'
+            f'{esc(a)}</a></th>{cells}</tr>')
+    sim_caption = ("Regional composition similarity, 2026 census "
+                   "(final results): 1 = identical shares across "
+                   "the eight published categories")
+    sim_matrix = (
+        f'<div class="table-scroll" tabindex="0" role="region" '
+        f'aria-label="Scrollable table: {esc(sim_caption)}">'
+        f'<table class="matrix"><caption>{esc(sim_caption)}'
+        f'</caption><thead><tr><th scope="col">Territorial unit'
+        f'</th>{sim_head}</tr></thead><tbody>{"".join(sim_rows)}'
+        f'</tbody></table></div>')
+
+    def pair_rows_html(pairs):
+        rows = []
+        for label, chosen in (("Most similar", pairs[:5]),
+                              ("Least similar", pairs[-5:])):
+            for sim, jsd, a, b in chosen:
+                rows.append([
+                    esc(label),
+                    f'<a href="../regions/{slug(a)}/">{esc(a)}</a>'
+                    f' — <a href="../regions/{slug(b)}/">'
+                    f'{esc(b)}</a>',
+                    f"{sim:.3f}", f"{jsd:.3f}"])
+        return rows
+    pairs_tbl = table(
+        "Most and least similar pairs of territorial units, 2026 "
+        "census (final results), with Jensen–Shannon divergence",
+        ["Most / least similar", "Pair of territorial units",
+         "Composition similarity", "Jensen–Shannon divergence"],
+        pair_rows_html(sorted(pairs26, reverse=True)),
+        numeric_cols=(2, 3))
+    nat_shares = _shares(NSC)
+    vs_nat = sorted(
+        ((_jsd(comp26[r], nat_shares),
+          _similarity(comp26[r], nat_shares), r) for r in REGIONS),
+        reverse=True)
+    vs_nat_tbl = table(
+        "Each territorial unit against the national composition, "
+        "2026 census (final results), ranked by Jensen–Shannon "
+        "divergence",
+        ["Territorial unit", "Composition similarity",
+         "Jensen–Shannon divergence",
+         "Largest group share minus national share (pp)"],
+        [[f'<a href="../regions/{slug(r)}/">{esc(r)}</a>',
+          f"{sim:.3f}", f"{jsd:.3f}",
+          f"{100 * (max(comp26[r].values()) - max(nat_shares.values())):+.2f}"]
+         for jsd, sim, r in vs_nat],
+        numeric_cols=(1, 2, 3))
+    pairs21 = sorted(_pair_rows(EGOV), reverse=True)
+    pairs21_tbl = table(
+        "Most and least similar pairs of territorial units, 2021 "
+        "administrative estimate (not a census), with "
+        "Jensen–Shannon divergence",
+        ["Most / least similar", "Pair of territorial units",
+         "Composition similarity", "Jensen–Shannon divergence"],
+        pair_rows_html(pairs21), numeric_cols=(2, 3))
+
+    # ---- Urbanisation and gender tables (split, one cut each)
+    urb_order = sorted(urb, key=lambda g: -urb[g]["urban"]
+                       / urb[g]["total"])
+    urb_tbl = table(
+        "Urban and rural counts and urban share by ethnic group, "
+        "2026 census (final results, table 2.4), national",
+        [LOCALE["group"], "Urban (persons)", "Rural (persons)",
+         "Urban share of group (%)"],
+        [[f'<a href="../communities/{SLUG[g]}/">{esc(LABEL[g])}</a>',
+          fmt(urb[g]["urban"]), fmt(urb[g]["rural"]),
+          share(100 * urb[g]["urban"] / urb[g]["total"])]
+         for g in urb_order], numeric_cols=(1, 2, 3))
+    sex_order = sorted(sex, key=lambda g: -sex[g]["women"]
+                       / sex[g]["men"])
+    sex_tbl = table(
+        "Men, women and women per 100 men by ethnic group, 2026 "
+        "census (final results, table 2.3), national",
+        [LOCALE["group"], "Men", "Women", "Women per 100 men",
+         "Women share of group (%)"],
+        [[f'<a href="../communities/{SLUG[g]}/">{esc(LABEL[g])}</a>',
+          fmt(sex[g]["men"]), fmt(sex[g]["women"]),
+          f"{100 * sex[g]['women'] / sex[g]['men']:.1f}",
+          share(100 * sex[g]["women"] / sex[g]["total"])]
+         for g in sex_order], numeric_cols=(1, 2, 3, 4))
+
+    # ---- Historical indices and percentage-point changes
     hist_rows = historical_indices()
     hist_tbl = table(
         "Diversity at each published national observation, on the "
@@ -3683,62 +4552,61 @@ def analysis():
         "rows are not comparable, and the 2026 value is a "
         "truncation lower bound",
         ["Dataset", "Published categories (k)",
-         "Fractionalization F", "Shannon H",
-         "Effective number of groups", "HHI",
+         "Fractionalization F", "Simpson diversity (= F)",
+         "Shannon H", "Effective number of groups", "HHI",
          LOCALE["denominator"]],
-        [[esc(label), str(k), f"{idx[0]:.3f}", f"{idx[1]:.3f}",
-          f"{idx[2]:.2f}", f"{idx[3]:.3f}", fmt(denom)]
+        [[esc(label), str(k), f"{idx[0]:.3f}", f"{idx[0]:.3f}",
+          f"{idx[1]:.3f}", f"{idx[2]:.2f}", f"{idx[3]:.3f}",
+          fmt(denom)]
          for label, year, kind, k, denom, idx in hist_rows],
-        numeric_cols=(1, 2, 3, 4, 5, 6))
-    data = {"regions": REGIONS,
-            "region_labels": {r: SHORT[r] for r in REGIONS},
-            "labels": {"f": "Fractionalization F", "h": "Shannon H",
-                       "eff": "Effective number of groups",
-                       "hhi": "HHI", "cr1": "CR1 (%)",
-                       "cr3": "CR3 (%)", "cr5": "CR5 (%)"},
-            "datasets": {}}
-    for key, ds in DS.items():
-        data["datasets"][key] = {
-            "kind_label": ds["kind_label"],
-            "denominator": ds["denominator"],
-            "national": {g: ds["national"][g]["count"]
-                         for g in ds["national"]},
-            "regional": {r: {g: ds["regional"][r]["groups"][g]
-                             ["count"] for g in ds["national"]}
-                         for r in REGIONS}}
-    body = f"""
-<h1>Analysis</h1>
-<p class="lede">Diversity, concentration, sex composition and
-urbanisation, computed only from the published aggregates on this
-site. Formulas are stated in plain language; every figure can be
-downloaded and recomputed.</p>
-{status_chips()}
-<h2>How to read these indices</h2>
-<p><strong>Fractionalization</strong> F = 1 − Σs<sub>i</sub><sup>2</sup>
-is the probability that two people drawn at random belong to
-different published categories. <strong>Shannon diversity</strong>
-H = −Σs<sub>i</sub> ln s<sub>i</sub> gives more weight to smaller
-categories; the <strong>effective number of groups</strong> is
-exp(H) — the number of equally sized groups with the same
-diversity. <strong>HHI</strong> = Σs<sub>i</sub><sup>2</sup> = 1 − F
-rises as one category dominates. <strong>CR1, CR3 and CR5</strong>
-are the combined share of the 1, 3 and 5 largest published
-categories. A <strong>location quotient</strong> above 1 means a
-group is more concentrated in a region than nationally; 2 means
-twice the national share. The <strong>dissimilarity index</strong>
-D for a group compares where its members live across the 14
-territorial units with where everyone else lives: D is the share
-of the group that would have to move between these large regions
-for the two distributions to match. It is a distributional measure
-across regions, not a measure of neighbourhood segregation.
-Indices measure composition only — not harmony, conflict or
-integration.</p>
-<p><strong>Classification warning:</strong> the 2026 census
-publishes seven named groups + other (k = 8), so its diversity
-values are a truncation lower bound; the 2021 estimate publishes
-21 named groups + other (k = 22). Values from the two datasets
-are shown separately and must never be compared directly.</p>
-<h2>National indices</h2>
+        numeric_cols=(1, 2, 3, 4, 5, 6, 7))
+    pp_tbl = table(
+        "National share change in percentage points (pp), 1989 "
+        "census to 2026 census, groups named in both censuses",
+        [LOCALE["group"], "1989 census (%)", "2026 census (%)",
+         "Change (pp)"],
+        [[f'<a href="../communities/{SLUG[gid]}/">'
+          f'{esc(LABEL[gid])}</a>', share(s89), share(s26),
+          f"{change:+.2f}"] for gid, s89, s26, change in pp],
+        numeric_cols=(1, 2, 3))
+
+    guide_rows = [
+        ("Fractionalization F and Simpson diversity",
+         "The chance that two people drawn at random belong to "
+         "different published categories. Simpson diversity is "
+         "the same number, not a second indicator.",
+         "#diversity", "Diversity"),
+        ("Shannon H and effective number of groups",
+         "Diversity that gives more weight to smaller categories; "
+         "the effective number is the count of equally sized "
+         "groups with the same diversity.",
+         "#diversity", "Diversity"),
+        ("HHI and CR1 / CR3 / CR5",
+         "How far one, three or five published categories "
+         "dominate a composition.",
+         "#concentration", "Concentration"),
+        ("Location quotient (LQ) and dissimilarity D",
+         "Where a group is concentrated relative to the country, "
+         "and how differently it is spread across the 14 units.",
+         "#concentration", "Concentration"),
+        ("Composition similarity and Jensen–Shannon divergence",
+         "How alike two regional compositions are, from two "
+         "sides: similarity near 1, divergence near 0.",
+         "#similarity", "Similarity"),
+        ("Percentage-point (pp) change",
+         "The arithmetic difference between two shares, used "
+         "only between censuses naming the same group.",
+         "#historical", "Historical"),
+    ]
+    guide_tbl = table(
+        "Indicators used in this workspace and where each is shown",
+        ["Indicator", "Plain meaning", "Tab"],
+        [[esc(name), esc(meaning),
+          f'<a href="{href}">{esc(tab)}</a>']
+         for name, meaning, href, tab in guide_rows])
+
+    overview = f"""
+{finding(f"<span>In the 2026 census the national composition is dominated by one group, so diversity on the eight published categories is low:</span> <strong>F = {nat26[0]:.3f}</strong> <span>and the effective number of groups is</span> <strong>{nat26[2]:.2f}</strong>. <span>Regional diversity differs far more than the national figure suggests — see the Diversity tab.</span>")}
 {nat_tbl}
 <p>Validation (2026 census, eight published categories, unrounded
 counts): F = <span>{nat26[0]:.6f}</span>, H =
@@ -3747,36 +4615,40 @@ counts): F = <span>{nat26[0]:.6f}</span>, H =
 {source_line("nsc2026")}
 {source_line("egov2021")}
 {csv_link("charts/analysis-diversity-nsc2026.csv", 1)}
-{''.join(sections)}
+<h3>What each indicator means</h3>
+{guide_tbl}
+{method_note(
+    "Every indicator describes the published categories only, including “Other ethnic groups” as one aggregated category exactly as published; the residual is never treated as a community. Denominators are stated with each visual: the national or regional population for shares and diversity, the group's own total for concentration, urban and sex cuts.",
+    "Shares s_i are category counts divided by the stated denominator. F = Simpson diversity = 1 − Σs_i²; HHI = Σs_i² = 1 − F; H = −Σs_i ln s_i; effective number = exp(H).",
+    "The 2026 census publishes seven named groups + other (k = 8), so its diversity values are a truncation lower bound; the 2021 estimate publishes 21 named groups + other (k = 22). The two datasets are shown separately and their diversity values must never be compared directly. Indices measure composition only — not harmony, conflict or integration.")}"""
+
+    diversity = f"""
+{finding(f"<span>{esc(most_div)}</span> <span>is the most diverse territorial unit in 2026 and</span> <span>{esc(least_div)}</span> <span>the least, on the eight published categories:</span> <strong>F = {f_by_region[most_div]:.3f}</strong> <span>against</span> <strong>F = {f_by_region[least_div]:.3f}</strong>.")}
+<p><strong>Simpson diversity is fractionalization.</strong>
+<span>Simpson diversity (1 − Σs_i²) is identical to F by
+definition, so the Simpson column repeats F exactly; it is shown
+only so readers who know the Simpson name can find it, and it
+must never be counted as independent evidence.</span></p>
+{ranking_section("nsc2026")}
 {diversity_choropleth()}
 {method_note(
     "Darker regions are more diverse on the eight published 2026 categories. The map and the ranking table above show the same values; the interactive atlas map adds the other indicators and classifications.",
     "F = 1 − Σs_i² per territorial unit, fixed breaks at 0.10, 0.20, 0.30 and 0.45.",
     "2026 diversity is a truncation lower bound (k = 8): groups inside the residual do not raise F here. Boundaries are candidate research boundaries, not official administrative boundaries, and shading encodes the value only — no colour belongs to any group.")}
-<h2 id="matrix">Composition matrix</h2>
-<figure class="chart"><figcaption>Share of each territorial unit's
-population (%) by published group, 2026 census (final
-results)</figcaption>{heat26}
-{source_line("nsc2026", regional=True)}</figure>
-{method_note(
-    "Each row is one territorial unit and sums to 100 across the published groups; each cell is that group's weight inside the region, not where most of the group lives.",
-    "Cell = 100 × group count in the region / region population. Shading uses fixed share breaks at 0.5, 2, 10 and 50 percent.",
-    "Groups named only in 2021 are inside “Other ethnic groups” in 2026 — not separately published, never zero. The residual is an aggregate, not a community.")}
-{csv_link("charts/analysis-heatmap-share-nsc2026.csv", 1)}
-<details><summary>Composition matrix, 2021 administrative estimate (not a census)</summary>
-<figure class="chart"><figcaption>Share of each territorial unit's
-population (%) by published group, 2021 administrative estimate
-(not a census)</figcaption>{heat21}
-{source_line("egov2021", regional=True)}</figure>
-{csv_link("charts/analysis-heatmap-share-egov2021.csv", 1)}</details>
-<h2 id="concentration">Where groups are concentrated, 2026 census (final)</h2>
+<details><summary>Regional diversity, 2021 administrative estimate (not a census)</summary>
+{ranking_section("egov2021")}
+</details>
+{diversity_method}"""
+
+    concentration = f"""
+{finding(f"<span>{esc(LABEL[lq_gid])}</span> — <span>{esc(lq_region)}</span>: <span>the strongest relative concentration of any named group in 2026, with a regional share</span> <strong>{lq_val:.2f}</strong> <span>times the national share.</span>")}
 <figure class="chart"><figcaption>Location quotient by territorial
 unit and published group, 2026 census (final results)</figcaption>{lq26}
 {source_line("nsc2026", regional=True)}</figure>
 {method_note(
     "A location quotient of 1 means the group's share in the region equals its national share; 2 means twice the national share, 0.5 means half. Read across a row for a region's profile, down a column for a group's geography.",
     "LQ = regional share / national share for the same group and dataset. Shading is centred near 1 with breaks at 0.5, 0.8, 1.25 and 2.",
-    "A high LQ for a small group can rest on a small count; the composition matrix above gives the shares themselves. LQ alone is not a measure of segregation.")}
+    "A high LQ for a small group can rest on a small count; the composition matrix gives the shares themselves. LQ alone is not a measure of segregation.")}
 {csv_link("charts/analysis-location-quotients-2026.csv", 1)}
 <details><summary>Location quotient matrix, 2021 administrative estimate (not a census)</summary>
 <figure class="chart"><figcaption>Location quotient by territorial
@@ -3786,7 +4658,7 @@ census)</figcaption>{lq21}
 {csv_link("charts/analysis-location-quotients-2021.csv", 1)}</details>
 {lq_tbl}
 {source_line("nsc2026", regional=True)}
-<h2>Concentration and dissimilarity by group</h2>
+<h3>Concentration and dissimilarity by group</h3>
 {_concentration_table("nsc2026", NSC)}
 {source_line("nsc2026")}
 {method_note(
@@ -3806,54 +4678,164 @@ named in the 2026 census (final results)</figcaption>
     "Regions are added from the group's highest location quotient downwards. A curve bowing far above the diagonal belongs to a group concentrated in a few regions; a curve near the diagonal is spread in proportion to population. The point where a curve crosses 50 percent on the vertical axis shows how much of the country's population contains half the group.",
     "For each group, regions ranked by LQ descending; x = cumulative share of the national population, y = cumulative share of the group's count.",
     "The residual “Other ethnic groups” is excluded because it is an aggregate, not a community. Curves use the 14 territorial units only; concentration inside a region is not shown.")}
-{csv_link("charts/analysis-concentration-curves-2026.csv", 1)}
-<h2 id="urban-rural">Sex composition and urbanisation, 2026 census (final)</h2>
+{csv_link("charts/analysis-concentration-curves-2026.csv", 1)}"""
+
+    composition = f"""
+<span id="matrix"></span>
+{finding(f"<span>{esc(LABEL[nat_comp[0][0]])}</span>: <strong>{share(nat_comp[0][1]['share_pct'])}%</strong> <span>of the counted population in 2026; the next largest named group is</span> <span>{esc(LABEL[second_gid])}</span> <strong>({share(second_v['share_pct'])}%)</strong>. <span>Every regional row below sums to 100 across the eight published categories.</span>")}
+{comp_tbl}
+{source_line("nsc2026")}
+<figure class="chart"><figcaption>Share of each territorial unit's
+population (%) by published group, 2026 census (final
+results)</figcaption>{heat26}
+{source_line("nsc2026", regional=True)}</figure>
+{method_note(
+    "Each row is one territorial unit and sums to 100 across the published groups; each cell is that group's weight inside the region, not where most of the group lives.",
+    "Cell = 100 × group count in the region / region population. Shading uses fixed share breaks at 0.5, 2, 10 and 50 percent.",
+    "Groups named only in 2021 are inside “Other ethnic groups” in 2026 — not separately published, never zero. The residual is an aggregate, not a community.")}
+{csv_link("charts/analysis-heatmap-share-nsc2026.csv", 1)}
+<details><summary>Composition matrix, 2021 administrative estimate (not a census)</summary>
+<figure class="chart"><figcaption>Share of each territorial unit's
+population (%) by published group, 2021 administrative estimate
+(not a census)</figcaption>{heat21}
+{source_line("egov2021", regional=True)}</figure>
+{csv_link("charts/analysis-heatmap-share-egov2021.csv", 1)}</details>"""
+
+    similarity = f"""
+{finding(f"<span>{esc(sim_most[2])}</span> <span>and</span> <span>{esc(sim_most[3])}</span> <span>have the most similar ethnic composition of any pair of territorial units in 2026</span> <strong>({sim_most[0]:.3f})</strong>; <span>{esc(sim_least[2])}</span> <span>and</span> <span>{esc(sim_least[3])}</span> <span>are the least similar</span> <strong>({sim_least[0]:.3f})</strong>.")}
+<figure class="chart"><figcaption>Regional composition similarity,
+2026 census (final results)</figcaption>{sim_matrix}
+{source_line("nsc2026", regional=True)}</figure>
+{pairs_tbl}
+{vs_nat_tbl}
+{source_line("nsc2026", regional=True)}
+{method_note(
+    "Similarity 1 means two units have identical shares across the published categories; 0.98 means their shares differ by only about two percentage points in total. Jensen–Shannon divergence reads the same comparison from the other side: 0 means identical, and larger means more different. The two measures usually agree on which pairs are closest, but they weight small categories differently, so their rankings need not match exactly.",
+    "Similarity = 1 − ½Σ|p_i − q_i| over the published categories, where p_i and q_i are the two units' shares. Jensen–Shannon divergence = ½KL(p‖m) + ½KL(q‖m) with m = (p + q)/2, in nats, so it lies between 0 and ln 2 ≈ 0.693. The last column of the national table is the unit's largest published share minus the national largest share, in percentage points (pp).",
+    "Both measures use the as-published category list, residual included as one category, with each unit's own population as denominator. On the 2026 list (k = 8) groups inside the residual cannot make two units look different, so similarity is an upper bound and divergence a lower bound. Similar composition says nothing about contact, harmony or shared identity.")}
+{csv_link("charts/analysis-similarity-2026.csv", 1)}
+{csv_link("charts/analysis-similarity-national-2026.csv", 1)}
+<details><summary>Most and least similar pairs, 2021 administrative estimate (not a census)</summary>
+{pairs21_tbl}
+{source_line("egov2021", regional=True)}
+<p><span>Computed on the 22 published 2021 categories and shown
+separately: these values must not be compared directly with the
+2026 values above.</span></p>
+</details>"""
+
+    urbanisation = f"""
+<span id="urban-rural"></span>
+{finding(f"<span>Among the named groups in 2026, the most urban are</span> <span>{esc(LABEL[urb_max])}</span> <strong>({share(urb_named[urb_max])}%)</strong> <span>and the least urban</span> <span>{esc(LABEL[urb_min])}</span> <strong>({share(urb_named[urb_min])}%)</strong>. <span>These are national figures only.</span>")}
 <figure class="chart"><figcaption>Urban and rural share of each
 group named in the 2026 census (final results), national</figcaption>
 {stacked_urban_chart()}
 {source_line("nsc2026")}</figure>
+{urb_tbl}
 {method_note(
     "Each bar is one group's counted members split by urban and rural residence. Groups are ordered by urban share; the bar length is always 100 percent, so it compares residence patterns, not group sizes.",
     "Urban share = 100 × urban count / group total (NSC table 2.4, national).",
-    "Tables 2.3 and 2.4 publish national cuts only: no regional urban or sex split exists in the sources used, so neither is mapped by region. Groups named only in 2021 have no separately published 2026 urban or sex figures — never zero.")}
+    "Table 2.4 publishes a national cut only: no regional urban split exists in the sources used, so urbanisation is not mapped by region. Groups named only in 2021 have no separately published 2026 urban figures — never zero. “Other ethnic groups” is an aggregated residual, not a community.")}
+{csv_link("charts/analysis-sex-urban-2026.csv", 1)}"""
+
+    gender = f"""
+{finding(f"<span>Among the named groups in 2026:</span> <span>{esc(LABEL[sex_max])}</span> — <strong>{sex_named[sex_max]:.1f}</strong> <span>women per 100 men;</span> <span>{esc(LABEL[sex_min])}</span> — <strong>{sex_named[sex_min]:.1f}</strong>. <span>These are national figures only.</span>")}
 <figure class="chart"><figcaption>Women per 100 men, groups named in
 the 2026 census (final results), national</figcaption>
 {sex_ratio_chart()}
 {source_line("nsc2026")}</figure>
+{sex_tbl}
 {method_note(
     "100 means equal numbers of women and men. Values above 100 mean more women than men were counted in the group; below 100, more men.",
-    "Sex ratio = 100 × women / men (NSC table 2.3, national).",
-    "A national ratio mixes age structure, mortality and migration; it is not by itself evidence about any one of them. No regional split is published in the sources used.")}
-{su_tbl}
-{source_line("nsc2026")}
-{csv_link("charts/analysis-sex-urban-2026.csv", 1)}
-<h2>Diversity at each published observation</h2>
+    "Sex ratio = 100 × women / men (NSC table 2.3, national). Women share = 100 × women / group total.",
+    "A national ratio mixes age structure, mortality and migration; it is not by itself evidence about any one of them. Table 2.3 publishes a national cut only, so no regional split is shown. Groups named only in 2021 have no separately published 2026 sex figures — never zero. “Other ethnic groups” is an aggregated residual, not a community.")}
+{csv_link("charts/analysis-sex-urban-2026.csv", 1)}"""
+
+    historical = f"""
+{finding(f"<span>Between the 1989 and 2026 censuses, the largest national share rise among groups named in both was</span> <span>{esc(LABEL[pp_max[0]])}</span> <strong>({pp_max[3]:+.2f}</strong> <span>percentage points); the largest fall was</span> <span>{esc(LABEL[pp_min[0]])}</span> <strong>({pp_min[3]:+.2f}</strong> <span>percentage points). Territory and classification breaks sit inside those differences.</span>")}
 <figure class="chart"><figcaption>Fractionalization F and Shannon H
 at each census 1926–2026, with the 2021 administrative estimate as
 a separate marker; published category count k under each
 point</figcaption>
 {historical_indices_chart()}
-<p class="source"><span>Denominators and k per observation in the table below</span></p></figure>
+<p class="source"><span>Censuses 1926–1989 · Historical boundaries</span>; <span>2021 Administrative Estimate (not a census)</span>; <span>2026 Census (final) · 15 Jan 2026</span> · <span>Denominators and k per observation in the table below</span> · <a href="__ABOUT_SOURCES__">About</a></p></figure>
+{hist_tbl}
 {method_note(
     "Each point is one published observation on its own category list and territory. The 2026 point sits low partly because only eight categories are published: it is a truncation lower bound, not evidence that diversity fell. The 2021 square is an administrative estimate and is never joined to the census points.",
-    "F = 1 − Σs_i² and H = −Σs_i ln s_i over the full published category list of each observation, including the residual as published.",
+    "F = Simpson diversity = 1 − Σs_i² and H = −Σs_i ln s_i over the full published category list of each observation, including the residual as published.",
     "F and H depend mechanically on k and on how the residual is defined, and territories differ (1926 includes the Tajik ASSR and excludes Karakalpakstan). Never compare 2021 with 2026 diversity directly, and do not read the dashed guide lines as values between censuses: nothing is interpolated.")}
-{hist_tbl}
 {csv_link("charts/analysis-historical-indices.csv", 1)}
+<h3>Share change in percentage points, 1989–2026</h3>
+{pp_tbl}
+{method_note(
+    "A percentage point (pp) is the arithmetic difference between two percentages: a share moving from 8% to 10% rises by 2 pp, not by 2 percent. Only groups named in both the 1989 and 2026 censuses are shown.",
+    "Change (pp) = 2026 national share (%) − 1989 national share (%), each share on its own census denominator.",
+    "The two censuses differ in territory, classification and coverage, so a pp change mixes demographic change with those breaks and is never a pure measure of population movement. No pp change is shown between the 2021 estimate and the 2026 census: an administrative estimate and a census are not comparable as change.")}
+{csv_link("charts/analysis-pp-change-1989-2026.csv", 1)}
 <p>Group-by-group historical observations, with comparability
 status for every value, are in the
-<a href="../explorer/">Historical explorer</a>.</p>
+<a href="../explorer/">Historical explorer</a>.</p>"""
+
+    tabs = [("overview", "Overview", overview),
+            ("diversity", "Diversity", diversity),
+            ("concentration", "Concentration", concentration),
+            ("composition", "Composition", composition),
+            ("similarity", "Similarity", similarity),
+            ("urbanisation", "Urbanisation", urbanisation),
+            ("gender", "Gender", gender),
+            ("historical", "Historical", historical)]
+    tab_links = "".join(
+        f'<a role="tab" id="tab-{tid}" href="#{tid}" '
+        f'data-tab="{tid}" aria-controls="{tid}" '
+        f'aria-selected="{"true" if tid == "overview" else "false"}"'
+        f'{" tabindex=\"0\"" if tid == "overview" else " tabindex=\"-1\""}>'
+        f'{esc(label)}</a>' for tid, label, _ in tabs)
+    data = {"regions": REGIONS,
+            "region_labels": {r: SHORT[r] for r in REGIONS},
+            "labels": {"f": "Fractionalization F",
+                       "simpson": "Simpson diversity (= F)",
+                       "h": "Shannon H",
+                       "eff": "Effective number of groups",
+                       "hhi": "HHI", "cr1": "CR1 (%)",
+                       "cr3": "CR3 (%)", "cr5": "CR5 (%)"},
+            "tabs": [tid for tid, _, _ in tabs],
+            "datasets": {}}
+    for key, ds in DS.items():
+        data["datasets"][key] = {
+            "kind_label": ds["kind_label"],
+            "denominator": ds["denominator"],
+            "national": {g: ds["national"][g]["count"]
+                         for g in ds["national"]},
+            "regional": {r: {g: ds["regional"][r]["groups"][g]
+                             ["count"] for g in ds["national"]}
+                         for r in REGIONS}}
+    data["sex_urban_2026"] = {
+        g: {"men": sex[g]["men"], "women": sex[g]["women"],
+            "urban": urb[g]["urban"], "rural": urb[g]["rural"],
+            "total": sex[g]["total"]} for g in sex}
+    data["pp_1989_2026"] = {
+        gid: {"share_1989": s89, "share_2026": s26}
+        for gid, s89, s26, _change in pp}
+    body = f"""
+<h1>Analysis</h1>
+<p class="lede">Diversity, concentration, composition, similarity,
+urbanisation, gender and history — one tab at a time, computed
+only from the published aggregates on this site.</p>
+{status_chips()}
+<nav class="analysis-tabs" role="tablist" aria-label="Analysis sections">{tab_links}</nav>
+<noscript><p class="map-note">Tabs need JavaScript to show one section at a time; without it every section below is shown in full and the tab links jump to them.</p></noscript>
+{''.join(panel(tid, label, inner) for tid, label, inner in tabs)}
 <script type="application/json" id="analysis-data">{json.dumps(data, separators=(",", ":"), ensure_ascii=False)}</script>
 {cite_block('Analysis')}"""
     return write("analysis/index.html",
                  page(1, "analysis/", "Analysis",
-                      "Regional diversity (fractionalization, "
-                      "Shannon, effective number), location "
-                      "quotients, sex composition and urbanisation "
-                      "from published aggregates, with formulas "
-                      "and classification warnings.", body,
-                      extra_js="analysis.js"))
-
+                      "Tab workspace: diversity (fractionalization, "
+                      "Simpson, Shannon, effective number), "
+                      "concentration, composition, regional "
+                      "similarity and Jensen-Shannon divergence, "
+                      "urbanisation, gender and historical "
+                      "percentage-point change, with formulas and "
+                      "classification warnings.",
+                      body, extra_js="analysis.js"))
 
 
 def languages():
@@ -4089,6 +5071,12 @@ def dataset_catalogue():
          "CSV link under each visual",
          "Same licence as the dataset shown; attribution header "
          "in every file."],
+        ["Source registry (provenance, version, licence)",
+         links(("CSV", "downloads/source_registry.csv")),
+         "CC BY 4.0 (project documentation)."],
+        ["Download manifest with SHA-256 checksums",
+         links(("CSV", "downloads/manifest.csv")),
+         "CC BY 4.0 (project documentation)."],
         ["Download bundle notes",
          links(("README.txt", "downloads/README.txt")),
          "Read before reusing the data."],
@@ -4150,6 +5138,11 @@ breakdown.</p>"""
 
 def revision_register():
     rows = [
+        ["28 December 2026", "0.7.0",
+         "EthnoAtlas 3.0 Milestone 4: citations collected in "
+         "About, dark mode, language dropdown with remembered "
+         "language, typo-tolerant search, source registry and "
+         "SHA-256 download manifest. Data unchanged."],
         ["28 December 2026", "—",
          "Demoscope Weekly licence status updated: editor "
          "confirmed the historical tables are under an open "
@@ -4231,7 +5224,9 @@ also be cited to their original source under its licence.</p>
 <textarea id="cite-output" rows="7" readonly></textarea>
 <p><button type="button" id="cite-copy">Copy citation</button>
 <button type="button" id="cite-download">Download citation</button></p>
-"""
+<noscript><p>The generator needs JavaScript; ready-made plain,
+APA and BibTeX citations are in About, under Sources and
+licences.</p></noscript>"""
 
 
 def publications_section():
@@ -4256,6 +5251,114 @@ the site header for an author or title to find a record.</p>
 {tbl}
 <p>Full catalogue: <a href="https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ/blob/main/literature/literature_master.csv">literature_master.csv</a>
 in the project repository.</p>"""
+
+
+def source_registry():
+    """Machine-readable source registry (3.0 P12): one row per
+    published dataset with version, provenance, licence,
+    denominator, reference date and validation status. Attribution
+    travels with the row, as in every other export."""
+    rows = [
+        ["nsc2026", "0.7.0", "census_final",
+         NSC["source"], NSC["source_url"], NSC["licence"],
+         NSC["licence_url"], NSC["denominator"],
+         NSC["reference_date"],
+         "website/scripts/extract_published.py (sandboxed parse "
+         "of NSC final tables 2.1/2.3/2.4/2.10)",
+         "exact row/column sums against published totals; "
+         "preliminary volume identical in 120/120 ethnic cells, "
+         "final supersedes it",
+         "verified 26 December 2026"],
+        ["egov2021", "0.7.0", "administrative_estimate",
+         EGOV["source"], EGOV["source_url"], EGOV["licence"],
+         EGOV["licence_url"], EGOV["denominator"],
+         EGOV["reference_date"],
+         "website/scripts/extract_published.py (sandboxed parse "
+         "of data.egov.uz dataset 2-001-1779)",
+         "exact sums against published totals; estimate, not a "
+         "census; reference date inferred",
+         "verified 26 December 2026"],
+        ["historical_national", "0.7.0", "historical_census_tables",
+         "Demoscope Weekly historical census archive, Uzbek SSR "
+         "national tables 1926-1989 (derived)",
+         "https://www.demoscope.ru/weekly/ssp/",
+         "open licence (editor's confirmation, 28 December "
+         "2026); not CC BY, attribution and source links required",
+         "https://www.demoscope.ru/",
+         "per census (see About)", "each census date",
+         "website/scripts/extract_historical.py from the "
+         "validated processed dataset",
+         "category sums reconcile exactly with each published "
+         "denominator; original labels preserved",
+         "verified 28 December 2026"],
+        ["districts_1939", "0.7.0", "historical_census_table",
+         "Demoscope Weekly 1939 district/city workbook "
+         "ussr_nac_39_ra.xls (derived, disclosure-reviewed); "
+         "original RGAE fond 1562, opis 336",
+         "https://www.demoscope.ru/weekly/ssp/ussr_nac_39_ra.xls",
+         "open licence (editor's confirmation, 28 December "
+         "2026); not CC BY, attribution and source link required",
+         "https://www.demoscope.ru/",
+         DIST["denominator"], DIST["reference_date"],
+         "website/scripts/extract_districts1939.py after "
+         "disclosure review (leaf units only, subunits held)",
+         "leaf-unit sums reconciled; counts of 1-4 flagged, "
+         "never altered; table only, no map",
+         "verified 28 December 2026"],
+        ["region_boundaries", "0.7.0", "candidate_geometry",
+         "OpenStreetMap admin boundaries + HDX COD-AB + "
+         "pdlpad/SOATO, aggregated to 14 territorial units",
+         "https://www.openstreetmap.org/",
+         "ODbL 1.0 derivative database; HDX COD-AB CC BY-IGO; "
+         "pdlpad/SOATO CC BY 4.0; Natural Earth public domain",
+         "https://opendatacommons.org/licenses/odbl/",
+         "", "contemporary 14 territorial units",
+         "website/scripts/extract_boundaries.py (vendored, "
+         "simplified about 0.015 degrees)",
+         "candidate research boundaries, not official; "
+         "undissolved rings retained",
+         "verified 26 December 2026"],
+    ]
+    path = ROOT / "downloads" / "source_registry.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        fh.write("# EthnoAtlas UZ source registry (CC BY 4.0, "
+                 "project documentation). One row per published "
+                 "dataset: version, provenance, licence, "
+                 "denominator, validation. Full references in "
+                 "About.\n")
+        w = csv.writer(fh)
+        w.writerow(["dataset", "dataset_version", "dataset_kind",
+                    "source", "source_url", "licence",
+                    "licence_url", "denominator",
+                    "reference_date", "provenance", "validation",
+                    "revision_status"])
+        w.writerows(rows)
+    return "downloads/source_registry.csv"
+
+
+def download_manifest():
+    """SHA-256 manifest of every download file (3.0 P12), so a
+    reader can verify a downloaded file byte for byte. The
+    manifest does not list itself. Generated last in main(),
+    after all downloads and chart CSVs exist."""
+    dl = ROOT / "downloads"
+    files = sorted(f for f in dl.rglob("*")
+                   if f.is_file() and f.name != "manifest.csv")
+    path = dl / "manifest.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        fh.write("# EthnoAtlas UZ download manifest (CC BY 4.0, "
+                 "project documentation). Verify: sha256sum "
+                 "<file> and compare with the sha256 column. "
+                 "Attribution and licence terms are in each "
+                 "file and in source_registry.csv.\n")
+        w = csv.writer(fh)
+        w.writerow(["file", "bytes", "sha256"])
+        for f in files:
+            data = f.read_bytes()
+            w.writerow([f.relative_to(dl).as_posix(), len(data),
+                        hashlib.sha256(data).hexdigest()])
+    return "downloads/manifest.csv"
 
 
 def research_exports():
@@ -4368,6 +5471,7 @@ def research_exports():
                        separators=(",", ":")) + "\n",
             encoding="utf-8")
         written.append("downloads/region_boundaries.geojson")
+    written.append(source_registry())
     for stale in dl.glob("*.xlsx"):
         stale.unlink()
     return written
@@ -4407,7 +5511,8 @@ the project repository.</p>
 <h2 id="revisions">Revision register</h2>
 {revision_register()}
 {corrections_section()}
-<p id="cite"><a href="../about/#cite">Citation generator</a></p>
+<h2 id="cite">Citation generator</h2>
+<p><a href="../about/#cite">Citation generator</a></p>
 <h2 id="url-parameters">Shareable links</h2>
 <p>Map, comparison, explorer and analysis selections are stored in the URL with stable ids, identical in every language, so a link opens the same view for every reader and the language switcher carries the selection across.</p>
 {url_parameters()}
@@ -4447,6 +5552,20 @@ which are never split. Community-profile historical series match
 original labels exactly; labels that are not the same category
 (e.g. historical «цыгане» vs Lyuli) are not equated.</li>
 </ul>
+<h2 id="integrity">Data integrity and verification</h2>
+<ul class="tight">
+<li>Dataset version 0.7.0: the version changes only when published
+figures change; site-only changes keep the dataset version.</li>
+<li>Every dataset is listed in the source registry with its
+provenance, licence, denominator and validation status:
+<a href="../downloads/source_registry.csv">source_registry.csv</a>.</li>
+<li>Download files are listed with SHA-256 checksums in
+<a href="../downloads/manifest.csv">manifest.csv</a>; verify a
+download by comparing its checksum with the manifest.</li>
+<li>Duplicate rows and duplicate dataset keys in the downloads
+fail the site checker; revisions are recorded in the revision
+register above and no figure is changed silently.</li>
+</ul>
 <h2>Reproducibility</h2>
 <p>The site is static HTML/CSS with a small progressive-enhancement
 script. Raw third-party downloads are parsed only inside a sandbox by
@@ -4475,7 +5594,7 @@ transliteration of the Uzbek (Latin) text.</p>
                  page(1, "research/", "Research and data",
                       "Sources, licences, methodology, coverage and "
                       "downloads for EthnoAtlas UZ published "
-                      "aggregates.", body))
+                      "aggregates.", body, ))
 
 
 
@@ -4523,20 +5642,26 @@ def sources_section():
         'and simplified to about 0.015° (roughly 1.7 km). '
         'Candidate research boundaries, not official '
         'administrative boundaries.</li>')
-    return ('<h2 id="sources">Sources and licences</h2>'
+    return ('<h3 id="sources">Sources and licences</h3>'
             '<p>Full references for every dataset and geometry used '
             'on this site are collected here, once. Data pages '
             'show only the dataset label, denominator and '
             'reference date needed to read each figure.</p>'
             '<ul class="tight">' + "".join(items) + '</ul>'
             f'<p>{esc(EGOV["reference_note"])}</p>'
-            f'<p>{esc(NSC["reference_note"])}</p>'
-            '<p>Original site text and compilations are CC BY 4.0 '
+            f'<p>{esc(NSC["reference_note"])}</p>')
+
+
+def licensing_section():
+    return ('<p>Original site text and compilations are CC BY 4.0 '
             '(attribute EthnoAtlas UZ / Sobir Shukurov); code is '
             'MIT. The carve-outs above keep their own terms. '
             'Download files carry source, licence and attribution '
-            'on every row.</p>'
-            f'<h3>{esc(LOCALE["how_to_cite"])}</h3>'
+            'on every row.</p>')
+
+
+def citation_section():
+    return (f'<h3>{esc(LOCALE["how_to_cite"])}</h3>'
             '<p>Shukurov, Sobir (2026). EthnoAtlas UZ (independent '
             'research project), version 0.7.0, '
             '<a href="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/">'
@@ -4547,7 +5672,10 @@ def sources_section():
             '<p>Principal researcher: Sobir Shukurov, '
             '<a href="https://orcid.org/0000-0002-2561-3589">'
             'ORCID 0000-0002-2561-3589</a>.</p>'
-            + citation_formats())
+            + citation_formats()
+            + citation_generator().replace(
+                '<h2 id="cite">', '<h3 id="cite">').replace(
+                '</h2>', '</h3>', 1))
 
 
 def about():
@@ -4563,7 +5691,8 @@ principally 1926–2026.</p>
 <p>Today, representatives of more than 130 nationalities and ethnic groups call Uzbekistan their homeland. Its Constitution promises respect for every language, custom and tradition; children learn in seven languages; some 140 national cultural centres keep songs, crafts and memories alive. As President Mirziyoyev put it, “our main wealth is our great multinational people, who consider Uzbekistan their only Homeland.”</p>
 <p>This atlas is an invitation to meet them. Through a century of censuses, from 1926 to 2026, it follows Uzbeks, Karakalpaks, Tajiks, Kazakhs, Russians, Tatars, Koreans and many others — where they live, how their communities grew and moved, and how together they became one people of 39 million.</p>
 <p>Explore the maps. Meet the communities. Discover an open country where many peoples share one home — and one future.</p>
-<h2>Scope and principles</h2>
+<details class="about-section" id="project" open><summary><h2>Project and objectives</h2></summary>
+<p>The objective is to make a century of published ethnic-composition statistics readable, comparable where comparison is defensible, and explicit where it is not.</p>
 <ul class="tight">
 <li>Ethnodemography and population geography only.</li>
 <li>Never fabricate data or references; distinguish census
@@ -4585,54 +5714,15 @@ District-level publication requires separate disclosure and
 data-quality review (completed for the 1939 district/city table
 on 26 December 2026).</li>
 </ul>
-<h2>Current limitations</h2>
-<ul class="tight">
-<li>Historical national tables (1926–1989) and the 1939
-district/city table are published with attribution and links to
-the Demoscope Weekly source pages, under an open licence
-confirmed by its editor on 28 December 2026 — see the reference
-below. Regional historical tables are not published (none openly
-acquired for 1959–1989); see the
-<a href="../atlas/#historical-coverage">coverage notice</a>.</li>
-<li>The 2026 census final ethnic tables name seven groups + other;
-no fuller group list has been located in the final release, so
-groups named in 2021 (for example Tatars, Koreans, Ukrainians) fall
-inside the 2026 residual.</li>
-<li>The 2021 figures are an administrative estimate, not a census,
-with an inferred reference date; they are not directly comparable
-with the 2026 census as change over time.</li>
-<li>No verified historical boundary geometry yet — the 1939
-district/city table is therefore published table-only, and the
-corresponding sections state their coverage instead of showing
-placeholders or synthetic maps.</li>
-<li>The site is published in English, Uzbek (Latin, latest
-orthography Ö Ğ Ş Ç), Uzbek (Cyrillic), Russian and Karakalpak.
-The Karakalpak version is a machine-assisted translation pending
-native-speaker review; region and group names follow the forms
-used on the project owner's other sites where attested. The Uzbek
-(Cyrillic) version is a transliteration of the Uzbek (Latin)
-text.</li>
-</ul>
-<h2 id="notes-on-use">Notes on use</h2>
-<p>2021 is an administrative estimate, not a census; 2026 is the
-census final result, seven named groups + other, so every other
-group — including Tatars, Koreans and Ukrainians — is inside
-“other ethnic groups” in 2026. A missing value means “not
-separately published in the source table used here”. It never
-means zero. Differences between 2021 and 2026 mix any real change
-with method, coverage and classification differences (21 named
-groups in 2021, seven in 2026) and are not a measured rate of
-change. Historical composition of a modern region is not published
-here: no open regional historical table has been acquired; national
-historical tables are on the <a href="../trends/">Trends</a> page,
-community-profile historical series use original published labels,
-and the 1939 district/city table, on 1939 boundaries that do not
-correspond to modern units, is on the
-<a href="../districts-1939/">1939 districts</a> page.</p>
+</details>
+<details class="about-section" id="researcher"><summary><h2>Researcher and independence</h2></summary>
+<p>Principal researcher: Sobir Shukurov, <a href="https://orcid.org/0000-0002-2561-3589">ORCID 0000-0002-2561-3589</a>.</p>
+<p>The atlas is a personal academic initiative; no institution endorses or directs it.</p>
+</details>
+<details class="about-section" id="archive"><summary><h2>Sources and archive</h2></summary>
 {sources_section()}
-{citation_generator()}
-<h2 id="demoscope-reference">Historical census tables: source
-reference and licence status</h2>
+<h3 id="demoscope-reference">Historical census tables: source
+reference and licence status</h3>
 <p>The historical national ethnic-composition tables for 1926, 1939,
 1959, 1970, 1979 and 1989 published on this site (Trends page,
 community profiles and the
@@ -4706,19 +5796,98 @@ so this project records the position as <strong>“open licence
 Creative Commons licence for the Demoscope tables. They are
 <strong>not</strong> covered by the site-content CC BY 4.0
 licence and are not relicensed by this project.</p>
-<h2>Contact and code</h2>
+</details>
+<details class="about-section" id="methodology"><summary><h2>Methodology</h2></summary>
+<p>Census observations, administrative estimates, reconstructions and projections are always distinguished and never mixed into one series.</p>
+<p><a href="../research/#methodology">Methodology in brief</a> · <a href="../research/#integrity">Data integrity and verification</a></p>
+</details>
+<details class="about-section" id="comparability"><summary><h2>Correspondence and comparability</h2></summary>
+<h3 id="notes-on-use">Notes on use</h3>
+
+<p>2021 is an administrative estimate, not a census; 2026 is the
+census final result, seven named groups + other, so every other
+group — including Tatars, Koreans and Ukrainians — is inside
+“other ethnic groups” in 2026. A missing value means “not
+separately published in the source table used here”. It never
+means zero. Differences between 2021 and 2026 mix any real change
+with method, coverage and classification differences (21 named
+groups in 2021, seven in 2026) and are not a measured rate of
+change. Historical composition of a modern region is not published
+here: no open regional historical table has been acquired; national
+historical tables are on the <a href="../trends/">Trends</a> page,
+community-profile historical series use original published labels,
+and the 1939 district/city table, on 1939 boundaries that do not
+correspond to modern units, is on the
+<a href="../districts-1939/">1939 districts</a> page.</p>
+<p><a href="../research/#correspondence">Classification correspondence</a></p>
+</details>
+<details class="about-section" id="limitations"><summary><h2>Limitations</h2></summary>
+<ul class="tight">
+<li>Historical national tables (1926–1989) and the 1939
+district/city table are published with attribution and links to
+the Demoscope Weekly source pages, under an open licence
+confirmed by its editor on 28 December 2026 — see the reference
+below. Regional historical tables are not published (none openly
+acquired for 1959–1989); see the
+<a href="../atlas/#historical-coverage">coverage notice</a>.</li>
+<li>The 2026 census final ethnic tables name seven groups + other;
+no fuller group list has been located in the final release, so
+groups named in 2021 (for example Tatars, Koreans, Ukrainians) fall
+inside the 2026 residual.</li>
+<li>The 2021 figures are an administrative estimate, not a census,
+with an inferred reference date; they are not directly comparable
+with the 2026 census as change over time.</li>
+<li>No verified historical boundary geometry yet — the 1939
+district/city table is therefore published table-only, and the
+corresponding sections state their coverage instead of showing
+placeholders or synthetic maps.</li>
+<li>The site is published in English, Uzbek (Latin, latest
+orthography Ö Ğ Ş Ç), Uzbek (Cyrillic), Russian and Karakalpak.
+The Karakalpak version is a machine-assisted translation pending
+native-speaker review; region and group names follow the forms
+used on the project owner's other sites where attested. The Uzbek
+(Cyrillic) version is a transliteration of the Uzbek (Latin)
+text.</li>
+</ul>
+</details>
+<details class="about-section" id="ethics"><summary><h2>Ethics</h2></summary>
+<ul class="tight">
+<li>Never fabricate data or references; distinguish census
+observations from estimates, reconstructions and projections;
+preserve original classifications; state uncertainty.</li>
+<li>Never interpolate missing ethnicity, infer individual ethnicity
+from proxies, infer district counts from regional shares, or create
+synthetic ethnic maps.</li>
+<li>Only appropriately aggregated statistics, with disclosure
+controls and neutral terminology.</li>
+<li>Human approval precedes any final academic publication.</li>
+</ul>
+</details>
+<details class="about-section" id="licensing"><summary><h2>Licensing</h2></summary>
+{licensing_section()}
+</details>
+<details class="about-section" id="citation"><summary><h2>Citation</h2></summary>
+{citation_section()}
+</details>
+<details class="about-section" id="revisions"><summary><h2>Revision history</h2></summary>
+{revision_register()}
+</details>
+<details class="about-section" id="contact"><summary><h2>Contact and corrections</h2></summary>
 <p>Principal researcher: Sobir Shukurov,
 <a href="https://orcid.org/0000-0002-2561-3589">ORCID 0000-0002-2561-3589</a>.
 Project repository:
 <a href="https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ">github.com/Sobirbe/Ochiq-EthnoAtlas-UZ</a>.
 Corrections that cite the original published table are welcome
 through the repository.</p>
+<p><a href="../research/#corrections">Corrections register</a></p>
+</details>
 {cite_block('About EthnoAtlas UZ')}"""
     return write("about/index.html",
                  page(1, "about/", "About",
                       "About EthnoAtlas UZ: independent research, "
                       "principal researcher Sobir Shukurov, scope, "
-                      "ethics, licences and limitations.", body, extra_js="research.js"))
+                      "ethics, licences and limitations.", body,
+                      extra_js="research.js"))
 
 
 # ------------------------------------------------------------ downloads ----
@@ -4921,6 +6090,11 @@ districts_1939.csv : derived 1939 census district/city table
     source/attribution/licence-status columns on every row).
 ../data/districts_1939.json : the same 1939 district aggregates
     with provenance, as consumed by the site build.
+source_registry.csv : one row per published dataset with version
+    (0.7.0), provenance, licence, denominator and validation
+    status. manifest.csv : every download file with byte size and
+    SHA-256 checksum; verify a download with sha256sum and compare
+    (docs/data_integrity.md in the repository).
 The CSV files open directly in spreadsheet software (Excel,
 LibreOffice Calc, Google Sheets); no separate spreadsheet-format
 copies are published, so the CSV rows, licence columns and
@@ -5178,25 +6352,28 @@ def chart_csvs():
         rows = []
         nat = _region_indices(ds)
         rows.append([key, "Republic of Uzbekistan", nat[7],
-                     round(nat[0], 6), round(nat[1], 6),
+                     round(nat[0], 6), round(nat[0], 6),
+                     round(nat[1], 6),
                      round(nat[2], 6), round(nat[3], 6),
                      round(nat[4], 6), round(nat[5], 6),
                      round(nat[6], 6), ds["reference_date"]])
         for r in REGIONS:
             idx = _region_indices(ds, r)
             rows.append([key, r, idx[7], round(idx[0], 6),
-                         round(idx[1], 6), round(idx[2], 6),
+                         round(idx[0], 6), round(idx[1], 6), round(idx[2], 6),
                          round(idx[3], 6), round(idx[4], 6),
                          round(idx[5], 6), round(idx[6], 6),
                          ds["reference_date"]])
         out.append(_write_csv(
             f"charts/analysis-diversity-{key}.csv",
-            ATTR[key] + "# F=1-sum(s_i^2); H=-sum(s_i ln s_i); "
+            ATTR[key] + "# F=Simpson diversity=1-sum(s_i^2) (identity, "
+            "not independent); H=-sum(s_i ln s_i); "
             "effective=exp(H); HHI=sum(s_i^2)=1-F; CRn=sum of n "
             "largest shares; k=published categories. 2026 k=8 "
             "is a truncation lower bound; never compare across k.\n",
             ["dataset", "geography", "categories_k",
-             "fractionalization_F", "shannon_H",
+             "fractionalization_F", "simpson_diversity_equals_F",
+             "shannon_H",
              "effective_number_groups", "hhi", "cr1", "cr3",
              "cr5", "reference_date"], rows))
     # analysis: location quotients 2026, every group x region
@@ -5313,7 +6490,8 @@ def chart_csvs():
     rows = []
     for label, year, kind, k, denom, idx in historical_indices():
         rows.append([year, kind, label, k, round(idx[0], 6),
-                     round(idx[1], 6), round(idx[2], 6),
+                     round(idx[0], 6), round(idx[1], 6),
+                     round(idx[2], 6),
                      round(idx[3], 6), denom])
     out.append(_write_csv(
         "charts/analysis-historical-indices.csv",
@@ -5323,8 +6501,57 @@ def chart_csvs():
         "k=8 is a truncation lower bound; never compare 2021 "
         "with 2026 diversity directly. Nothing interpolated.\n",
         ["year", "kind", "dataset", "categories_k",
-         "fractionalization_F", "shannon_H",
+         "fractionalization_F", "simpson_diversity_equals_F",
+         "shannon_H",
          "effective_number_groups", "hhi", "denominator"], rows))
+    # analysis (3.0 P7): similarity pairs, region-vs-national
+    # similarity/JSD, 1989-2026 percentage-point changes
+    rows = [["nsc2026", a, b, round(sim, 6), round(jsd, 6),
+             len(NSC["national"]), NSC["reference_date"]]
+            for sim, jsd, a, b in sorted(_pair_rows(NSC),
+                                         reverse=True)]
+    out.append(_write_csv(
+        "charts/analysis-similarity-2026.csv",
+        ATTR["nsc2026"] + "# Similarity = 1 - 0.5*sum(|p_i-q_i|) "
+        "and Jensen-Shannon divergence in nats (0..ln2) over the "
+        "eight published categories, residual included as one "
+        "category; each region's own population is its "
+        "denominator. Similarity is an upper bound and JSD a "
+        "lower bound under truncation (k=8).\n",
+        ["dataset", "territorial_unit_a", "territorial_unit_b",
+         "composition_similarity", "jensen_shannon_divergence",
+         "categories_k", "reference_date"], rows))
+    _nat = _shares(NSC)
+    rows = []
+    for r in REGIONS:
+        _comp = _shares(NSC, r)
+        rows.append(["nsc2026", r,
+                     round(_similarity(_comp, _nat), 6),
+                     round(_jsd(_comp, _nat), 6),
+                     round(100 * (max(_comp.values())
+                                  - max(_nat.values())), 6),
+                     NSC["reference_date"]])
+    out.append(_write_csv(
+        "charts/analysis-similarity-national-2026.csv",
+        ATTR["nsc2026"] + "# Region against national composition, "
+        "eight published categories. Largest-share difference in "
+        "percentage points (pp).\n",
+        ["dataset", "territorial_unit", "composition_similarity",
+         "jensen_shannon_divergence",
+         "largest_share_minus_national_pp", "reference_date"],
+        rows))
+    out.append(_write_csv(
+        "charts/analysis-pp-change-1989-2026.csv",
+        ATTR["hist"] + ATTR["nsc2026"] +
+        "# Change in percentage points (pp) = 2026 share - 1989 "
+        "share, groups named in both censuses, each share on its "
+        "own census denominator. Territory/classification breaks "
+        "sit inside the difference. No 2021-2026 pp change: "
+        "estimate and census are not comparable as change.\n",
+        ["group_id", "group_label", "share_1989_pct",
+         "share_2026_pct", "change_pp"],
+        [[gid, LABEL[gid], round(s89, 6), round(s26, 6),
+          round(change, 6)] for gid, s89, s26, change in _pp_rows()]))
     rows = []
     meta = {m["year"]: m for m in _explorer_year_meta()}
     for g in GROUPS:
@@ -5437,30 +6664,42 @@ def search_index():
                         "url": f"communities/{SLUG[g['id']]}/",
                         "t": titles(g["label"]),
                         "a": sorted(set(aliases))})
-    # Indicators (stable ids M01-M08 + analysis indices)
+    # Indicators: plain-language titles (3.0); former M-codes stay
+    # only as hidden search aliases, never as displayed labels.
     indicators = [
-        ("Share of region (%) — M01", "",
+        ("Population share", "",
          ["M01", "share", "ulush", "доля"]),
-        ("Count, proportional circles — M02", "",
-         ["M02", "count", "son", "численность"]),
-        ("Largest published group — M03", "", ["M03", "largest"]),
-        ("Second-largest published group — M04", "",
+        ("Population count", "",
+         ["M02", "count", "son", "численность",
+          "proportional circles"]),
+        ("Largest ethnic group", "", ["M03", "largest"]),
+        ("Second-largest ethnic group", "",
          ["M04", "second largest"]),
-        ("Fractionalisation F — M05", "analysis/",
+        ("Ethnic diversity", "analysis/#diversity",
          ["M05", "fractionalization", "fractionalisation", "F",
           "fraksionallashuv", "фракционализация"]),
-        ("Shannon diversity H — M06", "analysis/",
+        ("Diversity index — Shannon", "analysis/#diversity",
          ["M06", "Shannon", "H", "entropy", "Шеннон"]),
-        ("Effective number of groups — M07", "analysis/",
+        ("Effective number of groups", "analysis/#diversity",
          ["M07", "effective number", "effektiv"]),
-        ("Location quotient — M08", "analysis/",
+        ("Relative concentration", "analysis/#concentration",
          ["M08", "LQ", "location quotient", "joylashuv",
           "коэффициент локализации"]),
-        ("Dissimilarity D", "analysis/",
+        ("Dissimilarity D", "analysis/#concentration",
          ["dissimilarity", "D", "nomutanosiblik",
           "индекс несходства"]),
-        ("Concentration CR1 CR3 CR5", "analysis/",
+        ("Concentration CR1 CR3 CR5", "analysis/#concentration",
          ["CR1", "CR3", "CR5", "concentration", "konsentratsiya"]),
+        ("Simpson diversity (= F)", "analysis/#diversity",
+         ["Simpson", "simpson", "Симпсон"]),
+        ("Composition similarity", "analysis/#similarity",
+         ["similarity", "o'xshashlik", "öxşaşlik", "сходство",
+          "uqsaslıq"]),
+        ("Jensen–Shannon divergence", "analysis/#similarity",
+         ["Jensen", "Shannon divergence", "JSD", "Йенсен"]),
+        ("Percentage-point change", "analysis/#historical",
+         ["percentage points", "pp", "foiz punkti",
+          "процентный пункт"]),
         ("Mother tongue", "languages/",
          ["mother tongue", "ona tili", "родной язык"]),
     ]
@@ -5544,6 +6783,7 @@ def main():
                  "docstring).")
     clean_stale()
     written = downloads() + research_exports() + chart_csvs()
+    written.append(download_manifest())
     written += [home(), atlas(), communities_index()]
     written += [community_page(g) for g in GROUPS]
     written.append(regions_index())

@@ -28,7 +28,10 @@ class El {
   setAttribute(k, v) { this.attrs[k] = String(v); }
   removeAttribute(k) { delete this.attrs[k]; }
   addEventListener(t, fn) { (this.listeners[t] ||= []).push(fn); }
-  dispatch(t) { (this.listeners[t] || []).forEach((f) => f({preventDefault(){}, clientX:0, clientY:0})); }
+  dispatch(t, ev = {}) { (this.listeners[t] || []).forEach((f) =>
+    f(Object.assign({preventDefault(){}, clientX:0, clientY:0,
+                     target: this}, ev))); }
+  focus() { this._focused = true; }
   querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
   querySelectorAll(sel) {
     const out = [];
@@ -37,7 +40,9 @@ class El {
     walk(this); return out;
   }
   getBoundingClientRect() { return {left:0, top:0, width:800, height:400}; }
-  appendChild(c) { this.children.push(c); return c; }
+  appendChild(c) { const i = this.children.indexOf(c);
+    if (i !== -1) this.children.splice(i, 1);
+    this.children.push(c); return c; }
   remove() {}
   click() { this.dispatch('click'); }
 }
@@ -64,15 +69,20 @@ function makeEl(tag, attrs = {}, classes = []) {
   classes.forEach((c) => e.classList._s.add(c)); return e;
 }
 
-function runScript(file, documentStub, lang, search = "") {
+function runScript(file, documentStub, lang, search = "",
+                   hash = "") {
   const code = readFileSync(join(ROOT, "assets/js", file), "utf8");
   const fn = new Function("document", "window", "location",
                           "history", code);
-  const win = { matchMedia: () => ({ matches: false }) };
+  const win = { matchMedia: () => ({ matches: false }),
+    _listeners: {},
+    addEventListener: (t, fn) => {
+      (win._listeners[t] ||= []).push(fn); } };
   const loc = { pathname: "/Ochiq-EthnoAtlas-UZ/", search,
-                hash: "", href: "" };
-  const hist = { replaced: null,
-    replaceState: (a, b, url) => { hist.replaced = url; } };
+                hash, href: "" };
+  const hist = { replaced: null, pushed: null,
+    replaceState: (a, b, url) => { hist.replaced = url; },
+    pushState: (a, b, url) => { hist.pushed = url; } };
   fn(documentStub, win, loc, hist);
   return { win, loc, hist };
 }
@@ -99,7 +109,7 @@ function makeMapDoc(html, uid, cls) {
                         "download-svg", "download-png"]) {
     if (!html.includes(`id="${uid}-${suffix}"`)) continue;
     const e = makeEl("div", {id: `${uid}-${suffix}`});
-    if (suffix === "panel") e.hidden = true;
+    // 3.0: panel is server-rendered visible (national summary)
     byId[e.id] = e; block.children.push(e);
   }
   const wrap = makeEl("div", {}, ["map-wrap"]); block.children.push(wrap);
@@ -279,7 +289,32 @@ function testMapPage(rel, lang) {
               .includes("compare/?dataset=nsc2026&regions="))
           fail(`${rel} ${uid}: panel compare link wrong`);
         byId[uid + "-panel-close"].dispatch("click"); runs++;
-        if (!panel.hidden) fail(`${rel} ${uid}: panel did not close`);
+        // 3.0: closing a region returns to the national summary;
+        // the panel itself stays visible
+        if (panel.hidden)
+          fail(`${rel} ${uid}: panel hid instead of national summary`);
+        if (panel.getAttribute("data-region") !== null)
+          fail(`${rel} ${uid}: close did not clear region`);
+        if (!byId[uid + "-panel-close"].hidden)
+          fail(`${rel} ${uid}: close button visible on national panel`);
+        if (!byId[uid + "-panel-title"].textContent)
+          fail(`${rel} ${uid}: national panel title empty`);
+        // keyboard: arrows move focus, Space opens, Esc returns
+        const first = block.querySelectorAll(".map-region")
+          .find((a) => a.getAttribute("data-region") ===
+                       data.regions[0]);
+        first.dispatch("keydown", {key: "ArrowRight"}); runs++;
+        const focused = block.querySelectorAll(".map-region")
+          .filter((a) => a._focused);
+        if (!focused.length ||
+            focused[0].getAttribute("data-region") === data.regions[0])
+          fail(`${rel} ${uid}: ArrowRight did not move focus`);
+        focused[0].dispatch("keydown", {key: " "}); runs++;
+        if (!panel.getAttribute("data-region"))
+          fail(`${rel} ${uid}: Space did not open region panel`);
+        focused[0].dispatch("keydown", {key: "Escape"}); runs++;
+        if (panel.hidden || panel.getAttribute("data-region") !== null)
+          fail(`${rel} ${uid}: Escape did not return to national`);
         const search = byId[uid + "-region-search"];
         search.value = data.region_labels[data.regions[0]];
         search.dispatch("change"); runs++;
@@ -422,6 +457,24 @@ function testSearch(lang) {
     const pub = first("Fedorko");
     if (!pub || pub.type !== "publication")
       fail(`search ${lang}: publication search broken`);
+    // 3.0 P11: typo tolerance (transposition/deletion), partial,
+    // exact still first, years never fuzzy
+    if (win.__ethnoSearch.editDistance("koreans", "koreasn", 2) !== 1 ||
+        win.__ethnoSearch.editDistance("tashkent", "tashknt", 2) !== 1)
+      fail(`search ${lang}: edit distance wrong`);
+    const typo = first("Koreasn");
+    if (!typo || typo.url !== "communities/korean/")
+      fail(`search ${lang}: typo search broken`);
+    const typo2 = first("Samarknad");
+    if (!typo2 || !/samarkand/.test(typo2.url))
+      fail(`search ${lang}: transposition search broken`);
+    const partial = first("samar");
+    if (!partial || !/samarkand/.test(partial.url))
+      fail(`search ${lang}: partial search broken`);
+    input.value = "1938"; win.__ethnoSearch.run(); runs++;
+    if (win.__ethnoSearch.results().some(
+          (e) => e.type === "census" && /1939/.test(e.url + e.t.en)))
+      fail(`search ${lang}: year fuzzy-matched 1939`);
   } catch (e) { fail(`search ${lang}: threw ${e.message}`); }
 }
 
@@ -446,7 +499,10 @@ function testCompare(rel, lang) {
                       "compare-caption", "compare-table",
                       "compare-indicators", "compare-sexurban",
                       "compare-source", "compare-message",
-                      "compare-download"]) {
+                      "compare-download", "compare-similarity",
+                      "compare-pp", "compare-national",
+                      "compare-national-body", "compare-2126",
+                      "compare-national-btn"]) {
       const e = makeEl("div", {id}); byId[id] = e;
     }
     const doc = { documentElement: { lang }, body: makeEl("body"),
@@ -463,6 +519,21 @@ function testCompare(rel, lang) {
       fail(`${rel}: compare grouped bars not rendered`);
     if (!byId["compare-indicators"].innerHTML.includes("<table"))
       fail(`${rel}: compare indicators not rendered`);
+    for (const id of ["compare-similarity", "compare-pp",
+                      "compare-national-body", "compare-2126"])
+      if (!byId[id].innerHTML.includes("<table"))
+        fail(`${rel}: ${id} not rendered (M3)`);
+    if (!/0[.,]\d{3}/.test(byId["compare-summary"].innerHTML))
+      fail(`${rel}: summary similarity missing (M3)`);
+    if (byId["compare-national"].hidden !== true)
+      fail(`${rel}: national panel must start closed with JS`);
+    byId["compare-national-btn"].dispatch("click"); runs++;
+    if (byId["compare-national"].hidden !== false ||
+        byId["compare-national-btn"]
+          .getAttribute("aria-expanded") !== "true" ||
+        !hist.replaced.includes("national=1"))
+      fail(`${rel}: national button did not open panel (M3)`);
+    byId["compare-national-btn"].dispatch("click"); runs++;
     // 4 regions + duplicate prevention
     byId["compare-r3"].value = data.regions[5];
     byId["compare-r3"].dispatch("change"); runs++;
@@ -487,6 +558,10 @@ function testCompare(rel, lang) {
       fail(`${rel}: truncated groups not marked missing in 2026`);
     byId["compare-download"].dispatch("click"); runs++;
     // URL restore: dataset + regions
+    const natRestored = build("?national=1&regions=" +
+      data.region_slugs[data.regions[13]]); runs++;
+    if (natRestored.byId["compare-national"].hidden !== false)
+      fail(`${rel}: national=1 URL state not restored (M3)`);
     const restored = build("?dataset=egov2021&regions=" +
       data.region_slugs[data.regions[2]] + "," +
       data.region_slugs[data.regions[3]]); runs++;
@@ -557,9 +632,14 @@ function testAnalysis(rel, lang) {
     }
     table.children.push(tbody); byId[table.id] = table;
   }
+  const tabEls = (data.tabs || []).map((t) =>
+    makeEl("a", {id: "tab-" + t, "data-tab": t,
+                 href: "#" + t}));
+  const panelEls = (data.tabs || []).map((t) =>
+    makeEl("section", {id: t, "data-panel": t}));
   const sortBtns = [];
   for (const key of ["nsc2026", "egov2021"])
-    for (let col = 0; col < 8; col++) {
+    for (let col = 0; col < 9; col++) {
       const btn = makeEl("button",
         {"data-sort-table": "rank-table-" + key,
          "data-sort-col": String(col)}, ["sort-btn"]);
@@ -567,10 +647,13 @@ function testAnalysis(rel, lang) {
     }
   const doc = {documentElement: {lang}, body: makeEl("body"),
     getElementById: (id) => byId[id] || null,
-    querySelectorAll: (sel) => sel === ".sort-btn" ? sortBtns : [],
+    querySelectorAll: (sel) => sel === ".sort-btn" ? sortBtns
+      : sel === "[data-tab]" ? tabEls
+      : sel === "[data-panel]" ? panelEls : [],
     createElement: (t) => makeEl(t)};
   try {
-    const {win} = runScript("analysis.js", doc, lang); runs++;
+    const {win, hist} = runScript("analysis.js", doc, lang);
+    runs++;
     const api = win.__ethnoAnalysis;
     if (!api) { fail(`${rel}: analysis API missing`); return; }
     // mandatory validation constants from unrounded counts
@@ -584,8 +667,8 @@ function testAnalysis(rel, lang) {
     const nat21 = api.regionIndices("egov2021", null);
     if (nat21.k !== 22) fail(`${rel}: 2021 k != 22`);
     // indicator switch re-ranks chart + table, values recomputed
-    for (const indicator of ["h", "eff", "hhi", "cr1", "cr3",
-                             "cr5", "f"]) {
+    for (const indicator of ["simpson", "h", "eff", "hhi",
+                             "cr1", "cr3", "cr5", "f"]) {
       byId["rank-indicator-nsc2026"].value = indicator;
       byId["rank-indicator-nsc2026"].dispatch("change"); runs++;
       const chart = byId["rank-chart-nsc2026"];
@@ -620,6 +703,111 @@ function testAnalysis(rel, lang) {
     if (desc[0] === asc[0] ||
         desc[0] !== asc[asc.length - 1])
       fail(`${rel}: sort toggle did not reverse order`);
+    // P7 tabs: default overview, click + keyboard + hash state,
+    // every panel independently shown/hidden, all languages
+    const TABS = ["overview", "diversity", "concentration",
+      "composition", "similarity", "urbanisation", "gender",
+      "historical"];
+    if (JSON.stringify(api.tabs) !== JSON.stringify(TABS))
+      fail(`${rel}: tab list ${api.tabs}`);
+    const panelOf = (t) => panelEls.find((e) =>
+      e.getAttribute("data-panel") === t);
+    const tabOf = (t) => tabEls.find((e) =>
+      e.getAttribute("data-tab") === t);
+    if (api.currentTab !== "overview" ||
+        panelOf("overview").hidden ||
+        !panelOf("diversity").hidden ||
+        tabOf("overview").getAttribute("aria-selected") !== "true")
+      fail(`${rel}: default tab is not overview`);
+    for (const t of TABS) {
+      tabOf(t).dispatch("click"); runs++;
+      if (api.currentTab !== t || panelOf(t).hidden ||
+          TABS.some((o) => o !== t && !panelOf(o).hidden) ||
+          tabOf(t).getAttribute("aria-selected") !== "true" ||
+          !hist.pushed || !hist.pushed.endsWith("#" + t))
+        fail(`${rel}: tab switch to ${t} failed ` +
+             `(${api.currentTab}, ${hist.pushed})`);
+    }
+    tabOf("overview").dispatch("click"); runs++;
+    tabOf("overview").dispatch("keydown", {key: "ArrowRight"});
+    runs++;
+    if (api.currentTab !== "diversity" ||
+        !tabOf("diversity")._focused)
+      fail(`${rel}: ArrowRight did not move to diversity`);
+    tabOf("diversity").dispatch("keydown", {key: "End"}); runs++;
+    if (api.currentTab !== "historical")
+      fail(`${rel}: End did not move to historical`);
+    tabOf("historical").dispatch("keydown",
+      {key: "ArrowRight"}); runs++;
+    if (api.currentTab !== "overview")
+      fail(`${rel}: ArrowRight did not wrap to overview`);
+    // hash state on load, incl. legacy anchors
+    for (const [hash, want] of [["#similarity", "similarity"],
+        ["#matrix", "composition"],
+        ["#urban-rural", "urbanisation"],
+        ["#nonsense", "overview"]]) {
+      const doc2 = {documentElement: {lang},
+        body: makeEl("body"),
+        getElementById: (id) => byId[id] || null,
+        querySelectorAll: doc.querySelectorAll,
+        createElement: (t) => makeEl(t)};
+      const ctx = runScript("analysis.js", doc2, lang, "", hash);
+      runs++;
+      if (ctx.win.__ethnoAnalysis.currentTab !== want ||
+          panelOf(want).hidden)
+        fail(`${rel}: hash ${hash} -> ` +
+             `${ctx.win.__ethnoAnalysis.currentTab} != ${want}`);
+    }
+    // indicators recomputed: Simpson = F identity, similarity,
+    // JSD, LQ, dissimilarity, pp change, sex/urban cuts
+    if (nat.simpson !== nat.f ||
+        api.regionIndices("nsc2026", "Khorezm Region").simpson !==
+          api.regionIndices("nsc2026", "Khorezm Region").f)
+      fail(`${rel}: Simpson is not identical to F`);
+    const simMost = api.pairSimilarity("nsc2026",
+      "Bukhara Region", "Khorezm Region");
+    const simLeast = api.pairSimilarity("nsc2026",
+      "Republic of Karakalpakstan", "Namangan Region");
+    if (simMost.toFixed(3) !== "0.987" ||
+        simLeast.toFixed(3) !== "0.483")
+      fail(`${rel}: similarity extremes ${simMost} ${simLeast}`);
+    let best = [-1, "", ""], worst = [2, "", ""];
+    for (let i = 0; i < data.regions.length; i++)
+      for (let j = i + 1; j < data.regions.length; j++) {
+        const v = api.pairSimilarity("nsc2026",
+          data.regions[i], data.regions[j]);
+        if (v > best[0]) best = [v, data.regions[i],
+                                 data.regions[j]];
+        if (v < worst[0]) worst = [v, data.regions[i],
+                                   data.regions[j]];
+      }
+    if (best[1] !== "Bukhara Region" ||
+        worst[1] !== "Republic of Karakalpakstan")
+      fail(`${rel}: most/least similar pairs ${best} ${worst}`);
+    const jsdMin = api.pairJsd("nsc2026", "Andijan Region",
+                               "Jizzakh Region");
+    const jsdMax = api.pairJsd("nsc2026",
+      "Republic of Karakalpakstan", "Namangan Region");
+    if (jsdMin.toFixed(3) !== "0.002" ||
+        jsdMax.toFixed(3) !== "0.238" ||
+        !(jsdMax < Math.log(2)))
+      fail(`${rel}: JSD extremes ${jsdMin} ${jsdMax}`);
+    const lqPeak = api.lq("nsc2026", "eth_karakalpak",
+                          "Republic of Karakalpakstan");
+    if (lqPeak.toFixed(2) !== "16.67")
+      fail(`${rel}: peak LQ ${lqPeak}`);
+    const dKar = api.dissimilarity("nsc2026", "eth_karakalpak");
+    if (!(dKar > 0.8 && dKar < 1))
+      fail(`${rel}: dissimilarity D ${dKar}`);
+    if (api.ppChange("eth_uzbek").toFixed(2) !== "17.99" ||
+        api.ppChange("eth_russian").toFixed(2) !== "-6.79" ||
+        api.ppChange("eth_other") !== null)
+      fail(`${rel}: pp changes ${api.ppChange("eth_uzbek")} ` +
+           `${api.ppChange("eth_russian")}`);
+    const su = data.sex_urban_2026.eth_russian;
+    if ((100 * su.women / su.men).toFixed(1) !== "114.5" ||
+        (100 * su.urban / su.total).toFixed(1) !== "95.5")
+      fail(`${rel}: sex/urban recompute mismatch`);
   } catch (e) { fail(`${rel}: analysis.js threw: ${e.stack}`); }
 }
 
@@ -645,9 +833,26 @@ function testExplorer(rel, lang) {
     const searchEl = makeEl("input", {id: "explorer-search"});
     searchEl.value = ""; byId[searchEl.id] = searchEl;
     for (const id of ["explorer-prev", "explorer-next",
-                      "explorer-status"]) {
+                      "explorer-status", "explorer-play"]) {
       const e = makeEl("button", {id}); byId[id] = e;
     }
+    const compareSel = makeEl("select",
+      {id: "explorer-compare-year"});
+    compareSel.value = "1989"; byId[compareSel.id] = compareSel;
+    byId["explorer-compare"] =
+      makeEl("div", {id: "explorer-compare"});
+    for (const m of ["share", "count"]) {
+      const r = makeEl("input",
+        {id: "explorer-measure-" + m});
+      r.checked = m === "share"; byId[r.id] = r;
+    }
+    const timeline = makeEl("ol", {id: "explorer-timeline"});
+    for (const y of data.years.map((m) => m.year)) {
+      const btn = makeEl("button",
+        {"data-year": String(y)}, ["timeline-stop"]);
+      timeline.children.push(btn);
+    }
+    byId[timeline.id] = timeline;
     const radios = {};
     for (const mode of ["original", "harmonised", "geography"]) {
       const r = makeEl("input",
@@ -671,6 +876,37 @@ function testExplorer(rel, lang) {
       fail(`${rel}: explorer default original 2026 not rendered`);
     if (!radios.geography.disabled)
       fail(`${rel}: harmonised geography must stay disabled`);
+    // M3: compare panel, measure toggle, timeline, play/pause
+    if (!byId["explorer-compare"].innerHTML.includes("<table") ||
+        !byId["explorer-compare"].innerHTML.includes("1989"))
+      fail(`${rel}: compare observations not rendered (M3)`);
+    if (readout.getAttribute("data-measure") !== "share")
+      fail(`${rel}: measure default must be share (M3)`);
+    byId["explorer-measure-share"].checked = false;
+    byId["explorer-measure-count"].checked = true;
+    byId["explorer-measure-count"].dispatch("change"); runs++;
+    if (readout.getAttribute("data-measure") !== "count" ||
+        !hist.replaced.includes("measure=count") ||
+        !hist.replaced.includes("compare=1989"))
+      fail(`${rel}: count measure / URL state wrong (M3)`);
+    byId["explorer-measure-count"].checked = false;
+    byId["explorer-measure-share"].checked = true;
+    const stop1959 = byId["explorer-timeline"].children
+      .find((b) => b.getAttribute("data-year") === "1959");
+    stop1959.dispatch("click"); runs++;
+    if (readout.getAttribute("data-year") !== "1959" ||
+        stop1959.getAttribute("aria-current") !== "true")
+      fail(`${rel}: timeline stop click wrong (M3)`);
+    byId["explorer-play"].dispatch("click"); runs++;
+    if (byId["explorer-play"]
+          .getAttribute("aria-pressed") !== "true")
+      fail(`${rel}: play did not start (M3)`);
+    byId["explorer-play"].dispatch("click"); runs++;
+    if (byId["explorer-play"]
+          .getAttribute("aria-pressed") !== "false")
+      fail(`${rel}: pause did not stop play (M3)`);
+    byId["explorer-year"].value = "2026";
+    byId["explorer-year"].dispatch("change"); runs++;
     // stepper back through every stop to the 1897 gap
     for (let i = 0; i < 8; i++) {
       byId["explorer-prev"].dispatch("click"); runs++;
@@ -726,6 +962,12 @@ function testExplorer(rel, lang) {
         restored.byId["explorer-readout"]
           .getAttribute("data-group") !== "eth_tatar")
       fail(`${rel}: explorer URL state not restored`);
+    const m3 = build("?year=2026&group=eth_uzbek" +
+      "&measure=count&compare=1959"); runs++;
+    if (m3.byId["explorer-readout"]
+          .getAttribute("data-measure") !== "count" ||
+        !m3.byId["explorer-compare"].innerHTML.includes("1959"))
+      fail(`${rel}: measure/compare URL restore wrong (M3)`);
     const geo = build("?mode=geography&year=1939");
     runs++;
     if (geo.byId["explorer-readout"].getAttribute("data-mode")
@@ -734,6 +976,70 @@ function testExplorer(rel, lang) {
   } catch (e) { fail(`${rel}: explorer.js threw: ${e.stack}`); }
 }
 
+
+function testCommunities(rel, lang) {
+  const html = readFileSync(join(ROOT, rel), "utf8");
+  const cards = [];
+  const re = /data-community-card data-name="([^"]*)" data-population="(\d+)" data-latest="(\d+)" data-history="([^"]*)" data-concentration="([^"]*)" data-search="([^"]*)"/g;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const card = makeEl("div", {"data-name": m[1],
+      "data-population": m[2], "data-latest": m[3],
+      "data-history": m[4], "data-concentration": m[5],
+      "data-search": m[6]});
+    card.textContent = m[1];
+    cards.push(card);
+  }
+  if (cards.length !== 22) {
+    fail(`${rel}: expected 22 community cards, got ${cards.length}`);
+    return;
+  }
+  const byId = {};
+  const list = makeEl("div", {id: "community-list"});
+  list.children = cards.slice(); byId[list.id] = list;
+  for (const [id, val] of [["community-search", ""],
+      ["community-sort", "alpha"], ["community-history", "all"],
+      ["community-concentration", "all"]]) {
+    const e = makeEl("input", {id}); e.value = val; byId[id] = e;
+  }
+  byId["community-status"] =
+    makeEl("p", {id: "community-status"});
+  const doc = {documentElement: {lang}, body: makeEl("body"),
+    getElementById: (id) => byId[id] || null,
+    createElement: (t) => makeEl(t)};
+  try {
+    runScript("communities.js", doc, lang); runs++;
+    const visible = () => list.children.filter((c) => !c.hidden);
+    if (visible().length !== 22)
+      fail(`${rel}: directory must show all 22 by default`);
+    byId["community-search"].value = "koreys";
+    byId["community-search"].dispatch("input"); runs++;
+    if (visible().length !== 1 ||
+        visible()[0].getAttribute("data-name") !== "koreans")
+      fail(`${rel}: alias search koreys failed (M3)`);
+    byId["community-search"].value = "корейцы";
+    byId["community-search"].dispatch("input"); runs++;
+    if (visible().length !== 1)
+      fail(`${rel}: historical alias search failed (M3)`);
+    byId["community-search"].value = "";
+    byId["community-sort"].value = "population";
+    byId["community-sort"].dispatch("change"); runs++;
+    if (list.children[0].getAttribute("data-name") !== "uzbeks")
+      fail(`${rel}: population sort wrong (M3)`);
+    byId["community-history"].value = "2021";
+    byId["community-history"].dispatch("change"); runs++;
+    if (visible().length !== 14)
+      fail(`${rel}: 2021-latest filter != 14 (M3)`);
+    byId["community-history"].value = "all";
+    byId["community-concentration"].value = "high";
+    byId["community-concentration"].dispatch("change"); runs++;
+    if (!visible().length || visible().some((c) =>
+        c.getAttribute("data-concentration") !== "high"))
+      fail(`${rel}: concentration filter wrong (M3)`);
+    if (!byId["community-status"].textContent)
+      fail(`${rel}: directory status not announced (M3)`);
+  } catch (e) { fail(`${rel}: communities.js threw: ${e.stack}`); }
+}
 
 function testM4(lang) {
   // language switch carries compatible state, drops unknown params
@@ -748,6 +1054,16 @@ function testM4(lang) {
         !href.includes("group=eth_korean") ||
         !href.includes("rank_nsc2026=h") || href.includes("evil"))
       fail(`site ${lang}: lang-switch state wrong: ${href}`);
+    // 3.0 P9/P10: theme toggle + root-only language redirect
+    if (!win.__ethnoPrefs ||
+        win.__ethnoPrefs.rootRedirectTarget() !== null)
+      fail(`site ${lang}: deep-link language redirect not null`);
+    win.__ethnoPrefs.applyTheme("dark", false); runs++;
+    if (win.__ethnoPrefs.currentTheme() !== "dark")
+      fail(`site ${lang}: dark theme not applied`);
+    win.__ethnoPrefs.applyTheme("light", false); runs++;
+    if (win.__ethnoPrefs.currentTheme() !== "light")
+      fail(`site ${lang}: light theme not applied`);
   } catch (e) { fail(`site ${lang}: threw ${e.message}`); }
   // citation generator: APA/BibTeX/RIS, never an invented DOI
   const byId = {};
@@ -794,6 +1110,7 @@ for (const [prefix, lang] of [["", "en"], ["uz/", "uz-Latn"],
   testMapUrlState(prefix + "index.html", lang);
   testAnalysis(prefix + "analysis/index.html", lang);
   testExplorer(prefix + "explorer/index.html", lang);
+  testCommunities(prefix + "communities/index.html", lang);
   testM4(lang);
 }
 console.log(`js_smoke: ${runs} executions, ${failures} failures`);

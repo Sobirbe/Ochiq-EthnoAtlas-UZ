@@ -83,8 +83,11 @@ def rel_href(from_dir, to_path):
 
 
 def switcher(lang, rel):
-    """Language switcher paragraph for page `rel` in language
-    `lang` ('en' = root tree)."""
+    """Compact language dropdown (3.0 P10) for page `rel` in
+    language `lang` ('en' = root tree). A <details> menu: works
+    without JavaScript, current language is the summary, every
+    link keeps the same route (site.js carries URL state and
+    remembers the chosen language)."""
     page_dir = posixpath.dirname(
         rel if lang == "en" else f"{lang}/{rel}")
     items = []
@@ -94,14 +97,20 @@ def switcher(lang, rel):
         href = rel_href(page_dir, target_dir + "/" if target_dir
                         else "")
         if code == lang:
-            items.append(f'<strong aria-current="true" lang="{HTML_LANG[code]}">'
-                         f'{LANG_NAME[code]}</strong>')
+            items.append(
+                f'<li><strong aria-current="true" '
+                f'lang="{HTML_LANG[code]}">{LANG_NAME[code]}'
+                f'</strong></li>')
         else:
-            items.append(f'<a href="{href}" hreflang="{HTML_LANG[code]}" '
-                         f'lang="{HTML_LANG[code]}">{LANG_NAME[code]}</a>')
-    # No "Language:"/"Til:" label (owner instruction 2026-12-28):
-    # the language names speak for themselves.
-    return '<p class="lang">' + " · ".join(items) + "</p>"
+            items.append(
+                f'<li><a href="{href}" hreflang="{HTML_LANG[code]}" '
+                f'lang="{HTML_LANG[code]}" data-lang="{code}">'
+                f'{LANG_NAME[code]}</a></li>')
+    return ('<details class="lang-menu">'
+            f'<summary aria-label="Language" lang="{HTML_LANG[lang]}">'
+            f'{LANG_NAME[lang]}<span aria-hidden="true"> \u25be</span></summary>'
+            '<ul class="lang-list">' + "".join(items) +
+            "</ul></details>")
 
 
 SITE_URL = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/"
@@ -192,7 +201,8 @@ class Translator:
         def fix_labels(obj):
             if isinstance(obj, dict):
                 for k, v in obj.items():
-                    if k in ("labels", "region_labels") and isinstance(v, dict):
+                    if (k in ("labels", "region_labels")
+                        or k.endswith("_labels")) and isinstance(v, dict):
                         obj[k] = {gid: self.tr(lbl)
                                   for gid, lbl in v.items()}
                     else:
@@ -252,6 +262,12 @@ def translate_page(raw, lang, rel, table):
 
     raw = re.sub(r'<script type="application/json" id="([^"]+)">'
                  r'(.*?)</script>', stash, raw, flags=re.S)
+    # inline scripts (theme init) are code, never translated
+    def stash_js(m):
+        blocks.append(m.group(1))
+        return '<script>\x00' + str(len(blocks) - 1) + '\x00</script>'
+    raw = re.sub(r'<script>(.*?)</script>', stash_js, raw,
+                 flags=re.S)
     # attributes
     raw = re.sub(r'\b(aria-label|title|alt|placeholder)="([^"]*)"',
                  lambda m: f'{m.group(1)}="{t.attr(m.group(2))}"',
@@ -277,8 +293,9 @@ def translate_page(raw, lang, rel, table):
         raise SystemExit(
             f"{lang} {rel}: {len(t.missing)} untranslated strings, "
             f"e.g. {sorted(t.missing)[:5]}")
-    raw = raw.replace('<html lang="en">',
-                      f'<html lang="{HTML_LANG[lang]}">', 1)
+    raw = re.sub(r'<html lang="en"( data-root-home="1")?>',
+                 lambda m: f'<html lang="{HTML_LANG[lang]}"'
+                 + (m.group(1) or "") + ">", raw, count=1)
     raw = re.sub(r'<link rel="canonical" href="[^"]*">',
                  f'<link rel="canonical" href="{abs_url(lang, rel)}">',
                  raw, count=1)
@@ -286,9 +303,13 @@ def translate_page(raw, lang, rel, table):
                  f'<meta property="og:url" content="{abs_url(lang, rel)}">',
                  raw, count=1)
     raw = rewrite_links(raw, lang, rel)
-    raw = re.sub(r'<p class="lang">.*?</p>',
+    raw = re.sub(r'<details class="lang-menu">.*?</details>',
                  switcher(lang, rel).replace("\\", "\\\\"), raw,
                  count=1, flags=re.S)
+    raw = raw.replace('aria-label="Language"',
+                      'aria-label="' + table.get("Language",
+                                                  "Language") + '"',
+                      1)
     raw = raw.replace('<link rel="stylesheet"',
                       hreflang_links(lang, rel)
                       + '<link rel="stylesheet"', 1)
@@ -296,9 +317,10 @@ def translate_page(raw, lang, rel, table):
         raw = raw.replace("</div></footer>",
                           f"<p>{KAA_NOTICE}</p>\n</div></footer>", 1)
         if rel == "about/index.html":
-            raw = raw.replace('<h2 id="demoscope-reference">',
-                              KAA_ABOUT_NOTICE
-                              + '<h2 id="demoscope-reference">', 1)
+            raw = raw.replace(
+                '<details class="about-section" id="archive">',
+                KAA_ABOUT_NOTICE
+                + '<details class="about-section" id="archive">', 1)
     return raw
 
 
@@ -309,7 +331,7 @@ def generate():
     for rel in pages:
         raw = (ROOT / rel).read_text(encoding="utf-8")
         # English page: switcher + hreflang (idempotent)
-        en = re.sub(r'<p class="lang">.*?</p>',
+        en = re.sub(r'<details class="lang-menu">.*?</details>',
                     switcher("en", rel).replace("\\", "\\\\"), raw,
                     count=1, flags=re.S)
         en = re.sub(r'(<link rel="alternate" hreflang="[^"]+" '
