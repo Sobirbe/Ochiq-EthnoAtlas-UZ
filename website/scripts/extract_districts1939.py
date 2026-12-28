@@ -18,8 +18,13 @@ boundary geometry exists in the project.
 
 Rights: same position as the historical national series — full
 attribution to Demoscope Weekly (original RGAE fond 1562, opis
-336), permission requested 2026-12-26, reply pending, permission
-NOT claimed, not under the site's CC BY claim.
+336) with a link to the source workbook. On 2026-12-28 editor
+Kirill Vladimirovich Reshetnikov confirmed the tables are
+published under an open licence and republication is welcome
+with source links; no specific licence name was stated, so this
+is recorded as "open licence (editor's confirmation)", not a
+named Creative Commons licence and not under the site's CC BY
+claim.
 
 Validation (any mismatch aborts): 357 Uzbek SSR rows matching the
 registry in sequence; leaf units sum exactly to each oblast total;
@@ -196,15 +201,8 @@ def main():
                        "table for the Uzbek SSR; original census "
                        "materials RGAE fond 1562, opis 336. Derived "
                        "table by EthnoAtlas UZ.",
-        "licence_status": "Not under the site's CC BY claim; "
-                          "attribution required, rights remain with "
-                          "the source. Published on the project "
-                          "owner's decision of 26 December 2026 "
-                          "after disclosure review; permission "
-                          "request sent to the Demoscope Weekly "
-                          "editors on 26 December 2026, reply "
-                          "pending — permission has not been "
-                          "granted or claimed.",
+        "licence_status": "Open licence (editor's confirmation, 28 December 2026): Demoscope Weekly editor Kirill Vladimirovich Reshetnikov confirmed the tables are published under an open licence and republication is welcome with links to the Demoscope Weekly source pages. No specific licence name was stated; not under the site's CC BY claim and not relicensed by this project. Attribution and source links required. Published after
+                          disclosure review on 26 December 2026.",
         "oblasts": oblasts,
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1),

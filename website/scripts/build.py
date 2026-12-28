@@ -13,11 +13,15 @@ scripts/extract_published.py from the raw downloads):
 Historical national series (1926-1989) ARE published
 (data/historical_national.json, produced by
 scripts/extract_historical.py from the validated processed dataset):
-derived national tables with full attribution to the Demoscope
-Weekly historical census archive, on the project owner's explicit
-decision of 26 December 2026. A permission request was sent to the
-editors that day; a reply is pending and permission is NOT claimed.
-Historical derived tables are not under the site-content CC BY 4.0 licence.
+derived national tables with full attribution and source links
+to the Demoscope Weekly historical census archive. On
+28 December 2026 editor Kirill Vladimirovich Reshetnikov
+confirmed the tables are published under an open licence and
+republication is welcome with links to the source pages; no
+specific licence name was stated, so the position is recorded
+as "open licence (editor's confirmation)". Historical derived
+tables are not under the site-content CC BY 4.0 licence and are
+not relicensed by this project.
 The 1939 district/city table (141 leaf units, oblast-selected
 nationalities + residual) is published table-only after the
 disclosure review of 26 December 2026
@@ -799,7 +803,7 @@ group lives</figcaption>
 # ---------------------------------------------------------- historical ----
 def hist_source_line(census=None, depth=1):
     """Short in-place label only (dataset, denominator, reference
-    date, territory). Full citation, attribution and permission
+    date, territory). Full citation, attribution and licence
     status live once in About (#sources / #demoscope-reference);
     Sobir instruction 2026-12-26: do not repeat reference blocks
     under every figure."""
@@ -1022,7 +1026,7 @@ table (141 districts and cities) is published table-only on the
 <a href="{districts}">1939 districts</a> page, both derived from
 the Demoscope Weekly historical census archive with full
 attribution (see <a href="{about}">About</a> for the reference and
-permission status). Regional (oblast) historical tables were not
+licence status). Regional (oblast) historical tables were not
 openly available in that archive for 1959–1989 and are not
 published here. Historical counts are never drawn on modern
 boundaries and district counts are never inferred from regional or
@@ -2072,7 +2076,7 @@ def references_section(group):
 <h2>References and downloads</h2>
 <ul class="tight">
 <li>Full source references, licences and the Demoscope Weekly
-attribution and permission status: <a href="../../about/#sources">About — Sources and licences</a>.</li>
+attribution and licence status: <a href="../../about/#sources">About — Sources and licences</a>.</li>
 <li>Every published observation for this group, with comparability
 status: <a href="../../explorer/">Historical explorer</a>.</li>
 <li>Methods, formulas and classification notes:
@@ -2815,8 +2819,9 @@ def boundary_register_table():
          "Not recorded", "No geometry published — table only",
          "Labels verified as published; modern equivalence not "
          "assessed",
-         "Attribution required; not under the site licence; "
-         "permission status in About",
+         "Attribution and source link required; open licence "
+         "(editor's confirmation, 28 December 2026); not under "
+         "the site licence",
          "Modern mapping unresolved for every unit"],
         ["1926 census territory",
          "Uzbek SSR including the Tajik ASSR, excluding "
@@ -2827,7 +2832,9 @@ def boundary_register_table():
          "Not recorded", "No geometry published",
          "Territory stated in the source; boundary geometry not "
          "verified",
-         "Attribution required; not under the site licence",
+         "Attribution and source link required; open licence "
+         "(editor's confirmation, 28 December 2026); not under "
+         "the site licence",
          "Not comparable with modern territory"],
         ["1897 census territories",
          "Russian Turkestan oblasts; Bukhara Emirate and Khiva "
@@ -3966,8 +3973,10 @@ def dataset_metadata():
          "national tables (per-census URLs in About)",
          '<a href="https://www.demoscope.ru/weekly/ssp/">'
          "demoscope.ru/weekly/ssp</a>",
-         "Permission requested 26 December 2026, reply pending. "
-         "Verified 26 December 2026."],
+         "Open licence confirmed by the Demoscope Weekly editor "
+         "28 December 2026; republication welcome with links to "
+         "the source pages (per-census URLs in About). Verified "
+         "28 December 2026."],
         ["1939 districts and cities",
          "Historical census table, derived, disclosure-reviewed",
          "Archive accessed 26 December 2026",
@@ -3976,8 +3985,10 @@ def dataset_metadata():
          "units published, subunits held",
          '<a href="https://www.demoscope.ru/weekly/ssp/'
          'ussr_nac_39_ra.xls">ussr_nac_39_ra.xls</a>',
-         "Disclosure review 26 December 2026. Verified "
-         "26 December 2026."],
+         "Disclosure review 26 December 2026. Open licence "
+         "confirmed by the Demoscope Weekly editor 28 December "
+         "2026; republication welcome with a link to the source "
+         "workbook. Verified 28 December 2026."],
         ["Region boundaries",
          "Candidate research boundaries (not official)",
          "Vendored 26 December 2026",
@@ -4003,6 +4014,13 @@ def corrections_section():
 <p>Corrections to published figures or wording are recorded here,
 newest first. No figure is changed silently.</p>
 <ul class="tight">
+<li><strong>28 December 2026</strong> — Demoscope Weekly licence
+status corrected: editor Kirill Vladimirovich Reshetnikov
+confirmed the historical tables are published under an open
+licence and republication is welcome with links to the source
+pages. Earlier wording about the then-unanswered request was
+replaced throughout; no specific licence name was stated, so none is
+claimed for the Demoscope tables.</li>
 <li><strong>26 December 2026</strong> — Estonians in 1926 restored
 (original label «Эсты», 216 persons; previously shown as not
 separately published). Jewish series definition break between
@@ -4066,13 +4084,15 @@ def dataset_catalogue():
         ["Historical national tables 1926–1989 (derived)",
          links(("CSV", "downloads/historical_national.csv"),
                ("JSON", "data/historical_national.json")),
-         "Not CC BY. Demoscope Weekly attribution; permission "
-         "requested 26 December 2026, reply pending."],
+         "Not CC BY. Demoscope Weekly attribution and source "
+         "links; open licence (editor's confirmation, "
+         "28 December 2026)."],
         ["1939 districts and cities (derived, disclosure-reviewed)",
          links(("CSV", "downloads/districts_1939.csv"),
                ("JSON", "data/districts_1939.json")),
-         "Not CC BY. Demoscope Weekly attribution; permission "
-         "requested 26 December 2026, reply pending."],
+         "Not CC BY. Demoscope Weekly attribution and source "
+         "links; open licence (editor's confirmation, "
+         "28 December 2026)."],
         ["Candidate region boundaries (14 territorial units)",
          links(("GeoJSON", "downloads/region_boundaries.geojson"),
                ("JSON", "data/region_boundaries.json")),
@@ -4151,6 +4171,11 @@ breakdown.</p>"""
 
 def revision_register():
     rows = [
+        ["28 December 2026", "—",
+         "Demoscope Weekly licence status updated: editor "
+         "confirmed the historical tables are under an open "
+         "licence and republication is welcome with source "
+         "links; earlier unanswered-request wording removed."],
         ["26 December 2026", "0.7.0",
          "Phase 2 website: advanced map, comparison, analysis "
          "workspace, community profiles, historical explorer, "
@@ -4163,8 +4188,9 @@ def revision_register():
         ["26 December 2026", "—",
          "Historical national tables 1926–1989 and the 1939 "
          "district/city table published with Demoscope Weekly "
-         "attribution on the project owner's decision; permission "
-         "requested the same day, reply pending."],
+         "attribution and source links; permission requested "
+         "the same day (open licence confirmed 28 December "
+         "2026)."],
     ]
     return table("Revision register: dataset and site revisions, "
                  "newest first",
@@ -4290,7 +4316,9 @@ def research_exports():
         ("source / source_url", "Original publisher and direct link"),
         ("licence / licence_url / licence_note",
          "Terms that travel with the row; Demoscope-derived rows "
-         "are not CC BY"),
+         "are not CC BY — open licence (editor's confirmation, "
+         "28 December 2026), attribution and source links "
+         "required"),
         ("value_status", "reported (including genuine zero) / "
          "missing / suppressed / not_applicable — never conflated"),
         ("comparability_status", "direct / partial / incompatible / "
@@ -4476,7 +4504,7 @@ deferred until a reviewed transliteration can be checked.</p>
 def sources_section():
     """The one authoritative references section (About #sources):
     every dataset + geometry, licence, denominator, reference
-    date, territory, permission status, and how to cite. Data
+    date, territory, licence status, and how to cite. Data
     pages carry only short dataset labels and link here from the
     footer (Sobir instruction 2026-12-26)."""
     items = []
@@ -4500,10 +4528,12 @@ def sources_section():
         'demoscope.ru</a>), derived national and district/city '
         'tables; denominators, reference dates, territories, '
         'original sources (incl. RGAE fond 1562, opis 336), '
-        'attribution wording and permission status (request sent '
-        '26 December 2026, reply pending, permission not granted '
-        'or claimed; not CC BY, rights remain with the source) '
-        'are given in full in the next section.</li>')
+        'attribution wording and licence status (open licence, '
+        'confirmed by the Demoscope Weekly editor on '
+        '28 December 2026; republication welcome with links to '
+        'the source pages; no specific licence name stated, so '
+        'not CC BY and not relicensed here) are given in full '
+        'in the next section.</li>')
     items.append(
         '<li><strong>Geometry</strong> — candidate region '
         'boundaries are a derivative database of © OpenStreetMap '
@@ -4565,12 +4595,13 @@ preserve original classifications; state uncertainty.</li>
 from proxies, infer district counts from regional shares, or create
 synthetic ethnic maps.</li>
 <li>Only appropriately aggregated statistics, with disclosure
-controls and neutral terminology. One stated exception to the
-"legally accessible" standard: the Demoscope-derived historical
-tables, whose archive terms are undocumented — published on the
-project owner's decision with attribution while a permission
-request is pending (see below); attribution is not a licence, and
-the project will comply with any rights-holder request.</li>
+controls and neutral terminology. The Demoscope-derived
+historical tables are republished with attribution and links to
+the source pages: on 28 December 2026 the Demoscope Weekly
+editor confirmed they are published under an open licence and
+republication is welcome with source links (see below). No
+specific licence name was stated, so none is claimed for those
+tables.</li>
 <li>Human approval precedes any final academic publication.
 District-level publication requires separate disclosure and
 data-quality review (completed for the 1939 district/city table
@@ -4579,9 +4610,9 @@ on 26 December 2026).</li>
 <h2>Current limitations</h2>
 <ul class="tight">
 <li>Historical national tables (1926–1989) and the 1939
-district/city table are published with attribution on the project
-owner's decision; Demoscope Weekly permission was requested on
-26 December 2026 and a reply is pending — see the reference
+district/city table are published with attribution and links to
+the Demoscope Weekly source pages, under an open licence
+confirmed by its editor on 28 December 2026 — see the reference
 below. Regional historical tables are not published (none openly
 acquired for 1959–1989); see the
 <a href="../atlas/#historical-coverage">coverage notice</a>.</li>
@@ -4621,7 +4652,7 @@ correspond to modern units, is on the
 <a href="../districts-1939/">1939 districts</a> page.</p>
 {sources_section()}
 <h2 id="demoscope-reference">Historical census tables: source
-reference and permission status</h2>
+reference and licence status</h2>
 <p>The historical national ethnic-composition tables for 1926, 1939,
 1959, 1970, 1979 and 1989 published on this site (Trends page,
 community profiles and the
@@ -4681,18 +4712,20 @@ historical census archive (demoscope.ru), Uzbek SSR national
 ethnic-composition tables 1926–1989 and 1939 district/city table;
 original census materials as cited per census (incl. RGAE fond
 1562, opis 336). Derived tables by EthnoAtlas UZ.”</p>
-<p><strong>Permission status, stated plainly:</strong> no reuse
-terms for the Demoscope Weekly archive were found documented. A
-written permission request was sent to the Demoscope Weekly editors
-(demoscope@demoscope.ru) on 26 December 2026; <strong>a reply is
-pending and permission has not been granted or claimed</strong>.
-The historical derived tables are published on the explicit
-decision of the project owner, Sobir Shukurov (26 December 2026),
-with the full attribution above. They are <strong>not</strong>
-covered by the site-content CC BY 4.0 licence; attribution is required and
-rights remain with the source. If the rights holders ask for
-changes or removal, the project will comply — contact via the
-repository below.</p>
+<p><strong>Licence status:</strong> a written permission request
+was sent to the Demoscope Weekly editors on 26 December 2026.
+On 28 December 2026, editor <strong>Kirill Vladimirovich
+Reshetnikov</strong> confirmed that these tables are published
+under an <strong>open licence</strong> and that republication is
+welcome, asking that links to the source be included. The
+per-census source links above are therefore part of the
+attribution, and anyone reusing the derived tables should keep
+them. No specific licence name was stated in the confirmation,
+so this project records the position as <strong>“open licence
+(editor's confirmation)”</strong> and does not claim a named
+Creative Commons licence for the Demoscope tables. They are
+<strong>not</strong> covered by the site-content CC BY 4.0
+licence and are not relicensed by this project.</p>
 <h2>Contact and code</h2>
 <p>Principal researcher: Sobir Shukurov,
 <a href="https://orcid.org/0000-0002-2561-3589">ORCID 0000-0002-2561-3589</a>.
@@ -4777,12 +4810,14 @@ def downloads():
                  "archive (demoscope.ru), Uzbek SSR national tables; "
                  "original census materials as cited per census "
                  "(incl. RGAE fond 1562, opis 336).\n")
-        fh.write("# Attribution required; NOT under CC BY - rights "
-                 "remain with the source. Published on the project "
-                 "owner's decision of 26 December 2026; permission "
-                 "request sent to the Demoscope Weekly editors on "
-                 "26 December 2026, reply pending - permission has "
-                 "not been granted or claimed.\n")
+        fh.write("# Attribution and source links required; NOT "
+                 "under CC BY. Open licence (editor's "
+                 "confirmation, 28 December 2026): Demoscope "
+                 "Weekly editor Kirill Vladimirovich Reshetnikov "
+                 "confirmed the tables are published under an "
+                 "open licence and republication is welcome with "
+                 "links to the source pages; no specific licence "
+                 "name was stated.\n")
         fh.write("# Counts as published, original Russian labels "
                  "preserved, shares recomputed on the published "
                  "denominator. 1926 territory incl. Tajik ASSR, "
@@ -4828,13 +4863,15 @@ def downloads():
                  "archive (demoscope.ru), workbook "
                  "ussr_nac_39_ra.xls; original census materials "
                  "RGAE fond 1562, opis 336.\n")
-        fh.write("# Attribution required; NOT under CC BY - rights "
-                 "remain with the source. Published on the project "
-                 "owner's decision of 26 December 2026 after "
-                 "disclosure review; permission request sent to "
-                 "the Demoscope Weekly editors on 26 December "
-                 "2026, reply pending - permission has not been "
-                 "granted or claimed.\n")
+        fh.write("# Attribution and source link required; NOT "
+                 "under CC BY. Open licence (editor's "
+                 "confirmation, 28 December 2026): Demoscope "
+                 "Weekly editor Kirill Vladimirovich Reshetnikov "
+                 "confirmed the tables are published under an "
+                 "open licence and republication is welcome with "
+                 "links to the source pages; no specific licence "
+                 "name was stated. Published after disclosure "
+                 "review on 26 December 2026.\n")
         fh.write("# Leaf units only: 116 whole districts + 25 whole "
                  "cities in the six 1939 oblasts. Each oblast "
                  "distributed only a few nationalities; everyone "
@@ -4937,12 +4974,12 @@ Datasets and licences (attribution required — do not strip)
    cited per census (incl. Russian State Archive of the Economy,
    RGAE fond 1562, opis 336; 1989 Goskomstat working archive,
    Table 9s). NOT CC BY: attribution to Demoscope Weekly and the
-   original materials is required and rights remain with the
-   source. Published on the project owner's decision of
-   26 December 2026 with full attribution; a permission request
-   was sent to the Demoscope Weekly editors
-   (demoscope@demoscope.ru) on 26 December 2026 and a reply is
-   pending - permission has not been granted or claimed. Counts as
+   original materials, with links to the Demoscope Weekly source
+   pages, is required. Open licence (editor's confirmation,
+   28 December 2026): editor Kirill Vladimirovich Reshetnikov
+   confirmed the tables are published under an open licence and
+   republication is welcome with source links; no specific
+   licence name was stated, so none is claimed here. Counts as
    published, original Russian labels preserved (incl. 1926
    «Казаки», period label for Kazakhs, not merged), shares
    recomputed on the published denominator.
@@ -5008,10 +5045,11 @@ ATTR = {
                 "CC BY-SA 4.0; attribute data.egov.uz, adaptations "
                 "of egov-derived material under CC BY-SA 4.0.\n",
     "hist": "# Source: Demoscope Weekly historical census archive "
-            "(demoscope.ru); original materials incl. RGAE fond "
-            "1562, opis 336. Attribution required; NOT CC BY, "
-            "rights remain with the source; permission request "
-            "sent 26 December 2026, reply pending.\n"}
+            "(demoscope.ru/weekly/ssp/); original materials incl. "
+            "RGAE fond 1562, opis 336. Attribution and source "
+            "links required; NOT CC BY. Open licence (editor's "
+            "confirmation, 28 December 2026); republication "
+            "welcome with links to the source pages.\n"}
 
 
 def _write_csv(rel, header_comment, columns, rows):

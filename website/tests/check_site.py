@@ -16,7 +16,8 @@ collected once in About (#sources), linked from every page footer
 no licence paragraphs on data pages, estimate-vs-census labelling, historical national
 (1926-1989) values against the extracted historical data (and the
 local processed dataset when present), Demoscope Weekly attribution
-and honest permission-status wording, absence of held district data
+and open-licence wording (editor's confirmation 2026-12-28; no
+superseded pending-permission wording), absence of held district data
 and of superseded preliminary wording from all public files,
 independence notice, locale stub discipline, and data
 integrity of the published aggregates (exact count sums, shares,
@@ -541,12 +542,17 @@ def main():
                    "sng_nac_59.php?reg=13", "sng_nac_70.php?reg=4",
                    "sng_nac_79.php?reg=4", "sng_nac_89.php?reg=4",
                    "RGAE", "fond 1562, opis 336",
-                   "permission request was sent",
-                   "26 December 2026", "reply is pending",
-                   "permission has not been granted or claimed",
-                   "project owner", "covered by the site-content CC BY 4.0 licence",
-                   "rights remain with the source",
-                   "demoscope@demoscope.ru",
+                   "permission request",
+                   "26 December 2026",
+                   "28 December 2026",
+                   "Kirill Vladimirovich Reshetnikov",
+                   "open licence",
+                   "republication is welcome",
+                   "links to the source",
+                   "No specific licence name was stated",
+                   "open licence (editor's confirmation)",
+                   "covered by the site-content CC BY 4.0 licence",
+                   "not relicensed by this project",
                    "1939 district/city table",
                    "ussr_nac_39_ra.xls",
                    "published table-only after disclosure review",
@@ -564,10 +570,21 @@ def main():
                    "attribution on every row"):
         check(needle in about,
               f"about #sources: full reference lacks {needle!r}")
-    check("permission is confirmed" not in about.lower()
-          and "permission granted" not in about.lower()
-          and "with permission from demoscope" not in about.lower(),
-          "about: must not claim Demoscope granted permission")
+    check("reply is pending" not in about.lower()
+          and "permission has not been granted" not in about.lower()
+          and "not granted or claimed" not in about.lower(),
+          "about: superseded pending-permission wording remains")
+    # direct Demoscope source links present (national + 1939 workbook)
+    for url in ("https://www.demoscope.ru/weekly/ssp/ussr_nac_26.php?reg=6",
+                "https://www.demoscope.ru/weekly/ssp/sng_nac_39.php?reg=8",
+                "https://www.demoscope.ru/weekly/ssp/sng_nac_59.php?reg=13",
+                "https://www.demoscope.ru/weekly/ssp/sng_nac_70.php?reg=4",
+                "https://www.demoscope.ru/weekly/ssp/sng_nac_79.php?reg=4",
+                "https://www.demoscope.ru/weekly/ssp/sng_nac_89.php?reg=4",
+                "https://www.demoscope.ru/weekly/ssp/ussr_nac_39_ra.xls"):
+        check(f'href="{url}"' in (ROOT / "about/index.html")
+              .read_text(encoding="utf-8"),
+              f"about: Demoscope source link missing {url}")
     check("2021 administrative estimate" in trends
           and "2026 census (final" in trends,
           "trends: estimate/census labels missing")
@@ -592,8 +609,13 @@ def main():
     forbidden = ["2026 census (preliminary", "preliminary results)",
                  "district/city table is held",
                  "held pending disclosure",
-                 "permission is confirmed",
-                 "with permission from Demoscope"]
+                 # superseded Demoscope status (open licence
+                 # confirmed 2026-12-28)
+                 "reply pending", "reply is pending",
+                 "permission has not been granted",
+                 "not granted or claimed",
+                 "permission not granted",
+                 "permission reply pending"]
     for path in public_files:
         raw = path.read_text(encoding="utf-8")
         for needle in forbidden:
@@ -648,7 +670,7 @@ def main():
                  "Research and data", "Skip to main content",
                  "not yet available", "translation unreviewed",
                  "Russians as a share of each region",
-                 "permission has not been granted or claimed",
+                 "open licence (editor's confirmation)",
                  "Aral Sea water", "Highest shares",
                  "Districts and cities, 1939 census",
                  "Other (partial distribution)",
@@ -701,9 +723,8 @@ def main():
                 check(sentinel not in raw_nocite,
                       f"{mrel}: untranslated EN sentinel "
                       f"{sentinel!r}")
-            check("permission is confirmed" not in raw.lower()
-                  and "held pending disclosure" not in raw.lower(),
-                  f"{mrel}: held/overclaimed content present")
+            check("held pending disclosure" not in raw.lower(),
+                  f"{mrel}: held content present")
             if lang == "kaa":
                 check("mashina járdeminde awdarılǵan" in raw
                       and "tekseriliwi kútilmekte" in raw,
@@ -856,8 +877,9 @@ def main():
                    "data.egov.uz", "SHARE-ALIKE", "not a census",
                    "historical_national", "districts_1939",
                    "Demoscope Weekly",
-                   "NOT CC BY", "reply is",
-                   "permission has not been granted or claimed",
+                   "NOT CC BY", "Open licence (editor's confirmation,",
+                   "28 December 2026",
+                   "republication is welcome with source links",
                    "1939 district/city table is published table-only",
                    "subunits held"):
         check(needle in readme, f"downloads README lacks {needle!r}")
@@ -868,9 +890,12 @@ def main():
     hist = json.loads((ROOT / "data" / "historical_national.json")
                       .read_text(encoding="utf-8"))
     check(hist["dataset"] == "historical_national"
-          and "permission has not been" in hist["licence_status"]
-          and "Not under the site's CC BY" in hist["licence_status"],
-          "historical JSON licence/permission status wrong")
+          and "Open licence (editor's confirmation, 28 December 2026)"
+          in hist["licence_status"]
+          and "not under the site's CC BY" in hist["licence_status"]
+          and "republication is welcome with links"
+          in hist["licence_status"],
+          "historical JSON licence status wrong")
     expected_denoms = {1926: 5272801, 1939: 6271269, 1959: 8105704,
                        1970: 11959582, 1979: 15389307,
                        1989: 19810077}
@@ -939,16 +964,17 @@ def main():
               f"historical CSV row not in JSON: {row}")
         check("Demoscope Weekly" in row["source"]
               and "demoscope.ru" in row["source_url"]
-              and "Not under the site's CC BY"
+              and "not under the site's CC BY"
               in row["licence_status"]
-              and "permission has not been" in row["licence_status"]
+              and "Open licence (editor's confirmation"
+              in row["licence_status"]
               and row["geography"] == "Uzbek SSR (national table)",
               f"historical CSV attribution/geography wrong: {row}")
     header = (ROOT / "downloads" / "historical_national.csv") \
         .read_text(encoding="utf-8").splitlines()[:5]
     check(all(ln.startswith("#") for ln in header)
           and any("NOT under CC BY" in ln for ln in header)
-          and any("reply pending" in ln for ln in header),
+          and any("Open licence (editor's" in ln for ln in header),
           "historical CSV attribution header missing")
     # community profiles carry the historical series
     for gid, label in (("uzbek", "Узбеки"), ("kazakh", "Казаки"),
@@ -990,8 +1016,9 @@ def main():
           and dist["units_total"] == 141
           and dist["districts"] == 116 and dist["cities"] == 25,
           "districts_1939 metadata wrong")
-    check("permission has not been" in dist["licence_status"]
-          and "Not under the site's CC BY" in dist["licence_status"]
+    check("Open licence (editor's confirmation, 28 December 2026)"
+          in dist["licence_status"]
+          and "not under the site's CC BY" in dist["licence_status"]
           and "fond 1562, opis 336" in dist["original_source"],
           "districts_1939 licence/attribution status wrong")
     check(len(dist["oblasts"]) == 6, "districts_1939 oblast count")
@@ -1048,9 +1075,9 @@ def main():
               and "ussr_nac_39_ra.xls" in row["source_table"]
               and "fond 1562, opis 336"
               in row["original_source"]
-              and "Not under the site's CC BY"
+              and "not under the site's CC BY"
               in row["licence_status"]
-              and "permission has not been"
+              and "Open licence (editor's confirmation"
               in row["licence_status"]
               and row["flag_small_count"]
               == str(1 <= int(row["count"]) <= 4).lower(),
@@ -1059,7 +1086,7 @@ def main():
         .read_text(encoding="utf-8").splitlines()[:5]
     check(all(ln.startswith("#") for ln in dheader)
           and any("NOT under CC BY" in ln for ln in dheader)
-          and any("reply pending" in ln for ln in dheader),
+          and any("Open licence (editor's" in ln for ln in dheader),
           "districts_1939 CSV attribution header missing")
     draw = (ROOT / "districts-1939/index.html").read_text(
         encoding="utf-8")
@@ -1143,7 +1170,7 @@ def main():
     about_t = about
     for needle in ("site text and compilations are CC BY 4.0",
                    "code is MIT", "ODbL 1.0",
-                   "attribution is not a licence",
+                   "No specific licence name was stated",
                    "Accessed 26 December 2026"):
         check(needle in about_t, f"about licence/ethics lacks {needle!r}")
     check("sobirbek@gmail.com" not in about_t,
@@ -1338,7 +1365,10 @@ def main():
           "map.js: classification/denominator fix missing")
     for needle in ("Dataset metadata", "13 November 2026",
                    "stat.uz/census2026", "Corrections register",
-                   "120/120"):
+                   "120/120",
+                   "Open licence confirmed by the Demoscope Weekly editor",
+                   "28 December 2026",
+                   "Kirill Vladimirovich Reshetnikov"):
         check(needle in research_raw, f"research lacks {needle!r}")
     about_raw = (ROOT / "about/index.html").read_text(encoding="utf-8")
     for needle in ("Citation formats", "@misc{shukurov2026ethnoatlas",

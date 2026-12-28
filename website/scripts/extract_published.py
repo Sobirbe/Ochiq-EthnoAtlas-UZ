@@ -21,8 +21,10 @@ Licence position (verified in tranche 9, see PROJECT_PROGRESS.md):
   * NSC stat.uz materials: CC BY 4.0, attribution + link to www.stat.uz.
   * data.egov.uz: permitted with conditions; footer CC BY-SA 4.0 + link
     to data.egov.uz (share-alike applies to egov-derived views/downloads).
-  * Demoscope Weekly: terms undocumented -> historical (1926-1989)
-    series are NOT extracted and NOT published, pending permission.
+  * Demoscope Weekly: historical (1926-1989) series are extracted
+    separately (extract_historical.py); editor confirmed
+    2026-12-28 they are under an open licence, republication
+    welcome with source links (no specific licence name stated).
 
 Validation is exact: every published column/row must sum to its
 published total; any mismatch aborts without writing output.
@@ -290,9 +292,15 @@ def main():
             "sandboxed over data/raw/egov/2-001-1779.csv and "
             "data/raw/nsc2026-final/table_2.1/2.3/2.4/2.10_en.csv. "
             "All published row/column sums validated exactly. "
-            "Historical tables are in historical_national.json (see build.py)."
-            "the republishing archive's terms are undocumented and "
-            "the series are held pending source permission."),
+            "This file contains only the 2021 administrative "
+            "estimate (CC BY-SA 4.0) and 2026 census final results "
+            "(CC BY 4.0); historical 1926-1989 tables are in "
+            "historical_national.json (Demoscope Weekly "
+            "attribution and source links; open licence, editor's "
+            "confirmation 28 December 2026; not CC BY). Changes by "
+            "EthnoAtlas UZ: shares recomputed on published "
+            "denominators, fractionalization computed on "
+            "as-published categories."),
         "groups": groups,
         "regions": regions,
         "datasets": {

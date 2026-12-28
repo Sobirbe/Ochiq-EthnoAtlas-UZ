@@ -9,16 +9,20 @@ ethnic-composition tables for the 1926, 1939, 1959, 1970, 1979 and
 Russian labels preserved, counts unchanged, shares recomputed on the
 published ethnic-table denominator).
 
-Publication basis (recorded 2026-12-26): published on the project
-owner's explicit decision with full attribution to the Demoscope
-Weekly historical census archive. A permission request was sent to
-the editors on 2026-12-26; a reply is pending. This script and the
-site must never claim Demoscope granted permission. Historical
-derived tables are NOT under the site's CC BY claim; rights remain
-with the source.
+Publication basis: full attribution to the Demoscope Weekly
+historical census archive, with links to the source pages. On
+2026-12-28 Demoscope Weekly editor Kirill Vladimirovich
+Reshetnikov confirmed the tables are published under an open
+licence and republication is welcome with source links. No
+specific licence name was stated, so record the position as
+"open licence (editor's confirmation)" and never claim a named
+Creative Commons licence for these tables. Historical derived
+tables are NOT under the site's CC BY claim and are not
+relicensed by this project.
 
-Held back: 1939 district/city table (disclosure review pending) and
-all regional historical tables. Only country-level rows are read.
+Held back: all regional historical tables. Only country-level
+rows are read here; the 1939 district/city table is extracted
+separately after disclosure review.
 
 Validation: per-census category sums must reconcile exactly with the
 published denominator (1926: categories sum to USSR citizens
@@ -262,15 +266,7 @@ def main():
                        "fond 1562, opis 336). Derived tables by "
                        "EthnoAtlas UZ: counts as published, shares "
                        "recomputed on the published denominator.",
-        "licence_status": "Not under the site's CC BY claim. "
-                          "Attribution required; rights remain with "
-                          "the source. Published on the project "
-                          "owner's decision (26 December 2026) with "
-                          "full attribution; a permission request "
-                          "was sent to the Demoscope Weekly editors "
-                          "on 26 December 2026 and a reply is "
-                          "pending — permission has not been "
-                          "granted or claimed.",
+        "licence_status": "Open licence (editor's confirmation, 28 December 2026): Demoscope Weekly editor Kirill Vladimirovich Reshetnikov confirmed the tables are published under an open licence and republication is welcome with links to the Demoscope Weekly source pages. No specific licence name was stated; not under the site's CC BY claim and not relicensed by this project. Attribution and source links required.",
         "profile_labels": PROFILE_LABELS,
         "censuses": censuses,
     }
