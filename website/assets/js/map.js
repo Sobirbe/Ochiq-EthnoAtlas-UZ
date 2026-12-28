@@ -12,7 +12,7 @@
   var PALETTE = ["#E6F2F2", "#BFE0DE", "#7FBFBF", "#2E8B8B", "#006D77"];
   var STROKE = ["#9FC6C4", "#6FA8A6", "#3E7F7F", "#1F5F63", "#0B3D42"];
 
-  var LANG = (document.documentElement.lang || "en").split("-")[0];
+  var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
   var STR = {
     en: {nsp: " (not separately published in 2026)",
       openProfile: ". Open region profile.",
@@ -37,6 +37,18 @@
       rankCount: "son", unit: "Hududiy birlik", shareH: "Uluş (%)",
       countH: "Son (kişi)", denomH: "Maxraj (kişi)",
       adaptiveNote: "Uşbu guruh uçun moslaşuvçan chegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanmaydi; taqqoslaş uçun Belgilangan rejimini tanlang.", fixedNote: "Belgilangan chegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.", shareRegion: "Har bir hudud aholisidagi uluş", countRegion: "Har bir hududdagi son", nationalTotal: "Mamlakat böyiça jami", of: function (a, b) { return b + " dan " + a; }},
+    "uz-cyrl": {nsp: " (2026-йилда алоҳида эълон қилинмаган)",
+      openProfile: ". Ҳудуд профилини очиш.",
+      where: function (l) { return l + " ҳар бир ҳудуд аҳолисидаги улуши"; },
+      shareM: "ҳар бир ҳудудий бирлик аҳолисидаги улуш (%)",
+      countM: "ҳар бир ҳудудий бирликдаги аҳоли сони",
+      aralWater: "Орол денгизи суви", aralBed: "Очилган Орол туби",
+      scrollTable: "Айлантириладиган жадвал: ",
+      byUnit: " ҳудудий бирликлар бўйича, ",
+      rankedBy: ", тартибланган: ", rankShare: "бирлик аҳолисидаги улуш",
+      rankCount: "сон", unit: "Ҳудудий бирлик", shareH: "Улуш (%)",
+      countH: "Сон (киши)", denomH: "Махраж (киши)",
+      adaptiveNote: "Ушбу гуруҳ учун мослашувчан чегаралар — ранглар гуруҳлар ва маълумотлар тўпламлари орасида таққосланмайди; таққослаш учун Белгиланган режимини танланг.", fixedNote: "Белгиланган чегаралар — ранглар гуруҳлар ва маълумотлар тўпламлари орасида таққосланади.", shareRegion: "Ҳар бир ҳудуд аҳолисидаги улуш", countRegion: "Ҳар бир ҳудуддаги сон", nationalTotal: "Мамлакат бўйича жами", of: function (a, b) { return b + " дан " + a; }},
     ru: {nsp: " (отдельно не опубликовано в 2026 году)",
       openProfile: ". Открыть профиль региона.",
       where: function (l) { return l + ": доля в населении каждого региона"; },
@@ -80,6 +92,9 @@
     uz: {
       nsc2026: "Manba: Davlat statistika qömitasi, 2026-yilgi aholi röyxati (yakuniy) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 39 047 321 · 2026-yil 15-yanvar",
       egov2021: "Manba: data.egov.uz, 2021-yilgi maʼmuriy baho (aholi röyxati emas) · Har bir hudud aholisidagi uluş · Mamlakat böyiça jami: 34 558 891 · 2021-yil 1-yanvar (taxmin qilingan; izohlarni qarang)"},
+    "uz-cyrl": {
+      nsc2026: "Манба: Давлат статистика қўмитаси, 2026-йилги аҳоли рўйхати (якуний) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 39 047 321 · 2026-йил 15-январ",
+      egov2021: "Манба: data.egov.uz, 2021-йилги маъмурий баҳо (аҳоли рўйхати эмас) · Ҳар бир ҳудуд аҳолисидаги улуш · Мамлакат бўйича жами: 34 558 891 · 2021-йил 1-январ (тахмин қилинган; изоҳларни қаранг)"},
     ru: {
       nsc2026: "Источник: Госкомстат, перепись населения 2026 года (окончательные итоги) · Доля в населении каждого региона · Итого по стране: 39 047 321 · 15 января 2026 года",
       egov2021: "Источник: data.egov.uz, административная оценка 2021 года (не перепись) · Доля в населении каждого региона · Итого по стране: 34 558 891 · 1 января 2021 года (выведено; см. примечания)"},
@@ -87,7 +102,8 @@
       nsc2026: "Derek: Mámleketlik statistika komiteti, 2026-jılǵı xalıq sanawı (juwmaqlawshı) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 39 047 321 · 2026-jıl 15-yanvar",
       egov2021: "Derek: data.egov.uz, 2021-jılǵı administrativ bahalaw (xalıq sanawı emes) · Hár bir aymaq xalqındaǵı úles · Mámleket boyınsha jámi: 34 558 891 · 2021-jıl 1-yanvar (boljanǵan; eskertpelerdi qarań)"}
   };
-  var ABOUT = {en: "About", uz: "Loyiha haqida", ru: "О проекте",
+  var ABOUT = {en: "About", uz: "Loyiha haqida",
+               "uz-cyrl": "Лойиҳа ҳақида", ru: "О проекте",
                kaa: "Joybar haqqında"};
   function fmt(n) { return LANG === "en" ? n.toLocaleString("en-US") : n.toLocaleString("ru-RU"); }
   function share(v) { var t = v >= 0.1 ? v.toFixed(2) : v.toFixed(3); return LANG === "en" ? t : t.replace(".", ","); }
@@ -164,6 +180,38 @@
       historicalText: "Milliy aholi röyxatlari 1926, 1939, 1959, 1970, 1979, 1989 (Tendensiyalar sahifasi); 1939 tuman va şaharlari faqat jadval, 1939 hududlarida — hududiy tarixiy qator bu yerda eʼlon qilinmaydi.",
       value: "Qiymat", groupH: "Guruh",
       continuousLegend: "pastdan yuqoriga"},
+    "uz-cyrl": {mode: {share: "Ҳудуддаги улуш (%)", count: "Сон (киши)",
+        largest: "Энг катта эълон қилинган гуруҳ улуши (%)",
+        second: "Иккинчи энг катта эълон қилинган гуруҳ улуши (%)",
+        fractionalisation: "Фраксионаллашув Ф",
+        shannon: "Шеннон хилма-хиллиги Ҳ",
+        effective: "Гуруҳларнинг эффектив сони",
+        lq: "Жойлашув квоциэнти"},
+      note: {share: "Ҳар бир ҳудуднинг ўз аҳолисидаги улуш.",
+        count: "Ҳар бир ҳудуд ёрлиғи нуқтасидаги мутаносиб доиралар; доира майдони сонни билдиради. Бу нуқта-зичлик харитаси эмас: яшаш жойлари кўрсатилмайди.",
+        largest: "Сояланıш — энг катта эълон қилинган гуруҳ улуши. “Бошқа этник гуруҳлар (жами)” эълон қилинмаган гуруҳлар қолдиғи, ҳеч қачан битта жамоа эмас.",
+        second: "Сояланıш — иккинчи энг катта эълон қилинган гуруҳ улуши. “Бошқа этник гуруҳлар (жами)” қолдиқ, ҳеч қачан битта жамоа эмас.",
+        fractionalisation: "Ф = 1 − Σс² эълон қилинган категориялар бўйича; 2026 (к=8) қисқартиришнинг қуйи чегараси ва 2021 (к=22) билан таққосланмайди.",
+        shannon: "Ҳ = −Σс лн с эълон қилинган категориялар бўйича; 2026 (к=8) қисқартиришнинг қуйи чегараси ва 2021 (к=22) билан таққосланмайди.",
+        effective: "эхп(Ҳ): бир хил хилма-хилликка эга тенг ўлчамли гуруҳлар, эълон қилинган категориялар бўйича (2026 к=8 қуйи чегара; 2021 к=22 билан таққосланмайди).",
+        lq: "Ҳудудий улушнинг миллий улушга нисбати. 1 атрофида марказлашган дивергенция шкаласи: 1 дан юқори = мамлакатга нисбатан кўпроқ жамланган."},
+      classNote: {adaptive: "Ушбу танлов учун мослашувчан Дженкс чегаралари — ранглар танловлар орасида таққосланмайди; таққослаш учун Белгиланган режимини танланг.",
+        fixed: "Белгиланган чегаралар — ранглар ушбу кўрсаткич бўйича гуруҳлар ва маълумотлар тўпламлари орасида таққосланади.",
+        continuous: "Ушбу танловнинг минимум ва максимуми орасидаги узлуксиз градиэнт — ранглар танловлар орасида таққосланмайди.",
+        quantile: "Ушбу танлов учун квантил чегаралар (ҳар синфда тенг ҳудудлар) — ранглар танловлар орасида таққосланмайди.",
+        equal: "Ушбу танловнинг минимум ва максимуми орасидаги тенг интервал чегаралари — ранглар танловлар орасида таққосланмайди."},
+      aggregated: "Бошқа этник гуруҳлар (жами)",
+      population: "Аҳоли", referenceDate: "Ҳисоб санаси",
+      selectedGroup: "Танланган гуруҳ", ofNational: "гуруҳнинг мамлакат бўйича жами сонидан шу ерда яшайди",
+      lqLabel: "Жойлашув квоциэнти", diversity: "Хилма-хиллик",
+      leading: "Етакчи эълон қилинган жамоалар",
+      urbanSex: "Шаҳар улуши ва жинс нисбати (миллий, 2026)",
+      urban: "шаҳар", womenPer100: "100 эркакка аёллар",
+      urbanSexNA: "Ҳудудлар бўйича эълон қилинмаган; миллий 2026 қийматлари Таҳлил саҳифасида. 2021 баҳосида шаҳар/жинс бўлинмаси йўқ.",
+      historical: "Тарихий кузатувлар",
+      historicalText: "Миллий аҳоли рўйхатлари 1926, 1939, 1959, 1970, 1979, 1989 (Тенденциялар саҳифаси); 1939 туман ва шаҳарлари фақат жадвал, 1939 ҳудудларида — ҳудудий тарихий қатор бу ерда эълон қилинмайди.",
+      value: "Қиймат", groupH: "Гуруҳ",
+      continuousLegend: "пастдан юқорига"},
     ru: {mode: {share: "Доля в регионе (%)", count: "Численность (человек)",
         largest: "Крупнейшая опубликованная группа, доля (%)",
         second: "Вторая по величине опубликованная группа, доля (%)",

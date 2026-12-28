@@ -10,7 +10,7 @@
   var dataEl = document.getElementById("analysis-data");
   if (!dataEl) return;
   var data = JSON.parse(dataEl.textContent);
-  var LANG = (document.documentElement.lang || "en").split("-")[0];
+  var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
   var SEQ = ["#102A43", "#006D77", "#159E9C"];
   var COLS = ["region", "f", "h", "eff", "hhi", "cr1", "cr3", "cr5"];
 

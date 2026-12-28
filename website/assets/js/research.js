@@ -9,7 +9,7 @@
   var dateIn = document.getElementById("cite-accessed");
   var out = document.getElementById("cite-output");
   if (!dsSel || !fmtSel || !out) return;
-  var LANG = (document.documentElement.lang || "en").split("-")[0];
+  var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
   var BASE = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/";
   var SETS = {
     atlas: {title: "EthnoAtlas UZ: Historical Ethnodemographic " +

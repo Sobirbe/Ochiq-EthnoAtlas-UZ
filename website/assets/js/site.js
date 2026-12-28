@@ -42,8 +42,8 @@
   try {
     var ret = new URLSearchParams(location.search).get("return");
     if (ret && /^(\.\/|\.\.\/)/.test(ret)) {
-      var lang = (document.documentElement.lang || "en").split("-")[0];
-      var text = {en: "Back to the map", uz: "Xaritaga qaytiş",
+      var lang = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
+      var text = {en: "Back to the map", uz: "Xaritaga qaytiş", "uz-cyrl": "Харитага қайтиш",
         ru: "Назад к карте", kaa: "Kartaǵa qaytıw"}[lang] ||
         "Back to the map";
       var wrap = document.querySelector("main .wrap");
@@ -72,9 +72,10 @@
       if (match) shown += 1;
     });
     if (status) {
-      var lang = (document.documentElement.lang || "en").split("-")[0];
+      var lang = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
       status.textContent = !q ? ""
         : lang === "uz" ? items.length + " tadan " + shown + " tasi körsatildi"
+        : lang === "uz-cyrl" ? items.length + " тадан " + shown + " таси кўрсатилди"
         : lang === "ru" ? "Показано " + shown + " из " + items.length
         : lang === "kaa" ? items.length + " den " + shown + " i kórsetildi"
         : shown + " of " + items.length + " shown";

@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-28 — Uzbek (Cyrillic) version; switcher label removed
+
+- Owner instruction: remove the "Til:"/"Language:" label before the
+  language links, and add an Uzbek Cyrillic option. Switcher now
+  reads English · Özbek · Ўзбек · Русский · Qaraqalpaqsha on every
+  page (current language bold, not a link).
+- Full Uzbek (Cyrillic) mirror at `/uz-cyrl/` (hreflang `uz-Cyrl`;
+  Latin stays `/uz/`, `uz-Latn`): all 48 routes, 240 pages total.
+  The Cyrillic dictionary (`locales/strings_uz-cyrl.json`, 2,629
+  strings, identical keys) is a transliteration of the Uzbek
+  (Latin) dictionary derived by `scripts/make_uz_cyrl.py`
+  (Ö->Ў, Ğ->Ғ, Ş->Ш, Ç->Ч, tutuq->ъ, ya/yo/yu/ye->я/ё/ю/е,
+  initial e->э, old-orthography sh/ch/ts->ш/ч/ц, loanword
+  -siya->-ция; brands, URLs, file names, documented parameter
+  names and source labels as published kept verbatim; manual
+  exceptions for proper names/loanwords). Same wording as the
+  Latin version in Cyrillic script; About/Research language
+  wording updated in all languages (dated changelog entries
+  unchanged).
+- JS strings localised for Cyrillic (map/compare/search/trends/
+  site/districts); search titles and aliases carry Cyrillic forms
+  and Cyrillic<->Latin query folding is tested. Sitemap (240 URLs),
+  hreflang and 404 updated. check_site extended to five languages
+  (switcher-label guard, no Latin-Uzbek leakage on Cyrillic
+  pages): 94,309 checks, 240 pages, 0 failures; JS smoke 1,145
+  executions, 0 failures. Built locally, **not pushed**.
+
 ## 2026-12-28 — Demoscope Weekly open licence confirmed
 
 - Editor Kirill Vladimirovich Reshetnikov replied to the 2026-12-26

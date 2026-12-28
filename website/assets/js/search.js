@@ -14,7 +14,7 @@
   if (!box) return;
   var input = box.querySelector("input");
   var results = box.querySelector(".search-results");
-  var LANG = (document.documentElement.lang || "en").split("-")[0];
+  var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
   var STR = {
     en: {page: "Pages", region: "Regions", community: "Communities",
       indicator: "Indicators", publication: "Publications",
@@ -25,6 +25,11 @@
       district1939: "1939-yil tuman va şaharlari",
       census: "Aholi röyxati yillari",
       none: "Heç narsa topilmadi. Hudud, guruh, tuman yoki yil yozing."},
+    "uz-cyrl": {page: "Саҳифалар", region: "Ҳудудлар", community: "Жамоалар",
+      indicator: "Кўрсаткичлар", publication: "Нашрлар",
+      district1939: "1939-йил туман ва шаҳарлари",
+      census: "Аҳоли рўйхати йиллари",
+      none: "Ҳеч нарса топилмади. Ҳудуд, гуруҳ, туман ёки йил ёзинг."},
     ru: {page: "Страницы", region: "Регионы",
       community: "Сообщества", indicator: "Показатели",
       publication: "Публикации",
@@ -62,7 +67,8 @@
     return s;
   }
   function prepare(e) {
-    e._titles = [e.t.en, e.t.uz, e.t.ru, e.t.kaa].map(norm);
+    e._titles = [e.t.en, e.t.uz, e.t["uz-cyrl"], e.t.ru,
+      e.t.kaa].map(norm);
     e._aliases = (e.a || []).map(norm);
     e._hay = e._titles.concat(e._aliases).join(" ");
     return e;

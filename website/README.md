@@ -19,7 +19,7 @@ site may lag the local build.
 Independent research project; principal researcher Sobir Shukurov.
 Nothing here implies institutional endorsement.
 
-## Routes (48 pages × 4 languages = 192 pages)
+## Routes (48 pages × 5 languages = 240 pages)
 
 | Route | Content |
 |---|---|
@@ -170,7 +170,7 @@ declared text palette in both colour schemes, chart bars ≥3:1);
 short dataset labelling on data views, footer link to About
 #sources, no licence paragraphs on data pages, full references in
 About, and licence/attribution on download rows; a headless-JavaScript smoke test that executes the
-map/mini-map controls in each of the four languages (added after
+map/mini-map controls in each of the five languages (added after
 critical review C1, where localised region keys broke the
 UZ/RU/KAA maps without any checker failure); estimate-vs-census labelling; historical values
 against the extracted JSON/CSV (and local processed dataset when
@@ -212,14 +212,15 @@ automated checks are a floor, not an audit.
 
 ## Internationalisation
 
-The site is published in four languages: English (root), Uzbek
+The site is published in five languages: English (root), Uzbek
 Latin (`/uz/`, latest orthography Ö Ğ Ş Ç as on the owner's other
-sites), Russian (`/ru/`) and Karakalpak (`/kaa/`), each mirroring
-all 47 routes, with a language switcher and `hreflang` alternates
-on every page. `scripts/build.py` renders the English source;
+sites), Uzbek Cyrillic (`/uz-cyrl/`), Russian (`/ru/`) and
+Karakalpak (`/kaa/`), each mirroring all 48 routes, with a
+language switcher (no "Til:" label) and `hreflang` alternates on
+every page. `scripts/build.py` renders the English source;
 `scripts/build_i18n.py` then generates the mirrors from the
-committed dictionaries `locales/strings_{uz,ru,kaa}.json`
-(2,108 strings each; a missing key aborts the build, so
+committed dictionaries `locales/strings_{uz,uz-cyrl,ru,kaa}.json`
+(2,629 strings each; a missing key aborts the build, so
 untranslated text is never silently rendered). Map, mini-map and
 census-stepper JavaScript is localised by page language; visible
 numbers use locale formatting (space thousands, comma decimal in
@@ -229,11 +230,14 @@ The Karakalpak version, added at the owner's instruction, is a
 **machine-assisted translation pending native-speaker review** and
 is labelled as such in its footer and About page; region/group
 names follow forms attested on the owner's other sites
-(Ochiq Tuman / Ochiq EcoAtlas) where they exist. Uzbek (Cyrillic)
-is **deferred**: a mechanical transliteration of the new Latin
-orthography cannot yet be spot-checked reliably enough, so no
-Cyrillic version is published rather than a flawed one
-(`locales/uz-Cyrl.json` seed retained, not rendered).
+(Ochiq Tuman / Ochiq EcoAtlas) where they exist. Uzbek (Cyrillic),
+added 2026-12-28 on the owner's instruction, is a
+**transliteration of the Uzbek (Latin) text**
+(`scripts/make_uz_cyrl.py` derives
+`locales/strings_uz-cyrl.json` from `strings_uz.json` with a
+manual exception list; brands, URLs and source labels as
+published stay verbatim), so the two Uzbek versions carry
+identical wording in two scripts.
 
 ## Limitations / next steps
 

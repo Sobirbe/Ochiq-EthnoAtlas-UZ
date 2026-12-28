@@ -22,7 +22,7 @@
   var suBox = document.getElementById("compare-sexurban");
   var sourceBox = document.getElementById("compare-source");
   var message = document.getElementById("compare-message");
-  var LANG = (document.documentElement.lang || "en").split("-")[0];
+  var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
   var SEQ = ["#102A43", "#006D77", "#159E9C", "#8A5A24"];
   var STR = {
     en: {group: "Ethnic group (as published)", count: "count",
@@ -61,6 +61,24 @@
       suCaption: "Etnik guruhlar böyiça jins nisbati va şahar uluşi, 2026-yilgi aholi röyxati (yakuniy), faqat milliy — hududiy bölinma eʼlon qilinmagan, shuning uçun bular hududiy qiymatlar emas",
       womenPer100: "100 erkakka ayollar", urbanShare: "Guruhning şahar uluşi (%)",
       suNA: "2021-yilgi maʼmuriy baho faylida şahar/qişloq yoki jins bölinmasi yöq; 2026-yilgi aholi röyxati tanlanganda milliy 2026 qiymatlari körsatiladi."},
+    "uz-cyrl": {group: "Этник гуруҳ (эълон қилинганидек)", count: "сон",
+      nsp: "алоҳида эълон қилинмаган", scroll: "Айлантириладиган жадвал: ",
+      source: {nsc2026: "Манба: Давлат статистика қўмитаси, 2026-йилги аҳоли рўйхати (якуний)",
+        egov2021: "Манба: data.egov.uz, 2021-йилги маъмурий баҳо (аҳоли рўйхати эмас)"},
+      denom: "Махраж", about: "Лойиҳа ҳақида",
+      population: "Аҳоли", largest: "Энг катта эълон қилинган гуруҳ",
+      categories: "категория", indicator: "Кўрсаткич",
+      fractionalisation: "Фраксионаллашув Ф",
+      shannon: "Шеннон хилма-хиллиги Ҳ",
+      effective: "Гуруҳларнинг эффектив сони",
+      lq: "Жойлашув квоциэнти", aggregated: "Бошқа этник гуруҳлар (жами)",
+      caption: "Таққосланаётган ҳудудларнинг этник таркиби",
+      indCaption: "Таққосланаётган ҳудудлар учун хилма-хиллик ва жойлашув квоциэнтлари",
+      lqNote: "LQ 1 дан юқори бўлса, гуруҳ ҳудудда мамлакатга нисбатан кўпроқ жамланган.",
+      duplicate: "Ҳар бир ҳудуд фақат бир марта қатнасиши мумкин; такрорлар олиб ташланди. Битта маълумотлар тўпламида иккитадан тўртгача турли ҳудудни танланг — тўпламлар ҳеч қачан аралаштирилмайди.",
+      suCaption: "Этник гуруҳлар бўйича жинс нисбати ва шаҳар улуши, 2026-йилги аҳоли рўйхати (якуний), фақат миллий — ҳудудий бўлинма эълон қилинмаган, шунинг учун булар ҳудудий қийматлар эмас",
+      womenPer100: "100 эркакка аёллар", urbanShare: "Гуруҳнинг шаҳар улуши (%)",
+      suNA: "2021-йилги маъмурий баҳо файлида шаҳар/қишлоқ ёки жинс бўлинмаси йўқ; 2026-йилги аҳоли рўйхати танланганда миллий 2026 қийматлари кўрсатилади."},
     ru: {group: "Этническая группа (как опубликовано)",
       count: "численность", nsp: "отдельно не опубликовано",
       scroll: "Прокручиваемая таблица: ",

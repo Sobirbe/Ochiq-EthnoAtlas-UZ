@@ -41,11 +41,12 @@
       section.hidden = visibleRows === 0;
     });
     if (status) {
-      var lang = (document.documentElement.lang || "en")
-        .split("-")[0];
+      var lang = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
       status.textContent = (!oblast && !q) ? ""
         : lang === "uz" ? total + " tadan " + shown +
             " tasi körsatildi"
+        : lang === "uz-cyrl" ? total + " тадан " + shown +
+            " таси кўрсатилди"
         : lang === "ru" ? "Показано " + shown + " из " + total
         : lang === "kaa" ? total + " den " + shown +
             " i kórsetildi"

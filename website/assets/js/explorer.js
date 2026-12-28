@@ -14,7 +14,7 @@
   if (!dataEl) return;
   var data = JSON.parse(dataEl.textContent);
   var L = data.labels;
-  var LANG = (document.documentElement.lang || "en").split("-")[0];
+  var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
   var readout = document.getElementById("explorer-readout");
   var yearSel = document.getElementById("explorer-year");
   var groupSel = document.getElementById("explorer-group");

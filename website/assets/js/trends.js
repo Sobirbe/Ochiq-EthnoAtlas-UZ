@@ -19,7 +19,7 @@
   var timer = null;
 
 
-  var LANG = (document.documentElement.lang || "en").split("-")[0];
+  var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
   var STR = {
     en: {nsp: "not separately published", ref: "Reference date: ",
       terr: ". Territory: ", denom: ". Denominator: ",
@@ -35,6 +35,13 @@
       group: "Etnik guruh", shareH: "Uluş (%)", countH: "Son (kişi)",
       play: "▶ Ijro etiş", pause: "⏸ Töxtatiş",
       reduced: "Harakat kamaytirilishi afzal körilgani uçun ijro öçirilgan; Oldingi/Keyingi tugmalaridan yoki slayderdan foydalaning."},
+    "uz-cyrl": {nsp: "алоҳида эълон қилинмаган", ref: "Ҳисоб санаси: ",
+      terr: ". Ҳудуд: ", denom: ". Махраж: ", persons: " киши.",
+      scroll: "Айлантириладиган жадвал: етти гуруҳ, ",
+      caption: "2026-йилги аҳоли рўйхатида номи келтирилган етти гуруҳ, ",
+      group: "Этник гуруҳ", shareH: "Улуш (%)", countH: "Сон (киши)",
+      play: "▶ Ижро этиш", pause: "⏸ Тўхтатиш",
+      reduced: "Ҳаракат камайтирилиши афзал кўрилгани учун ижро ўчирилган; Олдинги/Кейинги тугмаларидан ёки слайдердан фойдаланинг."},
     ru: {nsp: "отдельно не опубликовано", ref: "Дата учёта: ",
       terr: ". Территория: ", denom: ". Знаменатель: ",
       persons: " человек.", scroll: "Прокручиваемая таблица: семь групп, ",
