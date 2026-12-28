@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-28 — Demoscope Weekly open licence confirmed
+
+- Editor Kirill Vladimirovich Reshetnikov replied to the 2026-12-26
+  permission request: the historical tables are published under an
+  open licence and republication is welcome, with links to the
+  source pages requested. Record:
+  `reports/demoscope_permission_granted_2026-12-28.md`.
+- No specific licence name was stated, so the position is recorded
+  everywhere as "open licence (editor's confirmation,
+  28 December 2026)"; no named Creative Commons licence is claimed
+  for the Demoscope tables, which remain outside the site-content
+  CC BY 4.0 licence and are not relicensed by this project.
+- Replaced the earlier requested/reply-outstanding wording in
+  About (#sources, #demoscope-reference), Research metadata,
+  catalogue, corrections and revision registers, download CSV
+  headers/README and per-row licence_status, DATA_SOURCES.md,
+  LICENSE §3c, README.md, RESEARCH_ETHICS.md, website/README.md,
+  CITATION.cff and the boundary research register, in all four
+  languages. Per-census Demoscope source links retained in About;
+  RGAE fond 1562, opis 336 attribution unchanged. Checker guards
+  updated to forbid the superseded pending wording.
+
 ## 2026-12-26
 - Deploy fix (Phase 2 Pages workflow failed in "Run site checks"): the three XLSX download twins are binary and cannot be pushed through the UTF-8-only push_files route, so the repo lacked them and check_site's broken-link guard failed in CI (locally the generated files masked it). Removed XLSX links from the dataset catalogue, the openpyxl generation from build.py (build now deletes stale downloads/*.xlsx), and every XLSX promise in Research text (EN/UZ/RU/KAA; CSV stated to open directly in Excel/LibreOffice Calc/Google Sheets) and downloads README.txt. check_site guard strengthened, not weakened: no .xlsx linked or present under downloads/, and every internal href target must be UTF-8-decodable text. Exports are CSV/JSON/GeoJSON/SVG/PNG/print-PDF. Fix built locally, **not pushed**.
 - Phase 2 Milestone 4, final (2.10 multilingual refinement + 2.11 search + 2.12 research centre + 2.13 mobile + 2.14 performance/accessibility + 2.15 QA + 2.16 deployment readiness; built locally, **not pushed** — parent batches with Sobir present): i18n parity audit (192 pages, dictionaries 2,631 strings/language with identical key sets, missing key aborts build), stable ids verified (no translated keys/URL values), language switch preserves page + compatible map/compare/explorer/analysis selection (analysis gains rank_nsc2026/rank_egov2021 URL state; unknown params dropped), localised numbers/dates, Uzbek terminology normalised (joylashuv koeffitsiyenti, fraksionallaşuv). Search index 197→243 entries (indicators M01–M08/D/CR/mother tongue, 35 publications, documented historical published labels as community aliases — non-equated «цыгане» not aliased to Lyuli), exact-before-partial ranking, grouped, keyboard, lazy-loaded; URL parameters documented on Research. Research centre: dataset catalogue, data dictionary download, classification correspondence summary from the 1,684-row crosswalk (unresolved explicit) + CSV, boundary documentation, revision + corrections registers, reproducibility, citation generator (APA/BibTeX/RIS client-side, no DOI invented), publications summary, limitations/licences; exports CSV/JSON/XLSX (openpyxl twins with README attribution sheets)/GeoJSON boundaries (ODbL attribution per feature, undissolved rings stated)/SVG/PNG/PDF print stylesheet; Parquet documented unavailable (no pyarrow in build env); CITATION.cff + Zenodo-ready .zenodo.json, no deposit/DOI claimed. Mobile audit 320–1920px + landscape: language-switcher and key-stats overflow fixed, zero horizontal overflow after; lab perf (headless, not field CWV; no Lighthouse available) home load ~121ms/CLS 0, interaction ~3ms; WCAG 2.2 AA audit (contrast, focus, keyboard, labels, reduced motion, dark). check_site 46,725 checks 0 failures, JS smoke 908/0, repo tests 32/32, console clean all languages sampled; screenshots ~/workspace/your_files/ethnoatlas-phase2/m4/; final report reports/phase2_final.md with deployment checklist + ~2.4MB push batches (commit/live verification pending parent push).

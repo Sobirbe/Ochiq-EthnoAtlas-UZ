@@ -22,6 +22,7 @@ license: CC-BY-4.0
 # Licence note: CC BY 4.0 covers original site text, documentation and
 # compilations only. Code is MIT. Source datasets keep their own terms:
 # NSC 2026 CC BY 4.0; data.egov.uz 2021 CC BY-SA 4.0; Demoscope-derived
-# historical tables are not CC BY (permission requested 2026-12-26,
-# reply pending); boundary geometry is an ODbL 1.0 derivative database.
+# historical tables are not CC BY (open licence, editor's confirmation
+# 2026-12-28; attribution and source links required); boundary geometry
+# is an ODbL 1.0 derivative database.
 # See LICENSE and DATA_SOURCES.md.

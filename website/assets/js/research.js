@@ -32,14 +32,18 @@
       key: "shukurov2026ethnoatlas_historical",
       url: BASE + "research/#downloads",
       note: "Derived from Demoscope Weekly historical census " +
-        "archive (demoscope.ru); attribution required, not CC BY; " +
-        "permission requested 26 December 2026, reply pending"},
+        "archive (demoscope.ru/weekly/ssp/); attribution and " +
+        "source links required, not CC BY; open licence " +
+        "(editor's confirmation, 28 December 2026)"},
     districts1939: {title: "EthnoAtlas UZ — 1939 district and " +
       "city ethnic-composition table (derived, disclosure-reviewed)",
       key: "shukurov2026ethnoatlas_districts1939",
       url: BASE + "research/#downloads",
-      note: "Derived from Demoscope Weekly (ussr_nac_39_ra.xls; " +
-        "RGAE fond 1562, opis 336); attribution required, not CC BY"}
+      note: "Derived from Demoscope Weekly " +
+        "(demoscope.ru/weekly/ssp/ussr_nac_39_ra.xls; RGAE fond " +
+        "1562, opis 336); attribution and source link required, " +
+        "not CC BY; open licence (editor's confirmation, " +
+        "28 December 2026)"}
   };
   function accessed() {
     if (dateIn && dateIn.value) return dateIn.value;

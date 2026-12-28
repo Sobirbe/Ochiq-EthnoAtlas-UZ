@@ -59,15 +59,16 @@ not relicensed by this file.
 (c) Historical tables derived from the Demoscope Weekly historical
     census archive (national series 1926-1989 and the 1939
     district/city table) — NOT under CC BY 4.0 and not relicensed by
-    this project. The archive publishes no documented reuse terms;
-    a permission request was sent to the editors on 2026-12-26 and a
-    reply is pending — permission has not been granted and is not
-    claimed. These derived tables are published on the project
-    owner's decision with attribution to Demoscope Weekly (and, for
-    1939, to the original source RGAE fond 1562, opis 336, as cited
-    there); rights remain with the source. Attribution is required
-    for any citation, and the project will change or remove the
-    material if the rights holder asks.
+    this project. On 2026-12-28 Demoscope Weekly editor Kirill
+    Vladimirovich Reshetnikov confirmed that these tables are
+    published under an open licence and that republication is
+    welcome, asking that links to the source be included. No
+    specific licence name was stated, so this project records the
+    position as "open licence (editor's confirmation)" and claims
+    no named Creative Commons licence for the Demoscope tables.
+    Attribution to Demoscope Weekly with links to the source pages
+    (and, for 1939, to the original source RGAE fond 1562, opis
+    336, as cited there) is required for any citation or reuse.
 
 (d) Boundary geometry (website/data/region_boundaries.json and the
     map outlines drawn from it) — a derivative database of
@@ -83,5 +84,6 @@ not relicensed by this file.
 
 (e) Aral Sea outlines — Natural Earth, public domain.
 
-Full source-by-source positions, access dates (2026-12-26) and
+Full source-by-source positions, access dates (2026-12-26;
+Demoscope editor's confirmation 2026-12-28) and
 indication-of-changes notes: see DATA_SOURCES.md.

@@ -1,5 +1,13 @@
 # EthnoAtlas UZ — Phase 2 final report (Milestones 1–4)
 
+> **Licence update (2026-12-28):** Demoscope Weekly editor Kirill
+> Vladimirovich Reshetnikov confirmed the tables are published
+> under an open licence and republication is welcome with links
+> to the source pages (no specific licence name stated). Any
+> permission-pending wording below records the position at the
+> time of writing and is superseded; see
+> `reports/demoscope_permission_granted_2026-12-28.md`.
+
 Date: 2026-12-26. State: **built and verified locally, not pushed.**
 Commit, push, deploy and live verification are **pending the parent
 batching the push with Sobir present** — nothing in this report

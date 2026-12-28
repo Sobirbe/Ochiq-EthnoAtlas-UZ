@@ -1,5 +1,20 @@
 # Soviet republic tables 1959–1989 — acquisition and ingestion
 
+> **Licence update (2026-12-28):** Demoscope Weekly editor Kirill
+> Vladimirovich Reshetnikov confirmed the tables are published
+> under an open licence and republication is welcome with links
+> to the source pages (no specific licence name stated). Any
+> permission-pending wording below records the position at the
+> time of writing and is superseded; see
+> `reports/demoscope_permission_granted_2026-12-28.md`.
+
+> **Status update (2026-12-26, critical review M22):** raw tables
+> remain local/gitignored, but derived national tables from this
+> acquisition are now published on the site on the owner's decision
+> with Demoscope attribution, permission requested 2026-12-26, reply
+> pending, not CC BY. "Held local pending terms" below is the
+> position at acquisition, not the current one.
+
 Date: 2026-12-26. Raw and derived tables held local only (gitignored)
 pending Demoscope redistribution terms; code, registries, manifest and
 this report are publishable. No push made (parent batches).

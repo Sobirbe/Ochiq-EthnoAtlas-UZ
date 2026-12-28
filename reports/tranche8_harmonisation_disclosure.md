@@ -1,5 +1,22 @@
 # Tranche 8 — harmonisation crosswalk, 1939 historical geography, disclosure review (2026-12-26)
 
+> **Licence update (2026-12-28):** Demoscope Weekly editor Kirill
+> Vladimirovich Reshetnikov confirmed the tables are published
+> under an open licence and republication is welcome with links
+> to the source pages (no specific licence name stated). Any
+> permission-pending wording below records the position at the
+> time of writing and is superseded; see
+> `reports/demoscope_permission_granted_2026-12-28.md`.
+
+> **Status update (2026-12-26, critical review M22):** raw/full
+> derived counts remain local/gitignored, but the 1939 leaf-unit
+> table covered by this disclosure work has since been published
+> table-only after the separate review in
+> `reports/district_1939_disclosure_review.md`, on the owner's
+> decision with Demoscope attribution, permission reply pending,
+> not CC BY. Subunits and residual-overlapping extra cells remain
+> held, as decided here.
+
 Builds on tranche 7 (processed data, first analysis, registry expansion).
 Builder: `pipelines/build_harmonisation.py` (idempotent). Raw and derived
 counts remain local/gitignored pending Demoscope/NSC redistribution terms;

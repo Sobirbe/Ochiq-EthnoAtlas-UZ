@@ -43,7 +43,7 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
 `data/raw/terms/` (local only, .gitignore); hashes in
 `data/metadata/download_manifest.csv`. This is a documentation check, not legal advice.
 
-### 1. Demoscope Weekly (demoscope.ru) — conclusion: NOT DOCUMENTED
+### 1. Demoscope Weekly (demoscope.ru) — conclusion: OPEN LICENCE (editor's confirmation, 2026-12-28)
 - Searched (RU/EN): «Демоскоп Weekly авторские права / перепечатка», "Demoscope Weekly
   copyright terms of use reproduction", site-restricted «при перепечатке / ссылка на
   Демоскоп», «использование материалов / разрешается». No reuse/copyright terms page found.
@@ -53,17 +53,17 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   Institute of Demography; no reuse terms), and the appendix (ssp) table pages already
   archived (footer: demoscope@demoscope.ru, ISSN 1726-2887; no licence, no attribution
   formula, no © notice found).
-- Conclusion: **not documented** — no explicit permission to republish aggregate census
-  tables or the 1939 district workbook, with or without attribution, was found. Citing
-  individual figures with attribution is ordinary scholarly practice, but bulk
-  republication of Demoscope's compiled/transcribed tables is not documented as
-  permitted. Update (2026-12-26): a written permission request was sent to the
-  editors on 2026-12-26 and a reply is pending; derived historical tables are
-  nevertheless published on the project owner's explicit decision with
-  attribution (see "Historical national tables published" below) — permission
-  has not been granted and is not claimed, the tables are not under the site's
-  CC BY 4.0 licence, rights remain with the source, and the project will change
-  or remove them if the rights holder asks. Raw downloads stay local.
+- At the 2026-12-26 check, no reuse terms were documented on the site itself.
+  A written permission request was sent to the editors that day.
+  **Update (2026-12-28): editor Kirill Vladimirovich Reshetnikov replied that
+  the tables are published under an open licence and republication is welcome,
+  asking that links to the source be included** (record:
+  `reports/demoscope_permission_granted_2026-12-28.md`). No specific licence
+  name was stated, so the position is recorded as **"open licence (editor's
+  confirmation)"** — no named Creative Commons licence is claimed for the
+  Demoscope tables, they are not under the site's CC BY 4.0 licence and are
+  not relicensed by this project; attribution and links to the Demoscope
+  Weekly source pages are required. Raw downloads stay local.
 
 ### 2. NSC stat.uz / SIAT / census2026 portal — conclusion: PERMITTED WITH ATTRIBUTION (CC BY 4.0)
 - stat.uz footer (https://stat.uz/en, captured `data/raw/terms/stat_uz_en.html`):
@@ -212,16 +212,16 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   boundaries; national historical tables are published separately
   (next section).
 
-## Historical national tables published (2026-12-26, owner's decision)
+## Historical national tables published (2026-12-26; licence confirmed 2026-12-28)
 
-- **Decision record:** Sobir Shukurov instructed publication on
-  2026-12-26 ("Permission is confirmed; u may publish it now with
-  reference in the About section", then "Do so" after being told no
-  Demoscope email reply had arrived). Recorded honestly: published
-  on the project owner's explicit decision with full attribution;
-  permission request sent to demoscope@demoscope.ru 2026-12-26,
-  **reply pending — Demoscope has not granted permission and none
-  is claimed** anywhere on the site, in downloads or in this repo.
+- **Record:** Sobir Shukurov instructed publication on 2026-12-26
+  with full attribution and reference in the About section; a
+  permission request was sent to demoscope@demoscope.ru the same
+  day. **On 2026-12-28 editor Kirill Vladimirovich Reshetnikov
+  confirmed the tables are published under an open licence and
+  republication is welcome with links to the source pages**
+  (no specific licence name stated; see
+  `reports/demoscope_permission_granted_2026-12-28.md`).
 - Scope published: derived **national** ethnic-composition tables
   1926 (173 categories, denominator 5,272,801 incl. Tajik ASSR;
   categories sum 5,267,658 + 5,143 foreigners), 1939 (94;
@@ -244,9 +244,10 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   the CSV header/README).
 - **Licence carve-out:** historical derived tables are NOT under
   the site's CC BY 4.0 licence for its own original material (see
-  `LICENSE` §3c); attribution required, rights remain with the
-  source, permission requested 2026-12-26, reply pending. If the
-  rights holder asks for changes/removal, comply. Indication of
+  `LICENSE` §3c) and are not relicensed by this project; they are
+  republished under an open licence (editor's confirmation,
+  2026-12-28), with attribution and links to the Demoscope Weekly
+  source pages required. Indication of
   changes: counts reproduced as published; shares and
   fractionalization F recomputed by EthnoAtlas UZ and indicated as
   such.
@@ -282,19 +283,22 @@ Access date for all URLs below: 2026-12-26. Terms-page captures archived in
   republic 6,271,269; selected + residual exact on every leaf row;
   1,385 cells (22 reported zeros, 64 of size 1–4, 37 of 5–9);
   all 357 rows match the historical geography registry.
-- Source: Demoscope Weekly workbook `ussr_nac_39_ra.xls`, original
+- Source: Demoscope Weekly workbook `ussr_nac_39_ra.xls`
+  (https://www.demoscope.ru/weekly/ssp/ussr_nac_39_ra.xls), original
   RGAE fond 1562, opis 336. Same rights position as the historical
-  national series: attribution required, not CC BY, permission
-  requested 2026-12-26, reply pending, not claimed, removal on
-  request. Shares recomputed by EthnoAtlas UZ (indicated change);
+  national series: open licence (editor's confirmation,
+  2026-12-28), republication welcome with source links;
+  attribution required, not CC BY, not relicensed here. Shares
+  recomputed by EthnoAtlas UZ (indicated change);
   counts unaltered, small counts flagged never suppressed. Published
   derived aggregates: `website/data/districts_1939.json` +
   `website/downloads/districts_1939.csv`, produced by
   `website/scripts/extract_districts1939.py` with exact-sum aborts.
 
-## Consolidated licence positions (2026-12-26, critical review C2/M9/M10/M11)
+## Consolidated licence positions (2026-12-26, critical review C2/M9/M10/M11; Demoscope updated 2026-12-28)
 
-Access date for every source position below: 2026-12-26. Full text:
+Access date for source positions below: 2026-12-26, except the
+Demoscope editor's confirmation of 2026-12-28. Full text:
 `LICENSE`.
 
 | Component | Terms | Attribution / changes |
@@ -303,6 +307,6 @@ Access date for every source position below: 2026-12-26. Full text:
 | Original documentation, site text, original compilations | CC BY 4.0 | Sobir Shukurov, EthnoAtlas UZ; indicate changes |
 | NSC 2026 census final (stat.uz) | CC BY 4.0 (NSC's terms) | National Statistics Committee of the Republic of Uzbekistan + link www.stat.uz; shares/classes/F recomputed by EthnoAtlas UZ = indicated changes |
 | egov 2021 estimate, dataset 2-001-1779 (owner per portal metadata: NSC) | CC BY-SA 4.0 as displayed | NSC as dataset owner via data.egov.uz + link; egov-derived and mixed adaptations offered CC BY-SA 4.0 for the egov portion; side-by-side collection does not relicense other datasets; recomputed shares/classes/F indicated |
-| Demoscope-derived historical national + 1939 district tables | No documented terms; NOT CC BY; permission requested 2026-12-26, reply pending, not granted/claimed | Demoscope Weekly (+ RGAE fond 1562 op. 336 for 1939); rights remain with source; removal on request; shares/F recomputed and indicated |
+| Demoscope-derived historical national + 1939 district tables | Open licence (editor's confirmation, 2026-12-28; no specific licence name stated); NOT CC BY; not relicensed by this project | Demoscope Weekly with links to source pages (+ RGAE fond 1562 op. 336 for 1939); republication welcome with source links; shares/F recomputed and indicated |
 | Boundary geometry (`region_boundaries.json`) | Derivative database offered under ODbL 1.0 | © OpenStreetMap contributors + OSM copyright link; HDX COD-AB CC BY-IGO (OCHA); pdlpad/SOATO CC BY 4.0 (pdlpad as credited in source, not expanded in repo) |
 | Aral outlines | Natural Earth, public domain | Natural Earth attribution on-page |

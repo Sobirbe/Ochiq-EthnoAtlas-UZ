@@ -1,5 +1,20 @@
 # Tranche 6 — initial push and first ingestion (2026-12-26)
 
+> **Licence update (2026-12-28):** Demoscope Weekly editor Kirill
+> Vladimirovich Reshetnikov confirmed the tables are published
+> under an open licence and republication is welcome with links
+> to the source pages (no specific licence name stated). Any
+> permission-pending wording below records the position at the
+> time of writing and is superseded; see
+> `reports/demoscope_permission_granted_2026-12-28.md`.
+
+> **Status update (2026-12-26, critical review M22):** raw downloads
+> and full derived observation CSVs remain gitignored/local; derived
+> historical national and 1939 district tables have since been
+> published on the owner's decision with attribution, Demoscope
+> permission requested 2026-12-26, reply pending, not CC BY (see
+> `DATA_SOURCES.md`).
+
 ## Push
 46 UTF-8 files (301,775 B) pushed to `Sobirbe/Ochiq-EthnoAtlas-UZ` main,
 commit `f9e58f582c8a679523ade95216961bab0f3dd3fc` (provider initial commit

@@ -33,7 +33,7 @@ Nothing here implies institutional endorsement.
 | `/districts-1939/` | **Historical districts 1939** (separate nav tab): 141 whole districts/cities, oblast-selected nationalities + residual, oblast filter + district search, small counts flagged †, table only — no verified 1939 geometry, never on modern boundaries |
 | `/languages/` | 2026 census table 2.10 cut: share of each named group naming its own group's language as mother tongue; ethnicity ≠ mother tongue |
 | `/research/` | Downloads, sources/licences table, methodology, coverage, reproducibility, changelog |
-| `/about/` | Independence, scope/ethics, limitations, the one authoritative references section — every dataset + geometry, licence, denominator, reference date, how-to-cite (#sources) — plus full Demoscope Weekly historical-source reference + permission status (#demoscope-reference), repository link |
+| `/about/` | Independence, scope/ethics, limitations, the one authoritative references section — every dataset + geometry, licence, denominator, reference date, how-to-cite (#sources) — plus full Demoscope Weekly historical-source reference + licence status (#demoscope-reference), repository link |
 
 ## Data policy and licences
 
@@ -70,15 +70,15 @@ citation/licence blocks (Sobir instruction 2026-12-26):
   same indication applies to NSC material).
 
 **Historical national series (1926–1989) are published** as derived
-national tables (733 category rows) with full attribution to the
-Demoscope Weekly historical census archive, on the project owner's
-explicit decision of 26 December 2026. The archive's redistribution
-terms are undocumented; a permission request was sent to the editors
-on 26 December 2026 and **a reply is pending — permission has not
-been granted or claimed** (stated in About #sources/#demoscope-reference and in the
-CSV header/README). Historical derived tables are
-**not under the CC BY claim**; attribution required, rights remain
-with the source. Regional historical tables are not published (none
+national tables (733 category rows) with full attribution and
+source links to the Demoscope Weekly historical census archive.
+On 28 December 2026 editor Kirill Vladimirovich Reshetnikov
+confirmed the tables are published under an **open licence** and
+republication is welcome with links to the source pages (stated in
+About #sources/#demoscope-reference and in the CSV header/README;
+no specific licence name was stated, so none is claimed).
+Historical derived tables are **not under the CC BY claim** and
+are not relicensed here; attribution and source links required. Regional historical tables are not published (none
 openly acquired for 1959–1989). The **1939 district/city table is
 published table-only** after the disclosure review of 26 December
 2026 (`reports/district_1939_disclosure_review.md`): 141 leaf units
@@ -96,7 +96,7 @@ geometry (`data/region_boundaries.json`) is a derivative database
 offered under **ODbL 1.0** (© OpenStreetMap contributors, with HDX
 COD-AB CC BY-IGO/OCHA and pdlpad/SOATO CC BY 4.0 components; pdlpad
 as credited in the source file); Aral outlines are Natural Earth,
-public domain. Full positions and access dates (2026-12-26):
+public domain. Full positions and access dates (2026-12-26; Demoscope confirmation 2026-12-28):
 `../DATA_SOURCES.md`.
 
 Missing means “not separately published” and is never rendered as
@@ -174,7 +174,7 @@ map/mini-map controls in each of the four languages (added after
 critical review C1, where localised region keys broke the
 UZ/RU/KAA maps without any checker failure); estimate-vs-census labelling; historical values
 against the extracted JSON/CSV (and local processed dataset when
-present), About Demoscope reference + permission-status wording,
+present), About Demoscope reference + open-licence wording,
 1939 district sums/flags and absence of held subunit data and superseded preliminary wording
 from all public files; independence notice; i18n mirror completeness, switcher/
 hreflang, identical embedded values across languages and
@@ -238,8 +238,9 @@ Cyrillic version is published rather than a flawed one
 ## Limitations / next steps
 
 - Historical national tables and the 1939 district/city table
-  published on the owner's decision with Demoscope attribution,
-  permission reply pending (not CC BY); regional historical not
+  published with Demoscope attribution and source links under
+  an open licence (editor's confirmation, 2026-12-28; not CC BY);
+  regional historical not
   published, modern district data pending release; historical
   counts are not mapped on modern boundaries (1939 geometry not
   yet verified).

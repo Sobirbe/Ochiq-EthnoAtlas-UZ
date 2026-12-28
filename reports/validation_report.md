@@ -1,5 +1,23 @@
 # Validation report — acquired tables (Phase 4, 2026-12-26)
 
+> **Licence update (2026-12-28):** Demoscope Weekly editor Kirill
+> Vladimirovich Reshetnikov confirmed the tables are published
+> under an open licence and republication is welcome with links
+> to the source pages (no specific licence name stated). Any
+> permission-pending wording below records the position at the
+> time of writing and is superseded; see
+> `reports/demoscope_permission_granted_2026-12-28.md`.
+
+> **Status update (2026-12-26, critical review M22):** this report
+> records the position at acquisition. Since then: NSC terms were
+> verified as CC BY 4.0 and egov as CC BY-SA 4.0 (attribution/link);
+> Demoscope-derived historical national and 1939 district tables were
+> published on the owner's decision with attribution, permission
+> requested 2026-12-26 and reply pending, not CC BY (see
+> `DATA_SOURCES.md`, `LICENSE`). Raw downloads and the full processed
+> dataset remain local/gitignored. Read "held local pending terms"
+> below as historical, not current, for the published derived tables.
+
 All raw/derived data held local pending redistribution terms (Demoscope and
 NSC terms unverified). Provenance and SHA-256: `data/metadata/download_manifest.csv`.
 

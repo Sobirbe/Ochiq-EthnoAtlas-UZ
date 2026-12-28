@@ -16,7 +16,7 @@ batched push; the live site may lag the local build.
 ## Principles
 - No fabricated data or references; census observations, administrative estimates, reconstructions and projections are always distinguished.
 - No interpolation of missing ethnicity observations, no inferred district counts, no synthetic ethnic maps, no identification of individuals or households.
-- Appropriately aggregated statistics only, with uncertainty and limitations reported. One honestly-recorded exception to "documented reuse terms": the Demoscope-derived historical tables are published on the owner's decision with attribution while a permission request sent 2026-12-26 awaits a reply — permission not granted or claimed, rights remain with the source (see `RESEARCH_ETHICS.md`).
+- Appropriately aggregated statistics only, with uncertainty and limitations reported. The Demoscope-derived historical tables are republished with attribution and source links under an open licence confirmed by the Demoscope Weekly editor on 2026-12-28 (no specific licence name stated; see `RESEARCH_ETHICS.md`).
 - See `RESEARCH_ETHICS.md` and `METHODOLOGY.md`.
 
 ## Status
@@ -34,9 +34,9 @@ compilations by Sobir Shukurov (EthnoAtlas UZ): CC BY 4.0.
 Third-party material is not relicensed: NSC 2026 census results
 CC BY 4.0 (attribution + link to www.stat.uz); data.egov.uz 2021
 estimate CC BY-SA 4.0 (share-alike for egov-derived and mixed
-adaptations); Demoscope-derived historical tables not CC BY,
-attribution required, permission requested 2026-12-26, reply
-pending, removal on request; boundary geometry a derivative
+adaptations); Demoscope-derived historical tables not CC BY —
+open licence (editor's confirmation, 2026-12-28), attribution and
+source links required, not relicensed here; boundary geometry a derivative
 database offered under ODbL 1.0 (© OpenStreetMap contributors, with
 HDX COD-AB CC BY-IGO and pdlpad/SOATO CC BY 4.0 components);
 Natural Earth Aral outlines public domain.

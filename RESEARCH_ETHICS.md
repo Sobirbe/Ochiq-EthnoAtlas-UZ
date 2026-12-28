@@ -2,20 +2,18 @@
 
 - Publish only appropriately aggregated statistics from sources the
   project is entitled to use, and say plainly where entitlement is
-  not established. **One current exception, recorded honestly:** the
-  historical national tables (1926–1989) and the 1939 district/city
-  table derived from the Demoscope Weekly historical census archive
-  are published on the project owner's explicit decision of
-  2026-12-26. The archive documents no reuse terms; a permission
-  request was sent to the editors on 2026-12-26 and a reply is
-  pending — permission has not been granted and is not claimed, and
-  attribution is not a licence. Until permission arrives, the
-  project does not describe this material as "legally accessible"
-  for republication, does not place it under the site's CC BY 4.0
-  licence, keeps rights with the source, and will change or remove
-  it if the rights holder asks. All other published datasets are
-  used under their documented licences (see `LICENSE` and
-  `DATA_SOURCES.md`).
+  not established. The historical national tables (1926–1989) and
+  the 1939 district/city table derived from the Demoscope Weekly
+  historical census archive are republished with attribution and
+  links to the source pages: on 2026-12-28 editor Kirill
+  Vladimirovich Reshetnikov confirmed the tables are published
+  under an open licence and republication is welcome with source
+  links. No specific licence name was stated, so the project
+  records "open licence (editor's confirmation)", claims no named
+  Creative Commons licence for those tables, and does not place
+  them under the site's CC BY 4.0 licence or relicense them. All
+  published datasets are used under their documented terms (see
+  `LICENSE` and `DATA_SOURCES.md`).
 - Respect original disclosure controls; apply additional suppression
   or scope limits where a separate review finds risk (district-level
   publication only after its own disclosure and data-quality review,

@@ -1,5 +1,13 @@
 # Deploying EthnoAtlas UZ to GitHub Pages — guide for Sobir
 
+> **Update (2026-12-28):** the site is deployed and live; the
+> pre-deploy gate below is historical. Demoscope Weekly editor
+> Kirill Vladimirovich Reshetnikov confirmed on 2026-12-28 that
+> the historical tables are published under an open licence and
+> republication is welcome with links to the source pages (no
+> specific licence name stated). See
+> `reports/demoscope_permission_granted_2026-12-28.md`.
+
 Repository: https://github.com/Sobirbe/Ochiq-EthnoAtlas-UZ
 Site source: `website/` (zero-dependency static HTML/CSS, generated HTML
 committed, relative links throughout — see `website/README.md`).
@@ -223,10 +231,9 @@ Open the live site (not the repository files) and check:
 - Every later push to `main` touching `website/**` redeploys; Muse
   batches such pushes and reports the live URL + commit only after the
   Actions run succeeds and the live page is checked.
-- If Demoscope grants permission, derived tables are added through the
-  normal build/check pipeline with the agreed attribution wording; if it
-  refuses, the pre-deploy gate decision is revisited before any further
-  Demoscope-derived content is added.
+- Demoscope open licence confirmed 2026-12-28 (see update note at
+  the top): derived tables go through the normal build/check
+  pipeline with attribution and links to the source pages.
 
 ## Critical-review update (26 December 2026)
 
