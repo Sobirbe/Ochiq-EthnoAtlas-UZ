@@ -39,6 +39,7 @@ Output: static HTML in website/ (relative links; works from file://,
 any sub-path, or any static host). No deployment is performed.
 """
 import csv
+from site_config import SITE_URL, SITE_PATH, publish_links
 import hashlib
 import html
 import json
@@ -365,12 +366,16 @@ def adaptive_breaks(values, measure="share"):
     return breaks
 
 
-def _break_label(v, measure):
-    # Legend interval edges are displayed percentages too: 1dp,
-    # same floor rule as share().
-    if measure == "share":
-        return share(v) + "%"
-    return fmt(round(v))
+def legend_edges(edges, measure):
+    """Keep adjacent breaks distinct even below a tenth of a percent."""
+    if measure != "share":
+        return [fmt(round(v)) for v in edges]
+    for digits in range(1, 10):
+        labels = [f"{v:.{digits}f}%" for v in edges]
+        if (len(set(labels)) == len(set(edges))
+                and all(v == 0 or float(t[:-1]) for v, t in zip(edges, labels))):
+            return labels
+    raise ValueError("Map thresholds cannot be distinguished")
 
 
 def classification_control(uid):
@@ -401,9 +406,10 @@ def _legend_items(values, breaks, measure="share", adaptive=False):
     if adaptive:
         lo, hi = min(values), max(values)
         edges = [lo] + list(breaks) + [hi]
-        labels = [f"{_break_label(edges[i], measure)}–"
+        bounds = legend_edges(edges, measure)
+        labels = [f"{bounds[i]}–"
                   f"{'≤' if i == 4 else '<'}"
-                  f"{_break_label(edges[i + 1], measure)}"
+                  f"{bounds[i + 1]}"
                   for i in range(5)]
     elif measure == "share":
         labels = ["<0.5%", "0.5–<2.0%", "2.0–<10.0%",
@@ -413,7 +419,7 @@ def _legend_items(values, breaks, measure="share", adaptive=False):
                   "100,000–<1,000,000", "≥1,000,000"]
     return "".join(
         f'<li><span class="swatch" style="background:'
-        f'{MAP_PALETTE[i]}"></span>{labels[i]} (n={counts[i]})</li>'
+        f'{MAP_PALETTE[i]}"></span>{esc(labels[i])} (n={counts[i]})</li>'
         for i in range(5))
 
 
@@ -665,6 +671,10 @@ def territorial_map(uid, depth):
   <div><label for="{uid}-group">Ethnic group</label>
   <select id="{uid}-group" title="Uzbeks">{group_opts}</select></div>
 </div>
+<div class="map-missing" id="{uid}-unavailable" hidden>
+<p role="status" id="{uid}-unavailable-label"></p>
+<button type="button" id="{uid}-restore">View 2021 estimate</button>
+</div>
 <details class="map-advanced" id="{uid}-advanced">
 <summary>Map settings</summary>
 <div class="map-advanced-grid">
@@ -687,6 +697,7 @@ def territorial_map(uid, depth):
 <p class="map-note">Counts are proportional circles at each region's label point — area encodes the count; this is not a dot-density map and shows no settlement locations. Urban share and sex ratio are published nationally only, historical distribution is a table without verified boundaries, and change over time has no comparable pair: the 2021 estimate and 2026 census are different measurements. Those indicators are not mapped.</p>
 <p class="map-note">Keyboard: Tab to a region, arrow keys move between regions, Enter opens its summary, Esc returns to the national summary.</p>
 </details>
+<div id="{uid}-output">
 <figure class="chart map-figure" id="{uid}-figure">
 <figcaption id="{uid}-caption">Uzbeks, Population share, 2026 census (final results)</figcaption>
 <div class="map-layout" id="{uid}-layout">
@@ -703,6 +714,7 @@ def territorial_map(uid, depth):
 <button type="button" id="{uid}-zoom-reset" aria-label="Reset view">⟲</button>
 <button type="button" id="{uid}-fullscreen" aria-label="Fullscreen">⛶</button>
 </div>
+<button type="button" class="inset-toggle" id="{uid}-inset-toggle" aria-expanded="false" aria-controls="{uid}-callout" hidden>Tashkent and Fergana</button>
 <div class="map-callout map-inset" id="{uid}-callout">
 <strong>Tashkent and Fergana</strong>
 {inset_svg}
@@ -733,9 +745,13 @@ def territorial_map(uid, depth):
 <p class="source">Boundaries: candidate research boundaries, not official administrative boundaries.</p>
 <div id="{uid}-source">{source_line("nsc2026", regional=True)}</div>
 </figure>
+<p class="comparison-note">The 2021 estimate and the 2026 census use different methods. The difference between them does not measure population change.</p>
+{('<details class="home-fold"><summary>Regional rankings and data notes</summary>' if depth == 0 else '')}
 <p class="dataset-note">2026 census (final results) publishes seven named groups + other; groups named only in the 2021 estimate (for example Tatars, Koreans and Ukrainians) are inside “Other ethnic groups” in 2026 — not separately published, never zero. The 2021 estimate and the 2026 census are different measurements; switching dataset is not a trend.</p>
 <div id="{uid}-table">{tbl}</div>
 {csv_link("charts/map-regional.csv", depth)}
+{('</details><p class="atlas-link"><a href="atlas/" id="home-map-atlas-link">Interactive Atlas</a></p>' if depth == 0 else '')}
+</div>
 <script type="application/json" id="{uid}-data">{map_data_json()}</script>
 </section>"""
 
@@ -1313,7 +1329,7 @@ def page(depth, current, title, description, body, extra_js=None):
 <meta property="og:title" content="{esc(title)} — {esc(LOCALE['site_title'])}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="__CANONICAL__">
-<meta property="og:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.svg">
+<meta property="og:image" content="{SITE_URL}assets/og-map.svg">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1321,7 +1337,7 @@ def page(depth, current, title, description, body, extra_js=None):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)} — {esc(LOCALE['site_title'])}">
 <meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/assets/og-map.svg">
+<meta name="twitter:image" content="{SITE_URL}assets/og-map.svg">
 <meta name="twitter:image:alt" content="Map of the fourteen territorial units of Uzbekistan">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem("ethno-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
@@ -1368,7 +1384,6 @@ def page(depth, current, title, description, body, extra_js=None):
 """
 
 
-SITE_URL = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/"
 
 
 def write(rel, content):
@@ -1528,13 +1543,15 @@ def featured_findings():
          f'answers.</span>',
          "languages/", "Mother tongue in Languages"),
     ]
-    items = "".join(
+    items = [
         f'<div class="card finding"><h3>{esc(title)}</h3>'
         f'<p>{body}</p>'
         f'<p class="finding-link"><a href="{href}">{esc(link)}</a></p>'
-        f'</div>' for title, body, href, link in cards)
-    return (f'<h2>Featured findings</h2>'
-            f'<div class="findings-grid">{items}</div>'
+        f'</div>' for title, body, href, link in cards]
+    return ('<h2>Featured findings</h2>'
+            f'<div class="findings-grid lead-findings">{"".join(items[i] for i in (0, 2, 4))}</div>'
+            '<details class="home-fold"><summary>More findings</summary>'
+            f'<div class="findings-grid">{items[1]}{items[3]}</div></details>'
             f'<p class="source"><span>Findings are computed from '
             f'the 2026 census final results (the mother-tongue '
             f'finding from its table 2.10), except the 1989 figure '
@@ -1551,8 +1568,11 @@ def home():
 <p class="hero-slogan">One homeland, many peoples</p>
 </section>
 {territorial_map("home-map", 0)}
-<section class="home-history" id="home-history">
-<h2>National shares, 1926–2026</h2>
+{featured_findings()}
+{key_stats()}
+{discover()}
+<details class="home-history" id="home-history">
+<summary>National shares, 1926–2026</summary>
 <p>Share of the published national total for the seven groups
 named in the 2026 census, at each published observation. Markers
 only: nothing is joined across territory, classification or
@@ -1562,10 +1582,7 @@ observations.</p>
 <p class="source"><span>Censuses 1926–1989 · Historical boundaries</span>; <span>2021 Administrative Estimate (not a census)</span>; <span>2026 Census (final) · 15 Jan 2026</span> · <span>Denominators per observation in the downloadable CSV</span> · <a href="__ABOUT_SOURCES__">About</a></p>
 {csv_link("charts/trends-seven-groups.csv", 0)}
 <p><a href="trends/">Census series in History</a></p>
-</section>
-{key_stats()}
-{discover()}
-{featured_findings()}
+</details>
 {cite_block('Ethnic composition of Uzbekistan')}"""
     return write("index.html", page(0, "", "Home",
                  "Historical Ethnodemographic Atlas of Uzbekistan: "
@@ -2850,15 +2867,13 @@ def region_page(region):
 {esc(region)}, 2026 census (final results)</figcaption>{chart}
 {source_line("nsc2026", nv["denominator"])}</figure>
 <h2>2021 estimate and 2026 census side by side</h2>
+<p class="comparison-note">The 2021 estimate and the 2026 census use different methods. The difference between them does not measure population change.</p>
 {tbl}
 {source_line("egov2021", ev["denominator"])}
 {source_line("nsc2026", nv["denominator"])}
 {csv_link(f"charts/region-{slug(region)}.csv", 2)}
 <h2>Compared with Uzbekistan</h2>
-<p>Each group's share in this region against its national share,
-within the same dataset only. The 2026 census and the 2021
-estimate are different measurements; their columns are not a
-change over time.</p>
+
 {comp_tbl}
 <p><a class="button-link" href="../../compare/?regions={slug(region)}&amp;national=1">How does my region compare with Uzbekistan?</a></p>
 {cite_block(region)}"""
@@ -7155,6 +7170,11 @@ def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import build_i18n
     written += build_i18n.generate()
+    # Citation text is translated with the original dictionary keys first.
+    for prefix in ("", *[lang + "/" for lang in build_i18n.LANGS]):
+        about_page = ROOT / prefix / "about/index.html"
+        about_page.write_text(publish_links(about_page.read_text(encoding="utf-8")),
+                              encoding="utf-8")
     # sitemap (all languages, absolute URLs), robots, 404, favicon
     urls = []
     for rel in pages:
@@ -7185,7 +7205,7 @@ def main():
         " · <a href=\"/Ochiq-EthnoAtlas-UZ/uz-cyrl/\">Ўзбек</a>"
         " · <a href=\"/Ochiq-EthnoAtlas-UZ/ru/\">Русский</a> · "
         "<a href=\"/Ochiq-EthnoAtlas-UZ/kaa/\">Qaraqalpaqsha</a>."
-        "</p></div></main></body></html>\n", encoding="utf-8")
+        "</p></div></main></body></html>\n".replace("/Ochiq-EthnoAtlas-UZ/", SITE_PATH), encoding="utf-8")
     written += ["sitemap.xml", "robots.txt", "404.html"]
     print(f"Built {len(pages)} EN pages, {len(written)} files:")
     for rel in written:

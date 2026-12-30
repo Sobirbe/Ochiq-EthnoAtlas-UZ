@@ -34,6 +34,7 @@ stated in its footer and About page.
 """
 import html
 import json
+from site_config import SITE_URL
 import posixpath
 import re
 import sys
@@ -59,9 +60,11 @@ KAA_ABOUT_NOTICE = (
 
 def load_dicts():
     dicts = {}
+    ui = json.loads((ROOT / "locales/map_ui.json").read_text(encoding="utf-8"))
     for lang in LANGS:
         path = ROOT / "locales" / f"strings_{lang}.json"
         dicts[lang] = json.loads(path.read_text(encoding="utf-8"))
+        dicts[lang].update({k: v[lang] for k, v in ui.items()})
     return dicts
 
 
@@ -115,7 +118,7 @@ def switcher(lang, rel):
             "</ul></details>")
 
 
-SITE_URL = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/"
+
 
 
 def abs_url(lang, rel):
@@ -353,12 +356,12 @@ def generate():
     written = []
     for rel in pages:
         raw = (ROOT / rel).read_text(encoding="utf-8")
+        # Remove previously generated alternates before translating, too.
+        raw = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n', "", raw)
         # English page: switcher + hreflang (idempotent)
         en = re.sub(r'<details class="lang-menu">.*?</details>',
                     switcher("en", rel).replace("\\", "\\\\"), raw,
                     count=1, flags=re.S)
-        en = re.sub(r'(<link rel="alternate" hreflang="[^"]+" '
-                    r'href="[^"]*">\n)+', "", en)
         en = en.replace('<link rel="stylesheet"',
                         hreflang_links("en", rel)
                         + '<link rel="stylesheet"', 1)

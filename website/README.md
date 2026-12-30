@@ -149,6 +149,15 @@ python3 website/tests/check_site.py     # incl. headless-JS smoke test per langu
 cd website && python3 -m http.server    # local preview at :8000
 ```
 
+The default public address is the current GitHub Pages project URL.
+When a custom domain is connected, set `ETHNOATLAS_SITE_URL` to its HTTPS
+root in the build and check environment. Regenerate the site from the
+repository root and commit the generated files. Keep the same setting in
+CI for subsequent builds and validation. The checker matches all 240
+canonical URLs to the sitemap, Open Graph URLs and language alternates.
+The environment override changes generated links only. DNS, Pages domain
+settings and certificates are independent.
+
 Extraction validates every published row/column sum exactly against
 its published total and aborts on any mismatch. `build.py` reads
 `data/published_aggregates.json` (schema v2) and

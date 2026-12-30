@@ -1,6 +1,13 @@
 # Project progress — EthnoAtlas UZ
 
-Last updated: 2026-12-28 (Uzbek Cyrillic mirror /uz-cyrl/ added on owner instruction — transliteration of the Latin text via scripts/make_uz_cyrl.py, 2,629 strings, 240 pages, switcher "Til:" label removed; check_site 94,309/0, JS smoke 1,145/0; built locally, not yet pushed. Earlier same day: Demoscope Weekly open licence confirmed by editor Kirill Vladimirovich Reshetnikov — republication welcome with source links; no specific licence name stated, recorded as "open licence (editor's confirmation)"; pending-permission wording replaced site-wide, in downloads and docs; record reports/demoscope_permission_granted_2026-12-28.md; built and checked locally, not yet pushed). Tranche entries below are a dated log and record the state at the time of writing; the phase-status table is the current claim.
+## 2026-12-30 — Map, homepage and URL integrity
+
+- Fixed legend precision, zero-area counts, unavailable-group recovery and dataset continuity in comparisons. Moved method warnings above regional tables.
+- Moved findings forward, made rankings and history expandable, and separated the mobile inset from the map. English homepage at 390 × 844 measured 3,957 px high, down from 7,548 px.
+- Kept GitHub Pages as the public address. Removed duplicate alternate links and checked all 240 canonical URLs. Domain connection deferred by owner.
+- Local verification passed 104,957 site checks and 2,945 JS executions. Chromium desktop and mobile flows passed across five editions. No published data or download changes.
+
+Previous update: 2026-12-28 (Uzbek Cyrillic mirror /uz-cyrl/ added on owner instruction — transliteration of the Latin text via scripts/make_uz_cyrl.py, 2,629 strings, 240 pages, switcher "Til:" label removed; check_site 94,309/0, JS smoke 1,145/0; built locally, not yet pushed. Earlier same day: Demoscope Weekly open licence confirmed by editor Kirill Vladimirovich Reshetnikov — republication welcome with source links; no specific licence name stated, recorded as "open licence (editor's confirmation)"; pending-permission wording replaced site-wide, in downloads and docs; record reports/demoscope_permission_granted_2026-12-28.md; built and checked locally, not yet pushed). Tranche entries below are a dated log and record the state at the time of writing; the phase-status table is the current claim.
 
 ## 2026-12-28 — Task C content (built locally, not pushed)
 

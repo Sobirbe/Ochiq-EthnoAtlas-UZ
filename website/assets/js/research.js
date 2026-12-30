@@ -10,7 +10,8 @@
   var out = document.getElementById("cite-output");
   if (!dsSel || !fmtSel || !out) return;
   var LANG = (document.documentElement.lang || "en").toLowerCase().replace("uz-latn", "uz");
-  var BASE = "https://sobirbe.github.io/Ochiq-EthnoAtlas-UZ/";
+  var home = document.querySelector('link[hreflang="x-default"]');
+  var BASE = home ? home.href.replace(/research\/$/, "") : "";
   var SETS = {
     atlas: {title: "EthnoAtlas UZ: Historical Ethnodemographic " +
       "Atlas of Uzbekistan", key: "shukurov2026ethnoatlas",

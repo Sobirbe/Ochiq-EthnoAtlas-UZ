@@ -1,0 +1,26 @@
+{
+  "View 2021 estimate": {
+    "uz": "2021-yilgi bahoni köriş",
+    "uz-cyrl": "2021-йилги баҳони кўриш",
+    "ru": "Показать оценку за 2021 год",
+    "kaa": "2021-jılǵı bahanı kóriw"
+  },
+  "The 2021 estimate and the 2026 census use different methods. The difference between them does not measure population change.": {
+    "uz": "2021-yilgi baho va 2026-yilgi aholi röyxatida turli usullar qöllangan. Raqamlar orasidagi farq aholi soni qançaga özgarganini körsatmaydi.",
+    "uz-cyrl": "2021-йилги баҳо ва 2026-йилги аҳоли рўйхатида турли усуллар қўлланган. Рақамлар орасидаги фарқ аҳоли сони қанчага ўзгарганини кўрсатмайди.",
+    "ru": "Для оценки 2021 года и переписи 2026 года применялись разные методы. Разница между этими показателями не отражает изменение численности населения.",
+    "kaa": "2021-jılǵı bahalawda hám 2026-jılǵı xalıq sanaǵında hár túrli usıllar qollanılǵan. Bul sanlar arasındaǵı ayırma xalıq sanınıń qansha ózgergenin kórsetpeydi."
+  },
+  "Regional rankings and data notes": {
+    "uz": "Hududlar reytingi va izohlar",
+    "uz-cyrl": "Ҳудудлар рейтинги ва изоҳлар",
+    "ru": "Рейтинг регионов и пояснения к данным",
+    "kaa": "Aymaqlar reytingi hám túsindirmeler"
+  },
+  "More findings": {
+    "uz": "Boşqa natijalar",
+    "uz-cyrl": "Бошқа натижалар",
+    "ru": "Другие результаты",
+    "kaa": "Basqa nátiyjeler"
+  }
+}

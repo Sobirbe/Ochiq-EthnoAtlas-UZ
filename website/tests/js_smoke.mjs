@@ -103,7 +103,8 @@ function makeMapDoc(html, uid, cls) {
                         "mode-note", "panel", "panel-title",
                         "panel-body", "panel-profile",
                         "panel-compare", "panel-close", "callout",
-                        "figure", "advanced", "regions",
+                        "figure", "advanced", "regions", "unavailable", "unavailable-label",
+                        "output", "restore", "inset-toggle", "atlas-link",
                         "zoom-in", "zoom-out", "zoom-reset",
                         "fullscreen", "download-csv",
                         "download-svg", "download-png"]) {
@@ -203,6 +204,36 @@ function testMapPage(rel, lang) {
     const isMini = cls.includes("mini-map");
     try {
       runScript("map.js", doc, lang); runs++;
+      if (!isMini) {
+        const change = (key, val) => {
+          sels[key].value = val; sels[key].dispatch("change"); runs++;
+        };
+        for (const [key, ds] of Object.entries(data.datasets)) {
+          change("dataset", key);
+          if (!byId[uid + "-panel-compare"].getAttribute("href").includes("dataset=" + key))
+            fail(rel + ": national comparison lost its dataset");
+          for (const group of Object.keys(ds.groups)) {
+            change("group", group);
+            for (const kind of ["adaptive", "equal", "quantile", "continuous"]) {
+              change("classification", kind);
+              const legend = byId[uid + "-legend"].innerHTML.replace(/&lt;/g, "<").replace(/,/g, ".");
+              if (legend.includes("<<")) fail(rel + ": doubled threshold");
+              const bounds = [...legend.matchAll(/([0-9.]+)%–[<≤]([0-9.]+)%/g)];
+              if (kind !== "continuous" && (!bounds.length || bounds.some(m => +m[1] >= +m[2])))
+                fail([rel, key, group, kind, "collapsed legend"].join(" "));
+            }
+          }
+        }
+        change("classification", "adaptive");
+        change("dataset", "egov2021"); change("group", "eth_korean");
+        change("dataset", "nsc2026");
+        if (!byId[uid + "-output"].hidden || byId[uid + "-unavailable"].hidden ||
+            sels.group.value !== "eth_korean") fail(rel + ": unavailable group lost");
+        byId[uid + "-restore"].dispatch("click"); runs++;
+        if (sels.dataset.value !== "egov2021" || sels.group.value !== "eth_korean" ||
+            byId[uid + "-output"].hidden) fail(rel + ": restore estimate failed");
+        change("group", "eth_uzbek");
+      }
       for (const sel of Object.values(sels))
         for (const opt of sel.options) {
           if (opt.disabled) continue;
@@ -1087,6 +1118,7 @@ function testM4(lang) {
   for (const id of ["cite-copy", "cite-download"])
     byId[id] = makeEl("button", {id});
   const rdoc = {documentElement: {lang}, body: makeEl("body"),
+    querySelector: () => ({href: "https://atlas.example/research/"}),
     getElementById: (id) => byId[id] || null,
     createElement: (t) => makeEl(t)};
   try {
@@ -1094,7 +1126,7 @@ function testM4(lang) {
     for (const fmt of ["apa", "bibtex", "ris"]) {
       byId["cite-format"].value = fmt;
       const text = win.__ethnoCite.generate(); runs++;
-      if (!text.includes("Shukurov") || /10\.\d{4}\//.test(text) ||
+      if (!text.includes("https://atlas.example/research/") || !text.includes("Shukurov") || /10\.\d{4}\//.test(text) ||
           /doi\s*=/i.test(text))
         fail(`cite ${lang} ${fmt}: bad citation ${text.slice(0, 80)}`);
       if (fmt === "ris" && !text.startsWith("TY  - DATA"))

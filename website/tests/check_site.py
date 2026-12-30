@@ -35,6 +35,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from site_config import SITE_URL
 FAILURES, CHECKS = [], 0
 
 
@@ -1291,19 +1293,32 @@ def main():
         check((ROOT / rel).exists(), f"missing {rel}")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") \
         if (ROOT / "sitemap.xml").exists() else ""
-    check(sm.count("<url>") == 240 and "https://sobirbe.github.io/"
-          "Ochiq-EthnoAtlas-UZ/kaa/" in sm
-          and "Ochiq-EthnoAtlas-UZ/uz-cyrl/" in sm,
-          "sitemap incomplete")
+    from xml.etree import ElementTree as ET
+    locs = [node.text for node in ET.fromstring(sm).findall(
+        "{*}url/{*}loc")]
+    urls = {SITE_URL + p.relative_to(ROOT).as_posix().removesuffix("index.html")
+            for p in pages}
+    check(len(locs) == 240 and set(locs) == urls, "sitemap URLs missing or duplicated")
+    check(f"Sitemap: {SITE_URL}sitemap.xml" in (ROOT / "robots.txt").read_text(),
+          "robots.txt does not reference the active sitemap")
+    languages = {"en": "", "uz-Latn": "uz/", "uz-Cyrl": "uz-cyrl/",
+                 "ru": "ru/", "kaa": "kaa/", "x-default": ""}
+    for path in pages:
+        rel = path.relative_to(ROOT).as_posix().removesuffix("index.html")
+        base = re.sub(r"^(?:uz|uz-cyrl|ru|kaa)/", "", rel)
+        raw = path.read_text(encoding="utf-8")
+        for field in ('rel="canonical" href', 'property="og:url" content'):
+            check(re.findall(field + '="([^"]+)"', raw) == [SITE_URL + rel],
+                  f"{rel}: wrong or duplicate {field}")
+        links = re.findall(r'rel="alternate" hreflang="([^"]+)" href="([^"]+)"', raw)
+        check(len(links) == len(languages) and dict(links) ==
+              {k: SITE_URL + prefix + base for k, prefix in languages.items()},
+              f"{rel}: wrong or duplicate language links")
+        if base.startswith("regions/") and base != "regions/":
+            check(0 < raw.find('class="comparison-note"') < raw.find("<table"),
+                  f"{rel}: comparison warning should precede the first table")
     for rel in en_rels:
         raw = (ROOT / rel).read_text(encoding="utf-8")
-        check('rel="canonical" href="https://sobirbe.github.io/'
-              'Ochiq-EthnoAtlas-UZ/' in raw
-              and 'property="og:title"' in raw
-              and "quantile" not in raw.lower()
-              and "Where " not in raw.split("live")[0][-40:]
-              if False else 'rel="canonical"' in raw,
-              f"{rel}: canonical/og missing")
         check("quantile choropleth" not in raw.lower(),
               f"{rel}: stale quantile-choropleth wording remains")
     trends_t = " ".join(trends_raw.split())
@@ -1380,11 +1395,11 @@ def main():
           "search index too large for lazy load")
     home_raw = (ROOT / "index.html").read_text(encoding="utf-8")
     check(home_raw.index('id="home-map-block"')
-          < home_raw.index('class="home-history"')
+          < home_raw.index("<h2>Featured findings</h2>")
           < home_raw.index('class="key-stats"')
           < home_raw.index("<h2>Discover the atlas</h2>")
-          < home_raw.index("<h2>Featured findings</h2>"),
-          "home: order must be map, history, stats, discover, findings")
+          < home_raw.index('<details class="home-history"'),
+          "home: map, findings, stats, discovery and expandable history")
     check("Ethnic composition, 2026 census" not in home_raw
           and "<h2>Census timeline</h2>" not in home_raw,
           "home: duplicated composition/timeline sections back")
@@ -2654,7 +2669,14 @@ def main():
     PCT_ALLOW = {"0.05%", "0,05%"}
     for path in pages:
         rel = path.relative_to(ROOT).as_posix()
-        text = _visible(path.read_text(encoding="utf-8"))
+        raw = path.read_text(encoding="utf-8")
+        # Class boundaries need more precision than reported observations.
+        for legend in re.findall(r'<ul class="map-legend".*?</ul>', raw, re.S):
+            labels = _visible(legend).replace(",", ".")
+            check("<<" not in labels, f"{rel}: ambiguous map threshold")
+            for low, high in re.findall(r"([0-9.]+)%–[<≤]([0-9.]+)%", labels):
+                check(float(low) < float(high), f"{rel}: collapsed map interval")
+        text = _visible(re.sub(r'<ul class="map-legend".*?</ul>', "", raw, flags=re.S))
         bad = sorted({m for m in re.findall(r"\d+[.,]\d{2,}%", text)
                       if m not in PCT_ALLOW})
         check(not bad, f"{rel}: % with 2+ decimals {bad[:5]}")
@@ -2696,6 +2718,7 @@ def main():
     # floor rule: nonzero tiny share reads <0.1%, true zero 0.0%
     _est = (ROOT / "communities/estonian/index.html").read_text(
         encoding="utf-8")
+    _est = re.sub(r'<ul class="map-legend".*?</ul>', "", _est, flags=re.S)
     check("&lt;0.1%" in _est and "0.000" not in _visible(_est),
           "floor rule: tiny nonzero share must read <0.1%")
     _res = (ROOT / "research/index.html").read_text(encoding="utf-8")
@@ -2708,13 +2731,11 @@ def main():
     # 1939 clean names, og/twitter cards, History narrative ---
     for path in pages:
         raw = path.read_text(encoding="utf-8")
-        check('property="og:image" content="https://sobirbe.github.io/'
-              'Ochiq-EthnoAtlas-UZ/assets/og-map.svg"' in raw
+        check(f'property="og:image" content="{SITE_URL}assets/og-map.svg"' in raw
               and 'name="twitter:card" '
                   'content="summary_large_image"' in raw
               and 'name="twitter:image" '
-                  'content="https://sobirbe.github.io/'
-                  'Ochiq-EthnoAtlas-UZ/assets/og-map.svg"' in raw
+                  f'content="{SITE_URL}assets/og-map.svg"' in raw
               and 'property="og:image:alt"' in raw
               and 'name="twitter:image:alt"' in raw,
               f"{path.relative_to(ROOT)}: og/twitter card incomplete")

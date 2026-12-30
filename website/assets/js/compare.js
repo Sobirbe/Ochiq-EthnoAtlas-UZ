@@ -583,6 +583,10 @@
         return data.regions.filter(function (r) {
           return slugOf(r) === s; })[0];
       }).filter(Boolean).slice(0, 4);
+      // A map link has one region. Keep it and choose a distinct partner.
+      if (wanted.length === 1) wanted.push(data.regions.filter(function (r) {
+        return r !== wanted[0];
+      })[0]);
       wanted.forEach(function (r, i) { if (sels[i]) sels[i].value = r; });
       for (var i = wanted.length; i < 4; i++)
         if (sels[i]) sels[i].value = i < 2 ? data.regions[i] : "";

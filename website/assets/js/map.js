@@ -407,14 +407,11 @@
     function syncGroupOptions() {
       if (!grpSel) return;
       var available = data.datasets[dsSel.value].groups;
-      var firstAvailable = null;
       Array.prototype.forEach.call(grpSel.options, function (opt) {
         var ok = Object.prototype.hasOwnProperty.call(available, opt.value);
         opt.disabled = !ok;
         opt.textContent = data.labels[opt.value] + (ok ? "" : T.nsp);
-        if (ok && !firstAvailable) firstAvailable = opt.value;
       });
-      if (!available[grpSel.value]) grpSel.value = firstAvailable;
     }
     function sourceHtml(dsKey, mode) {
       var base = (SOURCES_I18N[LANG] || SOURCES)[dsKey];
@@ -452,6 +449,18 @@
       if (mode === "lq" || mode === "effective") return dec(v, 2);
       return dec(v, 3);
     }
+    // Breaks are number boundaries, never censored observations like "<0.1%".
+    // Increase precision until adjacent thresholds are distinguishable.
+    function legendEdges(mode, values) {
+      var pct = mode === "share" || mode === "largest" || mode === "second";
+      var digits = pct ? 1 : (mode === "lq" || mode === "effective" ? 2 : 3);
+      while (digits < 9 && values.some(function (x, i) {
+        return (x > 0 && Number(x.toFixed(digits)) === 0) ||
+          (i && x !== values[i-1] && x.toFixed(digits) === values[i-1].toFixed(digits));
+      })) digits++;
+      return values.map(function (x) { return dec(x, digits) + (pct ? "%" : ""); });
+    }
+    function radius(v, max) { return max > 0 ? 30 * Math.sqrt(v / max) : 0; }
     function breaksFor(mode, classMode, values) {
       var vals = data.regions.map(function (r) { return values[r]; });
       var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
@@ -487,6 +496,17 @@
       });
       var classMode = classSel ? classSel.value : "adaptive";
       if (grpSel) grpSel.disabled = !GROUP_MODES[mode];
+      var missing = GROUP_MODES[mode] && !data.datasets[dsKey].groups[gid];
+      var notice = el("unavailable");
+      if (notice) {
+        notice.hidden = !missing;
+        el("output").hidden = !!missing;
+        el("advanced").hidden = !!missing;
+        if (missing) {
+          el("unavailable-label").textContent = data.labels[gid] + T.nsp;
+          return;
+        }
+      }
       var got = compute(dsKey, gid, mode), ds = got.ds,
           values = got.values, extra = got.extra;
       currentValues = values;
@@ -570,8 +590,7 @@
                          c.classList.contains("inset-circle"))
               ? 0.55 : 1;
             c.setAttribute("r",
-              (scale * (4 + 26 * Math.sqrt(values[region] / hi)))
-                .toFixed(1));
+              (scale * radius(values[region], hi)).toFixed(4));
           } else { c.setAttribute("hidden", ""); c.setAttribute("r", "0"); }
         });
         block.querySelectorAll(
@@ -598,18 +617,19 @@
       var items = "";
       if (mode === "count") {
         [hi, hi / 4, hi / 16].forEach(function (v) {
-          var r = 4 + 26 * Math.sqrt(v / hi);
+          var r = radius(v, hi);
           items += "<li><span class=\"swatch circle-swatch\" style=\"width:" +
             (2 * r / 3).toFixed(0) + "px;height:" + (2 * r / 3).toFixed(0) +
             "px\"></span>" + fmt(Math.round(v)) + "</li>";
         });
       } else if (classMode === "continuous") {
+        var ends = legendEdges(mode, [lo, hi]);
         items += "<li class=\"legend-gradient\"><span>" +
-          fmtValue(mode, lo) + "</span><span class=\"gradient-bar\" " +
+          ends[0] + "</span><span class=\"gradient-bar\" " +
           "style=\"background:linear-gradient(90deg," +
           palette.join(",") + ")\" aria-label=\"" +
           T2.continuousLegend + "\"></span><span>" +
-          fmtValue(mode, hi) + "</span></li>";
+          ends[1] + "</span></li>";
       } else {
         var edges, labels;
         if (classMode === "fixed" && mode === "share") {
@@ -620,9 +640,10 @@
             "100,000–<1,000,000", "≥1,000,000"];
         } else {
           edges = [lo].concat(breaks, [hi]);
+          var bounds = legendEdges(mode, edges);
           labels = [0, 1, 2, 3, 4].map(function (i) {
-            return fmtValue(mode, edges[i]) + "–" +
-              (i === 4 ? "≤" : "<") + fmtValue(mode, edges[i + 1]);
+            return bounds[i] + "–" +
+              (i === 4 ? "≤" : "<") + bounds[i + 1];
           });
           if (classMode === "fixed")
             labels = ["<" + fmtValue(mode, breaks[0])].concat(
@@ -632,13 +653,14 @@
               ["≥" + fmtValue(mode, breaks[3])]);
         }
         if (LANG !== "en") labels = labels.map(function (t) {
-          return t.replace(/(\d),(\d{3})/g, "$1 $2")
+          return t
             .replace(/(\d)\.(\d)/g, "$1,$2"); });
         var counts = [0, 0, 0, 0, 0];
         vals.forEach(function (v) { counts[cls(v)] += 1; });
         for (var i = 0; i < 5; i++) {
+          if (edges && edges[i] === edges[i+1] && !counts[i]) continue;
           items += "<li><span class=\"swatch\" style=\"background:" +
-            palette[i] + "\"></span>" + labels[i] +
+            palette[i] + "\"></span>" + esc(labels[i]) +
             " (n=" + counts[i] + ")</li>";
         }
       }
@@ -708,6 +730,7 @@
     }
     function writeUrl() {
       try {
+        if (el("atlas-link")) el("atlas-link").setAttribute("href", "atlas/?" + stateParams().toString());
         history.replaceState(null, "",
           location.pathname + "?" + stateParams().toString() +
           location.hash);
@@ -762,7 +785,7 @@
         panelProfile.textContent = T2.allRegions;
       }
       if (panelCompare) {
-        panelCompare.setAttribute("href", prefix + "compare/");
+        panelCompare.setAttribute("href", prefix + "compare/?dataset=" + dsKey);
       }
     }
     function fillPanel(region) {
@@ -967,6 +990,10 @@
       var n = el(id);
       if (n) n.addEventListener("click", fn);
     }
+    on("inset-toggle", function () {
+      var toggle = el("inset-toggle");
+      toggle.setAttribute("aria-expanded", toggle.getAttribute("aria-expanded") !== "true" ? "true" : "false");
+    });
     on("zoom-in", function () { zoomBy(0.7); });
     on("zoom-out", function () { zoomBy(1.4); });
     on("zoom-reset", function () {
@@ -1043,6 +1070,7 @@
       });
       var callout = el("callout");
       if (callout && lb) callout.hidden = !lb.checked;
+      if (el("inset-toggle")) el("inset-toggle").hidden = lb && !lb.checked;
     }
     ["legend", "labels", "values"].forEach(function (k) {
       var t = el("toggle-" + k);
@@ -1063,7 +1091,7 @@
                  r.toLowerCase() === q ||
                  regionLabel(r).toLowerCase().indexOf(q) !== -1;
         })[0];
-        if (hit) openPanel(hit);
+        if (q && hit) openPanel(hit);
       });
     }
     // downloads: CSV of current view, SVG/PNG export client-side
@@ -1157,6 +1185,14 @@
           return regionSlug(r) === q.get("region"); })[0] || null;
       }
     } catch (e) { /* no query string available */ }
+    on("restore", function () {
+      dsSel.value = "egov2021";
+      syncGroupOptions();
+      render();
+      applyToggles();
+      writeUrl();
+      grpSel.focus();
+    });
     [dsSel, grpSel, measSel, classSel].filter(Boolean)
       .forEach(function (sel) {
         sel.addEventListener("change", function () {
@@ -1170,5 +1206,6 @@
     render();
     applyToggles();
     if (initialRegion && panel) openPanel(initialRegion);
+    if (el("atlas-link")) el("atlas-link").setAttribute("href", "atlas/?" + stateParams().toString());
   });
 })();
