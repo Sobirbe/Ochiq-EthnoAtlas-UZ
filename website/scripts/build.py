@@ -389,9 +389,7 @@ def classification_control(uid):
   </select></div>"""
 
 
-ADAPTIVE_NOTE = ("Colour bands are set automatically for this group — "
-                 "colours are not comparable across groups or datasets; "
-                 "choose Fixed to compare.")
+ADAPTIVE_NOTE = "Colours compare regions within this selection only."
 FIXED_NOTE = ("Fixed breaks — colours are comparable across groups "
               "and datasets.")
 
@@ -746,7 +744,7 @@ def territorial_map(uid, depth):
 <p class="source">Boundaries: candidate research boundaries, not official administrative boundaries.</p>
 <div id="{uid}-source">{source_line("nsc2026", regional=True)}</div>
 </figure>
-<p class="comparison-note">The 2021 estimate and the 2026 census use different methods. The difference between them does not measure population change.</p>
+<p class="comparison-note">The 2021 estimate (not a census) and the 2026 census use different methods. The difference between them does not measure population change.</p>
 {('<details class="home-fold"><summary>Regional rankings and data notes</summary>' if depth == 0 else '')}
 <p class="dataset-note">2026 census (final results) publishes seven named groups + other; groups named only in the 2021 estimate (for example Tatars, Koreans and Ukrainians) are inside “Other ethnic groups” in 2026 — not separately published, never zero. The 2021 estimate and the 2026 census are different measurements; switching dataset is not a trend.</p>
 <div id="{uid}-table">{tbl}</div>
@@ -1289,6 +1287,46 @@ LOGO = ('<svg class="logo" viewBox="0 0 48 48" aria-hidden="true" '
         'stroke-width="3"/></svg>')
 
 
+CITATION_RE = re.compile(r'<p class="source">(?:(?!</p>).)*</p>', re.S)
+CITATION_MARKS = ("Historical boundaries", "Denominator", "National total",
+                  "Boundaries: candidate")
+METHOD_RE = re.compile(
+    r'(?:<p><strong>(?:Formula|Limitations):</strong>(?:(?!</p>).)*</p>\s*)+'
+    r'|(?:<p><strong>Territory:</strong>(?:(?!</p>).)*</p>\s*)+', re.S)
+
+
+def tidy(body, current, p):
+    """Less clutter (owner instruction 2026-12-31): the citation is
+    given once, at the foot of the page, with details in About;
+    formulas, limitations and territory notes are folded."""
+    found = []
+
+    def drop(m):
+        t = m.group(0)
+        if any(mark in t for mark in CITATION_MARKS) \
+                and not any(c in t for c in "●○□"):
+            found.append(t)
+            return ""
+        return t
+
+    def fold(m):
+        head = ("Territory and classification"
+                if m.group(0).startswith("<p><strong>Territory")
+                else "Method and limits")
+        return (f'<details class="method"><summary>{head}</summary>'
+                f'{m.group(0)}</details>')
+
+    body = METHOD_RE.sub(fold, CITATION_RE.sub(drop, body))
+    if found and not current.startswith(("about", "research")):
+        estimate = ('<span>2021 figures are an estimate, not a census.'
+                    '</span> ' if "2021" in body
+                    and "not a census" not in body else "")
+        body += ('<p class="source"><span>Data: official statistics and '
+                 'census records. Map borders are not official.</span> '
+                 f'{estimate}<a href="{p}about/#sources">About the sources</a></p>')
+    return body
+
+
 def page(depth, current, title, description, body, extra_js=None):
     p = "../" * depth
     items = []
@@ -1366,7 +1404,7 @@ def page(depth, current, title, description, body, extra_js=None):
   <nav class="main" aria-label="{esc(LOCALE['nav_label'])}"><ul>{nav}</ul></nav>
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap">
-{body}
+{tidy(body, current, p)}
 </div></main>
 <footer class="site"><div class="wrap">
 <p>{esc(LOCALE['independent_notice'])}</p>
@@ -1495,31 +1533,25 @@ def featured_findings():
     def tongue_pct(gid):
         v = tongue[gid]
         return 100 * v["mother_tongue_own_language"] / v["total"]
+    lq_nat = NSC["national"][lq_gid]["share_pct"]
     cards = [
         ("Most diverse region",
-         f'<span>{esc(most)}</span> <span>has the highest ethnic '
-         f'diversity in the 2026 census (fractionalisation F, eight '
-         f'published categories — a truncation lower bound):</span> '
-         f'<strong>F = {f_by_region[most]:.3f}</strong>. '
-         f'<span>Lowest:</span> <span>{esc(least)}</span> '
+         f'<span>{esc(most)}</span>: <span>the most ethnically mixed '
+         f'region in 2026.</span> <strong>F = {f_by_region[most]:.3f}'
+         f'</strong>. <span>Least mixed:</span> <span>{esc(least)}</span> '
          f'<strong>F = {f_by_region[least]:.3f}</strong>.',
          "analysis/#diversity", "Regional diversity in Analysis"),
         ("Strongest concentration",
          f'<span>{esc(LABEL[lq_gid])}</span> — '
-         f'<span>{esc(lq_region)}</span>: <span>the highest '
-         f'relative concentration of any named group in 2026 '
-         f'(regional share divided by national share):</span> '
-         f'<strong>{lq_val:.2f}</strong>. <span>Regional '
-         f'share:</span> <strong>{share(lq_cell["share_pct"])}%'
-         f'</strong>. <span>National share:</span> '
-         f'<strong>{share(NSC["national"][lq_gid]["share_pct"])}%'
-         f'</strong>.',
+         f'<span>{esc(lq_region)}</span>: <strong>'
+         f'{share(lq_cell["share_pct"])}%</strong>. '
+         f'<span>National share:</span> <strong>{share(lq_nat)}%</strong>. '
+         f'<span>Times the national share:</span> '
+         f'<strong>{lq_val:.2f}</strong>.',
          "analysis/#concentration",
          "Where groups concentrate in Analysis"),
         ("Largest share change between censuses",
-         f'<span>{esc(LABEL[ch_gid])}</span> <span>show the '
-         f'largest national share change among groups named in '
-         f'both the 1989 and 2026 censuses:</span> '
+         f'<span>{esc(LABEL[ch_gid])}</span>, 1989–2026: '
          f'<strong>{share(share_1989[ch_gid])}% → '
          f'{share(NSC["national"][ch_gid]["share_pct"])}% '
          f'({ch_val:+.1f}</strong> <span>percentage points</span>'
@@ -1527,21 +1559,16 @@ def featured_findings():
          "trends/", "Census series in History"),
         ("Most similar regions",
          f'<span>{esc(sim_a)}</span> — <span>{esc(sim_b)}</span>: '
-         f'<span>the most similar ethnic composition of any pair '
-         f'of regions in 2026 (composition similarity on the '
-         f'eight published categories; 1 = identical '
-         f'shares):</span> <strong>{sim_val:.3f}</strong>.',
+         f'<span>the most similar ethnic mix (1 means identical):</span> '
+         f'<strong>{sim_val:.3f}</strong>.',
          f"compare/?regions={slug(sim_a)},{slug(sim_b)}",
          "Compare these regions"),
         ("Mother tongue and ethnic group",
-         f'<span>{esc(LABEL["eth_tajik"])}</span>: '
-         f'<strong>{share(tongue_pct("eth_tajik"))}%</strong> '
-         f'<span>named their own group\'s language as mother '
-         f'tongue in the 2026 census (table 2.10);</span> '
-         f'<span>{esc(LABEL["eth_kyrgyz"])}</span>: '
-         f'<strong>{share(tongue_pct("eth_kyrgyz"))}%</strong>. '
-         f'<span>Ethnicity and mother tongue are separate census '
-         f'answers.</span>',
+         f'<span>Own group language as mother tongue, 2026:</span> '
+         f'<span>{esc(LABEL["eth_tajik"])}</span> '
+         f'<strong>{share(tongue_pct("eth_tajik"))}%</strong>, '
+         f'<span>{esc(LABEL["eth_kyrgyz"])}</span> '
+         f'<strong>{share(tongue_pct("eth_kyrgyz"))}%</strong>.',
          "languages/", "Mother tongue in Languages"),
     ]
     items = [
@@ -1550,15 +1577,9 @@ def featured_findings():
         f'<p class="finding-link"><a href="{href}">{esc(link)}</a></p>'
         f'</div>' for title, body, href, link in cards]
     return ('<h2>Featured findings</h2>'
-            f'<div class="findings-grid lead-findings">{"".join(items[i] for i in (0, 2, 4))}</div>'
+            f'<div class="findings-grid lead-findings">{"".join(items[i] for i in (1, 3, 4))}</div>'
             '<details class="home-fold"><summary>More findings</summary>'
-            f'<div class="findings-grid">{items[1]}{items[3]}</div></details>'
-            f'<p class="source"><span>Findings are computed from '
-            f'the 2026 census final results (the mother-tongue '
-            f'finding from its table 2.10), except the 1989 figure '
-            f'in the share-change finding, which is from the '
-            f'historical census series.</span> · '
-            f'<a href="__ABOUT_SOURCES__">About</a></p>')
+            f'<div class="findings-grid">{items[0]}{items[2]}</div></details>')
 
 
 def headlines():
@@ -2891,7 +2912,7 @@ def region_page(region):
 {esc(region)}, 2026 census (final results)</figcaption>{chart}
 {source_line("nsc2026", nv["denominator"])}</figure>
 <h2>2021 estimate and 2026 census side by side</h2>
-<p class="comparison-note">The 2021 estimate and the 2026 census use different methods. The difference between them does not measure population change.</p>
+<p class="comparison-note">The 2021 estimate (not a census) and the 2026 census use different methods. The difference between them does not measure population change.</p>
 {tbl}
 {source_line("egov2021", ev["denominator"])}
 {source_line("nsc2026", nv["denominator"])}

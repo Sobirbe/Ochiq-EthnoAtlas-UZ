@@ -2994,5 +2994,17 @@
  "Uzbeks in the 2026 census": "2026-yilgi röyxatda özbeklar",
  "Russian share, 1989 to 2026": "Ruslar uluşi, 1989–2026",
  "Most diverse region, 2026": "Eng xilma-xil hudud, 2026",
- "Colour bands are set automatically for this group — colours are not comparable across groups or datasets; choose Fixed to compare.": "Rang oraliqlari uşbu guruh uçun avtomatik belgilanadi — ranglar guruhlar va töplamlar orasida taqqoslanmaydi; taqqoslaş uçun Qatʼiy rejimini tanlang."
+ "Colour bands are set automatically for this group — colours are not comparable across groups or datasets; choose Fixed to compare.": "Rang oraliqlari uşbu guruh uçun avtomatik belgilanadi — ranglar guruhlar va töplamlar orasida taqqoslanmaydi; taqqoslaş uçun Qatʼiy rejimini tanlang.",
+ "Colours compare regions within this selection only.": "Ranglar hududlarni faqat şu tanlov içida taqqoslaydi.",
+ "Data: official statistics and census records. Map borders are not official.": "Maʼlumotlar: rasmiy statistika va aholi röyxati materiallari. Xarita çegaralari rasmiy emas.",
+ "About the sources": "Manbalar haqida",
+ "Method and limits": "Usul va çeklovlar",
+ "Territory and classification": "Hudud va tasnif",
+ "the most ethnically mixed region in 2026.": "2026-yilda etnik jihatdan eng aralaş hudud.",
+ "Least mixed:": "Eng kam aralaş:",
+ "Times the national share:": "Mamlakat uluşidan neça baravar:",
+ "the most similar ethnic mix (1 means identical):": "etnik tarkibi eng öxşaş (1 — bir xil):",
+ "Own group language as mother tongue, 2026:": "Öz guruhi tilini ona tili degan, 2026:",
+ "The 2021 estimate (not a census) and the 2026 census use different methods. The difference between them does not measure population change.": "2021-yilgi baho (aholi röyxati emas) va 2026-yilgi aholi röyxati turli usullarda olingan. Ular orasidagi farq aholi özgarişini ölçamaydi.",
+ "2021 figures are an estimate, not a census.": "2021-yil raqamlari — baho, aholi röyxati emas."
 }

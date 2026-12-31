@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-31 — Shorter pages, one citation per page
+
+- Per-figure source lines replaced by one line at the foot of each page linking
+  to About; checks updated to match (denominator captions no longer required).
+- Featured findings shortened; non-repeating ones shown first.
+- Formula, limitation and territory notes folded on Analysis and Trends.
+- New short strings need human review in Uzbek, Russian and Karakalpak.
+
 ## 2026-12-31 — Plain wording, panel labels, Home headline figures
 
 - Region panel: the share of a group living in the region now reads as label

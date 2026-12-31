@@ -165,7 +165,7 @@ def main():
         "en": dict(lang='<html lang="en">',
                    indep=("Independent research project",
                           "does not imply institutional endorsement"),
-                   labels=("Denominator",),
+                   labels=(),
                    footer="Sources & licences — About",
                    cite="How to cite",
                    census="2026 census", final="final",
@@ -175,7 +175,7 @@ def main():
         "uz": dict(lang='<html lang="uz-Latn">',
                    indep=("Mustaqil tadqiqot loyihasi",
                           "institutsional"),
-                   labels=("Maxraj",),
+                   labels=(),
                    footer="Manbalar va litsenziyalar — Loyiha haqida",
                    cite="Qanday iqtibos keltiriş",
                    census="2026-yilgi aholi röyxati", final="yakuniy",
@@ -185,7 +185,7 @@ def main():
         "uz-cyrl": dict(lang='<html lang="uz-Cyrl">',
                    indep=("Мустақил тадқиқот лойиҳаси",
                           "институционал"),
-                   labels=("Махраж",),
+                   labels=(),
                    footer="Манбалар ва лицензиялар — Лойиҳа ҳақида",
                    cite="Қандай иқтибос келтириш",
                    census="2026-йилги аҳоли рўйхати", final="якуний",
@@ -195,7 +195,7 @@ def main():
         "ru": dict(lang='<html lang="ru">',
                    indep=("Независимый исследовательский проект",
                           "институциональной поддержки"),
-                   labels=("Знаменатель",),
+                   labels=(),
                    footer="Источники и лицензии — О проекте",
                    cite="Как цитировать",
                    census="переписи 2026", final="окончательн",
@@ -205,7 +205,7 @@ def main():
         "kaa": dict(lang='<html lang="kaa">',
                     indep=("Ǵárezsiz izertlew joybarı",
                            "institucional"),
-                    labels=("Bóliwshi",),
+                    labels=(),
                    footer="Derekler hám licenziyalar — Joybar haqqında",
                    cite="Qalay silteme beriw kerek",
                     census="2026-jılǵı xalıq sanaw", final="juwmaqlawshı",
@@ -439,8 +439,7 @@ def main():
               and 'class="map-callout map-inset"' in raw,
               f"{rel}: eastern inset missing")
         for needle in ("2021 administrative estimate (not a census)",
-                       "candidate research",
-                       "not official administrative boundaries",
+                       "Map borders are not official.",
                        "Aral Sea water"):
             check(needle in raw, f"{rel}: map lacks {needle!r}")
         m = re.search(r'<script type="application/json"[^>]*>(.*?)</script>',
@@ -561,8 +560,7 @@ def main():
                   and f'href="../../regions/{slug}/"' in raw,
                   f"{rel}: mini-map region link missing {region}")
         for needle in ("Highest shares", "Aral Sea water",
-                       "candidate research",
-                       "not official administrative boundaries",
+                       "Map borders are not official.",
                        'src="../../assets/js/map.js"'):
             check(needle in raw, f"{rel}: mini-map lacks {needle!r}")
         m = re.search(r'id="mini-map-data">(.*?)</script>', raw, re.S)
@@ -726,9 +724,11 @@ def main():
         check(f'href="{url}"' in (ROOT / "about/index.html")
               .read_text(encoding="utf-8"),
               f"about: Demoscope source link missing {url}")
-    check("2021 Administrative Estimate (not a census)" in trends
-          and "2026 Census (final) · 15 Jan 2026" in trends
-          and "Historical boundaries" in trends,
+    # one citation per page (owner instruction 2026-12-31); the
+    # estimate must still be marked as not a census
+    check("2021 administrative estimate" in trends
+          and "not a census" in trends
+          and "About the sources" in trends,
           "trends: essential dataset labels missing (P8)")
     home = " ".join((ROOT / "index.html").read_text(encoding="utf-8")
                     .split())
@@ -1578,10 +1578,10 @@ def main():
             encoding="utf-8")
         check('class="status-chips"' in ana and "analysis-diversity" in ana,
               f"{prefix}analysis: chips/CSV missing")
-    check("Share of each region's population" in home_raw
-          and "National total" in home_raw
+    check(home_raw.count("Data: official statistics") == 1
+          and "About the sources" in home_raw
           and "Denominator: 39,047,321" not in home_raw,
-          "home: regional denominator caption not corrected")
+          "home: citation must appear once, at the foot")
     check("classification" in map_js and "adaptive" in map_js
           and "National total" in map_js
           and "Denominator: 39" not in map_js,

@@ -2994,5 +2994,17 @@
  "Uzbeks in the 2026 census": "Узбеки по переписи 2026 года",
  "Russian share, 1989 to 2026": "Доля русских, 1989–2026",
  "Most diverse region, 2026": "Самый разнообразный регион, 2026",
- "Colour bands are set automatically for this group — colours are not comparable across groups or datasets; choose Fixed to compare.": "Цветовые интервалы задаются автоматически для этой группы — цвета несопоставимы между группами и наборами данных; для сравнения выберите «Фиксированная»."
+ "Colour bands are set automatically for this group — colours are not comparable across groups or datasets; choose Fixed to compare.": "Цветовые интервалы задаются автоматически для этой группы — цвета несопоставимы между группами и наборами данных; для сравнения выберите «Фиксированная».",
+ "Colours compare regions within this selection only.": "Цвета сравнивают регионы только внутри этой выборки.",
+ "Data: official statistics and census records. Map borders are not official.": "Данные: официальная статистика и материалы переписей. Границы на карте неофициальные.",
+ "About the sources": "Об источниках",
+ "Method and limits": "Метод и ограничения",
+ "Territory and classification": "Территория и классификация",
+ "the most ethnically mixed region in 2026.": "самый этнически смешанный регион в 2026 году.",
+ "Least mixed:": "Наименее смешанный:",
+ "Times the national share:": "Во сколько раз выше доли по стране:",
+ "the most similar ethnic mix (1 means identical):": "самый похожий этнический состав (1 — одинаковый):",
+ "Own group language as mother tongue, 2026:": "Родным назвали язык своей группы, 2026:",
+ "The 2021 estimate (not a census) and the 2026 census use different methods. The difference between them does not measure population change.": "Оценка 2021 года (не перепись) и перепись 2026 года получены разными методами. Разница между ними не измеряет изменение населения.",
+ "2021 figures are an estimate, not a census.": "Данные 2021 года — оценка, не перепись."
 }

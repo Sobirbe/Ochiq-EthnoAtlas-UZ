@@ -136,7 +136,7 @@
         shannon: "Higher values mean more diversity. Uses the published groups: 2026 (8 groups) gives minimum values, not comparable with 2021 (22 groups).",
         effective: "How many equal-sized groups would give the same diversity. Uses the published groups: 2026 (8 groups) gives minimum values, not comparable with 2021 (22 groups).",
         lq: "Regional share divided by national share: above 1 means the group is more concentrated here than in the country."},
-      classNote: {adaptive: "Colour bands are set automatically for this selection, so colours cannot be compared across selections; choose Fixed to compare.",
+      classNote: {adaptive: "Colours compare regions within this selection only.",
         fixed: "Fixed breaks — colours are comparable across groups and datasets for this indicator.",
         continuous: "Continuous gradient between the minimum and maximum of this selection — colours are not comparable across selections.",
         quantile: "Quantile breaks (equal numbers of regions per class) for this selection — colours are not comparable across selections.",
@@ -170,7 +170,7 @@
         shannon: "Qiymat qança yuqori bölsa, xilma-xillik şunça katta. Eʼlon qilingan guruhlar asosida: 2026 (8 guruh) eng kam qiymatni beradi, 2021 (22 guruh) bilan taqqoslanmaydi.",
         effective: "Şunday xilma-xillikni neçta teng guruh bergan bölardi. Eʼlon qilingan guruhlar asosida: 2026 (8 guruh) eng kam qiymatni beradi, 2021 (22 guruh) bilan taqqoslanmaydi.",
         lq: "Hududdagi uluş mamlakatdagi uluşga bölinadi: 1 dan yuqori bölsa, guruh bu yerda köproq jamlangan."},
-      classNote: {adaptive: "Rang oraliqlari uşbu tanlov uçun avtomatik belgilanadi, şu bois ranglar tanlovlar orasida taqqoslanmaydi; taqqoslaş uçun Qatʼiy rejimini tanlang.",
+      classNote: {adaptive: "Ranglar hududlarni faqat şu tanlov içida taqqoslaydi.",
         fixed: "Belgilangan çegaralar — ranglar uşbu körsatkiç böyiça guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.",
         continuous: "Uşbu tanlovning minimum va maksimumi orasidagi uzluksiz gradient — ranglar tanlovlar orasida taqqoslanmaydi.",
         quantile: "Uşbu tanlov uçun kvantil çegaralar (har sinfda teng hududlar) — ranglar tanlovlar orasida taqqoslanmaydi.",
@@ -204,7 +204,7 @@
         shannon: "Қиймат қанча юқори бўлса, хилма-хиллик шунча катта. Эълон қилинган гуруҳлар асосида: 2026 (8 гуруҳ) энг кам қийматни беради, 2021 (22 гуруҳ) билан таққосланмайди.",
         effective: "Шундай хилма-хилликни нечта тенг гуруҳ берган бўларди. Эълон қилинган гуруҳлар асосида: 2026 (8 гуруҳ) энг кам қийматни беради, 2021 (22 гуруҳ) билан таққосланмайди.",
         lq: "Ҳудуддаги улуш мамлакатдаги улушга бўлинади: 1 дан юқори бўлса, гуруҳ бу ерда кўпроқ жамланган."},
-      classNote: {adaptive: "Ранг оралиқлари ушбу танлов учун автоматик белгиланади, шу боис ранглар танловлар орасида таққосланмайди; таққослаш учун Қатъий режимини танланг.",
+      classNote: {adaptive: "Ранглар ҳудудларни фақат шу танлов ичида таққослайди.",
         fixed: "Белгиланган чегаралар — ранглар ушбу кўрсаткич бўйича гуруҳлар ва маълумотлар тўпламлари орасида таққосланади.",
         continuous: "Ушбу танловнинг минимум ва максимуми орасидаги узлуксиз градиэнт — ранглар танловлар орасида таққосланмайди.",
         quantile: "Ушбу танлов учун квантил чегаралар (ҳар синфда тенг ҳудудлар) — ранглар танловлар орасида таққосланмайди.",
@@ -238,7 +238,7 @@
         shannon: "Чем выше значение, тем больше разнообразие. По опубликованным группам: 2026 (8 групп) даёт минимальные значения, несопоставимые с 2021 (22 группы).",
         effective: "Сколько равных по размеру групп дали бы такое же разнообразие. По опубликованным группам: 2026 (8 групп) даёт минимальные значения, несопоставимые с 2021 (22 группы).",
         lq: "Доля в регионе, делённая на долю по стране: выше 1 — группа сосредоточена здесь сильнее."},
-      classNote: {adaptive: "Цветовые интервалы задаются автоматически для этой выборки, поэтому цвета нельзя сравнивать между выборками; для сравнения выберите «Фиксированная».",
+      classNote: {adaptive: "Цвета сравнивают регионы только внутри этой выборки.",
         fixed: "Фиксированные границы — цвета сопоставимы между группами и наборами данных для этого показателя.",
         continuous: "Непрерывный градиент между минимумом и максимумом этой выборки — цвета несопоставимы между выборками.",
         quantile: "Квантильные границы (равное число регионов в классе) для этой выборки — цвета несопоставимы между выборками.",
@@ -272,7 +272,7 @@
         shannon: "Mánis qansha joqarı bolsa, hár túrlilik sonsha úlken. Járiyalanǵan toparlar tiykarında: 2026 (8 topar) eń kem mánisti beredi, 2021 (22 topar) menen salıstırılmaydı.",
         effective: "Usınday hár túrlilikti neshe teń topar bergen bolar edi. Járiyalanǵan toparlar tiykarında: 2026 (8 topar) eń kem mánisti beredi, 2021 (22 topar) menen salıstırılmaydı.",
         lq: "Aymaqtaǵı úles mámlekettegi úleske bólinedi: 1 den joqarı bolsa, topar bul jerde kóbirek jıynalǵan."},
-      classNote: {adaptive: "Reń aralıqları usı tańlaw ushın avtomat belgilenedi, sonlıqtan reńler tańlawlar arasında salıstırılmaydı; salıstırıw ushın Turaqlı rejimin tańlań.",
+      classNote: {adaptive: "Reńler aymaqlardı tek usı tańlaw ishinde salıstıradı.",
         fixed: "Belgilengen shegaralar — reńler bul kórsetkish boyınsha toparlar hám maǵlıwmatlar toplamları arasında salıstırıladı.",
         continuous: "Bul tańlawdıń minimumı hám maksimumı arasındaǵı úzliksiz gradient — reńler tańlawlar arasında salıstırılmaydı.",
         quantile: "Bul tańlaw ushın kvantil shegaralar (hár klassta teń aymaqlar) — reńler tańlawlar arasında salıstırılmaydı.",
@@ -415,12 +415,9 @@
         opt.textContent = data.labels[opt.value] + (ok ? "" : T.nsp);
       });
     }
-    function sourceHtml(dsKey, mode) {
-      var base = (SOURCES_I18N[LANG] || SOURCES)[dsKey];
-      if (mode === "count") base = base.replace(T.shareRegion, T.countRegion);
-      return "<p class=\"source\">" + base +
-        " · <a href=\"" + prefix + "about/#sources\">" +
-        (ABOUT[LANG] || ABOUT.en) + "</a></p>";
+    function sourceHtml() {
+      // One citation per page (server-rendered at the foot).
+      return "";
     }
     function compute(dsKey, gid, mode) {
       var ds = data.datasets[dsKey], values = {}, extra = {};

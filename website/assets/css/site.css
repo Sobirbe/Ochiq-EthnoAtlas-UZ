@@ -980,3 +980,5 @@ h3{margin:1.7rem 0 .5rem}
   min-width:1.75rem;min-height:1.75rem;text-align:center;color:var(--accent)}
 .measures summary::-webkit-details-marker{display:none}
 .measures[open]{display:block;margin:.2rem 0 0;font-size:.85rem}
+.method{margin:.6rem 0;font-size:.92rem}
+.method>summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:1.75rem}
