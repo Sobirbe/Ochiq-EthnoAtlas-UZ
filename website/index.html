@@ -58,6 +58,7 @@
 <p class="hero-subtitle">Explore how Uzbekistan's ethnic composition has been counted and named since 1926.</p>
 <p class="hero-slogan">One homeland, many peoples</p>
 </section>
+<ul class="headlines"><li><a href="communities/uzbek/"><strong>89.4%</strong><span>Uzbeks in the 2026 census</span></a></li><li><a href="trends/"><strong>8.3% → 1.6%</strong><span>Russian share, 1989 to 2026</span></a></li><li><a href="analysis/#diversity"><strong>Republic of Karakalpakstan</strong><span>Most diverse region, 2026</span></a></li></ul>
 
 <section class="map-block" id="home-map-block" aria-labelledby="home-map-h">
 <h2 id="home-map-h">Ethnic composition of Uzbekistan</h2>
@@ -80,12 +81,12 @@
 <summary>Map settings</summary>
 <div class="map-advanced-grid">
   <div><label for="home-map-classification">Classification</label>
-  <select id="home-map-classification" title="Adaptive (Jenks)">
-    <option value="adaptive" selected>Adaptive (Jenks)</option>
+  <select id="home-map-classification" title="Automatic">
+    <option value="adaptive" selected>Automatic</option>
     <option value="fixed">Fixed (comparable)</option>
-    <option value="continuous">Continuous gradient</option>
-    <option value="quantile">Quantile</option>
-    <option value="equal">Equal interval</option>
+    <option value="continuous">Smooth shading</option>
+    <option value="quantile">Equal number of regions</option>
+    <option value="equal">Equal steps</option>
   </select></div>
   <div><label for="home-map-region-search">Find a region</label>
   <input id="home-map-region-search" type="search" list="home-map-regions"
@@ -139,7 +140,7 @@
 <div><dt>Population</dt><dd>39,047,321</dd></div>
 <div><dt>Reference date</dt><dd>15 January 2026</dd></div>
 <div><dt><span>Selected group</span>: <span>Uzbeks</span></dt><dd>34,901,261 (89.4%)</dd></div>
-<div><dt>Diversity</dt><dd>F 0.199 · H 0.525 · 1.69 (k=8)</dd></div>
+<div><dt>Chance two residents differ in ethnicity</dt><dd>19.9%<details class="measures"><summary aria-label="F, H, k">ⓘ</summary><span>F 0.199 · H 0.525 · 1.69 (k=8)</span></details></dd></div>
 </dl>
 <h4>Leading published communities</h4>
 <ol class="top-list"><li><span>Uzbeks</span> — 89.4% (34,901,261)</li><li><span>Tajiks</span> — 3.3% (1,276,941)</li><li><span>Karakalpaks</span> — 2.2% (841,397)</li></ol>
@@ -157,7 +158,7 @@
 <li class="legend-aral"><span class="swatch aral-bed-swatch"></span>Exposed Aral bed</li>
 </ul>
 <ol class="map-rank" id="home-map-rank"></ol>
-<p class="map-legend-note" id="home-map-class-note">Adaptive breaks for this group — colours are not comparable across groups or datasets; choose Fixed to compare.</p>
+<p class="map-legend-note" id="home-map-class-note">Colour bands are set automatically for this group — colours are not comparable across groups or datasets; choose Fixed to compare.</p>
 <p class="map-legend-note" id="home-map-mode-note"></p>
 <p class="source">Boundaries: candidate research boundaries, not official administrative boundaries.</p>
 <div id="home-map-source"><p class="source"><span>2026 Census (final) · 15 Jan 2026</span> · <span>Share of each region's population</span> · <span>National total</span>: <span>39,047,321</span> · <a href="about/#sources">About</a></p></div>

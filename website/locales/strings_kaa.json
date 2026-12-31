@@ -2984,5 +2984,15 @@
  "● census · □ 2021 administrative estimate (not a census) · — not separately published. Markers are equally spaced by observation and are never connected: territory and classification differ between observations, so the gaps carry no values.": "● xalıq sanawı · □ 2021-jılǵı administrativ bahalaw (xalıq sanawı emes) · — ayrım járiyalanbaǵan. Belgiler baqlaw boyınsha teń aralıqta jaylasqan hám hesh qashan tutaspaǵan: aymaq hám klassifikaciya baqlawlar arasında parıq qıladı, sonlıqtan boslıqlarda mánisler joq.",
  "2021 administrative estimate and 2026 census side by side": "2021-jılǵı administrativ bahalaw hám 2026-jılǵı xalıq sanawı qatar",
  "The 2021 estimate and the 2026 census are different measurements with different coverage and category lists. A difference between them is not measured demographic change, so no difference column is shown.": "2021-jılǵı bahalaw menen 2026-jılǵı xalıq sanawı — qamtıwı hám kategoriyalar dizimi hár túrli bólek ólshewler. Olardıń ayırması ólshengen demografiyalıq ózgeris emes, sonlıqtan ayırma baǵanası kórsetilmeydi.",
- "Scrollable table: 2021 administrative estimate and 2026 census side by side": "Aylantırılatuǵın keste: 2021-jılǵı administrativ bahalaw hám 2026-jılǵı xalıq sanawı qatar"
+ "Scrollable table: 2021 administrative estimate and 2026 census side by side": "Aylantırılatuǵın keste: 2021-jılǵı administrativ bahalaw hám 2026-jılǵı xalıq sanawı qatar",
+ "Automatic": "Avtomat",
+ "Smooth shading": "Tegis boyaw",
+ "Equal number of regions": "Aymaqlar sanı teń",
+ "Equal steps": "Teń aralıqlar",
+ "Chance two residents differ in ethnicity": "Eki adamnıń hár túrli millet bolıw itimalı",
+ "F, H, k": "F, H, k",
+ "Uzbeks in the 2026 census": "2026-jılǵı sanaqta ózbekler",
+ "Russian share, 1989 to 2026": "Ruslar úlesi, 1989–2026",
+ "Most diverse region, 2026": "Eń hár túrli aymaq, 2026",
+ "Colour bands are set automatically for this group — colours are not comparable across groups or datasets; choose Fixed to compare.": "Reń aralıqları usı topar ushın avtomat belgilenedi — reńler toparlar hám toplamlar arasında salıstırılmaydı; salıstırıw ushın Turaqlı rejimin tańlań."
 }

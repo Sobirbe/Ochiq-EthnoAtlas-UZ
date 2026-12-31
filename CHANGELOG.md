@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-31 — Plain wording, panel labels, Home headline figures
+
+- Region panel: the share of a group living in the region now reads as label
+  then value.
+- Diversity shown as the chance that two residents differ in ethnicity; F, H,
+  effective number and k are folded behind an info button.
+- "Jenks" and formula notes replaced with plain wording in all five languages
+  (new strings need human review).
+- Home: three headline figures above the map, linked to their evidence.
+
 ## 2026-12-31 — How ethnicity was recorded (English and Russian only)
 
 - About page note on recording rules in 1926, 1939–1989, 2021 and 2026, with

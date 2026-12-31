@@ -2984,5 +2984,15 @@
  "● census · □ 2021 administrative estimate (not a census) · — not separately published. Markers are equally spaced by observation and are never connected: territory and classification differ between observations, so the gaps carry no values.": "● перепись · □ административная оценка 2021 года (не перепись) · — отдельно не опубликовано. Маркеры равномерно расположены по наблюдениям и никогда не соединены: территория и классификация различаются между наблюдениями, поэтому пробелы не несут значений.",
  "2021 administrative estimate and 2026 census side by side": "Административная оценка 2021 г. и перепись 2026 г. рядом",
  "The 2021 estimate and the 2026 census are different measurements with different coverage and category lists. A difference between them is not measured demographic change, so no difference column is shown.": "Оценка 2021 г. и перепись 2026 г. — разные измерения с разным охватом и списками категорий. Разница между ними не является измеренным демографическим изменением, поэтому столбец разницы не показан.",
- "Scrollable table: 2021 administrative estimate and 2026 census side by side": "Прокручиваемая таблица: Административная оценка 2021 г. и перепись 2026 г. рядом"
+ "Scrollable table: 2021 administrative estimate and 2026 census side by side": "Прокручиваемая таблица: Административная оценка 2021 г. и перепись 2026 г. рядом",
+ "Automatic": "Автоматически",
+ "Smooth shading": "Плавная заливка",
+ "Equal number of regions": "Поровну регионов",
+ "Equal steps": "Равные шаги",
+ "Chance two residents differ in ethnicity": "Вероятность, что два жителя разной национальности",
+ "F, H, k": "F, H, k",
+ "Uzbeks in the 2026 census": "Узбеки по переписи 2026 года",
+ "Russian share, 1989 to 2026": "Доля русских, 1989–2026",
+ "Most diverse region, 2026": "Самый разнообразный регион, 2026",
+ "Colour bands are set automatically for this group — colours are not comparable across groups or datasets; choose Fixed to compare.": "Цветовые интервалы задаются автоматически для этой группы — цвета несопоставимы между группами и наборами данных; для сравнения выберите «Фиксированная»."
 }

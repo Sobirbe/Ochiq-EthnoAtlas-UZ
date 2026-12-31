@@ -132,19 +132,19 @@
         count: "Proportional circles at each region's label point; circle area encodes the count. Not a dot-density map: no settlement locations are shown.",
         largest: "Shading is the largest published group's share. “Other ethnic groups (aggregated)” is a residual of unpublished groups, never a single community.",
         second: "Shading is the second-largest published group's share. “Other ethnic groups (aggregated)” is a residual, never a single community.",
-        fractionalisation: "F = 1 − Σs² on as-published categories; 2026 (k=8) is a truncation lower bound and is not comparable with 2021 (k=22).",
-        shannon: "H = −Σs ln s on as-published categories; 2026 (k=8) is a truncation lower bound and is not comparable with 2021 (k=22).",
-        effective: "exp(H): equally sized groups with the same diversity, on as-published categories (2026 k=8 truncation lower bound; not comparable with 2021 k=22).",
-        lq: "Regional share divided by national share. Diverging scale centred near 1: above 1 = more concentrated than nationally."},
-      classNote: {adaptive: "Adaptive Jenks breaks for this selection — colours are not comparable across selections; choose Fixed to compare.",
+        fractionalisation: "Chance that two residents differ in ethnicity. Uses the published groups: 2026 (8 groups) gives minimum values, not comparable with 2021 (22 groups).",
+        shannon: "Higher values mean more diversity. Uses the published groups: 2026 (8 groups) gives minimum values, not comparable with 2021 (22 groups).",
+        effective: "How many equal-sized groups would give the same diversity. Uses the published groups: 2026 (8 groups) gives minimum values, not comparable with 2021 (22 groups).",
+        lq: "Regional share divided by national share: above 1 means the group is more concentrated here than in the country."},
+      classNote: {adaptive: "Colour bands are set automatically for this selection, so colours cannot be compared across selections; choose Fixed to compare.",
         fixed: "Fixed breaks — colours are comparable across groups and datasets for this indicator.",
         continuous: "Continuous gradient between the minimum and maximum of this selection — colours are not comparable across selections.",
         quantile: "Quantile breaks (equal numbers of regions per class) for this selection — colours are not comparable across selections.",
         equal: "Equal-interval breaks between the minimum and maximum of this selection — colours are not comparable across selections."},
       aggregated: "Other ethnic groups (aggregated)",
       population: "Population", referenceDate: "Reference date",
-      selectedGroup: "Selected group", ofNational: "of the group's national total lives here",
-      lqLabel: "Relative concentration", diversity: "Diversity",
+      selectedGroup: "Selected group", ofNational: "Share of the whole group living here",
+      lqLabel: "Relative concentration", diversity: "Chance two residents differ in ethnicity",
       leading: "Leading published communities",
       urbanSex: "Urban share and sex ratio (national, 2026)",
       urban: "urban", womenPer100: "women per 100 men",
@@ -166,19 +166,19 @@
         count: "Har bir hudud yorliği nuqtasidagi mutanosib doiralar; doira maydoni sonni bildiradi. Bu nuqta-zichlik xaritasi emas: yaşaş joylari körsatilmaydi.",
         largest: "Soyalanış — eng katta eʼlon qilingan guruh uluşi. “Boşqa etnik guruhlar (jami)” eʼlon qilinmagan guruhlar qoldiği, heç qaçan bitta jamoa emas.",
         second: "Soyalanış — ikkinçi eng katta eʼlon qilingan guruh uluşi. “Boşqa etnik guruhlar (jami)” qoldiq, heç qaçan bitta jamoa emas.",
-        fractionalisation: "F = 1 − Σs² eʼlon qilingan kategoriyalar böyiça; 2026 (k=8) qisqartirişning quyi chegarasi va 2021 (k=22) bilan taqqoslanmaydi.",
-        shannon: "H = −Σs ln s eʼlon qilingan kategoriyalar böyiça; 2026 (k=8) qisqartirişning quyi chegarasi va 2021 (k=22) bilan taqqoslanmaydi.",
-        effective: "exp(H): bir xil xilma-xillikka ega teng ölçamli guruhlar, eʼlon qilingan kategoriyalar böyiça (2026 k=8 quyi chegara; 2021 k=22 bilan taqqoslanmaydi).",
-        lq: "Hududiy uluşning milliy uluşga nisbati. 1 atrofida markazlaşgan divergensiya şkalasi: 1 dan yuqori = mamlakatga nisbatan köproq jamlangan."},
-      classNote: {adaptive: "Uşbu tanlov uçun moslaşuvçan Jenks çegaralari — ranglar tanlovlar orasida taqqoslanmaydi; taqqoslaş uçun Qatʼiy rejimini tanlang.",
+        fractionalisation: "Ikki kişi turli millatdan böliş ehtimoli. Eʼlon qilingan guruhlar asosida: 2026 (8 guruh) eng kam qiymatni beradi, 2021 (22 guruh) bilan taqqoslanmaydi.",
+        shannon: "Qiymat qança yuqori bölsa, xilma-xillik şunça katta. Eʼlon qilingan guruhlar asosida: 2026 (8 guruh) eng kam qiymatni beradi, 2021 (22 guruh) bilan taqqoslanmaydi.",
+        effective: "Şunday xilma-xillikni neçta teng guruh bergan bölardi. Eʼlon qilingan guruhlar asosida: 2026 (8 guruh) eng kam qiymatni beradi, 2021 (22 guruh) bilan taqqoslanmaydi.",
+        lq: "Hududdagi uluş mamlakatdagi uluşga bölinadi: 1 dan yuqori bölsa, guruh bu yerda köproq jamlangan."},
+      classNote: {adaptive: "Rang oraliqlari uşbu tanlov uçun avtomatik belgilanadi, şu bois ranglar tanlovlar orasida taqqoslanmaydi; taqqoslaş uçun Qatʼiy rejimini tanlang.",
         fixed: "Belgilangan çegaralar — ranglar uşbu körsatkiç böyiça guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.",
         continuous: "Uşbu tanlovning minimum va maksimumi orasidagi uzluksiz gradient — ranglar tanlovlar orasida taqqoslanmaydi.",
         quantile: "Uşbu tanlov uçun kvantil çegaralar (har sinfda teng hududlar) — ranglar tanlovlar orasida taqqoslanmaydi.",
         equal: "Uşbu tanlovning minimum va maksimumi orasidagi teng interval çegaralari — ranglar tanlovlar orasida taqqoslanmaydi."},
       aggregated: "Boşqa etnik guruhlar (jami)",
       population: "Aholi", referenceDate: "Hisob sanasi",
-      selectedGroup: "Tanlangan guruh", ofNational: "guruhning mamlakat böyiça jami sonidan şu yerda yaşaydi",
-      lqLabel: "Nisbiy jamlanganlik", diversity: "Xilma-xillik",
+      selectedGroup: "Tanlangan guruh", ofNational: "Butun guruhning şu yerda yaşaydigan uluşi",
+      lqLabel: "Nisbiy jamlanganlik", diversity: "Ikki kişi turli millatdan böliş ehtimoli",
       leading: "Yetakçi eʼlon qilingan jamoalar",
       urbanSex: "Şahar uluşi va jins nisbati (milliy, 2026)",
       urban: "şahar", womenPer100: "100 erkakka ayollar",
@@ -200,19 +200,19 @@
         count: "Ҳар бир ҳудуд ёрлиғи нуқтасидаги мутаносиб доиралар; доира майдони сонни билдиради. Бу нуқта-зичлик харитаси эмас: яшаш жойлари кўрсатилмайди.",
         largest: "Сояланıш — энг катта эълон қилинган гуруҳ улуши. “Бошқа этник гуруҳлар (жами)” эълон қилинмаган гуруҳлар қолдиғи, ҳеч қачан битта жамоа эмас.",
         second: "Сояланıш — иккинчи энг катта эълон қилинган гуруҳ улуши. “Бошқа этник гуруҳлар (жами)” қолдиқ, ҳеч қачан битта жамоа эмас.",
-        fractionalisation: "Ф = 1 − Σс² эълон қилинган категориялар бўйича; 2026 (к=8) қисқартиришнинг қуйи чегараси ва 2021 (к=22) билан таққосланмайди.",
-        shannon: "Ҳ = −Σс лн с эълон қилинган категориялар бўйича; 2026 (к=8) қисқартиришнинг қуйи чегараси ва 2021 (к=22) билан таққосланмайди.",
-        effective: "эхп(Ҳ): бир хил хилма-хилликка эга тенг ўлчамли гуруҳлар, эълон қилинган категориялар бўйича (2026 к=8 қуйи чегара; 2021 к=22 билан таққосланмайди).",
-        lq: "Ҳудудий улушнинг миллий улушга нисбати. 1 атрофида марказлашган дивергенция шкаласи: 1 дан юқори = мамлакатга нисбатан кўпроқ жамланган."},
-      classNote: {adaptive: "Ушбу танлов учун мослашувчан Дженкс чегаралари — ранглар танловлар орасида таққосланмайди; таққослаш учун Қатъий режимини танланг.",
+        fractionalisation: "Икки киши турли миллатдан бўлиш эҳтимоли. Эълон қилинган гуруҳлар асосида: 2026 (8 гуруҳ) энг кам қийматни беради, 2021 (22 гуруҳ) билан таққосланмайди.",
+        shannon: "Қиймат қанча юқори бўлса, хилма-хиллик шунча катта. Эълон қилинган гуруҳлар асосида: 2026 (8 гуруҳ) энг кам қийматни беради, 2021 (22 гуруҳ) билан таққосланмайди.",
+        effective: "Шундай хилма-хилликни нечта тенг гуруҳ берган бўларди. Эълон қилинган гуруҳлар асосида: 2026 (8 гуруҳ) энг кам қийматни беради, 2021 (22 гуруҳ) билан таққосланмайди.",
+        lq: "Ҳудуддаги улуш мамлакатдаги улушга бўлинади: 1 дан юқори бўлса, гуруҳ бу ерда кўпроқ жамланган."},
+      classNote: {adaptive: "Ранг оралиқлари ушбу танлов учун автоматик белгиланади, шу боис ранглар танловлар орасида таққосланмайди; таққослаш учун Қатъий режимини танланг.",
         fixed: "Белгиланган чегаралар — ранглар ушбу кўрсаткич бўйича гуруҳлар ва маълумотлар тўпламлари орасида таққосланади.",
         continuous: "Ушбу танловнинг минимум ва максимуми орасидаги узлуксиз градиэнт — ранглар танловлар орасида таққосланмайди.",
         quantile: "Ушбу танлов учун квантил чегаралар (ҳар синфда тенг ҳудудлар) — ранглар танловлар орасида таққосланмайди.",
         equal: "Ушбу танловнинг минимум ва максимуми орасидаги тенг интервал чегаралари — ранглар танловлар орасида таққосланмайди."},
       aggregated: "Бошқа этник гуруҳлар (жами)",
       population: "Аҳоли", referenceDate: "Ҳисоб санаси",
-      selectedGroup: "Танланган гуруҳ", ofNational: "гуруҳнинг мамлакат бўйича жами сонидан шу ерда яшайди",
-      lqLabel: "Нисбий жамланганлик", diversity: "Хилма-хиллик",
+      selectedGroup: "Танланган гуруҳ", ofNational: "Бутун гуруҳнинг шу ерда яшайдиган улуши",
+      lqLabel: "Нисбий жамланганлик", diversity: "Икки киши турли миллатдан бўлиш эҳтимоли",
       leading: "Етакчи эълон қилинган жамоалар",
       urbanSex: "Шаҳар улуши ва жинс нисбати (миллий, 2026)",
       urban: "шаҳар", womenPer100: "100 эркакка аёллар",
@@ -234,19 +234,19 @@
         count: "Пропорциональные круги в точке подписи каждого региона; площадь круга кодирует численность. Это не карта точечной плотности: места поселений не показаны.",
         largest: "Заливка — доля крупнейшей опубликованной группы. «Другие этнические группы (агрегировано)» — остаток неопубликованных групп, никогда не одна община.",
         second: "Заливка — доля второй по величине опубликованной группы. «Другие этнические группы (агрегировано)» — остаток, никогда не одна община.",
-        fractionalisation: "F = 1 − Σs² по опубликованным категориям; 2026 (k=8) — нижняя граница из-за усечения, несопоставима с 2021 (k=22).",
-        shannon: "H = −Σs ln s по опубликованным категориям; 2026 (k=8) — нижняя граница из-за усечения, несопоставима с 2021 (k=22).",
-        effective: "exp(H): равные по размеру группы с тем же разнообразием, по опубликованным категориям (2026 k=8 — нижняя граница; несопоставимо с 2021 k=22).",
-        lq: "Региональная доля, делённая на национальную. Расходящаяся шкала с центром около 1: выше 1 = концентрация выше, чем по стране."},
-      classNote: {adaptive: "Адаптивные границы Дженкса для этой выборки — цвета несопоставимы между выборками; для сравнения выберите «Фиксированная».",
+        fractionalisation: "Вероятность, что два жителя разной национальности. По опубликованным группам: 2026 (8 групп) даёт минимальные значения, несопоставимые с 2021 (22 группы).",
+        shannon: "Чем выше значение, тем больше разнообразие. По опубликованным группам: 2026 (8 групп) даёт минимальные значения, несопоставимые с 2021 (22 группы).",
+        effective: "Сколько равных по размеру групп дали бы такое же разнообразие. По опубликованным группам: 2026 (8 групп) даёт минимальные значения, несопоставимые с 2021 (22 группы).",
+        lq: "Доля в регионе, делённая на долю по стране: выше 1 — группа сосредоточена здесь сильнее."},
+      classNote: {adaptive: "Цветовые интервалы задаются автоматически для этой выборки, поэтому цвета нельзя сравнивать между выборками; для сравнения выберите «Фиксированная».",
         fixed: "Фиксированные границы — цвета сопоставимы между группами и наборами данных для этого показателя.",
         continuous: "Непрерывный градиент между минимумом и максимумом этой выборки — цвета несопоставимы между выборками.",
         quantile: "Квантильные границы (равное число регионов в классе) для этой выборки — цвета несопоставимы между выборками.",
         equal: "Равноинтервальные границы между минимумом и максимумом этой выборки — цвета несопоставимы между выборками."},
       aggregated: "Другие этнические группы (агрегировано)",
       population: "Население", referenceDate: "Дата учёта",
-      selectedGroup: "Выбранная группа", ofNational: "от общей численности группы по стране живёт здесь",
-      lqLabel: "Относительная концентрация", diversity: "Разнообразие",
+      selectedGroup: "Выбранная группа", ofNational: "Доля всей группы, живущая здесь",
+      lqLabel: "Относительная концентрация", diversity: "Вероятность, что два жителя разной национальности",
       leading: "Ведущие опубликованные общины",
       urbanSex: "Доля городского населения и соотношение полов (по стране, 2026)",
       urban: "городское", womenPer100: "женщин на 100 мужчин",
@@ -268,19 +268,19 @@
         count: "Hár bir aymaq belgisi noqatındaǵı proporcional sheńberler; sheńber maydanı sandı bildiredi. Bul noqat-tıǵızlıq kartası emes: jasaw orınları kórsetilmeydi.",
         largest: "Reńlew — eń úlken járiyalanǵan topar úlesi. “Basqa etnikalıq toparlar (jámi)” járiyalanbaǵan toparlar qaldıǵı, hesh qashan bir jámáát emes.",
         second: "Reńlew — ekinshi eń úlken járiyalanǵan topar úlesi. “Basqa etnikalıq toparlar (jámi)” qaldıq, hesh qashan bir jámáát emes.",
-        fractionalisation: "F = 1 − Σs² járiyalanǵan kategoriyalar boyınsha; 2026 (k=8) qısqartıwdıń tómengi shegarası hám 2021 (k=22) menen salıstırılmaydı.",
-        shannon: "H = −Σs ln s járiyalanǵan kategoriyalar boyınsha; 2026 (k=8) qısqartıwdıń tómengi shegarası hám 2021 (k=22) menen salıstırılmaydı.",
-        effective: "exp(H): birdey hár túrlilikke iye teń ólshemli toparlar, járiyalanǵan kategoriyalar boyınsha (2026 k=8 tómengi shegara; 2021 k=22 menen salıstırılmaydı).",
-        lq: "Aymaqlıq úlestiń milliy úleske qatnası. 1 átirapında oraylasqan divergenciya shkalası: 1 den joqarı = mámleketke qaraǵanda kóbirek jıynalǵan."},
-      classNote: {adaptive: "Bul tańlaw ushın beyimlesiwshi Jenks shegaraları — reńler tańlawlar arasında salıstırılmaydı; salıstırıw ushın Turaqlı rejimin tańlań.",
+        fractionalisation: "Eki adamnıń hár túrli millet bolıw itimalı. Járiyalanǵan toparlar tiykarında: 2026 (8 topar) eń kem mánisti beredi, 2021 (22 topar) menen salıstırılmaydı.",
+        shannon: "Mánis qansha joqarı bolsa, hár túrlilik sonsha úlken. Járiyalanǵan toparlar tiykarında: 2026 (8 topar) eń kem mánisti beredi, 2021 (22 topar) menen salıstırılmaydı.",
+        effective: "Usınday hár túrlilikti neshe teń topar bergen bolar edi. Járiyalanǵan toparlar tiykarında: 2026 (8 topar) eń kem mánisti beredi, 2021 (22 topar) menen salıstırılmaydı.",
+        lq: "Aymaqtaǵı úles mámlekettegi úleske bólinedi: 1 den joqarı bolsa, topar bul jerde kóbirek jıynalǵan."},
+      classNote: {adaptive: "Reń aralıqları usı tańlaw ushın avtomat belgilenedi, sonlıqtan reńler tańlawlar arasında salıstırılmaydı; salıstırıw ushın Turaqlı rejimin tańlań.",
         fixed: "Belgilengen shegaralar — reńler bul kórsetkish boyınsha toparlar hám maǵlıwmatlar toplamları arasında salıstırıladı.",
         continuous: "Bul tańlawdıń minimumı hám maksimumı arasındaǵı úzliksiz gradient — reńler tańlawlar arasında salıstırılmaydı.",
         quantile: "Bul tańlaw ushın kvantil shegaralar (hár klassta teń aymaqlar) — reńler tańlawlar arasında salıstırılmaydı.",
         equal: "Bul tańlawdıń minimumı hám maksimumı arasındaǵı teń interval shegaraları — reńler tańlawlar arasında salıstırılmaydı."},
       aggregated: "Basqa etnikalıq toparlar (jámi)",
       population: "Xalıq", referenceDate: "Esap sánesi",
-      selectedGroup: "Tańlanǵan topar", ofNational: "topardıń mámleket boyınsha jámi sanınan usı jerde jasaydı",
-      lqLabel: "Salıstırmalı jıynalǵanlıq", diversity: "Hár túrlilik",
+      selectedGroup: "Tańlanǵan topar", ofNational: "Pútkil toparınıń usı jerde jasaytuǵın úlesi",
+      lqLabel: "Salıstırmalı jıynalǵanlıq", diversity: "Eki adamnıń hár túrli millet bolıw itimalı",
       leading: "Jetekshi járiyalanǵan jámáátler",
       urbanSex: "Qala úlesi hám jınıs qatnası (milliy, 2026)",
       urban: "qala", womenPer100: "100 erkekke hayallar",
@@ -756,6 +756,11 @@
           location.hash);
       } catch (e) { /* file:// or stub: sharing is optional */ }
     }
+    function measures(f, h, eff, k) {
+      return "<details class=\"measures\"><summary aria-label=\"F, H, k\">ⓘ</summary>" +
+        "F " + dec(f, 3) + " · H " + dec(h, 3) + " · " + dec(eff, 2) +
+        " (k=" + k + ")</details>";
+    }
     function fillNational() {
       // Default panel (3.0): national summary, always visible.
       if (!panel) return;
@@ -788,10 +793,9 @@
           share(100 * ds.national[gid] / ds.denominator) +
           "%)</dd></div>";
       }
-      html += "<div><dt>" + T2.diversity + "</dt><dd>F " +
-        dec(f, 3) + " · H " + dec(h, 3) + " · " +
-        dec(Math.exp(h), 2) + " (k=" + shares.length +
-        ")</dd></div></dl>" +
+      html += "<div><dt>" + T2.diversity + "</dt><dd>" + share(100 * f) +
+        "%" + measures(f, h, Math.exp(h), shares.length) +
+        "</dd></div></dl>" +
         "<h4>" + T2.leading + "</h4><ol class=\"top-list\">" +
         leading.map(function (g) {
           return "<li>" + esc(groupLabel(data, g.gid)) + " — " +
@@ -830,8 +834,8 @@
         html += "<div><dt>" + T2.selectedGroup + ": " +
           esc(groupLabel(data, gid)) + "</dt><dd>" + fmt(cell[0]) +
           " (" + share(cell[1]) + "%)</dd></div>" +
-          "<div><dt>" + share(100 * cell[0] / natTotal) + "%</dt><dd>" +
-          T2.ofNational + "</dd></div>" +
+          "<div><dt>" + T2.ofNational + "</dt><dd>" +
+          share(100 * cell[0] / natTotal) + "%</dd></div>" +
           "<div><dt>" + T2.lqLabel + "</dt><dd>" + dec(lq, 2) +
           "</dd></div>";
       } else {
@@ -839,9 +843,8 @@
           esc(data.labels[gid]) + "</dt><dd><span class=\"missing\">" +
           T.nsp.replace(/^ \(|\)$/g, "") + "</span></dd></div>";
       }
-      html += "<div><dt>" + T2.diversity + "</dt><dd>F " + dec(d.f, 3) +
-        " · H " + dec(d.h, 3) + " · " + dec(d.eff, 2) +
-        " (k=" + d.k + ")</dd></div></dl>" +
+      html += "<div><dt>" + T2.diversity + "</dt><dd>" + share(100 * d.f) +
+        "%" + measures(d.f, d.h, d.eff, d.k) + "</dd></div></dl>" +
         "<h4>" + T2.leading + "</h4><ol class=\"top-list\">" +
         leading.map(function (g) {
           return "<li>" + esc(groupLabel(data, g.gid)) + " — " +

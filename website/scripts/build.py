@@ -380,18 +380,18 @@ def legend_edges(edges, measure):
 
 def classification_control(uid):
     return f"""<div><label for="{uid}-classification">Classification</label>
-  <select id="{uid}-classification" title="Adaptive (Jenks)">
-    <option value="adaptive" selected>Adaptive (Jenks)</option>
+  <select id="{uid}-classification" title="Automatic">
+    <option value="adaptive" selected>Automatic</option>
     <option value="fixed">Fixed (comparable)</option>
-    <option value="continuous">Continuous gradient</option>
-    <option value="quantile">Quantile</option>
-    <option value="equal">Equal interval</option>
+    <option value="continuous">Smooth shading</option>
+    <option value="quantile">Equal number of regions</option>
+    <option value="equal">Equal steps</option>
   </select></div>"""
 
 
-ADAPTIVE_NOTE = ("Adaptive breaks for this group — colours are not "
-                 "comparable across groups or datasets; choose Fixed "
-                 "to compare.")
+ADAPTIVE_NOTE = ("Colour bands are set automatically for this group — "
+                 "colours are not comparable across groups or datasets; "
+                 "choose Fixed to compare.")
 FIXED_NOTE = ("Fixed breaks — colours are comparable across groups "
               "and datasets.")
 
@@ -507,7 +507,7 @@ def national_panel_body(depth):
 <div><dt>Population</dt><dd>{fmt(NSC["denominator"])}</dd></div>
 <div><dt>Reference date</dt><dd>{esc(NSC["reference_date"])}</dd></div>
 <div><dt><span>Selected group</span>: <span>Uzbeks</span></dt><dd>{fmt(uz["count"])} ({share(uz["share_pct"])}%)</dd></div>
-<div><dt>Diversity</dt><dd>F {f:.3f} · H {h:.3f} · {eff:.2f} (k={k})</dd></div>
+<div><dt>Chance two residents differ in ethnicity</dt><dd>{share(100 * f)}%<details class="measures"><summary aria-label="F, H, k">ⓘ</summary><span>F {f:.3f} · H {h:.3f} · {eff:.2f} (k={k})</span></details></dd></div>
 </dl>
 <h4>Leading published communities</h4>
 <ol class="top-list">{items}</ol>
@@ -1561,6 +1561,28 @@ def featured_findings():
             f'<a href="__ABOUT_SOURCES__">About</a></p>')
 
 
+def headlines():
+    """Three headline figures above the Home map, each a link to
+    its evidence. Values are computed from the published data."""
+    c1989 = max(HIST_CENSUSES, key=lambda c: c["year"])
+    ru_1989 = next(r["share_pct"] for r in c1989["rows"]
+                   if r["group_id"] == "eth_russian")
+    most = max(REGIONS, key=lambda r: _diversity(NSC, r)[0])
+    cards = [
+        (f'{share(NSC["national"]["eth_uzbek"]["share_pct"])}%',
+         "Uzbeks in the 2026 census", "communities/uzbek/"),
+        (f'{share(ru_1989)}% → '
+         f'{share(NSC["national"]["eth_russian"]["share_pct"])}%',
+         "Russian share, 1989 to 2026", "trends/"),
+        (esc(most), "Most diverse region, 2026", "analysis/#diversity"),
+    ]
+    items = "".join(
+        f'<li><a href="{href}"><strong>{value}</strong>'
+        f'<span>{esc(label)}</span></a></li>'
+        for value, label, href in cards)
+    return f'<ul class="headlines">{items}</ul>'
+
+
 def home():
     body = f"""
 <section class="hero">
@@ -1568,6 +1590,7 @@ def home():
 <p class="hero-subtitle">Explore how Uzbekistan's ethnic composition has been counted and named since 1926.</p>
 <p class="hero-slogan">One homeland, many peoples</p>
 </section>
+{headlines()}
 {territorial_map("home-map", 0)}
 {featured_findings()}
 {key_stats()}
