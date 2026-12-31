@@ -269,8 +269,24 @@ def rewrite_links(raw, lang, rel):
     return re.sub(r'\b(href|src)="([^"]*)"', repl, raw)
 
 
+# Owner instruction 2026-12-31: this note appears in English and Russian only.
+NOTE_RE = re.compile(r"<!--ethnicity-note-->.*?<!--/ethnicity-note-->\n", re.S)
+NOTE_RU = """<h3 id="ethnicity-recording">Как фиксировалась этническая принадлежность</h3>
+<p>Национальность (<em>миллат</em>) — отдельный вопрос, не совпадающий с гражданством и родным языком.</p>
+<ul>
+<li><strong>Перепись 1926 года:</strong> спрашивали о народности (племенном, этнографическом происхождении). Инструкция оставляла определение самому опрашиваемому и запрещала переделывать его ответ; если он затруднялся ответить, предпочтение отдавалось народности матери (<a href="https://www.demoscope.ru/weekly/2006/0267/arxiv04.php">инструкция</a>).</li>
+<li><strong>Переписи 1939–1989 годов:</strong> национальность записывалась по принципу самоопределения (<a href="https://www.demoscope.ru/weekly/2008/0319/tema01.php">обзор «Демоскоп Weekly»</a>).</li>
+<li><strong>Административная оценка 2021 года:</strong> это не перепись. Описания того, как в этом наборе данных определялась национальность, мы не нашли.</li>
+<li><strong>Перепись 2026 года:</strong> национальность указана по самоопределению (<a href="https://aholi.stat.uz/ru/66-poleznaya-informatsiya/386-voprosy-i-otvety-po-perepisi-naseleniya">Национальный комитет по статистике</a>). По статье 23 <a href="https://lex.uz/ru/docs/4766085">Закона «О переписи населения»</a> переписные листы заполняются со слов респондентов; за отсутствующих и несовершеннолетних отвечают взрослые члены домохозяйства; при отказе отвечать лист заполняется по данным органов самоуправления граждан или местных органов исполнительной власти.</li>
+</ul>
+<p>Это правила регистрации. Они не показывают, как фактически был получен каждый ответ; в публикациях ответы объединены в официальные категории, состав которых менялся.</p>
+"""
+
+
 def translate_page(raw, lang, rel, table):
     t = Translator(lang, table)
+    note = bool(NOTE_RE.search(raw))
+    raw = NOTE_RE.sub("<!--note-slot-->", raw)
     # embedded JSON first (protect from text/attr passes)
     blocks = []
 
@@ -330,6 +346,9 @@ def translate_page(raw, lang, rel, table):
     raw = re.sub(r'<meta property="og:url" content="[^"]*">',
                  f'<meta property="og:url" content="{abs_url(lang, rel)}">',
                  raw, count=1)
+    if note:
+        raw = raw.replace("<!--note-slot-->",
+                          NOTE_RU if lang == "ru" else "", 1)
     raw = rewrite_links(raw, lang, rel)
     raw = re.sub(r'<details class="lang-menu">.*?</details>',
                  switcher(lang, rel).replace("\\", "\\\\"), raw,

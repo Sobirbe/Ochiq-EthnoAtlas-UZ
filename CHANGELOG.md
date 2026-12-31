@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-31 — Phone map and page width (built locally)
+## 2026-12-31 — How ethnicity was recorded (English and Russian only)
+
+- About page note on recording rules in 1926, 1939–1989, 2021 and 2026, with
+  sources. Left out of the Uzbek and Karakalpak editions on owner instruction.
+
+## 2026-12-31 — Phone map and page width (published, commit 60444cc)
 
 - Phones: ranked bars under the map replace on-map values; the national
   summary moves below them; a tapped region's summary stays by the map.
