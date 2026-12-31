@@ -37,7 +37,7 @@
       rankedBy: ", tartiblangan: ", rankShare: "birlik aholisidagi uluş",
       rankCount: "son", unit: "Hududiy birlik", shareH: "Uluş (%)",
       countH: "Son (kişi)", denomH: "Maxraj (kişi)",
-      adaptiveNote: "Uşbu guruh uçun moslaşuvçan çegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanmaydi; taqqoslaş uçun Belgilangan rejimini tanlang.", fixedNote: "Belgilangan çegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.", shareRegion: "Har bir hudud aholisidagi uluş", countRegion: "Har bir hududdagi son", nationalTotal: "Mamlakat böyiça jami", of: function (a, b) { return b + " dan " + a; }},
+      adaptiveNote: "Uşbu guruh uçun moslaşuvçan çegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanmaydi; taqqoslaş uçun Qatʼiy rejimini tanlang.", fixedNote: "Belgilangan çegaralar — ranglar guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.", shareRegion: "Har bir hudud aholisidagi uluş", countRegion: "Har bir hududdagi son", nationalTotal: "Mamlakat böyiça jami", of: function (a, b) { return b + " dan " + a; }},
     "uz-cyrl": {nsp: " (2026-йилда алоҳида эълон қилинмаган)",
       openProfile: ". Ҳудуд профилини очиш.",
       where: function (l) { return l + " ҳар бир ҳудуд аҳолисидаги улуши"; },
@@ -49,7 +49,7 @@
       rankedBy: ", тартибланган: ", rankShare: "бирлик аҳолисидаги улуш",
       rankCount: "сон", unit: "Ҳудудий бирлик", shareH: "Улуш (%)",
       countH: "Сон (киши)", denomH: "Махраж (киши)",
-      adaptiveNote: "Ушбу гуруҳ учун мослашувчан чегаралар — ранглар гуруҳлар ва маълумотлар тўпламлари орасида таққосланмайди; таққослаш учун Белгиланган режимини танланг.", fixedNote: "Белгиланган чегаралар — ранглар гуруҳлар ва маълумотлар тўпламлари орасида таққосланади.", shareRegion: "Ҳар бир ҳудуд аҳолисидаги улуш", countRegion: "Ҳар бир ҳудуддаги сон", nationalTotal: "Мамлакат бўйича жами", of: function (a, b) { return b + " дан " + a; }},
+      adaptiveNote: "Ушбу гуруҳ учун мослашувчан чегаралар — ранглар гуруҳлар ва маълумотлар тўпламлари орасида таққосланмайди; таққослаш учун Қатъий режимини танланг.", fixedNote: "Белгиланган чегаралар — ранглар гуруҳлар ва маълумотлар тўпламлари орасида таққосланади.", shareRegion: "Ҳар бир ҳудуд аҳолисидаги улуш", countRegion: "Ҳар бир ҳудуддаги сон", nationalTotal: "Мамлакат бўйича жами", of: function (a, b) { return b + " дан " + a; }},
     ru: {nsp: " (отдельно не опубликовано в 2026 году)",
       openProfile: ". Открыть профиль региона.",
       where: function (l) { return l + ": доля в населении каждого региона"; },
@@ -76,7 +76,7 @@
       rankedBy: ", tártip: ", rankShare: "birlik xalqındaǵı úles",
       rankCount: "san", unit: "Aymaqlıq birlik", shareH: "Úles (%)",
       countH: "San (adam)", denomH: "Bóliwshi (adam)",
-      adaptiveNote: "Bul topar ushın beyimlesiwshi shegaralar — reńler toparlar hám maǵlıwmatlar toplamları arasında salıstırılmaydı; salıstırıw ushın Belgilengen rejimin tańlań.", fixedNote: "Belgilengen shegaralar — reńler toparlar hám maǵlıwmatlar toplamları arasında salıstırıladı.", shareRegion: "Hár bir aymaq xalqındaǵı úles", countRegion: "Hár bir aymaqtaǵı san", nationalTotal: "Mámleket boyınsha jámi", of: function (a, b) { return b + " den " + a; }}
+      adaptiveNote: "Bul topar ushın beyimlesiwshi shegaralar — reńler toparlar hám maǵlıwmatlar toplamları arasında salıstırılmaydı; salıstırıw ushın Turaqlı rejimin tańlań.", fixedNote: "Belgilengen shegaralar — reńler toparlar hám maǵlıwmatlar toplamları arasında salıstırıladı.", shareRegion: "Hár bir aymaq xalqındaǵı úles", countRegion: "Hár bir aymaqtaǵı san", nationalTotal: "Mámleket boyınsha jámi", of: function (a, b) { return b + " den " + a; }}
   };
   var T = STR[LANG] || STR.en;
   // Short in-place label only (dataset, denominator, reference
@@ -170,7 +170,7 @@
         shannon: "H = −Σs ln s eʼlon qilingan kategoriyalar böyiça; 2026 (k=8) qisqartirişning quyi chegarasi va 2021 (k=22) bilan taqqoslanmaydi.",
         effective: "exp(H): bir xil xilma-xillikka ega teng ölçamli guruhlar, eʼlon qilingan kategoriyalar böyiça (2026 k=8 quyi chegara; 2021 k=22 bilan taqqoslanmaydi).",
         lq: "Hududiy uluşning milliy uluşga nisbati. 1 atrofida markazlaşgan divergensiya şkalasi: 1 dan yuqori = mamlakatga nisbatan köproq jamlangan."},
-      classNote: {adaptive: "Uşbu tanlov uçun moslaşuvçan Jenks çegaralari — ranglar tanlovlar orasida taqqoslanmaydi; taqqoslaş uçun Belgilangan rejimini tanlang.",
+      classNote: {adaptive: "Uşbu tanlov uçun moslaşuvçan Jenks çegaralari — ranglar tanlovlar orasida taqqoslanmaydi; taqqoslaş uçun Qatʼiy rejimini tanlang.",
         fixed: "Belgilangan çegaralar — ranglar uşbu körsatkiç böyiça guruhlar va maʼlumotlar töplamlari orasida taqqoslanadi.",
         continuous: "Uşbu tanlovning minimum va maksimumi orasidagi uzluksiz gradient — ranglar tanlovlar orasida taqqoslanmaydi.",
         quantile: "Uşbu tanlov uçun kvantil çegaralar (har sinfda teng hududlar) — ranglar tanlovlar orasida taqqoslanmaydi.",
@@ -204,7 +204,7 @@
         shannon: "Ҳ = −Σс лн с эълон қилинган категориялар бўйича; 2026 (к=8) қисқартиришнинг қуйи чегараси ва 2021 (к=22) билан таққосланмайди.",
         effective: "эхп(Ҳ): бир хил хилма-хилликка эга тенг ўлчамли гуруҳлар, эълон қилинган категориялар бўйича (2026 к=8 қуйи чегара; 2021 к=22 билан таққосланмайди).",
         lq: "Ҳудудий улушнинг миллий улушга нисбати. 1 атрофида марказлашган дивергенция шкаласи: 1 дан юқори = мамлакатга нисбатан кўпроқ жамланган."},
-      classNote: {adaptive: "Ушбу танлов учун мослашувчан Дженкс чегаралари — ранглар танловлар орасида таққосланмайди; таққослаш учун Белгиланган режимини танланг.",
+      classNote: {adaptive: "Ушбу танлов учун мослашувчан Дженкс чегаралари — ранглар танловлар орасида таққосланмайди; таққослаш учун Қатъий режимини танланг.",
         fixed: "Белгиланган чегаралар — ранглар ушбу кўрсаткич бўйича гуруҳлар ва маълумотлар тўпламлари орасида таққосланади.",
         continuous: "Ушбу танловнинг минимум ва максимуми орасидаги узлуксиз градиэнт — ранглар танловлар орасида таққосланмайди.",
         quantile: "Ушбу танлов учун квантил чегаралар (ҳар синфда тенг ҳудудлар) — ранглар танловлар орасида таққосланмайди.",
@@ -272,7 +272,7 @@
         shannon: "H = −Σs ln s járiyalanǵan kategoriyalar boyınsha; 2026 (k=8) qısqartıwdıń tómengi shegarası hám 2021 (k=22) menen salıstırılmaydı.",
         effective: "exp(H): birdey hár túrlilikke iye teń ólshemli toparlar, járiyalanǵan kategoriyalar boyınsha (2026 k=8 tómengi shegara; 2021 k=22 menen salıstırılmaydı).",
         lq: "Aymaqlıq úlestiń milliy úleske qatnası. 1 átirapında oraylasqan divergenciya shkalası: 1 den joqarı = mámleketke qaraǵanda kóbirek jıynalǵan."},
-      classNote: {adaptive: "Bul tańlaw ushın beyimlesiwshi Jenks shegaraları — reńler tańlawlar arasında salıstırılmaydı; salıstırıw ushın Belgilengen rejimin tańlań.",
+      classNote: {adaptive: "Bul tańlaw ushın beyimlesiwshi Jenks shegaraları — reńler tańlawlar arasında salıstırılmaydı; salıstırıw ushın Turaqlı rejimin tańlań.",
         fixed: "Belgilengen shegaralar — reńler bul kórsetkish boyınsha toparlar hám maǵlıwmatlar toplamları arasında salıstırıladı.",
         continuous: "Bul tańlawdıń minimumı hám maksimumı arasındaǵı úzliksiz gradient — reńler tańlawlar arasında salıstırılmaydı.",
         quantile: "Bul tańlaw ushın kvantil shegaralar (hár klassta teń aymaqlar) — reńler tańlawlar arasında salıstırılmaydı.",
@@ -532,6 +532,9 @@
         return palette[cls(v)];
       }
       var label = groupLabel(data, gid);
+      function shortGroup(g) {
+        return data.labels[g].replace(/ \(.*\)$/, "");
+      }
       data.regions.forEach(function (region) {
         var cell = ds.groups[gid] && ds.groups[gid][region];
         var denom = cell ? cell[2]
@@ -574,9 +577,10 @@
         block.querySelectorAll(
           '.map-value[data-region="' + region + '"]'
         ).forEach(function (t) {
+          // group name only, so labels stay readable; the share
+          // is the shading and is listed in the table below
           t.textContent = (mode === "largest" || mode === "second")
-            ? groupLabel(data, extra[region].gid) + " " +
-              fmtValue(mode, values[region])
+            ? shortGroup(extra[region].gid)
             : fmtValue(mode, values[region]);
         });
         block.querySelectorAll(
@@ -669,6 +673,7 @@
         "<li class=\"legend-aral\"><span class=\"swatch " +
         "aral-bed-swatch\"></span>" + T.aralBed + "</li>";
       legend.innerHTML = items;
+      applyToggles();
       var ranked = data.regions.slice().sort(function (a, b) {
         return values[b] - values[a]; });
       if (isMini) {
@@ -1064,7 +1069,9 @@
                   else n.setAttribute("hidden", ""); }
       });
       block.querySelectorAll(".map-value").forEach(function (n) {
-        if (vl && vl.checked && (!lb || lb.checked))
+        var named = block.getAttribute &&
+          /^(largest|second)$/.test(block.getAttribute("data-mode"));
+        if (((vl && vl.checked) || named) && (!lb || lb.checked))
           n.removeAttribute("hidden");
         else n.setAttribute("hidden", "");
       });

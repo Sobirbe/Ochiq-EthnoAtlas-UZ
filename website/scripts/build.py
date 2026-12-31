@@ -2840,7 +2840,7 @@ def region_page(region):
         e, n = ev["groups"][gid], nv["groups"].get(gid)
         en, nn = EGOV["national"][gid], NSC["national"].get(gid)
         def diff(a, b):
-            return f"{a - b:+.1f}"
+            return signed(a - b)
         comp_rows.append([
             f'<a href="../../communities/{SLUG[gid]}/">'
             f'{esc(g["label"])}</a>',
@@ -2975,17 +2975,13 @@ COMPARE_UI = {
     "uzbekistan": "Uzbekistan",
     "first_region": "First region",
     "diff_2126_caption": "2021 administrative estimate and 2026 "
-                         "census side by side, with the "
-                         "arithmetic difference",
+                         "census side by side",
     "diff_2126_note": "The 2021 estimate and the 2026 census "
                       "are different measurements with "
                       "different coverage and category lists. "
-                      "The arithmetic difference (2026 minus "
-                      "2021) is shown explicitly so its size "
-                      "is visible; it is not measured "
-                      "demographic change and must not be "
-                      "read as growth or decline.",
-    "arithmetic_difference": "Arithmetic difference (pp)",
+                      "A difference between them is not measured "
+                      "demographic change, so no difference "
+                      "column is shown.",
     "estimate_2021": "2021 estimate (%)",
     "census_2026": "2026 census (%)",
     "largest": "Largest published group",
@@ -3040,7 +3036,7 @@ def _compare_pp_html(regions, key="nsc2026"):
         cells = [esc(_group_display(gid))]
         for r in regions[1:]:
             v = ds["regional"][r]["groups"].get(gid)
-            cells.append(f"{v['share_pct'] - base['share_pct']:+.1f}"
+            cells.append(signed(v['share_pct'] - base['share_pct'])
                          if v and base else NSP)
         rows.append(cells)
     intro = ('<p><span>' + COMPARE_UI["first_region"]
@@ -3064,7 +3060,7 @@ def _compare_national_html(region, key="nsc2026"):
             esc(_group_display(gid)),
             share(v["share_pct"]) if v else NSP,
             share(nat["share_pct"]) if nat else NSP,
-            f"{v['share_pct'] - nat['share_pct']:+.1f}"
+            signed(v['share_pct'] - nat['share_pct'])
             if v and nat else NSP,
             f"{v['share_pct'] / nat['share_pct']:.2f}"
             if v and nat else NSP])
@@ -3098,6 +3094,12 @@ def _compare_national_html(region, key="nsc2026"):
         rows, numeric_cols=(1, 2, 3, 4))
 
 
+def signed(x):
+    """One-decimal signed difference; never "-0.0" or "+0.0"."""
+    t = f"{x:+.1f}"
+    return "0.0" if t[1:] == "0.0" else t
+
+
 def _compare_2126_html(regions):
     rows = []
     for r in regions:
@@ -3109,16 +3111,13 @@ def _compare_2126_html(regions):
                 f'<a href="../regions/{slug(r)}/">{esc(r)}</a>',
                 esc(_group_display(gid)),
                 share(e["share_pct"]),
-                share(n["share_pct"]) if n else NSP,
-                f"{n['share_pct'] - e['share_pct']:+.1f}"
-                if n else NSP])
+                share(n["share_pct"]) if n else NSP])
     return ('<p><span>' + COMPARE_UI["diff_2126_note"]
             + "</span></p>" + table(
         COMPARE_UI["diff_2126_caption"],
         [LOCALE["geography"], LOCALE["group"],
-         COMPARE_UI["estimate_2021"], COMPARE_UI["census_2026"],
-         COMPARE_UI["arithmetic_difference"]],
-        rows, numeric_cols=(2, 3, 4)))
+         COMPARE_UI["estimate_2021"], COMPARE_UI["census_2026"]],
+        rows, numeric_cols=(2, 3)))
 
 
 def _compare_summary_cards(regions, key="nsc2026"):
@@ -3315,7 +3314,7 @@ each other as change.</p>
 <div id="compare-national-body">{_compare_national_html(regions0[0])}</div>
 </section>
 <noscript><style>#compare-national{{display:block}}</style></noscript>
-<h2>2021 estimate and 2026 census: the difference, explicitly</h2>
+<h2>2021 estimate and 2026 census side by side</h2>
 <div id="compare-2126">{_compare_2126_html(regions0)}</div>
 <p><button type="button" id="compare-download">Download comparison (CSV)</button></p>
 <h2>Urban share and sex ratio: national context</h2>
@@ -3673,7 +3672,7 @@ def _compare_observations_html(gid, year_a, year_b):
                 "measured rate of change.")
         diff = ('<p><span>Arithmetic difference (selected '
                 'minus comparison)</span>: <strong>'
-                + f"{pa - pb:+.1f}" + '</strong> '
+                + signed(pa - pb) + '</strong> '
                 '<span>percentage points</span> · <strong>'
                 + f"{ca - cb:+,}" + '</strong> '
                 '<span>persons</span>. <span>' + note
@@ -4789,7 +4788,7 @@ def analysis():
          "Largest group share minus national share (pp)"],
         [[f'<a href="../regions/{slug(r)}/">{esc(r)}</a>',
           f"{sim:.3f}", f"{jsd:.3f}",
-          f"{100 * (max(comp26[r].values()) - max(nat_shares.values())):+.1f}"]
+          signed(100 * (max(comp26[r].values()) - max(nat_shares.values())))]
          for jsd, sim, r in vs_nat],
         numeric_cols=(1, 2, 3))
     pairs21 = sorted(_pair_rows(EGOV), reverse=True)
@@ -4849,7 +4848,7 @@ def analysis():
          "Change (pp)"],
         [[f'<a href="../communities/{SLUG[gid]}/">'
           f'{esc(LABEL[gid])}</a>', share(s89), share(s26),
-          f"{change:+.1f}"] for gid, s89, s26, change in pp],
+          signed(change)] for gid, s89, s26, change in pp],
         numeric_cols=(1, 2, 3))
 
     guide_rows = [

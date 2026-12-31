@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-31 — Priority 1 usability fixes (built locally, not pushed)
+
+- Tashkent/Fergana inset moved below the main map (covered Khorezm).
+- Largest / second-largest views name the group on each region
+  (no group colours); phone width shows names for fewer units.
+- Legend note names the real "Fixed" menu option.
+- Compare: 2021-2026 difference column removed (page and CSV);
+  signed zeros print as 0.0.
+- Localised F/H decimals and Compare source line.
+- Uzbek title of Historical explorer: "Tarixiy maʼlumotlar".
+
 ## 2026-12-28 — Task C content (built locally, not pushed)
 
 - Home: discrete-marker small multiples of national shares

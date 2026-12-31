@@ -823,9 +823,10 @@ h3{margin:1.7rem 0 .5rem}
 .aral-bed{fill:#F1E8D2;fill-opacity:.45;stroke:#CDBE97;
   stroke-opacity:.5}
 .aral-bed-swatch{background:#F1E8D2}
-/* Eastern inset: same geometry, cropped viewBox, inside the
-   existing callout over the empty south-west of the map. */
-.map-inset{width:13.75rem;max-width:40%}
+/* Eastern inset: same geometry, cropped viewBox, below the main
+   map so it never covers a region. */
+.map-callout.map-inset{position:static;width:100%;max-width:23rem;
+  margin:.6rem auto 0}
 .map-inset .inset-map{width:100%;height:auto;display:block;
   margin:.3rem 0 .2rem;background:rgba(255,255,255,.65);
   border:1px solid #D5DCE6;border-radius:6px}
@@ -919,3 +920,35 @@ h3{margin:1.7rem 0 .5rem}
   .map-controls,.map-controls.compare-controls{grid-template-columns:minmax(0,1fr)}
 }
 @media print{.map-block .inset-toggle{display:none}}
+
+/* Group names in the largest / second-largest views at phone width:
+   larger text, and the crowded eastern units are left to the table. */
+@media (max-width:40rem){
+  .map-block[data-mode="largest"] .territorial-map:not(.inset-map) .map-value,
+  .map-block[data-mode="second"] .territorial-map:not(.inset-map) .map-value{
+    font-size:22px;transform:translateY(8px)}
+  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Tashkent Region"],
+  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Tashkent Region"],
+  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Namangan Region"],
+  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Namangan Region"],
+  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Andijan Region"],
+  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Andijan Region"],
+  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Fergana Region"],
+  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Fergana Region"],
+  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Samarkand Region"],
+  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Samarkand Region"],
+  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Surkhandarya Region"],
+  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
+  .map-value[data-region="Surkhandarya Region"]{display:none}
+}

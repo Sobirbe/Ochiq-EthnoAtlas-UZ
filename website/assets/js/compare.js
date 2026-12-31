@@ -130,8 +130,14 @@
   };
   var T = STR[LANG] || STR.en;
   var DENOM = {nsc2026: "39,047,321", egov2021: "34,558,891"};
-  var REFDATE = {nsc2026: "15 January 2026",
-                 egov2021: "1 January 2021 (inferred; see notes)"};
+  var REFDATES = {
+    en: ["15 January 2026", "1 January 2021 (inferred; see notes)"],
+    uz: ["2026-yil 15-yanvar", "2021-yil 1-yanvar (taxmin qilingan; izohlarni köring)"],
+    "uz-Cyrl": ["2026 йил 15 январь", "2021 йил 1 январь (тахмин қилинган; изоҳларни кўринг)"],
+    ru: ["15 января 2026 г.", "1 января 2021 г. (выведено; см. примечания)"],
+    kaa: ["2026-jıl 15-yanvar", "2021-jıl 1-yanvar (boljaw; túsindirmelerdi qarań)"]};
+  var RD = REFDATES[LANG] || REFDATES.en;
+  var REFDATE = {nsc2026: RD[0], egov2021: RD[1]};
   function fmt(n) {
     return LANG === "en" ? n.toLocaleString("en-US")
                          : n.toLocaleString("ru-RU");
@@ -142,6 +148,11 @@
     var t = v === 0 ? "0.0" : (v > 0 && v < 0.05 ? "<0.1"
       : v.toFixed(1));
     return LANG === "en" ? t : t.replace(".", ",");
+  }
+  function signed(v) {
+    var t = v.toFixed(1);
+    if (Number(t) === 0) return dec(0, 1);
+    return (v > 0 ? "+" : "") + dec(v, 1);
   }
   function dec(v, d) {
     var t = v.toFixed(d);
@@ -235,8 +246,7 @@
             return '<td class="num"><span class="missing">' +
               T.nsp + "</span></td>";
           var d = v[1] - base[1];
-          return '<td class="num">' + (d >= 0 ? "+" : "") +
-            dec(d, 1) + "</td>";
+          return '<td class="num">' + signed(d) + "</td>";
         }).join("") + "</tr>";
     }).join("");
     ppBox.innerHTML = "<p><span>" + esc(UI.first_region) +
@@ -273,7 +283,7 @@
         cell(nShare, share) +
         cell(v && nShare !== null ? v[1] - nShare : null,
           function (x) {
-            return (x >= 0 ? "+" : "") + dec(x, 1); }) +
+            return signed(x); }) +
         cell(v && nShare ? v[1] / nShare : null,
           function (x) { return dec(x, 2); }) + "</tr>";
     }).join("");
@@ -307,21 +317,16 @@
             : '<span class="missing">' + T.nsp + "</span>") +
             "</td>";
         }
-        var diff = ev && nv ? nv[1] - ev[1] : null;
         return '<tr><th scope="row">' + esc(label(r)) +
           "</th><td>" + esc(groupLabel(gid)) + "</td>" +
-          cell(ev) + cell(nv) + '<td class="num">' +
-          (diff === null
-            ? '<span class="missing">' + T.nsp + "</span>"
-            : (diff >= 0 ? "+" : "") + dec(diff, 1)) +
-          "</td></tr>";
+          cell(ev) + cell(nv) + "</tr>";
       }).join("");
     }).join("");
     diffBox.innerHTML = "<p><span>" +
       esc(UI.diff_2126_note) + "</span></p>" +
       tableHtml(UI.diff_2126_caption,
         [UI.uzbekistan, T.group, UI.estimate_2021,
-         UI.census_2026, UI.arithmetic_difference], rows);
+         UI.census_2026], rows);
   }
   function render() {
     var key = selDs.value, ds = data.datasets[key];
@@ -479,7 +484,7 @@
       natBtn.setAttribute("aria-expanded",
                           nationalOpen ? "true" : "false");
     sourceBox.innerHTML = "<p class=\"source\">" + T.source[key] +
-      " · " + T.denom + ": " + DENOM[key] + " · " + REFDATE[key] +
+      " · " + T.denom + ": " + (LANG === "en" ? DENOM[key] : DENOM[key].replace(/,/g, "\u00a0")) + " · " + REFDATE[key] +
       " · <a href=\"../about/#sources\">" + T.about + "</a></p>";
     try {
       var params = new URLSearchParams();
@@ -548,18 +553,17 @@
         (v && nShare ? (v[1] / nShare).toFixed(6) : ""));
     });
     lines.push("# 2021 administrative estimate vs 2026 census: " +
-      "arithmetic difference in share (pp), NOT measured " +
-      "demographic change; empty = not separately published");
+      "different measurements, side by side; " +
+      "empty = not separately published");
     lines.push("region,group,share_2021_estimate_pct," +
-      "share_2026_census_pct,arithmetic_difference_pp");
+      "share_2026_census_pct");
     regions.forEach(function (r) {
       Object.keys(data.labels).forEach(function (gid) {
         var e = data.datasets.egov2021.groups[gid];
         var n = data.datasets.nsc2026.groups[gid];
         var ev = e && e[r], nv = n && n[r];
         lines.push("\"" + r + "\"," + gid + "," +
-          (ev ? ev[1] : "") + "," + (nv ? nv[1] : "") + "," +
-          (ev && nv ? (nv[1] - ev[1]).toFixed(6) : ""));
+          (ev ? ev[1] : "") + "," + (nv ? nv[1] : ""));
       });
     });
     if (typeof URL === "undefined" || !URL.createObjectURL) return;

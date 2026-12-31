@@ -2446,12 +2446,8 @@ def main():
           and "not measured" in _comp_en
           and "demographic change" in _comp_en,
           "compare M3: national button/second/2126 warning missing")
-    _d2126 = (nsc["regional"][_a]["groups"]["eth_karakalpak"]
-              ["share_pct"]
-              - egov["regional"][_a]["groups"]["eth_karakalpak"]
-              ["share_pct"])
-    check(f"{_d2126:+.1f}" in _comp_en,
-          "compare M3: 2021-2026 arithmetic difference wrong")
+    check("Arithmetic difference" not in _comp_en,
+          "compare M3: 2021-2026 difference column must not be shown")
     _reg = (ROOT / "regions/tashkent-city/index.html") \
         .read_text(encoding="utf-8")
     check("compare/?regions=tashkent-city" in _reg
@@ -2463,7 +2459,7 @@ def main():
         .read_text(encoding="utf-8")
     for _needle in ("renderSimilarity", "renderPp",
                     "renderNational", "render2126",
-                    "nationalOpen", "arithmetic_difference_pp"):
+                    "nationalOpen"):
         check(_needle in _comp_js,
               f"compare.js M3: {_needle} missing")
     _comm_js = (ROOT / "assets/js/communities.js") \

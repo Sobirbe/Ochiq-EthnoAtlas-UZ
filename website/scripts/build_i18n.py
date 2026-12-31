@@ -153,6 +153,8 @@ def fmt_numbers(text):
     text = re.sub(r"(?<=–<)(\d+)\.(\d+)", r"\1,\2", text)
     text = re.sub(r"(?<=–)(\d+)\.(\d+)(?![\d%])", r"\1,\2", text)
     text = re.sub(r"^<(\d+)\.(\d+)", r"<\1,\2", text)
+    # diversity findings: "F = 0.630"
+    text = re.sub(r"\b([FH] = )(\d+)\.(\d+)", r"\1\2,\3", text)
     # parenthesised signed pp finding values: "(+18.0"
     text = re.sub(r"\(([+-]\d+)\.(\d+)$", r"(\1,\2", text)
     if re.fullmatch(r"[+-]?<?\d+\.\d+", text.strip()):
