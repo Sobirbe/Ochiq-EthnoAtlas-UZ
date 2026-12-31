@@ -12,7 +12,7 @@
   --accent:#006D77; --accent2:#102A43; --focus:#8A5A24;
   --notice-bg:#EAF2F5; --warn-bg:#FDF3E3; --warn-border:#8A5A24;
   --footer-bg:#102A43; --footer-text:#E8EEF5; --footer-muted:#A9BCD2;
-  --max:68rem; --radius:10px;
+  --max:90rem; --radius:10px;
   --space-1:.25rem; --space-2:.5rem; --space-3:.75rem;
   --space-4:1rem; --space-5:1.5rem; --space-6:2.5rem;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",
@@ -923,32 +923,38 @@ h3{margin:1.7rem 0 .5rem}
 
 /* Group names in the largest / second-largest views at phone width:
    larger text, and the crowded eastern units are left to the table. */
+/* Phones: the map shows shading and region names; values are read
+   from the ranked bars under it. */
+.map-rank{display:none}
 @media (max-width:40rem){
-  .map-block[data-mode="largest"] .territorial-map:not(.inset-map) .map-value,
-  .map-block[data-mode="second"] .territorial-map:not(.inset-map) .map-value{
-    font-size:22px;transform:translateY(8px)}
-  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Tashkent Region"],
-  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Tashkent Region"],
-  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Namangan Region"],
-  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Namangan Region"],
-  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Andijan Region"],
-  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Andijan Region"],
-  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Fergana Region"],
-  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Fergana Region"],
-  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Samarkand Region"],
-  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Samarkand Region"],
-  .map-block[data-mode="largest"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Surkhandarya Region"],
-  .map-block[data-mode="second"] .territorial-map:not(.inset-map)
-  .map-value[data-region="Surkhandarya Region"]{display:none}
+  .territorial-map:not(.inset-map) .map-value{display:none}
+  .map-rank{display:block;list-style:none;margin:.8rem 0 0;padding:0;
+    text-align:left}
+  .map-rank:empty{display:none}
+  .map-rank a{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:.1rem .6rem;min-height:2.75rem;padding:.3rem 0;
+    align-content:center;text-decoration:none;color:#172B4D;
+    border-bottom:1px solid #E2E8F0;font-size:.92rem;line-height:1.35}
+  .map-rank .rank-value{font-weight:700;text-align:right;
+    font-variant-numeric:tabular-nums}
+  .map-rank .rank-bar{grid-column:1/-1;height:.3rem;border-radius:2px;
+    background:#006D77}
+}
+/* Full page width; prose keeps its own reading measure. */
+.wrap{padding-inline:clamp(1rem,3vw,2.5rem)}
+@media (min-width:52.01rem){
+  .territorial-map:not(.inset-map){max-height:70vh}
+  .map-block>h2{position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap}
+}
+/* Narrow screens: the ranked bars follow the map; the national summary
+   moves below them. A tapped region's summary stays next to the map. */
+@media (max-width:52rem){
+  .map-block .region-panel{left:auto;right:auto}
+}
+@media (max-width:40rem){
+  .map-block .map-figure{display:flex;flex-direction:column}
+  .map-block .map-figure .map-layout{display:contents}
+  .map-block .region-panel{order:1}
+  .map-block.panel-open .region-panel{order:0}
 }

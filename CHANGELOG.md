@@ -1,6 +1,15 @@
 # Changelog
 
-## 2026-12-31 — Priority 1 usability fixes (built locally, not pushed)
+## 2026-12-31 — Phone map and page width (built locally)
+
+- Phones: ranked bars under the map replace on-map values; the national
+  summary moves below them; a tapped region's summary stays by the map.
+- Page width raised from 68rem to 90rem; map section headings visually
+  hidden on wide screens (kept for screen readers).
+- Unpublished groups and unmapped indicators removed from menus where the
+  browser supports it (options remain disabled).
+
+## 2026-12-31 — Priority 1 usability fixes (published, commit 07ee222)
 
 - Tashkent/Fergana inset moved below the main map (covered Khorezm).
 - Largest / second-largest views name the group on each region

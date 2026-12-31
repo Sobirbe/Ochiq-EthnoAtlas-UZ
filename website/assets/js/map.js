@@ -410,6 +410,8 @@
       Array.prototype.forEach.call(grpSel.options, function (opt) {
         var ok = Object.prototype.hasOwnProperty.call(available, opt.value);
         opt.disabled = !ok;
+        // unpublished groups leave the menu; a selected one stays visible
+        opt.hidden = !ok && !opt.selected;
         opt.textContent = data.labels[opt.value] + (ok ? "" : T.nsp);
       });
     }
@@ -691,6 +693,19 @@
         return;
       }
       var showGroup = mode === "largest" || mode === "second";
+      // phone reading of the map: ranked bars in place of tiny
+      // on-map values
+      var rankBox = el("rank");
+      if (rankBox) rankBox.innerHTML = ranked.map(function (region) {
+        var width = hi > 0 ? Math.max(1, 100 * values[region] / hi) : 0;
+        return "<li><a href=\"" + prefix + "regions/" + regionSlug(region) +
+          "/\"><span class=\"rank-name\">" + esc(regionLabel(region)) +
+          "</span><span class=\"rank-value\">" +
+          (showGroup ? esc(shortGroup(extra[region].gid)) + " " : "") +
+          fmtValue(mode, values[region]) +
+          "</span><span class=\"rank-bar\" style=\"width:" +
+          width.toFixed(1) + "%\"></span></a></li>";
+      }).join("");
       var rows = ranked.map(function (region) {
         var cell = ds.groups[gid] && ds.groups[gid][region];
         var denom = cell ? cell[2]

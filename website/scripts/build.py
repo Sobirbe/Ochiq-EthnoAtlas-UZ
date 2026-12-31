@@ -584,7 +584,7 @@ def territorial_map(uid, depth):
         f'<option value="{v}"{" selected" if v == "share" else ""}>'
         f'{esc(t)}</option>' for v, t in MAP_MODES)
     mode_opts += "".join(
-        f'<option value="{v}" disabled>{esc(t)}</option>'
+        f'<option value="{v}" disabled hidden>{esc(t)}</option>'
         for v, t in MAP_MODES_UNAVAILABLE)
     ranked = sorted(REGIONS, key=lambda r: -default[r])
     rows = [[f'<a href="{p}regions/{slug(r)}/">{esc(r)}</a>',
@@ -740,6 +740,7 @@ def territorial_map(uid, depth):
 <li class="legend-aral"><span class="swatch aral-water-swatch"></span>Aral Sea water</li>
 <li class="legend-aral"><span class="swatch aral-bed-swatch"></span>Exposed Aral bed</li>
 </ul>
+<ol class="map-rank" id="{uid}-rank"></ol>
 <p class="map-legend-note" id="{uid}-class-note">{ADAPTIVE_NOTE}</p>
 <p class="map-legend-note" id="{uid}-mode-note"></p>
 <p class="source">Boundaries: candidate research boundaries, not official administrative boundaries.</p>

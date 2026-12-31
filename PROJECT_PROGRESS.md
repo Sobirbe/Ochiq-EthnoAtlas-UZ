@@ -1,5 +1,10 @@
 # Project progress — EthnoAtlas UZ
 
+## 2026-12-31 — Usability fixes and phone map
+
+- Priority 1 fixes published (07ee222): map inset, group names on largest/second-group maps, Compare difference column removed, locale formats.
+- Built and checked locally: phone ranked bars, wider page, shorter menus. check_site 104,959 checks, 240 pages, 0 failures; JS smoke 2,945, 0 failures; repo tests pass. Not tested on real devices.
+
 ## 2026-12-30 — Map, homepage and URL integrity
 
 - Fixed legend precision, zero-area counts, unavailable-group recovery and dataset continuity in comparisons. Moved method warnings above regional tables.
